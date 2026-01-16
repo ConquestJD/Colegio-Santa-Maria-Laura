@@ -1,1 +1,86 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="logo-container">
+      <div class="logo-shield">
+        <svg viewBox="0 0 100 120" class="shield-svg">
+          <!-- Shield background -->
+          <path d="M50 5 L15 10 L10 50 L10 90 L50 115 L90 90 L90 50 L85 10 Z" 
+                fill="#C41E3A" 
+                stroke="#CCCCCC" 
+                stroke-width="0.5"/>
+          <!-- Cross -->
+          <line x1="50" y1="20" x2="50" y2="100" stroke="#1E3A8A" stroke-width="6"/>
+          <line x1="25" y1="60" x2="75" y2="60" stroke="#1E3A8A" stroke-width="6"/>
+          <!-- Star -->
+          <path d="M30 25 L32 32 L39 32 L33 37 L35 44 L30 40 L25 44 L27 37 L21 32 L28 32 Z" 
+                fill="white" 
+                opacity="0.9"/>
+          <!-- SML Text -->
+          <text x="50" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="bold" 
+                fill="white" text-anchor="middle" dominant-baseline="middle">SML</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>SANTA MARÍA LAURA</h1>
+        <p>COLEGIO</p>
+      </div>
+    </a>
+
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Desktop Navigation -->
+    <div class="nav-menu" [class.open]="isMenuOpen()">
+      <ul class="nav-list">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+        
+        <li class="dropdown" [class.open]="openDropdown() === 'institucion'">
+          <a (click)="toggleDropdown('institucion')" class="dropdown-toggle">
+            Nuestra Institución <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu" [class.show]="openDropdown() === 'institucion'">
+            <li><a routerLink="/historia">Historia</a></li>
+            <li><a routerLink="/nuestras-metas">Nuestras Metas</a></li>
+            <li><a routerLink="/nuestra-institucion">Nuestra Institución</a></li>
+            <li><a routerLink="/principios">Principios</a></li>
+            <li><a routerLink="/elementos-institucionales">Elementos Institucionales</a></li>
+            <li><a routerLink="/infraestructura">Infraestructura</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown" [class.open]="openDropdown() === 'niveles'">
+          <a (click)="toggleDropdown('niveles')" class="dropdown-toggle">
+            Niveles <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu" [class.show]="openDropdown() === 'niveles'">
+            <li><a routerLink="/niveles/inicial">Inicial</a></li>
+            <li><a routerLink="/niveles/primaria">Primaria</a></li>
+            <li><a routerLink="/niveles/secundaria">Secundaria</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown" [class.open]="openDropdown() === 'educacion'">
+          <a (click)="toggleDropdown('educacion')" class="dropdown-toggle">
+            Educación <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown-menu" [class.show]="openDropdown() === 'educacion'">
+            <li><a routerLink="/educacion-formativa">Educación Formativa</a></li>
+            <li><a routerLink="/educacion-diferenciada">Educación Diferenciada</a></li>
+            <li><a routerLink="/formacion-de-valores">Formación de Valores</a></li>
+            <li><a routerLink="/formacion-de-familia">Formación de Familia</a></li>
+            <li><a routerLink="/psicopedagogica">Psicopedagógica</a></li>
+          </ul>
+        </li>
+
+        <li><a routerLink="/biblioteca" routerLinkActive="active">Biblioteca</a></li>
+        <li><a routerLink="/comedor" routerLinkActive="active">Comedor</a></li>
+        <li><a routerLink="/admision" routerLinkActive="active">Admisión</a></li>
+        <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
