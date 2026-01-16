@@ -80,7 +80,8 @@
 }
 
 .nav-list > li > a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   padding: 0.75rem 1rem;
   color: #ffffff;
   text-decoration: none;
@@ -89,6 +90,7 @@
   border-radius: 6px;
   transition: all 0.3s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .nav-list > li > a:hover,
@@ -103,18 +105,17 @@
 }
 
 .dropdown-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  white-space: nowrap;
 }
 
 .dropdown-toggle .arrow {
   font-size: 0.7rem;
-  transition: transform 0.3s ease;
-}
-
-.dropdown.open .arrow {
-  transform: rotate(180deg);
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .dropdown-menu {
