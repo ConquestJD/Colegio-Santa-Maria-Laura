@@ -34,8 +34,8 @@
 }
 
 .footer-logo .logo-shield {
-  width: 70px;
-  height: 84px;
+  width: 300px;
+  height: 150px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
