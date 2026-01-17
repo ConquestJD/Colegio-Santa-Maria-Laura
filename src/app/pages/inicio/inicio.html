@@ -1,158 +1,192 @@
-<!-- Hero Section -->
-<section class="hero-section">
-  <div class="hero-content">
-    <h1 class="hero-title">Bienvenidos a Santa María Laura</h1>
-    <p class="hero-subtitle">Formando personas íntegras con valores cristianos y excelencia académica</p>
-    <div class="hero-buttons">
-      <a routerLink="/admision" class="btn btn-primary">Proceso de Admisión</a>
-      <a routerLink="/nuestra-institucion" class="btn btn-secondary">Conoce más</a>
+<!-- Hero Carousel Section -->
+<section class="hero-carousel">
+  <div class="carousel-container">
+    <div class="carousel-slides" [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
+      <div class="carousel-slide" *ngFor="let slide of heroSlides; let i = index">
+        <div class="slide-image" [style.background-image]="'url(' + slide.image + ')'">
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h1 class="slide-title">{{ slide.title }}</h1>
+            <p class="slide-subtitle">{{ slide.subtitle }}</p>
+            <a [routerLink]="slide.link" class="btn btn-hero">{{ slide.buttonText }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Carousel Controls -->
+    <button class="carousel-btn carousel-prev" (click)="previousSlide()" aria-label="Previous slide">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="carousel-btn carousel-next" (click)="nextSlide()" aria-label="Next slide">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    
+    <!-- Carousel Indicators -->
+    <div class="carousel-indicators">
+      <button 
+        *ngFor="let slide of heroSlides; let i = index"
+        [class.active]="i === currentSlide"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Go to slide ' + (i + 1)">
+      </button>
     </div>
   </div>
 </section>
 
-<!-- About Section -->
-<section class="about-section">
+<!-- Welcome Section -->
+<section class="welcome-section">
+  <div class="container">
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h2 class="section-title">Bienvenidos a Santa María Laura</h2>
+        <p class="welcome-intro">
+          En Santa María Laura, nos enorgullece ser una institución educativa de excelencia que 
+          combina tradición académica con innovación pedagógica. Durante más de [X] años, hemos 
+          formado generaciones de estudiantes comprometidos con la excelencia, los valores cristianos 
+          y el servicio a la comunidad.
+        </p>
+        <p class="welcome-description">
+          Nuestro compromiso es brindar una educación integral que desarrolle no solo las capacidades 
+          académicas de nuestros estudiantes, sino también su formación humana, espiritual y social. 
+          Creemos en el potencial de cada alumno y trabajamos día a día para ayudarlos a alcanzar 
+          sus más altas aspiraciones.
+        </p>
+        <div class="welcome-stats">
+          <div class="stat-item">
+            <div class="stat-number">+[X]</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">+[X]</div>
+            <div class="stat-label">Estudiantes graduados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">[X]%</div>
+            <div class="stat-label">Tasa de ingreso universitario</div>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-image">
+        <img src="/assets/welcome-image.jpg" alt="Estudiantes de Santa María Laura" class="welcome-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiencia Laureana Section -->
+<section class="experiencia-section">
   <div class="container">
     <div class="section-header">
-      <h2>Nuestra Institución</h2>
-      <p>Comprometidos con la formación integral de nuestros estudiantes</p>
+      <h2 class="section-title">La Experiencia Laureana</h2>
+      <p class="section-subtitle">Una educación que transforma vidas y construye el futuro</p>
     </div>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="card-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
+    <div class="experiencia-grid">
+      <div class="experiencia-card" *ngFor="let item of experienciaItems">
+        <div class="card-image">
+          <img [src]="item.image" [alt]="item.title">
+          <div class="card-overlay"></div>
         </div>
-        <h3>Excelencia Académica</h3>
-        <p>Programas educativos de alta calidad que preparan a nuestros estudiantes para los desafíos del futuro.</p>
-      </div>
-      <div class="about-card">
-        <div class="card-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
+        <div class="card-content">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
         </div>
-        <h3>Formación en Valores</h3>
-        <p>Desarrollamos principios éticos y morales basados en valores cristianos que guían a nuestros estudiantes.</p>
-      </div>
-      <div class="about-card">
-        <div class="card-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Educación Integral</h3>
-        <p>Formamos estudiantes completos, equilibrando el desarrollo académico, emocional, social y espiritual.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Levels Section -->
-<section class="levels-section">
+<!-- Niveles Educativos Section -->
+<section class="niveles-section">
   <div class="container">
     <div class="section-header">
-      <h2>Niveles Educativos</h2>
-      <p>Ofrecemos una educación de calidad en todos los niveles</p>
+      <h2 class="section-title">Niveles Educativos</h2>
+      <p class="section-subtitle">Una trayectoria educativa completa desde los primeros años hasta la preparación universitaria</p>
     </div>
-    <div class="levels-grid">
-      <div class="level-card">
-        <div class="level-number">01</div>
-        <h3>Inicial</h3>
-        <p>Desarrollamos las habilidades básicas y la creatividad en nuestros pequeños estudiantes.</p>
-        <a routerLink="/niveles/inicial" class="level-link">Más información →</a>
-      </div>
-      <div class="level-card">
-        <div class="level-number">02</div>
-        <h3>Primaria</h3>
-        <p>Construimos bases sólidas en conocimientos fundamentales y valores esenciales.</p>
-        <a routerLink="/niveles/primaria" class="level-link">Más información →</a>
-      </div>
-      <div class="level-card">
-        <div class="level-number">03</div>
-        <h3>Secundaria</h3>
-        <p>Preparamos a nuestros estudiantes para la universidad y el mundo profesional.</p>
-        <a routerLink="/niveles/secundaria" class="level-link">Más información →</a>
+    <div class="niveles-grid">
+      <div class="nivel-card" *ngFor="let nivel of nivelesEducativos">
+        <div class="nivel-image">
+          <img [src]="nivel.image" [alt]="nivel.nombre">
+          <div class="nivel-overlay">
+            <a [routerLink]="nivel.link" class="btn btn-nivel">Explorar Nivel</a>
+          </div>
+        </div>
+        <div class="nivel-content">
+          <div class="nivel-badge">{{ nivel.badge }}</div>
+          <h3>{{ nivel.nombre }}</h3>
+          <p>{{ nivel.descripcion }}</p>
+          <ul class="nivel-features">
+            <li *ngFor="let feature of nivel.features">{{ feature }}</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Features Section -->
-<section class="features-section">
+<!-- Admisión 2026 Section -->
+<section class="admission-section">
+  <div class="admission-background">
+    <div class="admission-overlay"></div>
+    <div class="container">
+      <div class="admission-content">
+        <div class="admission-badge">Admisión 2026</div>
+        <h2 class="admission-title">Únete a la Familia Laureana</h2>
+        <p class="admission-description">
+          El proceso de admisión para el año académico 2026 está abierto. 
+          Descubre cómo formar parte de una comunidad educativa de excelencia 
+          que transforma vidas y construye futuros prometedores.
+        </p>
+        <div class="admission-features">
+          <div class="admission-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Proceso de selección transparente</span>
+          </div>
+          <div class="admission-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Becas y programas de apoyo</span>
+          </div>
+          <div class="admission-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Inscripciones hasta [fecha]</span>
+          </div>
+        </div>
+        <div class="admission-actions">
+          <a routerLink="/admision" class="btn btn-admission-primary">Iniciar Proceso de Admisión</a>
+          <a routerLink="/admision" class="btn btn-admission-secondary">Descargar Requisitos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Afiliaciones Infinite Carousel -->
+<section class="afiliaciones-section">
   <div class="container">
     <div class="section-header">
-      <h2>¿Por qué elegirnos?</h2>
+      <h2 class="section-title">Nuestras Afiliaciones y Certificaciones</h2>
+      <p class="section-subtitle">Reconocimientos que respaldan nuestra excelencia educativa</p>
     </div>
-    <div class="features-grid">
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-          <path d="M2 17l10 5 10-5"></path>
-          <path d="M2 12l10 5 10-5"></path>
-        </svg>
-        <h4>Infraestructura Moderna</h4>
-        <p>Instalaciones equipadas con tecnología de vanguardia</p>
+    <div class="carousel-wrapper">
+      <div class="afiliaciones-carousel" [style.animation]="'scroll ' + (afiliaciones.length * 3) + 's linear infinite'">
+        <div class="afiliacion-item" *ngFor="let afiliacion of afiliaciones">
+          <img [src]="afiliacion.logo" [alt]="afiliacion.nombre">
+        </div>
+        <!-- Duplicado para efecto infinito -->
+        <div class="afiliacion-item" *ngFor="let afiliacion of afiliaciones">
+          <img [src]="afiliacion.logo" [alt]="afiliacion.nombre">
+        </div>
       </div>
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-        <h4>Docentes Calificados</h4>
-        <p>Profesores comprometidos con la excelencia educativa</p>
-      </div>
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
-        <h4>Biblioteca</h4>
-        <p>Amplio acervo bibliográfico para el aprendizaje</p>
-      </div>
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-        </svg>
-        <h4>Servicio de Comedor</h4>
-        <p>Alimentación nutritiva y balanceada</p>
-      </div>
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-        <h4>Apoyo Psicopedagógico</h4>
-        <p>Acompañamiento integral para nuestros estudiantes</p>
-      </div>
-      <div class="feature-item">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-        <h4>Ubicación Estratégica</h4>
-        <p>Fácil acceso y excelente conectividad</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-content">
-      <h2>¿Listo para formar parte de nuestra familia?</h2>
-      <p>Inicia el proceso de admisión y da el primer paso hacia una educación de excelencia</p>
-      <a routerLink="/admision" class="btn btn-cta">Iniciar Admisión</a>
     </div>
   </div>
 </section>
