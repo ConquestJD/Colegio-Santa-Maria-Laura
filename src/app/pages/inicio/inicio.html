@@ -178,7 +178,7 @@
       <p class="section-subtitle">Reconocimientos que respaldan nuestra excelencia educativa</p>
     </div>
     <div class="carousel-wrapper">
-      <div class="afiliaciones-carousel" [style.animation]="'scroll ' + (afiliaciones.length * 3) + 's linear infinite'">
+      <div class="afiliaciones-carousel">
         <div class="afiliacion-item" *ngFor="let afiliacion of afiliaciones">
           <img [src]="afiliacion.logo" [alt]="afiliacion.nombre">
         </div>

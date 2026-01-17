@@ -590,12 +590,15 @@
   overflow: hidden;
   position: relative;
   padding: 2rem 0;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .afiliaciones-carousel {
   display: flex;
   gap: 4rem;
   width: fit-content;
+  animation: scroll 20s linear infinite;
 }
 
 @keyframes scroll {
@@ -609,8 +612,8 @@
 
 .afiliacion-item {
   flex-shrink: 0;
-  width: 200px;
-  height: 120px;
+  width: 250px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;

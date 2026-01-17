@@ -102,12 +102,10 @@ export class Inicio implements OnInit, OnDestroy {
   ];
 
   afiliaciones = [
-    { nombre: 'MINEDU', logo: '/assets/afiliacion-1.png' },
-    { nombre: 'Certificación Internacional', logo: '/assets/afiliacion-2.png' },
-    { nombre: 'Asociación de Colegios', logo: '/assets/afiliacion-3.png' },
-    { nombre: 'Organización Educativa', logo: '/assets/afiliacion-4.png' },
-    { nombre: 'Certificación de Calidad', logo: '/assets/afiliacion-5.png' },
-    { nombre: 'Red Educativa', logo: '/assets/afiliacion-6.png' }
+    { nombre: 'DREA Apurímac', logo: '/assets/inicio/afiliaciones/drea-apurimac.png' },
+    { nombre: 'Ministerio de Educación de Perú', logo: '/assets/inicio/afiliaciones/logo-minedu.png' },
+    { nombre: 'Perú Educa', logo: '/assets/inicio/afiliaciones/peruEducaca1.webp' },
+    { nombre: 'UGEL Abancay', logo: '/assets/inicio/afiliaciones/ugel.png' }
   ];
 
   ngOnInit() {
