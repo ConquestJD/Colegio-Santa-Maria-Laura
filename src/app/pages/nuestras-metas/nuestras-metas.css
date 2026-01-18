@@ -38,7 +38,7 @@
 }
 
 .hero-title {
-  font-size: 3.5rem;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
   font-weight: 700;
   margin-bottom: 1.5rem;
   line-height: 1.2;
@@ -46,7 +46,7 @@
 }
 
 .hero-subtitle {
-  font-size: 1.5rem;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
   opacity: 0.95;
   line-height: 1.6;
   animation: fadeInUp 1s ease;
@@ -57,6 +57,190 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+/* Misión, Visión y Valores Section */
+.mision-vision-valores-section {
+  padding: 6rem 0;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(30, 58, 138, 0.10), transparent 55%),
+    radial-gradient(1000px 520px at 90% 30%, rgba(196, 30, 58, 0.08), transparent 60%),
+    linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);
+}
+
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.mvv-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mvv-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1E3A8A 0%, #C41E3A 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.mvv-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 200px at 10% 0%, rgba(30, 58, 138, 0.08), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.mvv-card:hover::before {
+  transform: scaleX(1);
+}
+
+.mvv-card:hover::after {
+  opacity: 1;
+}
+
+.mvv-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 26px 70px rgba(15, 23, 42, 0.16);
+}
+
+.mvv-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.25);
+}
+
+.mision-card:hover .mvv-icon {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.vision-card:hover .mvv-icon {
+  background: linear-gradient(135deg, #C41E3A 0%, #A01A2E 100%);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.valores-card:hover .mvv-icon {
+  background: linear-gradient(135deg, #1E3A8A 0%, #C41E3A 100%);
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.mvv-title {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 700;
+  color: #1E3A8A;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.mvv-description {
+  font-size: 1.0625rem;
+  color: #64748B;
+  line-height: 1.8;
+  flex: 1;
+}
+
+/* Valores List */
+.valores-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  flex: 1;
+}
+
+.valor-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  transition: all 0.3s ease;
+}
+
+.valor-item:hover {
+  border-color: rgba(196, 30, 58, 0.28);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
+  transform: translateY(-3px);
+}
+
+.valor-bullet {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(196, 30, 58, 0.10);
+  color: #C41E3A;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.valor-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.valor-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1E3A8A;
+}
+
+.valor-desc {
+  font-size: 0.9375rem;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+/* MVV grid sizing */
+.mision-card {
+  grid-column: span 6;
+}
+
+.vision-card {
+  grid-column: span 6;
+}
+
+.valores-card {
+  grid-column: span 12;
 }
 
 /* Metas Section */
@@ -71,7 +255,7 @@
 }
 
 .section-title {
-  font-size: 2.75rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
   font-weight: 700;
   color: #1E3A8A;
   margin-bottom: 1rem;
@@ -230,6 +414,17 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
+  .mvv-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .mision-card,
+  .vision-card,
+  .valores-card {
+    grid-column: auto;
+  }
+
   .metas-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -246,6 +441,18 @@
 
   .section-title {
     font-size: 2.25rem;
+  }
+
+  .mvv-card {
+    padding: 2rem;
+  }
+
+  .mvv-title {
+    font-size: 1.75rem;
+  }
+
+  .valores-list {
+    grid-template-columns: 1fr;
   }
 
   .metas-grid {
@@ -279,9 +486,18 @@
     font-size: 1.5rem;
   }
 
+  .mvv-description,
   .meta-description,
   .vision-text {
     font-size: 1rem;
+  }
+
+  .valor-name {
+    font-size: 1rem;
+  }
+
+  .valor-desc {
+    font-size: 0.875rem;
   }
 }
 
