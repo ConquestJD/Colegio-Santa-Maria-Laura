@@ -8,6 +8,15 @@ import { Infraestructura } from './pages/infraestructura/infraestructura';
 import { Inicial } from './pages/niveles/inicial/inicial';
 import { Primaria } from './pages/niveles/primaria/primaria';
 import { Secundaria } from './pages/niveles/secundaria/secundaria';
+import { EducacionFormativa } from './pages/educacion-formativa/educacion-formativa';
+import { EducacionDiferenciada } from './pages/educacion-diferenciada/educacion-diferenciada';
+import { FormacionDeValores } from './pages/formacion-de-valores/formacion-de-valores';
+import { FormacionDeFamilia } from './pages/formacion-de-familia/formacion-de-familia';
+import { Psicopedagogica } from './pages/psicopedagogica/psicopedagogica';
+import { Biblioteca } from './pages/biblioteca/biblioteca';
+import { Comedor } from './pages/comedor/comedor';
+import { Admision } from './pages/admision/admision';
+import { Blog } from './pages/blog/blog';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -19,5 +28,14 @@ export const routes: Routes = [
   { path: 'niveles/inicial', component: Inicial },
   { path: 'niveles/primaria', component: Primaria },
   { path: 'niveles/secundaria', component: Secundaria },
+  { path: 'educacion-formativa', component: EducacionFormativa },
+  { path: 'educacion-diferenciada', component: EducacionDiferenciada },
+  { path: 'formacion-de-valores', component: FormacionDeValores },
+  { path: 'formacion-de-familia', component: FormacionDeFamilia },
+  { path: 'psicopedagogica', component: Psicopedagogica },
+  { path: 'biblioteca', component: Biblioteca },
+  { path: 'comedor', component: Comedor },
+  { path: 'admision', component: Admision },
+  { path: 'blog', component: Blog },
   { path: '**', redirectTo: '' }
 ];
