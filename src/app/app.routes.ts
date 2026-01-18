@@ -5,6 +5,9 @@ import { NuestrasMetas } from './pages/nuestras-metas/nuestras-metas';
 import { Principios } from './pages/principios/principios';
 import { ElementosInstitucionales } from './pages/elementos-institucionales/elementos-institucionales';
 import { Infraestructura } from './pages/infraestructura/infraestructura';
+import { Inicial } from './pages/niveles/inicial/inicial';
+import { Primaria } from './pages/niveles/primaria/primaria';
+import { Secundaria } from './pages/niveles/secundaria/secundaria';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -13,5 +16,8 @@ export const routes: Routes = [
   { path: 'principios', component: Principios },
   { path: 'elementos-institucionales', component: ElementosInstitucionales },
   { path: 'infraestructura', component: Infraestructura },
+  { path: 'niveles/inicial', component: Inicial },
+  { path: 'niveles/primaria', component: Primaria },
+  { path: 'niveles/secundaria', component: Secundaria },
   { path: '**', redirectTo: '' }
 ];
