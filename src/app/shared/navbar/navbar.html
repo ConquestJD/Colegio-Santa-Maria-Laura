@@ -2,7 +2,7 @@
   <div class="navbar-container">
     <a routerLink="/" class="logo-container">
       <div class="logo-shield">
-        <img src="/assets/logo-sml-claro.png" alt="Santa María Laura - Logo" class="logo-image">
+        <img src="/assets/logo-sml-claro.png" alt="Santa María Laura - Logo" class="logo-image animate-zoom-in">
       </div>
     </a>
 
@@ -16,50 +16,50 @@
     <!-- Desktop Navigation -->
     <div class="nav-menu" [class.open]="isMenuOpen()">
       <ul class="nav-list">
-        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="animate-slide-up-fade">Inicio</a></li>
         
         <li class="dropdown" [class.open]="openDropdown() === 'institucion'">
-          <a (click)="toggleDropdown('institucion')" class="dropdown-toggle">
+          <a (click)="toggleDropdown('institucion')" class="dropdown-toggle animate-slide-up-fade">
             Nuestra Institución <span class="arrow">▼</span>
           </a>
           <ul class="dropdown-menu" [class.show]="openDropdown() === 'institucion'">
-            <li><a routerLink="/historia">Historia</a></li>
-            <li><a routerLink="/nuestras-metas">Nuestras Metas</a></li>
-            <li><a routerLink="/nuestra-institucion">Nuestra Institución</a></li>
-            <li><a routerLink="/principios">Principios</a></li>
-            <li><a routerLink="/elementos-institucionales">Elementos Institucionales</a></li>
-            <li><a routerLink="/infraestructura">Infraestructura</a></li>
+            <li><a routerLink="/historia" class="animate-slide-up-fade">Historia</a></li>
+            <li><a routerLink="/nuestras-metas" class="animate-slide-up-fade">Nuestras Metas</a></li>
+            <li><a routerLink="/nuestra-institucion" class="animate-slide-up-fade">Nuestra Institución</a></li>
+            <li><a routerLink="/principios" class="animate-slide-up-fade">Principios</a></li>
+            <li><a routerLink="/elementos-institucionales" class="animate-slide-up-fade">Elementos Institucionales</a></li>
+            <li><a routerLink="/infraestructura" class="animate-slide-up-fade">Infraestructura</a></li>
           </ul>
         </li>
 
         <li class="dropdown" [class.open]="openDropdown() === 'niveles'">
-          <a (click)="toggleDropdown('niveles')" class="dropdown-toggle">
+          <a (click)="toggleDropdown('niveles')" class="dropdown-toggle animate-slide-up-fade">
             Niveles <span class="arrow">▼</span>
           </a>
           <ul class="dropdown-menu" [class.show]="openDropdown() === 'niveles'">
-            <li><a routerLink="/niveles/inicial">Inicial</a></li>
-            <li><a routerLink="/niveles/primaria">Primaria</a></li>
-            <li><a routerLink="/niveles/secundaria">Secundaria</a></li>
+            <li><a routerLink="/niveles/inicial" class="animate-slide-up-fade">Inicial</a></li>
+            <li><a routerLink="/niveles/primaria" class="animate-slide-up-fade">Primaria</a></li>
+            <li><a routerLink="/niveles/secundaria" class="animate-slide-up-fade">Secundaria</a></li>
           </ul>
         </li>
 
         <li class="dropdown" [class.open]="openDropdown() === 'educacion'">
-          <a (click)="toggleDropdown('educacion')" class="dropdown-toggle">
+          <a (click)="toggleDropdown('educacion')" class="dropdown-toggle animate-slide-up-fade">
             Educación <span class="arrow">▼</span>
           </a>
           <ul class="dropdown-menu" [class.show]="openDropdown() === 'educacion'">
-            <li><a routerLink="/educacion-formativa">Educación Formativa</a></li>
-            <li><a routerLink="/educacion-diferenciada">Educación Diferenciada</a></li>
-            <li><a routerLink="/formacion-de-valores">Formación de Valores</a></li>
-            <li><a routerLink="/formacion-de-familia">Formación de Familia</a></li>
-            <li><a routerLink="/psicopedagogica">Psicopedagógica</a></li>
+            <li><a routerLink="/educacion-formativa" class="animate-slide-up-fade">Educación Formativa</a></li>
+            <li><a routerLink="/educacion-diferenciada" class="animate-slide-up-fade">Educación Diferenciada</a></li>
+            <li><a routerLink="/formacion-de-valores" class="animate-slide-up-fade">Formación de Valores</a></li>
+            <li><a routerLink="/formacion-de-familia" class="animate-slide-up-fade">Formación de Familia</a></li>
+            <li><a routerLink="/psicopedagogica" class="animate-slide-up-fade">Psicopedagógica</a></li>
           </ul>
         </li>
 
-        <li><a routerLink="/biblioteca" routerLinkActive="active">Biblioteca</a></li>
-        <li><a routerLink="/comedor" routerLinkActive="active">Comedor</a></li>
-        <li><a routerLink="/admision" routerLinkActive="active">Admisión</a></li>
-        <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+        <li><a routerLink="/biblioteca" routerLinkActive="active" class="animate-slide-up-fade">Biblioteca</a></li>
+        <li><a routerLink="/comedor" routerLinkActive="active" class="animate-slide-up-fade">Comedor</a></li>
+        <li><a routerLink="/admision" routerLinkActive="active" class="animate-slide-up-fade">Admisión</a></li>
+        <li><a routerLink="/blog" routerLinkActive="active" class="animate-slide-up-fade">Blog</a></li>
       </ul>
     </div>
   </div>
