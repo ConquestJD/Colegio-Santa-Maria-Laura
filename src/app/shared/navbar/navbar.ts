@@ -1,4 +1,4 @@
-import { Component, signal, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit, NgZone } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit, NgZone, Input } from '@angular/core';
 import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
 import { filter, Subscription, fromEvent } from 'rxjs';
 import { throttleTime } from 'rxjs/operators';
@@ -15,9 +15,8 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   
   isMenuOpen = signal(false);
   openDropdown = signal<string | null>(null);
-  isAtTop = signal(true);
+  @Input() isAtTop = true;
   private routerSubscription?: Subscription;
-  private scrollSubscription?: Subscription;
   private resizeSubscription?: Subscription;
 
   constructor(
@@ -31,24 +30,18 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
     this.routerSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
+        // Cerrar submenús y menú móvil al navegar
+        this.openDropdown.set(null);
+        this.isMenuOpen.set(false);
         // Usar setTimeout para asegurar que Angular haya completado el cambio de vista
         setTimeout(() => {
           this.restartAnimations();
-          this.updateScrollState();
         }, 50);
       });
 
     // Suscribirse al evento de scroll fuera de NgZone para mejor performance
     if (typeof window !== 'undefined') {
       this.ngZone.runOutsideAngular(() => {
-        this.scrollSubscription = fromEvent(window, 'scroll', { passive: true })
-          .pipe(throttleTime(10))
-          .subscribe(() => {
-            this.ngZone.run(() => {
-              this.updateScrollState();
-            });
-          });
-
         this.resizeSubscription = fromEvent(window, 'resize', { passive: true })
           .pipe(throttleTime(100))
           .subscribe(() => {
@@ -57,8 +50,6 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
             });
           });
       });
-
-      this.updateScrollState();
     }
   }
 
@@ -72,20 +63,9 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.scrollSubscription) {
-      this.scrollSubscription.unsubscribe();
-    }
     if (this.resizeSubscription) {
       this.resizeSubscription.unsubscribe();
     }
-  }
-
-  private updateScrollState() {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    this.isAtTop.set(scrollTop <= 0);
   }
 
   private updateNavbarHeight() {
@@ -140,8 +120,37 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
     this.isMenuOpen.update(value => !value);
   }
 
-  toggleDropdown(dropdown: string) {
-    this.openDropdown.update(current => 
+  /** Dispositivos con ratón (hover), no touch. */
+  private hasHover(): boolean {
+    return typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+  }
+
+  /** Solo para móvil: usar viewport para saber si mostramos menú colapsado. */
+  private isMobileViewport(): boolean {
+    return typeof window !== 'undefined' && window.innerWidth <= 968;
+  }
+
+  onDropdownMouseEnter(dropdown: string) {
+    if (this.hasHover()) {
+      this.openDropdown.set(dropdown);
+    }
+  }
+
+  onDropdownMouseLeave() {
+    if (this.hasHover()) {
+      this.openDropdown.set(null);
+    }
+  }
+
+  onDropdownClick(event: Event, dropdown: string) {
+    event.preventDefault();
+    if (this.isMobileViewport()) {
+      this.toggleDropdown(dropdown);
+    }
+  }
+
+  private toggleDropdown(dropdown: string) {
+    this.openDropdown.update(current =>
       current === dropdown ? null : dropdown
     );
   }
