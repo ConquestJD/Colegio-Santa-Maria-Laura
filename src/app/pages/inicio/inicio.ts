@@ -14,21 +14,14 @@ export class Inicio implements OnInit, OnDestroy {
 
   heroSlides = [
     {
-      image: '/assets/hero-1.jpg',
+      image: '/assets/inicio/hero/hero1.jpg',
       title: 'Excelencia Académica y Valores Cristianos',
       subtitle: 'Formando líderes del mañana con una educación integral de calidad mundial',
       buttonText: 'Conoce Nuestro Proyecto Educativo',
       link: '/nuestra-institucion'
     },
     {
-      image: '/assets/hero-2.jpg',
-      title: 'Infraestructura de Vanguardia',
-      subtitle: 'Instalaciones modernas diseñadas para potenciar el aprendizaje y la creatividad',
-      buttonText: 'Explora Nuestras Instalaciones',
-      link: '/infraestructura'
-    },
-    {
-      image: '/assets/hero-3.jpg',
+      image: '/assets/inicio/hero/hero2.jpg',
       title: 'Admisión 2026 Abierta',
       subtitle: 'Únete a nuestra comunidad educativa y forma parte de una tradición de excelencia',
       buttonText: 'Iniciar Admisión',
