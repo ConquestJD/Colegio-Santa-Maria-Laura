@@ -1,4 +1,4 @@
-<nav class="navbar">
+<nav class="navbar" [class.navbar-transparent]="isAtTop()" [class.navbar-solid]="!isAtTop()">
   <div class="navbar-container">
     <a routerLink="/" class="logo-container">
       <div class="logo-shield">

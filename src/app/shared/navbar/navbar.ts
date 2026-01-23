@@ -1,6 +1,7 @@
-import { Component, signal, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, ElementRef, ViewChild, AfterViewInit, NgZone } from '@angular/core';
 import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
-import { filter, Subscription } from 'rxjs';
+import { filter, Subscription, fromEvent } from 'rxjs';
+import { throttleTime } from 'rxjs/operators';
 
 @Component({
   selector: 'app-navbar',
@@ -14,9 +15,16 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   
   isMenuOpen = signal(false);
   openDropdown = signal<string | null>(null);
+  isAtTop = signal(true);
   private routerSubscription?: Subscription;
+  private scrollSubscription?: Subscription;
+  private resizeSubscription?: Subscription;
 
-  constructor(private router: Router, private elementRef: ElementRef) {}
+  constructor(
+    private router: Router, 
+    private elementRef: ElementRef,
+    private ngZone: NgZone
+  ) {}
 
   ngOnInit() {
     // Suscribirse a los eventos de navegación
@@ -26,18 +34,67 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
         // Usar setTimeout para asegurar que Angular haya completado el cambio de vista
         setTimeout(() => {
           this.restartAnimations();
+          this.updateScrollState();
         }, 50);
       });
+
+    // Suscribirse al evento de scroll fuera de NgZone para mejor performance
+    if (typeof window !== 'undefined') {
+      this.ngZone.runOutsideAngular(() => {
+        this.scrollSubscription = fromEvent(window, 'scroll', { passive: true })
+          .pipe(throttleTime(10))
+          .subscribe(() => {
+            this.ngZone.run(() => {
+              this.updateScrollState();
+            });
+          });
+
+        this.resizeSubscription = fromEvent(window, 'resize', { passive: true })
+          .pipe(throttleTime(100))
+          .subscribe(() => {
+            this.ngZone.run(() => {
+              this.updateNavbarHeight();
+            });
+          });
+      });
+
+      this.updateScrollState();
+    }
   }
 
   ngAfterViewInit() {
     // Asegurar que las animaciones se ejecuten al cargar inicialmente
     setTimeout(() => this.restartAnimations(), 0);
+    setTimeout(() => this.updateNavbarHeight(), 0);
   }
 
   ngOnDestroy() {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
+    }
+    if (this.scrollSubscription) {
+      this.scrollSubscription.unsubscribe();
+    }
+    if (this.resizeSubscription) {
+      this.resizeSubscription.unsubscribe();
+    }
+  }
+
+  private updateScrollState() {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const scrolled = window.scrollY > 10;
+    this.isAtTop.set(!scrolled);
+  }
+
+  private updateNavbarHeight() {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    const navbar = this.elementRef.nativeElement.querySelector('.navbar') as HTMLElement | null;
+    if (navbar) {
+      document.documentElement.style.setProperty('--navbar-height', `${navbar.offsetHeight}px`);
     }
   }
 
