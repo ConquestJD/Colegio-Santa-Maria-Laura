@@ -84,8 +84,8 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
     if (typeof window === 'undefined') {
       return;
     }
-    const scrolled = window.scrollY > 10;
-    this.isAtTop.set(!scrolled);
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    this.isAtTop.set(scrollTop <= 0);
   }
 
   private updateNavbarHeight() {
