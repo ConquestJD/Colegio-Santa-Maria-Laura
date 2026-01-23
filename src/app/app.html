@@ -1,6 +1,5 @@
 <div class="app-shell">
-  <app-top-header></app-top-header>
-  <app-navbar></app-navbar>
+  <app-navbar [isAtTop]="isAtTop()"></app-navbar>
 
   <main class="main-content">
     <router-outlet />
