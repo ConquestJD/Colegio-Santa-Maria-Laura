@@ -286,13 +286,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
+  height: 68px;
 }
 
 .logo-image {
-  height: 56px;
+  height: 68px;
   width: auto;
-  max-width: 160px;
+  max-width: 200px;
   object-fit: contain;
   transition: filter 0.4s ease;
 }
@@ -351,15 +351,35 @@
   color: #ffffff;
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   border-radius: 6px;
   transition: all 0.3s ease;
   cursor: pointer;
   white-space: nowrap;
+  position: relative;
 }
 
 .navbar.navbar-transparent .nav-list > li > a {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-list > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #ffffff;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-list > li > a:hover::after,
+.nav-list > li > a.active::after {
+  width: calc(100% - 2rem);
+  transform: translateX(-50%) scaleX(1);
 }
 
 .nav-list > li > a:hover,
@@ -378,6 +398,26 @@
   align-items: center;
   gap: 0.25rem;
   white-space: nowrap;
+  position: relative;
+}
+
+.dropdown-toggle::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #ffffff;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdown:hover > .dropdown-toggle::after,
+.dropdown.open > .dropdown-toggle::after {
+  width: calc(100% - 2rem);
+  transform: translateX(-50%) scaleX(1);
 }
 
 .dropdown-toggle .arrow {
@@ -420,7 +460,7 @@
   padding: 0.75rem 1.5rem;
   color: #475569;
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
 }
 
@@ -437,12 +477,12 @@
   }
 
   .logo-shield {
-    height: 46px;
+    height: 56px;
   }
 
   .logo-image {
-    height: 46px;
-    max-width: 140px;
+    height: 56px;
+    max-width: 180px;
   }
 
   .mobile-menu-btn {
@@ -520,11 +560,11 @@
 
 @media (max-width: 480px) {
   .logo-shield {
-    height: 40px;
+    height: 48px;
   }
 
   .logo-image {
-    height: 40px;
-    max-width: 120px;
+    height: 48px;
+    max-width: 150px;
   }
 }
