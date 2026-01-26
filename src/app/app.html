@@ -1,8 +1,19 @@
-<div class="app-shell">
+<div class="app-shell" [class.is-route-transitioning]="isRouteTransitioning()">
   <app-navbar [isAtTop]="isAtTop()"></app-navbar>
 
   <main class="main-content">
-    <router-outlet />
+    <div
+      class="route-transition-host"
+      [@routeAnimations]="routeAnimationKey(outlet)"
+      (@routeAnimations.start)="onRouteAnimationStart()"
+      (@routeAnimations.done)="onRouteAnimationDone()"
+    >
+      <div class="route-transition-logo" aria-hidden="true">
+        <img class="route-transition-logo__img" src="assets/only-logo.png" alt="" />
+      </div>
+
+      <router-outlet #outlet="outlet"></router-outlet>
+    </div>
   </main>
 
   <app-footer></app-footer>
