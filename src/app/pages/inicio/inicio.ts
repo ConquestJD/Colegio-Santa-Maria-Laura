@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ViewChildren, ElementRef, AfterViewInit, QueryList } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -19,11 +19,14 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('statNumber1') statNumber1!: ElementRef;
   @ViewChild('statNumber2') statNumber2!: ElementRef;
   @ViewChild('statNumber3') statNumber3!: ElementRef;
+  @ViewChildren('experienciaCard') experienciaCards!: QueryList<ElementRef>;
 
   private statsObserver: IntersectionObserver | null = null;
   private imageObserver: IntersectionObserver | null = null;
+  private experienciaObserver: IntersectionObserver | null = null;
   private hasAnimatedStats = false;
   private hasAnimatedImage = false;
+  private animatedExperienciaCards = new Set<number>();
   private lastScrollY = 0;
   private isScrollingDown = true;
 
@@ -137,6 +140,9 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
     if (this.imageObserver) {
       this.imageObserver.disconnect();
     }
+    if (this.experienciaObserver) {
+      this.experienciaObserver.disconnect();
+    }
   }
 
   setupScrollAnimations() {
@@ -159,6 +165,16 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
           this.hasAnimatedImage = false;
           this.resetImage();
         }
+
+        // Reset experiencia cards
+        this.experienciaCards.forEach((card) => {
+          const cardRect = card.nativeElement?.getBoundingClientRect();
+          if (cardRect && cardRect.bottom < 0) {
+            const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
+            this.animatedExperienciaCards.delete(cardIndex);
+            card.nativeElement.classList.remove('fade-in-left', 'fade-in-right');
+          }
+        });
       }
     };
 
@@ -206,6 +222,54 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
     }
     if (this.welcomeImage?.nativeElement) {
       this.imageObserver.observe(this.welcomeImage.nativeElement);
+    }
+
+    // Observer para las cards de experiencia
+    this.experienciaObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && this.isScrollingDown) {
+            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
+            if (!this.animatedExperienciaCards.has(cardIndex)) {
+              this.animateExperienciaCard(entry.target as HTMLElement, cardIndex);
+              this.animatedExperienciaCards.add(cardIndex);
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: '0px'
+      }
+    );
+
+    // Observar las cards de experiencia después de que se rendericen
+    // Usar changes subscription para detectar cuando las cards están disponibles
+    this.experienciaCards.changes.subscribe(() => {
+      this.experienciaCards.forEach((card) => {
+        if (card.nativeElement && this.experienciaObserver) {
+          this.experienciaObserver.observe(card.nativeElement);
+        }
+      });
+    });
+
+    // Observar las cards iniciales si ya están disponibles
+    if (this.experienciaCards.length > 0) {
+      this.experienciaCards.forEach((card) => {
+        if (card.nativeElement && this.experienciaObserver) {
+          this.experienciaObserver.observe(card.nativeElement);
+        }
+      });
+    }
+  }
+
+  animateExperienciaCard(card: HTMLElement, index: number) {
+    // Las primeras dos cards (0, 1) tienen fade-in-left
+    // Las últimas dos cards (2, 3) tienen fade-in-right
+    if (index < 2) {
+      card.classList.add('fade-in-left');
+    } else {
+      card.classList.add('fade-in-right');
     }
   }
 
@@ -271,13 +335,13 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
 
   animateImage() {
     if (this.welcomeImage?.nativeElement) {
-      this.welcomeImage.nativeElement.classList.add('fade-in-left');
+      this.welcomeImage.nativeElement.classList.add('fade-in-right');
     }
   }
 
   resetImage() {
     if (this.welcomeImage?.nativeElement) {
-      this.welcomeImage.nativeElement.classList.remove('fade-in-left');
+      this.welcomeImage.nativeElement.classList.remove('fade-in-right');
     }
   }
 

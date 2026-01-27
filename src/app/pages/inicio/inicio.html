@@ -92,7 +92,12 @@
       <p class="section-subtitle">Una educación que transforma vidas y construye el futuro</p>
     </div>
     <div class="experiencia-grid">
-      <div class="experiencia-card" *ngFor="let item of experienciaItems">
+      <div 
+        class="experiencia-card" 
+        *ngFor="let item of experienciaItems; let i = index"
+        [attr.data-index]="i"
+        #experienciaCard
+      >
         <div class="card-image">
           <img [src]="item.image" [alt]="item.title">
           <div class="card-overlay"></div>
