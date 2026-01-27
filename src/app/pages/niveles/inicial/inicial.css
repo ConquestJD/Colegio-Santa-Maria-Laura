@@ -308,36 +308,91 @@
 .plan-table-wrapper {
   overflow-x: auto;
   margin-top: 3rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .plan-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   min-width: 600px;
 }
 
 .plan-table-header {
   background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
   color: #ffffff;
-  font-weight: 700;
-  font-size: 1.125rem;
-  padding: 1.25rem 1.5rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  padding: 2rem 1.5rem;
   text-align: left;
   border: none;
+  border-radius: 20px 0 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-table-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.plan-header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.plan-header-content svg {
+  opacity: 0.9;
+  flex-shrink: 0;
 }
 
 .plan-table-age {
   background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
   color: #ffffff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 1.25rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 2rem 1.5rem;
   text-align: center;
   border: none;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-table-age:first-of-type {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plan-table-age:last-of-type {
+  border-radius: 0 20px 0 0;
+}
+
+.plan-table-age::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.age-header-content {
+  position: relative;
+  z-index: 1;
 }
 
 .plan-table-area {
@@ -346,10 +401,25 @@
   color: #1E293B;
   border-bottom: 1px solid #E2E8F0;
   background: #ffffff;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 50%;
+}
+
+.plan-table-area::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  transition: background 0.3s ease;
 }
 
 .plan-table tbody tr:last-child .plan-table-area {
   border-bottom: none;
+  border-radius: 0 0 0 20px;
 }
 
 .plan-table-check {
@@ -360,6 +430,22 @@
   color: #C41E3A;
   font-size: 1.5rem;
   font-weight: 700;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.plan-table-check::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(196, 30, 58, 0.08) 0%, rgba(196, 30, 58, 0.04) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.check-content {
+  position: relative;
+  z-index: 1;
 }
 
 .plan-table-empty {
@@ -369,6 +455,13 @@
   background: #F8FAFC;
   color: #CBD5E1;
   font-size: 1.25rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.empty-content {
+  position: relative;
+  z-index: 1;
 }
 
 .plan-table tbody tr:last-child .plan-table-check,
@@ -376,13 +469,38 @@
   border-bottom: none;
 }
 
-.plan-table tbody tr:hover .plan-table-area {
-  background: #F1F5F9;
+.plan-table tbody tr:last-child .plan-table-check:first-of-type {
+  border-radius: 0 0 0 0;
 }
 
-.plan-table tbody tr:hover .plan-table-check,
+.plan-table tbody tr:last-child .plan-table-check:last-of-type,
+.plan-table tbody tr:last-child .plan-table-empty:last-of-type {
+  border-radius: 0 0 20px 0;
+}
+
+.plan-table tbody tr:hover .plan-table-area {
+  background: linear-gradient(90deg, rgba(30, 58, 138, 0.05) 0%, rgba(30, 64, 175, 0.03) 100%);
+  color: #1E3A8A;
+  transform: translateX(4px);
+  padding-left: 1.75rem;
+}
+
+.plan-table tbody tr:hover .plan-table-area::before {
+  background: linear-gradient(180deg, #1E3A8A 0%, #C41E3A 100%);
+}
+
+.plan-table tbody tr:hover .plan-table-check {
+  background: #ffffff;
+  transform: scale(1.1);
+}
+
+.plan-table tbody tr:hover .plan-table-check::before {
+  opacity: 1;
+}
+
 .plan-table tbody tr:hover .plan-table-empty {
-  background: #F1F5F9;
+  background: #ffffff;
+  color: #94A3B8;
 }
 
 .experiencias-section {
