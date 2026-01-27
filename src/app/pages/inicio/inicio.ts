@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -8,11 +8,24 @@ import { RouterLink } from '@angular/router';
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
-export class Inicio implements OnInit, OnDestroy {
+export class Inicio implements OnInit, OnDestroy, AfterViewInit {
   currentSlide = 0;
   private slideInterval: any;
 
   hoveredNivelIndex: number | null = null;
+
+  @ViewChild('welcomeStats') welcomeStats!: ElementRef;
+  @ViewChild('welcomeImage') welcomeImage!: ElementRef;
+  @ViewChild('statNumber1') statNumber1!: ElementRef;
+  @ViewChild('statNumber2') statNumber2!: ElementRef;
+  @ViewChild('statNumber3') statNumber3!: ElementRef;
+
+  private statsObserver: IntersectionObserver | null = null;
+  private imageObserver: IntersectionObserver | null = null;
+  private hasAnimatedStats = false;
+  private hasAnimatedImage = false;
+  private lastScrollY = 0;
+  private isScrollingDown = true;
 
   heroSlides = [
     {
@@ -110,9 +123,161 @@ export class Inicio implements OnInit, OnDestroy {
     this.startAutoSlide();
   }
 
+  ngAfterViewInit() {
+    this.setupScrollAnimations();
+  }
+
   ngOnDestroy() {
     if (this.slideInterval) {
       clearInterval(this.slideInterval);
+    }
+    if (this.statsObserver) {
+      this.statsObserver.disconnect();
+    }
+    if (this.imageObserver) {
+      this.imageObserver.disconnect();
+    }
+  }
+
+  setupScrollAnimations() {
+    // Track scroll direction
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      this.isScrollingDown = currentScrollY > this.lastScrollY;
+      this.lastScrollY = currentScrollY;
+
+      // Reset animation flags when scrolling up past the section
+      if (!this.isScrollingDown) {
+        const statsRect = this.welcomeStats?.nativeElement?.getBoundingClientRect();
+        const imageRect = this.welcomeImage?.nativeElement?.getBoundingClientRect();
+        
+        if (statsRect && statsRect.bottom < 0) {
+          this.hasAnimatedStats = false;
+          this.resetStats();
+        }
+        if (imageRect && imageRect.bottom < 0) {
+          this.hasAnimatedImage = false;
+          this.resetImage();
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Observer para las estadísticas (contador)
+    this.statsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && this.isScrollingDown) {
+            if (!this.hasAnimatedStats) {
+              this.animateStats();
+              this.hasAnimatedStats = true;
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+        rootMargin: '0px'
+      }
+    );
+
+    // Observer para la imagen (fade in left)
+    this.imageObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && this.isScrollingDown) {
+            if (!this.hasAnimatedImage) {
+              this.animateImage();
+              this.hasAnimatedImage = true;
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.3,
+        rootMargin: '0px'
+      }
+    );
+
+    // Observar los elementos
+    if (this.welcomeStats?.nativeElement) {
+      this.statsObserver.observe(this.welcomeStats.nativeElement);
+    }
+    if (this.welcomeImage?.nativeElement) {
+      this.imageObserver.observe(this.welcomeImage.nativeElement);
+    }
+  }
+
+  animateStats() {
+    // Animación para el primer número (30)
+    if (this.statNumber1?.nativeElement) {
+      const target = parseInt(this.statNumber1.nativeElement.getAttribute('data-target') || '30');
+      this.animateCounter(this.statNumber1.nativeElement, 0, target, 2000, '+');
+    }
+
+    // Animación para el segundo número (21 Oct) - solo fade in
+    if (this.statNumber2?.nativeElement) {
+      this.statNumber2.nativeElement.textContent = '21 Oct';
+      this.statNumber2.nativeElement.classList.add('animate-in');
+    }
+
+    // Animación para el tercer número (3)
+    if (this.statNumber3?.nativeElement) {
+      const target = parseInt(this.statNumber3.nativeElement.getAttribute('data-target') || '3');
+      this.animateCounter(this.statNumber3.nativeElement, 0, target, 2000);
+    }
+  }
+
+  resetStats() {
+    if (this.statNumber1?.nativeElement) {
+      this.statNumber1.nativeElement.textContent = '0';
+      this.statNumber1.nativeElement.classList.remove('animate-in');
+    }
+    if (this.statNumber2?.nativeElement) {
+      this.statNumber2.nativeElement.textContent = '21 Oct';
+      this.statNumber2.nativeElement.classList.remove('animate-in');
+    }
+    if (this.statNumber3?.nativeElement) {
+      this.statNumber3.nativeElement.textContent = '0';
+      this.statNumber3.nativeElement.classList.remove('animate-in');
+    }
+  }
+
+  animateCounter(element: HTMLElement, start: number, end: number, duration: number, prefix: string = '') {
+    const startTime = performance.now();
+    const isPlus = prefix === '+';
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing function (ease-out)
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      
+      const current = Math.floor(start + (end - start) * easeOut);
+      element.textContent = isPlus ? `${prefix}${current}` : `${current}`;
+      element.classList.add('animate-in');
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        element.textContent = isPlus ? `${prefix}${end}` : `${end}`;
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }
+
+  animateImage() {
+    if (this.welcomeImage?.nativeElement) {
+      this.welcomeImage.nativeElement.classList.add('fade-in-left');
+    }
+  }
+
+  resetImage() {
+    if (this.welcomeImage?.nativeElement) {
+      this.welcomeImage.nativeElement.classList.remove('fade-in-left');
     }
   }
 

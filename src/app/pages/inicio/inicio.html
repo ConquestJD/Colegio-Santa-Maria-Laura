@@ -53,22 +53,22 @@
           formando ciudadanos libres y comprometidos con su sociedad. Nuestra oferta educativa abarca los niveles de Inicial, 
           Primaria y Secundaria, con profesores calificados, infraestructura moderna y material didáctico actualizado.
         </p>
-        <div class="welcome-stats">
+        <div class="welcome-stats" #welcomeStats>
           <div class="stat-item">
-            <div class="stat-number">+30</div>
+            <div class="stat-number" #statNumber1 data-target="30">0</div>
             <div class="stat-label">Años de experiencia</div>
           </div>
           <div class="stat-item">
-            <div class="stat-number">21 Oct</div>
+            <div class="stat-number" #statNumber2>21 Oct</div>
             <div class="stat-label">Aniversario Institucional</div>
           </div>
           <div class="stat-item">
-            <div class="stat-number">3</div>
+            <div class="stat-number" #statNumber3 data-target="3">0</div>
             <div class="stat-label">Niveles Educativos</div>
           </div>
         </div>
       </div>
-      <div class="welcome-image">
+      <div class="welcome-image" #welcomeImage>
         <img src="/assets/inicio/inicio-bienvenido.jpg" alt="Estudiantes de Santa María Laura" class="welcome-img">
       </div>
     </div>
@@ -161,19 +161,80 @@
   </div>
 </section>
 
-<!-- Admisión 2026 Section -->
+<!-- Somos la Familia Laureana Section -->
 <section class="admission-section">
   <div class="admission-background">
     <div class="admission-overlay"></div>
     <div class="container">
       <div class="admission-content">
         <div class="admission-badge">Admisión 2026</div>
-        <h2 class="admission-title">Únete a la Familia Laureana</h2>
-        <p class="admission-description">
-          El proceso de admisión para el año académico 2026 está abierto. 
-          Descubre cómo formar parte de una comunidad educativa de excelencia 
-          que transforma vidas y construye futuros prometedores.
-        </p>
+        <header class="admission-hero">
+          <div class="admission-hero__left">
+            <div class="admission-hero__title">
+              <img class="admission-hero__logo" src="/assets/only-logo.png" alt="Santa María Laura" />
+              <div class="admission-hero__text">
+                <div class="admission-kicker">Somos</div>
+                <h2 class="admission-title">la Familia Laureana</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="admission-hero__right">
+            <p class="admission-description">
+              Una comunidad educativa que acompaña, inspira y forma con excelencia académica y valores.
+              Conoce nuestro proceso de admisión 2026 y descubre la experiencia Laureana.
+            </p>
+
+            <div class="admission-actions admission-actions--top">
+              <a routerLink="/admision" class="btn btn-admission-primary">Iniciar Admisión</a>
+              <a routerLink="/admision" class="btn btn-admission-secondary">Ver Requisitos</a>
+            </div>
+          </div>
+        </header>
+
+        <div class="admission-bento">
+          <a class="bento-card bento-card--hero" routerLink="/admision">
+            <img src="/assets/inicio/inicio-bienvenido.jpg" alt="Somos la Familia Laureana" loading="lazy" />
+            <div class="bento-overlay">
+              <div class="bento-eyebrow">Somos la Familia Laureana</div>
+              <div class="bento-title">Vive la experiencia SML</div>
+              <div class="bento-cta">
+                <span>Ver admisión</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+          <div class="bento-card bento-card--img">
+            <img src="/assets/inicio/inicio-metodologia-innovadora.webp" alt="Metodología Innovadora" loading="lazy" />
+            <div class="bento-overlay bento-overlay--simple">
+              <div class="bento-title">Metodología innovadora</div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-card--img">
+            <img src="/assets/inicio/inicio-tecnologia-educativa.webp" alt="Tecnología Educativa" loading="lazy" />
+            <div class="bento-overlay bento-overlay--simple">
+              <div class="bento-title">Tecnología educativa</div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-card--img">
+            <img src="/assets/inicio/inicio-deportes.jpg" alt="Deportes y arte" loading="lazy" />
+            <div class="bento-overlay bento-overlay--simple">
+              <div class="bento-title">Deportes y arte</div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-card--img">
+            <img src="/assets/inicio/inicio-vida-espiritual.jpg" alt="Vida espiritual" loading="lazy" />
+            <div class="bento-overlay bento-overlay--simple">
+              <div class="bento-title">Vida espiritual</div>
+            </div>
+          </div>
+        </div>
         <div class="admission-features">
           <div class="admission-feature">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -193,10 +254,6 @@
             </svg>
             <span>Inscripciones hasta [fecha]</span>
           </div>
-        </div>
-        <div class="admission-actions">
-          <a routerLink="/admision" class="btn btn-admission-primary">Iniciar Proceso de Admisión</a>
-          <a routerLink="/admision" class="btn btn-admission-secondary">Descargar Requisitos</a>
         </div>
       </div>
     </div>
