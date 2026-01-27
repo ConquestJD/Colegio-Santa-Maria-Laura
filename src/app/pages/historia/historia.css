@@ -2,7 +2,7 @@
 .page-hero {
   position: relative;
   width: 100%;
-  height: 10  0vh;
+  height: 100vh;
   min-height: 400px;
   overflow: hidden;
 }
@@ -11,45 +11,83 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
   display: flex;
   align-items: center;
-  justify-content: center;
+  background-image: url('/assets/historia/historia-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+
+.hero-background > .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .hero-overlay {
   position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.70) 0%, rgba(30, 64, 175, 0.65) 55%, rgba(11, 18, 40, 0.75) 100%);
+  background-image: url('data:image/svg+xml,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0v120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/></pattern></defs><rect width="100%25" height="100%25" fill="url(%23p)"/></svg>');
+}
+
+.hero-overlay::before {
+  content: '';
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
-  opacity: 0.3;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-overlay::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 40%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  text-align: center;
-  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  text-align: left;
+}
+
+.hero-text {
   max-width: 900px;
-  padding: 0 2rem;
 }
 
 .hero-title {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  animation: fadeInUp 0.8s ease;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  font-weight: 800;
 }
 
 .hero-subtitle {
-  font-size: 1.5rem;
-  opacity: 0.95;
-  line-height: 1.6;
-  animation: fadeInUp 1s ease;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  opacity: 0.92;
+  margin: 0;
+  max-width: 66ch;
 }
 
 /* Container */
@@ -97,11 +135,19 @@
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  min-height: 400px;
   background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 2rem;
+}
+
+.intro-image img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
 }
 
 .image-placeholder {
@@ -208,6 +254,7 @@
 }
 
 .timeline-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: #1E3A8A;
@@ -223,66 +270,135 @@
 /* Valores Section */
 .valores-section {
   padding: 6rem 0;
-  background-color: #ffffff;
+  background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);
 }
 
-.valores-content {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.valores-description {
-  font-size: 1.125rem;
-  color: #334155;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-}
-
-.valores-highlights {
+.mision-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: start;
   margin-top: 3rem;
 }
 
-.highlight-item {
-  display: flex;
-  gap: 1.5rem;
-  padding: 2rem;
-  background-color: #F8FAFC;
-  border-radius: 12px;
-  transition: all 0.3s ease;
+.mision-content {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.highlight-item:hover {
-  background-color: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+.mision-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1E3A8A 0%, #C41E3A 100%);
+  opacity: 0.9;
+}
+
+.mision-description {
+  font-size: 1.125rem;
+  color: #334155;
+  line-height: 1.85;
+  margin-bottom: 1.75rem;
+}
+
+.mision-description:last-child {
+  margin-bottom: 0;
+}
+
+.mision-description strong {
+  color: #1E3A8A;
+  font-weight: 700;
+}
+
+.mision-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.highlight-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #1E3A8A 0%, #C41E3A 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.highlight-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+  border-color: rgba(30, 58, 138, 0.2);
+}
+
+.highlight-card:hover::before {
+  opacity: 1;
+}
+
+.highlight-card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
 }
 
 .highlight-icon {
   flex-shrink: 0;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
-  border-radius: 12px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.highlight-card:hover .highlight-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.highlight-content {
+  flex: 1;
 }
 
 .highlight-content h4 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1.375rem;
+  font-weight: 700;
   color: #1E3A8A;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
 }
 
 .highlight-content p {
   color: #64748B;
-  line-height: 1.6;
-  font-size: 0.9375rem;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin: 0;
 }
 
 /* Legado Section */
