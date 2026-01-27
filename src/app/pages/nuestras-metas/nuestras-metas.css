@@ -2,9 +2,8 @@
 .page-hero {
   position: relative;
   width: 100%;
-  height: 60vh;
+  height: 100vh;
   min-height: 400px;
-  max-height: 600px;
   overflow: hidden;
 }
 
@@ -12,44 +11,84 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
   display: flex;
   align-items: center;
-  justify-content: center;
+  background-image: url('/assets/inicio/inicio-bienvenido.jpg'); /* Placeholder - cambiar por imagen específica */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+}
+
+.hero-background > .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .hero-overlay {
   position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(11, 18, 40, 0.75) 0%, rgba(17, 27, 60, 0.70) 40%, rgba(30, 58, 138, 0.65) 100%);
+  background-image: url('data:image/svg+xml,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0v120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/></pattern></defs><rect width="100%25" height="100%25" fill="url(%23p)"/></svg>');
+}
+
+.hero-overlay::before {
+  content: '';
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
-  opacity: 0.3;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-overlay::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 40%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  text-align: center;
-  color: #ffffff;
-  max-width: 900px;
-  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+}
+
+.hero-text {
+  max-width: 700px;
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  animation: fadeInUp 0.8s ease;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  font-weight: 800;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
-  opacity: 0.95;
-  line-height: 1.6;
-  animation: fadeInUp 1s ease;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  opacity: 0.92;
+  margin: 0;
+  max-width: 66ch;
 }
 
 /* Container */
@@ -154,6 +193,7 @@
 }
 
 .mvv-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 700;
   color: #1E3A8A;
@@ -232,21 +272,70 @@
 
 /* MVV grid sizing */
 .mision-card {
-  grid-column: span 6;
+  grid-column: span 5;
 }
 
 .vision-card {
-  grid-column: span 6;
+  grid-column: span 5;
 }
 
 .valores-card {
   grid-column: span 12;
 }
 
+.mvv-image-placeholder {
+  grid-column: span 2;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+  border: 2px dashed #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.image-placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #94A3B8;
+  text-align: center;
+  padding: 2rem;
+}
+
+.image-placeholder-content svg {
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+}
+
+.image-placeholder-content span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #64748B;
+}
+
 /* Metas Section */
 .metas-section {
   padding: 6rem 0;
-  background-color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
+}
+
+.metas-image-placeholder {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 4rem auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+  border: 2px dashed #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
 }
 
 .section-header {
@@ -255,6 +344,7 @@
 }
 
 .section-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: clamp(1.9rem, 3.2vw, 2.75rem);
   font-weight: 700;
   color: #1E3A8A;
@@ -326,6 +416,7 @@
 }
 
 .meta-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: #1E3A8A;
@@ -382,10 +473,15 @@
   color: #ffffff;
 }
 
+.vision-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
 .vision-content {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
+  text-align: left;
 }
 
 .vision-content .section-title {
@@ -394,10 +490,33 @@
 }
 
 .vision-text {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.8;
   margin-bottom: 1.5rem;
   opacity: 0.95;
+}
+
+.vision-image-placeholder {
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.vision-image-placeholder .image-placeholder-content {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vision-image-placeholder .image-placeholder-content svg {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.vision-image-placeholder .image-placeholder-content span {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* Animations */
@@ -421,12 +540,18 @@
 
   .mision-card,
   .vision-card,
-  .valores-card {
+  .valores-card,
+  .mvv-image-placeholder {
     grid-column: auto;
   }
 
   .metas-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vision-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
@@ -466,8 +591,8 @@
 
 @media (max-width: 480px) {
   .page-hero {
-    height: 50vh;
-    min-height: 300px;
+    height: 100vh;
+    min-height: 400px;
   }
 
   .hero-title {
@@ -498,6 +623,12 @@
 
   .valor-desc {
     font-size: 0.875rem;
+  }
+
+  .mvv-image-placeholder,
+  .metas-image-placeholder,
+  .vision-image-placeholder {
+    min-height: 250px;
   }
 }
 
