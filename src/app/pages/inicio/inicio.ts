@@ -20,15 +20,28 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('statNumber2') statNumber2!: ElementRef;
   @ViewChild('statNumber3') statNumber3!: ElementRef;
   @ViewChildren('experienciaCard') experienciaCards!: QueryList<ElementRef>;
+  @ViewChild('nivelesGrid') nivelesGrid!: ElementRef;
+  @ViewChildren('nivelCard') nivelCards!: QueryList<ElementRef>;
+  @ViewChild('admissionHero') admissionHero!: ElementRef;
+  @ViewChild('admissionHeroLeft') admissionHeroLeft!: ElementRef;
+  @ViewChild('admissionHeroRight') admissionHeroRight!: ElementRef;
+  @ViewChild('admissionBento') admissionBento!: ElementRef;
 
   private statsObserver: IntersectionObserver | null = null;
   private imageObserver: IntersectionObserver | null = null;
   private experienciaObserver: IntersectionObserver | null = null;
+  private nivelesObserver: IntersectionObserver | null = null;
+  private admissionHeroObserver: IntersectionObserver | null = null;
+  private bentoObserver: IntersectionObserver | null = null;
   private hasAnimatedStats = false;
   private hasAnimatedImage = false;
   private animatedExperienciaCards = new Set<number>();
+  private animatedNivelCards = new Set<number>();
+  private hasAnimatedAdmissionHero = false;
+  private animatedBentoCards = new Set<number>();
   private lastScrollY = 0;
   private isScrollingDown = true;
+  private scrollInitialized = false;
 
   heroSlides = [
     {
@@ -127,7 +140,10 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.setupScrollAnimations();
+    // Solo ejecutar en el navegador
+    if (typeof window !== 'undefined') {
+      this.setupScrollAnimations();
+    }
   }
 
   ngOnDestroy() {
@@ -143,13 +159,31 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
     if (this.experienciaObserver) {
       this.experienciaObserver.disconnect();
     }
+    if (this.nivelesObserver) {
+      this.nivelesObserver.disconnect();
+    }
+    if (this.admissionHeroObserver) {
+      this.admissionHeroObserver.disconnect();
+    }
+    if (this.bentoObserver) {
+      this.bentoObserver.disconnect();
+    }
   }
 
   setupScrollAnimations() {
+    // Verificar que estamos en el navegador (no en SSR)
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    // Inicializar lastScrollY
+    this.lastScrollY = window.scrollY;
+    this.scrollInitialized = true;
+
     // Track scroll direction
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      this.isScrollingDown = currentScrollY > this.lastScrollY;
+      this.isScrollingDown = currentScrollY >= this.lastScrollY;
       this.lastScrollY = currentScrollY;
 
       // Reset animation flags when scrolling up past the section
@@ -175,6 +209,36 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
             card.nativeElement.classList.remove('fade-in-left', 'fade-in-right');
           }
         });
+
+        // Reset niveles cards
+        this.nivelCards.forEach((card) => {
+          const cardRect = card.nativeElement?.getBoundingClientRect();
+          if (cardRect && cardRect.bottom < 0) {
+            const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
+            this.animatedNivelCards.delete(cardIndex);
+            card.nativeElement.classList.remove('fade-in-left', 'fade-in-up', 'fade-in-right');
+          }
+        });
+
+        // Reset admission hero
+        const admissionHeroRect = this.admissionHero?.nativeElement?.getBoundingClientRect();
+        if (admissionHeroRect && admissionHeroRect.bottom < 0) {
+          this.hasAnimatedAdmissionHero = false;
+          this.resetAdmissionHero();
+        }
+
+        // Reset bento cards
+        if (this.admissionBento?.nativeElement) {
+          const bentoCards = this.admissionBento.nativeElement.querySelectorAll('.bento-card');
+          bentoCards.forEach((card: HTMLElement) => {
+            const cardRect = card.getBoundingClientRect();
+            if (cardRect && cardRect.bottom < 0) {
+              const cardIndex = parseInt(card.getAttribute('data-index') || '0');
+              this.animatedBentoCards.delete(cardIndex);
+              card.classList.remove('fade-in-left', 'fade-in-right');
+            }
+          });
+        }
       }
     };
 
@@ -184,35 +248,41 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
     this.statsObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && this.isScrollingDown) {
-            if (!this.hasAnimatedStats) {
-              this.animateStats();
-              this.hasAnimatedStats = true;
+          if (entry.isIntersecting) {
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.hasAnimatedStats) {
+              if (!this.hasAnimatedStats) {
+                this.animateStats();
+                this.hasAnimatedStats = true;
+              }
             }
           }
         });
       },
       {
-        threshold: 0.3,
-        rootMargin: '0px'
+        threshold: 0.2,
+        rootMargin: '50px'
       }
     );
 
-    // Observer para la imagen (fade in left)
+    // Observer para la imagen (fade in right)
     this.imageObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && this.isScrollingDown) {
-            if (!this.hasAnimatedImage) {
-              this.animateImage();
-              this.hasAnimatedImage = true;
+          if (entry.isIntersecting) {
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.hasAnimatedImage) {
+              if (!this.hasAnimatedImage) {
+                this.animateImage();
+                this.hasAnimatedImage = true;
+              }
             }
           }
         });
       },
       {
-        threshold: 0.3,
-        rootMargin: '0px'
+        threshold: 0.2,
+        rootMargin: '50px'
       }
     );
 
@@ -228,18 +298,21 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
     this.experienciaObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && this.isScrollingDown) {
+          if (entry.isIntersecting) {
             const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
-            if (!this.animatedExperienciaCards.has(cardIndex)) {
-              this.animateExperienciaCard(entry.target as HTMLElement, cardIndex);
-              this.animatedExperienciaCards.add(cardIndex);
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.animatedExperienciaCards.has(cardIndex)) {
+              if (!this.animatedExperienciaCards.has(cardIndex)) {
+                this.animateExperienciaCard(entry.target as HTMLElement, cardIndex);
+                this.animatedExperienciaCards.add(cardIndex);
+              }
             }
           }
         });
       },
       {
-        threshold: 0.2,
-        rootMargin: '0px'
+        threshold: 0.15,
+        rootMargin: '50px'
       }
     );
 
@@ -261,11 +334,148 @@ export class Inicio implements OnInit, OnDestroy, AfterViewInit {
         }
       });
     }
+
+    // Observer para las cards de niveles educativos
+    this.nivelesObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.animatedNivelCards.has(cardIndex)) {
+              if (!this.animatedNivelCards.has(cardIndex)) {
+                this.animateNivelCard(entry.target as HTMLElement, cardIndex);
+                this.animatedNivelCards.add(cardIndex);
+              }
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '50px'
+      }
+    );
+
+    // Observar las cards de niveles después de que se rendericen
+    this.nivelCards.changes.subscribe(() => {
+      this.nivelCards.forEach((card) => {
+        if (card.nativeElement && this.nivelesObserver) {
+          this.nivelesObserver.observe(card.nativeElement);
+        }
+      });
+    });
+
+    if (this.nivelCards.length > 0) {
+      this.nivelCards.forEach((card) => {
+        if (card.nativeElement && this.nivelesObserver) {
+          this.nivelesObserver.observe(card.nativeElement);
+        }
+      });
+    }
+
+    // Observer para el header de admission (hero)
+    this.admissionHeroObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.hasAnimatedAdmissionHero) {
+              if (!this.hasAnimatedAdmissionHero) {
+                this.animateAdmissionHero();
+                this.hasAnimatedAdmissionHero = true;
+              }
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: '50px'
+      }
+    );
+
+    if (this.admissionHero?.nativeElement) {
+      this.admissionHeroObserver.observe(this.admissionHero.nativeElement);
+    }
+
+    // Observer para las bento cards
+    this.bentoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
+            // Activar si está scrolleando hacia abajo o si es la primera vez que entra
+            if (this.isScrollingDown || !this.animatedBentoCards.has(cardIndex)) {
+              if (!this.animatedBentoCards.has(cardIndex)) {
+                this.animateBentoCard(entry.target as HTMLElement, cardIndex);
+                this.animatedBentoCards.add(cardIndex);
+              }
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '50px'
+      }
+    );
+
+    // Observar las bento cards después de que se rendericen
+    if (this.admissionBento?.nativeElement) {
+      const bentoCards = this.admissionBento.nativeElement.querySelectorAll('.bento-card');
+      bentoCards.forEach((card: HTMLElement) => {
+        if (this.bentoObserver) {
+          this.bentoObserver.observe(card);
+        }
+      });
+    }
   }
 
   animateExperienciaCard(card: HTMLElement, index: number) {
     // Las primeras dos cards (0, 1) tienen fade-in-left
     // Las últimas dos cards (2, 3) tienen fade-in-right
+    if (index < 2) {
+      card.classList.add('fade-in-left');
+    } else {
+      card.classList.add('fade-in-right');
+    }
+  }
+
+  animateNivelCard(card: HTMLElement, index: number) {
+    // Primera card (0): fade-in-left
+    // Segunda card (1): fade-in-up
+    // Tercera card (2): fade-in-right
+    if (index === 0) {
+      card.classList.add('fade-in-left');
+    } else if (index === 1) {
+      card.classList.add('fade-in-up');
+    } else {
+      card.classList.add('fade-in-right');
+    }
+  }
+
+  animateAdmissionHero() {
+    if (this.admissionHeroLeft?.nativeElement) {
+      this.admissionHeroLeft.nativeElement.classList.add('fade-in-left');
+    }
+    if (this.admissionHeroRight?.nativeElement) {
+      this.admissionHeroRight.nativeElement.classList.add('fade-in-right');
+    }
+  }
+
+  resetAdmissionHero() {
+    if (this.admissionHeroLeft?.nativeElement) {
+      this.admissionHeroLeft.nativeElement.classList.remove('fade-in-left');
+    }
+    if (this.admissionHeroRight?.nativeElement) {
+      this.admissionHeroRight.nativeElement.classList.remove('fade-in-right');
+    }
+  }
+
+  animateBentoCard(card: HTMLElement, index: number) {
+    // Las primeras dos cards (0, 1) tienen fade-in-left
+    // Las últimas tres cards (2, 3, 4) tienen fade-in-right
     if (index < 2) {
       card.classList.add('fade-in-left');
     } else {

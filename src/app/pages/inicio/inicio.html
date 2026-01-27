@@ -132,12 +132,15 @@
       [class.hover-left]="hoveredNivelIndex === 0"
       [class.hover-middle]="hoveredNivelIndex === 1"
       [class.hover-right]="hoveredNivelIndex === 2"
+      #nivelesGrid
     >
       <div
         class="nivel-card"
         *ngFor="let nivel of nivelesEducativos; let i = index"
         (mouseenter)="onNivelEnter(i)"
         (mouseleave)="onNivelLeave()"
+        [attr.data-index]="i"
+        #nivelCard
       >
         <div class="nivel-image">
           <img [src]="nivel.image" [alt]="nivel.nombre">
@@ -173,8 +176,8 @@
     <div class="container">
       <div class="admission-content">
         <div class="admission-badge">Admisión 2026</div>
-        <header class="admission-hero">
-          <div class="admission-hero__left">
+        <header class="admission-hero" #admissionHero>
+          <div class="admission-hero__left" #admissionHeroLeft>
             <div class="admission-hero__title">
               <img class="admission-hero__logo" src="/assets/only-logo.png" alt="Santa María Laura" />
               <div class="admission-hero__text">
@@ -184,7 +187,7 @@
             </div>
           </div>
 
-          <div class="admission-hero__right">
+          <div class="admission-hero__right" #admissionHeroRight>
             <p class="admission-description">
               Una comunidad educativa que acompaña, inspira y forma con excelencia académica y valores.
               Conoce nuestro proceso de admisión 2026 y descubre la experiencia Laureana.
@@ -197,8 +200,8 @@
           </div>
         </header>
 
-        <div class="admission-bento">
-          <a class="bento-card bento-card--hero" routerLink="/admision">
+        <div class="admission-bento" #admissionBento>
+          <a class="bento-card bento-card--hero" routerLink="/admision" [attr.data-index]="0">
             <img src="/assets/inicio/inicio-bienvenido.jpg" alt="Somos la Familia Laureana" loading="lazy" />
             <div class="bento-overlay">
               <div class="bento-eyebrow">Somos la Familia Laureana</div>
@@ -212,28 +215,28 @@
             </div>
           </a>
 
-          <div class="bento-card bento-card--img">
+          <div class="bento-card bento-card--img" [attr.data-index]="1">
             <img src="/assets/inicio/inicio-metodologia-innovadora.webp" alt="Metodología Innovadora" loading="lazy" />
             <div class="bento-overlay bento-overlay--simple">
               <div class="bento-title">Metodología innovadora</div>
             </div>
           </div>
 
-          <div class="bento-card bento-card--img">
+          <div class="bento-card bento-card--img" [attr.data-index]="2">
             <img src="/assets/inicio/inicio-tecnologia-educativa.webp" alt="Tecnología Educativa" loading="lazy" />
             <div class="bento-overlay bento-overlay--simple">
               <div class="bento-title">Tecnología educativa</div>
             </div>
           </div>
 
-          <div class="bento-card bento-card--img">
+          <div class="bento-card bento-card--img" [attr.data-index]="3">
             <img src="/assets/inicio/inicio-deportes.jpg" alt="Deportes y arte" loading="lazy" />
             <div class="bento-overlay bento-overlay--simple">
               <div class="bento-title">Deportes y arte</div>
             </div>
           </div>
 
-          <div class="bento-card bento-card--img">
+          <div class="bento-card bento-card--img" [attr.data-index]="4">
             <img src="/assets/inicio/inicio-vida-espiritual.jpg" alt="Vida espiritual" loading="lazy" />
             <div class="bento-overlay bento-overlay--simple">
               <div class="bento-title">Vida espiritual</div>

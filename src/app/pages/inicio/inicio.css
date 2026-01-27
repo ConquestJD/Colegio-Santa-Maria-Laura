@@ -401,6 +401,19 @@
   position: relative;
   flex: 1 1 0;
   min-width: 320px;
+  opacity: 0;
+}
+
+.nivel-card.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.nivel-card.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.nivel-card.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
 }
 
 .nivel-image {
@@ -650,6 +663,22 @@
   margin: 1.5rem 0 2.5rem 0;
 }
 
+.admission-hero__left {
+  opacity: 0;
+}
+
+.admission-hero__left.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.admission-hero__right {
+  opacity: 0;
+}
+
+.admission-hero__right.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
+}
+
 .admission-hero__title {
   display: flex;
   align-items: flex-start;
@@ -705,6 +734,15 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+}
+
+.bento-card.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.bento-card.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
 }
 
 .bento-card img {
