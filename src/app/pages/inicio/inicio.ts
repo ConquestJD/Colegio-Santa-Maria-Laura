@@ -31,22 +31,22 @@ export class Inicio implements OnInit, OnDestroy {
 
   experienciaItems = [
     {
-      image: '/assets/experiencia-1.jpg',
+      image: '/assets/inicio/inicio-metodologia-innovadora.webp',
       title: 'Metodología Innovadora',
       description: 'Aprendizaje activo y colaborativo que desarrolla el pensamiento crítico y la creatividad.'
     },
     {
-      image: '/assets/experiencia-2.jpg',
+      image: '/assets/inicio/inicio-tecnologia-educativa.webp',
       title: 'Tecnología Educativa',
       description: 'Integración de herramientas tecnológicas de última generación en el proceso de enseñanza.'
     },
     {
-      image: '/assets/experiencia-3.jpg',
+      image: '/assets/inicio/inicio-deportes.jpg',
       title: 'Deportes y Arte',
       description: 'Programas deportivos y artísticos que complementan la formación académica integral.'
     },
     {
-      image: '/assets/experiencia-4.jpg',
+      image: '/assets/inicio/inicio-vida-espiritual.jpg',
       title: 'Vida Espiritual',
       description: 'Formación en valores cristianos que guían el desarrollo personal y comunitario.'
     }
