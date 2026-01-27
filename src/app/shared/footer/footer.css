@@ -247,9 +247,11 @@
 
 .footer-bottom-content {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
+  gap: 0.75rem;
 }
 
 .footer-copyright {
@@ -257,6 +259,40 @@
   font-size: 0.9375rem;
   margin: 0;
   line-height: 1.6;
+}
+
+.footer-credit {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.credit-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.credit-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #C41E3A;
+  transition: width 0.3s ease;
+}
+
+.credit-link:hover {
+  color: #ffffff;
+}
+
+.credit-link:hover::after {
+  width: 100%;
 }
 
 
