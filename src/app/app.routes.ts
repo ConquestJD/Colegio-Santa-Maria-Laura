@@ -17,11 +17,13 @@ import { Biblioteca } from './pages/biblioteca/biblioteca';
 import { Comedor } from './pages/comedor/comedor';
 import { Admision } from './pages/admision/admision';
 import { Blog } from './pages/blog/blog';
+import { NuestraInstitucion } from './pages/nuestra-institucion/nuestra-institucion';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'historia', component: Historia },
   { path: 'nuestras-metas', component: NuestrasMetas },
+  { path: 'nuestra-institucion', component: NuestraInstitucion },
   { path: 'principios', component: Principios },
   { path: 'elementos-institucionales', component: ElementosInstitucionales },
   { path: 'infraestructura', component: Infraestructura },
