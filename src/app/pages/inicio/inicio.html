@@ -122,8 +122,18 @@
       <h2 class="section-title">Niveles Educativos</h2>
       <p class="section-subtitle">Una trayectoria educativa completa desde los primeros años hasta la preparación universitaria</p>
     </div>
-    <div class="niveles-grid">
-      <div class="nivel-card" *ngFor="let nivel of nivelesEducativos">
+    <div
+      class="niveles-grid"
+      [class.hover-left]="hoveredNivelIndex === 0"
+      [class.hover-middle]="hoveredNivelIndex === 1"
+      [class.hover-right]="hoveredNivelIndex === 2"
+    >
+      <div
+        class="nivel-card"
+        *ngFor="let nivel of nivelesEducativos; let i = index"
+        (mouseenter)="onNivelEnter(i)"
+        (mouseleave)="onNivelLeave()"
+      >
         <div class="nivel-image">
           <img [src]="nivel.image" [alt]="nivel.nombre">
           <div class="nivel-title-overlay">

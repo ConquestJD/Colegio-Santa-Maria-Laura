@@ -12,6 +12,8 @@ export class Inicio implements OnInit, OnDestroy {
   currentSlide = 0;
   private slideInterval: any;
 
+  hoveredNivelIndex: number | null = null;
+
   heroSlides = [
     {
       image: '/assets/inicio/hero/hero1.jpg',
@@ -135,5 +137,13 @@ export class Inicio implements OnInit, OnDestroy {
       clearInterval(this.slideInterval);
     }
     this.startAutoSlide();
+  }
+
+  onNivelEnter(index: number): void {
+    this.hoveredNivelIndex = index;
+  }
+
+  onNivelLeave(): void {
+    this.hoveredNivelIndex = null;
   }
 }
