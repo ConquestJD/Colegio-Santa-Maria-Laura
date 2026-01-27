@@ -155,13 +155,12 @@
               <ul class="nivel-features">
                 <li *ngFor="let feature of nivel.features">{{ feature }}</li>
               </ul>
-              <a [routerLink]="nivel.link" class="btn-nivel-link">
-                <span>Explorar Nivel</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
             </div>
+            <a [routerLink]="nivel.link" class="btn-nivel-circle" aria-label="Explorar {{ nivel.nombre }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
