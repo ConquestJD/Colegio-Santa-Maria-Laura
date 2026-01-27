@@ -126,31 +126,30 @@
       <div class="nivel-card" *ngFor="let nivel of nivelesEducativos">
         <div class="nivel-image">
           <img [src]="nivel.image" [alt]="nivel.nombre">
-          <div class="nivel-overlay">
-            <a [routerLink]="nivel.link" class="btn btn-nivel">Explorar Nivel</a>
+          <div class="nivel-title-overlay">
+            <h3 class="nivel-title-image">{{ nivel.nombre }}</h3>
           </div>
-        </div>
-        <div class="nivel-content">
-          <div class="nivel-badge">{{ nivel.badge }}</div>
-          <h3>{{ nivel.nombre }}</h3>
-          <p>{{ nivel.descripcion }}</p>
-          <ul class="nivel-features">
-            <li *ngFor="let feature of nivel.features">{{ feature }}</li>
-          </ul>
+          <div class="nivel-overlay">
+            <div class="nivel-overlay-content">
+              <div class="nivel-badge">{{ nivel.badge }}</div>
+              <h3>{{ nivel.nombre }}</h3>
+              <p>{{ nivel.descripcion }}</p>
+              <ul class="nivel-features">
+                <li *ngFor="let feature of nivel.features">{{ feature }}</li>
+              </ul>
+              <a [routerLink]="nivel.link" class="btn-nivel-link">
+                <span>Explorar Nivel</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
 
 <!-- Admisión 2026 Section -->
 <section class="admission-section">
@@ -193,15 +192,6 @@
     </div>
   </div>
 </section>
-
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
 
 <!-- Afiliaciones Infinite Carousel -->
 <section class="afiliaciones-section">
