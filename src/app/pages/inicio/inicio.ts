@@ -56,7 +56,7 @@ export class Inicio implements OnInit, OnDestroy {
     {
       nombre: 'Inicial',
       badge: '3-5 años',
-      image: '/assets/nivel-inicial.jpg',
+      image: '/assets/inicio/inicio-inicial.webp',
       descripcion: 'Desarrollo integral de habilidades básicas y estimulación temprana en un ambiente seguro y acogedor.',
       features: [
         'Ambientes diseñados para el aprendizaje lúdico',
@@ -69,7 +69,7 @@ export class Inicio implements OnInit, OnDestroy {
     {
       nombre: 'Primaria',
       badge: '6-11 años',
-      image: '/assets/nivel-primaria.jpg',
+      image: '/assets/inicio/inicio-primaria.webp',
       descripcion: 'Construcción de bases sólidas en conocimientos fundamentales, valores y habilidades para la vida.',
       features: [
         'Programa académico riguroso',
@@ -82,7 +82,7 @@ export class Inicio implements OnInit, OnDestroy {
     {
       nombre: 'Secundaria',
       badge: '12-16 años',
-      image: '/assets/nivel-secundaria.jpg',
+      image: '/assets/inicio/inicio-secundaria.webp',
       descripcion: 'Preparación integral para la universidad y el mundo profesional con excelencia académica.',
       features: [
         'Preparación universitaria avanzada',
