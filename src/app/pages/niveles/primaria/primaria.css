@@ -287,6 +287,70 @@
 }
 
 /* Areas */
+/* Plan de Estudios */
+.plan-estudios-section {
+  padding: 5.5rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
+}
+
+.plan-table-wrapper {
+  overflow-x: auto;
+  margin-top: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 400px;
+}
+
+.plan-table-header {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: none;
+}
+
+.plan-table-category {
+  padding: 1.25rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #1E3A8A;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.08) 0%, rgba(30, 64, 175, 0.06) 100%);
+  border-top: 2px solid #1E3A8A;
+  border-bottom: 1px solid #E2E8F0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.plan-table-area {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  color: #1E293B;
+  border-bottom: 1px solid #E2E8F0;
+  background: #ffffff;
+  padding-left: 2.5rem;
+}
+
+.plan-table tbody tr:last-child .plan-table-area {
+  border-bottom: none;
+}
+
+.plan-table tbody tr:hover .plan-table-area {
+  background: #F8FAFC;
+  color: #1E3A8A;
+}
+
+.plan-table tbody tr:hover .plan-table-category {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.12) 0%, rgba(30, 64, 175, 0.10) 100%);
+}
+
 .areas-section {
   padding: 5.5rem 0;
   background: #ffffff;
