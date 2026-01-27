@@ -5,10 +5,10 @@ import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { filter, Subscription } from 'rxjs';
 
-const ROUTE_TRANSITION_TOTAL_MS = 1000;
-const ROUTE_TRANSITION_HALF_MS = ROUTE_TRANSITION_TOTAL_MS / 2;
-const ROUTE_LOGO_FADE_IN_MS = 120;
-const ROUTE_LOGO_FADE_OUT_MS = 180;
+const ROUTE_TRANSITION_TOTAL_MS = 800;
+const ROUTE_TRANSITION_HALF_MS = 200;
+const ROUTE_LOGO_FADE_IN_MS = 400;
+const ROUTE_LOGO_FADE_OUT_MS = 150;
 
 @Component({
   selector: 'app-root',
