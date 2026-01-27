@@ -299,6 +299,92 @@
 }
 
 /* Experiences */
+/* Plan de Estudios */
+.plan-estudios-section {
+  padding: 5.5rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
+}
+
+.plan-table-wrapper {
+  overflow-x: auto;
+  margin-top: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.plan-table-header {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  border: none;
+}
+
+.plan-table-age {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border: none;
+  white-space: nowrap;
+}
+
+.plan-table-area {
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  color: #1E293B;
+  border-bottom: 1px solid #E2E8F0;
+  background: #ffffff;
+}
+
+.plan-table tbody tr:last-child .plan-table-area {
+  border-bottom: none;
+}
+
+.plan-table-check {
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #C41E3A;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.plan-table-empty {
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #CBD5E1;
+  font-size: 1.25rem;
+}
+
+.plan-table tbody tr:last-child .plan-table-check,
+.plan-table tbody tr:last-child .plan-table-empty {
+  border-bottom: none;
+}
+
+.plan-table tbody tr:hover .plan-table-area {
+  background: #F1F5F9;
+}
+
+.plan-table tbody tr:hover .plan-table-check,
+.plan-table tbody tr:hover .plan-table-empty {
+  background: #F1F5F9;
+}
+
 .experiencias-section {
   padding: 5.5rem 0;
   background: #ffffff;
