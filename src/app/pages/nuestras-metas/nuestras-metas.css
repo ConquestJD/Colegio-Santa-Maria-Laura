@@ -261,6 +261,19 @@
   z-index: 1;
 }
 
+.valor-bento-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.15);
+  transition: transform 0.4s ease;
+}
+
+.valor-bento-card:hover .valor-bento-image img {
+  transform: scale(1.25);
+}
+
 .valor-bento-image .image-placeholder-content {
   display: flex;
   flex-direction: column;
@@ -273,13 +286,13 @@
 }
 
 .valor-bento-image .image-placeholder-content svg {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   opacity: 0.5;
 }
 
 .valor-bento-image .image-placeholder-content span {
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   font-weight: 500;
   color: #64748B;
 }
@@ -479,6 +492,19 @@
   z-index: 1;
 }
 
+.meta-bento-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.15);
+  transition: transform 0.4s ease;
+}
+
+.meta-bento-card:hover .meta-bento-image img {
+  transform: scale(1.25);
+}
+
 .meta-bento-image .image-placeholder-content {
   display: flex;
   flex-direction: column;
@@ -491,13 +517,13 @@
 }
 
 .meta-bento-image .image-placeholder-content svg {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   opacity: 0.5;
 }
 
 .meta-bento-image .image-placeholder-content span {
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   font-weight: 500;
   color: #64748B;
 }
