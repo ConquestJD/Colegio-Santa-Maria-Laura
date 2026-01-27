@@ -98,7 +98,10 @@ export class Inicio implements OnInit, OnDestroy {
     { nombre: 'DREA Apurímac', logo: '/assets/inicio/afiliaciones/drea-apurimac.png' },
     { nombre: 'Ministerio de Educación de Perú', logo: '/assets/inicio/afiliaciones/logo-minedu.png' },
     { nombre: 'Perú Educa', logo: '/assets/inicio/afiliaciones/peruEducaca1.webp' },
-    { nombre: 'UGEL Abancay', logo: '/assets/inicio/afiliaciones/ugel.png' }
+    { nombre: 'UGEL Abancay', logo: '/assets/inicio/afiliaciones/ugel.png' },
+    { nombre: 'Cienciano Filial SML', logo: '/assets/inicio/afiliaciones/cienciano-filial-sml-2023.png' },
+    { nombre: 'Languages for Future SML', logo: '/assets/inicio/afiliaciones/languages-for-future-sml-2023.png' },
+    { nombre: 'Certificación', logo: '/assets/inicio/afiliaciones/images.jpg' }
   ];
 
   ngOnInit() {
