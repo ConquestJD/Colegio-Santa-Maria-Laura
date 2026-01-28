@@ -323,7 +323,7 @@
 .zone-background {
   position: relative;
   width: 100%;
-  min-height: 1000px;
+  min-height: 800px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -337,6 +337,17 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
+}
+
+.zone-content--right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.zone-content--left {
+  margin-right: auto;
+  text-align: left;
 }
 
 .zone-overlay {
@@ -376,6 +387,16 @@
   z-index: 2;
   max-width: 800px;
   color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.zone-content.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.zone-content.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
 }
 
 .zone-title {
@@ -448,6 +469,28 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
