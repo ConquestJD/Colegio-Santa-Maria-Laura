@@ -41,10 +41,10 @@ const ROUTE_LOGO_FADE_OUT_MS = 150;
           group([
             query(
               '.route-transition-logo',
-              animate(`${ROUTE_LOGO_FADE_IN_MS}ms ease-out`, style({ opacity: 1 })),
+              animate('400ms ease-out', style({ opacity: 1 })),
               { optional: true }
             ),
-            query(':leave', animate(`${ROUTE_TRANSITION_HALF_MS}ms ease`, style({ opacity: 0 })), {
+            query(':leave', animate('200ms ease', style({ opacity: 0 })), {
               optional: true
             })
           ]),
@@ -53,7 +53,7 @@ const ROUTE_LOGO_FADE_OUT_MS = 150;
             query(
               ':enter',
               animate(
-                `${ROUTE_TRANSITION_HALF_MS}ms ease`,
+                '200ms ease',
                 style({ opacity: 1, transform: 'translateY(0)' })
               ),
               { optional: true }
@@ -61,7 +61,7 @@ const ROUTE_LOGO_FADE_OUT_MS = 150;
             query(
               '.route-transition-logo',
               animate(
-                `${ROUTE_LOGO_FADE_OUT_MS}ms ease-in`,
+                '150ms ease-in',
                 style({ opacity: 0 })
               ),
               { optional: true }
