@@ -152,6 +152,8 @@
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
   position: relative;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
 .insignia-image::before {
@@ -168,6 +170,7 @@
   height: auto;
   display: block;
   transition: transform 0.4s ease;
+  max-width: 100%;
 }
 
 .insignia-image:hover img {
