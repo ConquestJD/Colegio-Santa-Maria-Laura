@@ -717,7 +717,7 @@
 }
 
 .admission-hero__logo {
-  width: 200px;
+  width: 140px;
   height: auto;
   flex-shrink: 0;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
@@ -1002,9 +1002,9 @@
 }
 
 .separator-logo img {
-  width: 180px;
+  width: 90px;
   height: auto;
-  max-width: 250px;
+  max-width: 120px;
   object-fit: contain;
 }
 
@@ -1087,7 +1087,7 @@
   }
 
   .admission-hero__logo {
-    width: 150px;
+    width: 110px;
   }
 
   .admission-hero__right {
@@ -1174,7 +1174,7 @@
   }
 
   .admission-hero__logo {
-    width: 120px;
+    width: 90px;
   }
 
   .afiliacion-item {
@@ -1191,7 +1191,7 @@
   }
 
   .separator-logo img {
-    width: 120px;
+    width: 70px;
   }
 
   .admission-logo {
