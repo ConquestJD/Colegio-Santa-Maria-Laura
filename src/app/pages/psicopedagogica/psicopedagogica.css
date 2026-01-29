@@ -317,10 +317,35 @@
 
 /* Servicios Section */
 .servicios-section {
+  position: relative;
   padding: 6rem 0;
-  background: 
-    radial-gradient(1200px 600px at 50% 10%, rgba(30, 58, 138, 0.06), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #F8FAFC 50%, #E2E8F0 100%);
+  background-image: url('/assets/nuestras-metas/nuestras-metas-2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.servicios-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.15) 0%, rgba(30, 64, 175, 0.12) 50%, rgba(196, 30, 58, 0.10) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.servicios-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.servicios-section .section-title {
+  color: #ffffff;
+}
+
+.servicios-section .section-subtitle {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .servicios-grid {
