@@ -7,7 +7,7 @@
         <div class="hero-text">
           <h1 class="hero-title">Admisión 2026</h1>
           <p class="hero-subtitle">
-            Forma parte de nuestra comunidad educativa. Conoce el proceso de admisión y los requisitos para ingresar al Colegio Santa María Laura.
+            Forma parte de nuestra comunidad educativa. Inicia el proceso de matrícula y asegura una vacante para tu hijo en el Colegio Santa María Laura.
           </p>
         </div>
       </div>
@@ -15,26 +15,77 @@
   </div>
 </section>
 
-<!-- Proceso Section -->
-<section class="proceso-section">
+<!-- Opciones de Matrícula Section -->
+<section class="matricula-section">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper">
-          <h2 class="section-title">Proceso de Admisión</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestro proceso de admisión es <strong>claro y transparente</strong>. Buscamos conocer a cada familia y asegurar 
-              que nuestra propuesta educativa sea la mejor opción para sus hijos.
-            </p>
-            <p class="lead-text">
-              El proceso incluye: solicitud de información y registro de datos, entrevista familiar y visita guiada al colegio, 
-              evaluación diagnóstica del postulante, entrega de documentación requerida, y resultados e inscripción de los ingresantes.
-            </p>
-          </div>
+    <div class="section-header">
+      <h2 class="section-title">Opciones de Matrícula</h2>
+      <p class="section-subtitle">Selecciona el nivel educativo para tu hijo</p>
+    </div>
+    <div class="matricula-grid">
+      <div class="matricula-card" [class.active]="selectedNivel === 'inicial'" (click)="selectNivel('inicial')">
+        <div class="matricula-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
         </div>
-        <div class="intro-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Proceso de Admisión" loading="lazy" />
+        <h3>Inicial</h3>
+        <p>Educación inicial para niños de 3 a 5 años. Formación integral desde los primeros años.</p>
+        <div class="matricula-badge">3-5 años</div>
+      </div>
+
+      <div class="matricula-card" [class.active]="selectedNivel === 'primaria'" (click)="selectNivel('primaria')">
+        <div class="matricula-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h3>Primaria</h3>
+        <p>Educación primaria completa de 1° a 6° grado. Base sólida para el futuro académico.</p>
+        <div class="matricula-badge">6-11 años</div>
+      </div>
+
+      <div class="matricula-card" [class.active]="selectedNivel === 'secundaria'" (click)="selectNivel('secundaria')">
+        <div class="matricula-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <h3>Secundaria</h3>
+        <p>Educación secundaria de 1° a 5° año. Preparación integral para la universidad y la vida.</p>
+        <div class="matricula-badge">12-16 años</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Separator -->
+<div class="section-separator">
+  <div class="separator-line"></div>
+  <div class="separator-logo">
+    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+  </div>
+  <div class="separator-line"></div>
+</div>
+
+<!-- Pasos de Matrícula Section -->
+<section class="pasos-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Pasos para Matricularse</h2>
+      <p class="section-subtitle">Proceso simple y transparente para garantizar tu vacante</p>
+    </div>
+    <div class="pasos-timeline">
+      <div class="paso-item" *ngFor="let paso of pasos; let i = index">
+        <div class="paso-number">{{ i + 1 }}</div>
+        <div class="paso-content">
+          <h3>{{ paso.titulo }}</h3>
+          <p>{{ paso.descripcion }}</p>
         </div>
       </div>
     </div>
@@ -50,113 +101,145 @@
   <div class="separator-line"></div>
 </div>
 
-<!-- Requisitos Section -->
-<section class="requisitos-section">
+<!-- Precios Section -->
+<section class="precios-section">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Requisitos de Admisión</h2>
-      <p class="section-subtitle">Documentación y criterios para el proceso</p>
+      <h2 class="section-title">Precios y Pensiones</h2>
+      <p class="section-subtitle">Inversión educativa de calidad para el futuro de tu hijo</p>
     </div>
-    <div class="requisitos-grid">
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
-          </svg>
+    <div class="precios-grid">
+      <div class="precio-card" *ngFor="let precio of precios">
+        <div class="precio-header">
+          <h3>{{ precio.nivel }}</h3>
+          <div class="precio-badge">{{ precio.edad }}</div>
         </div>
-        <h3>Documentos</h3>
-        <p>Partida de nacimiento, DNI, certificados de estudios y ficha de inscripción completa.</p>
-      </div>
-
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
+        <div class="precio-amount">
+          <span class="precio-symbol">S/</span>
+          <span class="precio-value">{{ precio.pension }}</span>
+          <span class="precio-period">/mes</span>
         </div>
-        <h3>Entrevista</h3>
-        <p>Reunión con la familia para conocer expectativas y presentar el proyecto educativo del colegio.</p>
-      </div>
-
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
+        <div class="precio-details">
+          <div class="precio-item">
+            <span class="precio-label">Matrícula:</span>
+            <span class="precio-valor">S/ {{ precio.matricula }}</span>
+          </div>
+          <div class="precio-item">
+            <span class="precio-label">Inscripción:</span>
+            <span class="precio-valor">S/ {{ precio.inscripcion }}</span>
+          </div>
         </div>
-        <h3>Evaluación</h3>
-        <p>Evaluación diagnóstica acorde al grado solicitado para identificar nivel académico del postulante.</p>
-      </div>
-
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Visita Guiada</h3>
-        <p>Recorrido por las instalaciones del colegio para conocer la infraestructura y ambiente educativo.</p>
-      </div>
-
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Resultados</h3>
-        <p>Comunicación de resultados y proceso de inscripción para los postulantes seleccionados.</p>
-      </div>
-
-      <div class="requisito-card">
-        <div class="requisito-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-        </div>
-        <h3>Vacantes Limitadas</h3>
-        <p>Contamos con vacantes limitadas para garantizar una atención personalizada y grupos reducidos.</p>
+        <a href="#contacto" class="precio-btn">Solicitar Información</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Galería Section -->
-<section class="gallery-section">
+<!-- Section Separator -->
+<div class="section-separator">
+  <div class="separator-line"></div>
+  <div class="separator-logo">
+    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+  </div>
+  <div class="separator-line"></div>
+</div>
+
+<!-- Contacto Section -->
+<section class="contacto-section" id="contacto">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Conoce Nuestro Colegio</h2>
-      <p class="section-subtitle">Ambientes, aulas e infraestructura de primer nivel</p>
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">Estamos aquí para ayudarte en el proceso de admisión</p>
     </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item">
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Visita guiada" loading="lazy" />
+    <div class="contacto-grid">
+      <div class="contacto-info">
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div class="contacto-content">
+            <h3>Teléfono</h3>
+            <p>+51 983 615 460</p>
+            <p>Lun - Vie: 8:00 AM - 4:00 PM</p>
+          </div>
         </div>
-        <figcaption>Visita Guiada</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Aulas modernas" loading="lazy" />
+
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+              <path d="M3 7l9 6 9-6"></path>
+            </svg>
+          </div>
+          <div class="contacto-content">
+            <h3>Email</h3>
+            <p>info@santamarialaura.edu</p>
+            <p>admision@santamarialaura.edu</p>
+          </div>
         </div>
-        <figcaption>Aulas Modernas</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Infraestructura" loading="lazy" />
+
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="contacto-content">
+            <h3>Dirección</h3>
+            <p>Abancay, Apurímac, Perú</p>
+            <p>Visítanos de lunes a viernes</p>
+          </div>
         </div>
-        <figcaption>Infraestructura</figcaption>
-      </figure>
+
+        <div class="contacto-item">
+          <div class="contacto-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </div>
+          <div class="contacto-content">
+            <h3>WhatsApp</h3>
+            <a href="https://api.whatsapp.com/send?phone=51983615460&text=Hola%20Colegio%20Santa%20Maria%20Laura:%20Quiero%20información%20sobre%20el%20proceso%20de%20admisión" target="_blank" rel="noopener" class="contacto-link">
+              Enviar mensaje
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Separator -->
+<div class="section-separator">
+  <div class="separator-line"></div>
+  <div class="separator-logo">
+    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+  </div>
+  <div class="separator-line"></div>
+</div>
+
+<!-- Preguntas Frecuentes Section -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <p class="section-subtitle">Resolvemos tus dudas sobre el proceso de admisión</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let faq of faqs; let i = index" [class.active]="openFaq === i" (click)="toggleFaq(i)">
+        <div class="faq-question">
+          <h3>{{ faq.pregunta }}</h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [class.rotated]="openFaq === i">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-answer" [class.active]="openFaq === i">
+          <p>{{ faq.respuesta }}</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -166,11 +249,11 @@
   <div class="container">
     <div class="cta-card">
       <div class="cta-text">
-        <h2>¿Listo para formar parte?</h2>
-        <p>Contáctanos para iniciar el proceso y asegurar una vacante para tu hijo.</p>
+        <h2>¿Listo para formar parte de nuestra familia?</h2>
+        <p>Inicia el proceso de admisión hoy y asegura una vacante para tu hijo en el Colegio Santa María Laura.</p>
       </div>
       <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Solicitar Información</a>
+        <a href="#contacto" class="btn btn-primary">Contactar Ahora</a>
         <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
       </div>
     </div>
