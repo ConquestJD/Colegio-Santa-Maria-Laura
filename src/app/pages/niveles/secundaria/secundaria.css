@@ -556,8 +556,35 @@
 
 /* Gallery */
 .gallery-section {
+  position: relative;
   padding: 5.5rem 0;
-  background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);
+  background-image: url('/assets/nuestras-metas/nuestras-metas-1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.gallery-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.15) 0%, rgba(30, 64, 175, 0.12) 50%, rgba(196, 30, 58, 0.10) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gallery-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.gallery-section .section-title {
+  color: #ffffff;
+}
+
+.gallery-section .section-subtitle {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .gallery-grid {
