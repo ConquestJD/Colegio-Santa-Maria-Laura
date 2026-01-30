@@ -16,6 +16,7 @@ import { Biblioteca } from './pages/biblioteca/biblioteca';
 import { Comedor } from './pages/comedor/comedor';
 import { Admision } from './pages/admision/admision';
 import { Blog } from './pages/blog/blog';
+import { BlogSeleccionado } from './pages/blog-seleccionado/blog-seleccionado';
 import { NuestraInstitucion } from './pages/nuestra-institucion/nuestra-institucion';
 
 export const routes: Routes = [
@@ -37,5 +38,6 @@ export const routes: Routes = [
   { path: 'comedor', component: Comedor },
   { path: 'admision', component: Admision },
   { path: 'blog', component: Blog },
+  { path: 'blog/:id', component: BlogSeleccionado },
   { path: '**', redirectTo: '' }
 ];
