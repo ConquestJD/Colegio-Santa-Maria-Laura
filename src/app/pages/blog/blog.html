@@ -58,94 +58,22 @@
       <p class="section-subtitle">Conoce las novedades más importantes de nuestra comunidad educativa</p>
     </div>
     <div class="blog-grid">
-      <article class="blog-card blog-card--featured">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Proyecto de ciencias" loading="lazy" />
-          <div class="blog-card-category">Proyectos</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">15 Enero, 2025</span>
+      <article class="blog-card" [class.blog-card--featured]="i === 0" *ngFor="let post of blogPosts; let i = index">
+        <a [routerLink]="['/blog', post.slug || post.id]" class="blog-card-link-wrapper">
+          <div class="blog-card-image">
+            <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
+            <div class="blog-card-category">{{ post.categoria }}</div>
           </div>
-          <h3 class="blog-card-title">Proyecto de Ciencias: Innovación y Creatividad</h3>
-          <p class="blog-card-excerpt">Nuestros estudiantes presentaron proyectos que integran tecnología, investigación y solución de problemas reales, demostrando su capacidad innovadora.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Semana cultural" loading="lazy" />
-          <div class="blog-card-category">Cultura</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">10 Enero, 2025</span>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span class="blog-card-date">{{ post.fecha }}</span>
+              <span class="blog-card-author" *ngIf="post.autor">{{ post.autor }}</span>
+            </div>
+            <h3 class="blog-card-title">{{ post.titulo }}</h3>
+            <p class="blog-card-excerpt">{{ post.excerpt }}</p>
+            <span class="blog-card-link">Leer más →</span>
           </div>
-          <h3 class="blog-card-title">Semana Cultural: Arte, Música y Tradición</h3>
-          <p class="blog-card-excerpt">Celebramos la identidad y el talento de nuestros estudiantes en una semana llena de actividades culturales y artísticas.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Reconocimientos académicos" loading="lazy" />
-          <div class="blog-card-category">Reconocimientos</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">5 Enero, 2025</span>
-          </div>
-          <h3 class="blog-card-title">Reconocimientos Académicos 2025</h3>
-          <p class="blog-card-excerpt">Felicitamos a nuestros estudiantes destacados por su esfuerzo, disciplina y excelencia académica durante el año escolar.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Actividades deportivas" loading="lazy" />
-          <div class="blog-card-category">Deportes</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">28 Diciembre, 2024</span>
-          </div>
-          <h3 class="blog-card-title">Campeonato Interescolar: Triunfos y Valores</h3>
-          <p class="blog-card-excerpt">Nuestros equipos deportivos destacaron en competencias interescolares, demostrando disciplina, trabajo en equipo y valores.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Innovación educativa" loading="lazy" />
-          <div class="blog-card-category">Innovación</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">20 Diciembre, 2024</span>
-          </div>
-          <h3 class="blog-card-title">Implementación de Nuevas Tecnologías</h3>
-          <p class="blog-card-excerpt">El colegio continúa innovando con la implementación de nuevas tecnologías educativas para mejorar el aprendizaje.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
-      </article>
-
-      <article class="blog-card">
-        <div class="blog-card-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Formación de valores" loading="lazy" />
-          <div class="blog-card-category">Valores</div>
-        </div>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">15 Diciembre, 2024</span>
-          </div>
-          <h3 class="blog-card-title">Programa de Formación en Valores</h3>
-          <p class="blog-card-excerpt">Desarrollamos actividades que fortalecen los valores y principios que caracterizan a nuestra comunidad educativa.</p>
-          <a href="#" class="blog-card-link">Leer más →</a>
-        </div>
+        </a>
       </article>
     </div>
   </div>
