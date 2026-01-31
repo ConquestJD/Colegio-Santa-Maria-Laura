@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #introduccionText>
           <h2 class="section-title">Aprender a través de la Lectura</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -35,7 +35,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #introduccionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Biblioteca" loading="lazy" />
         </div>
       </div>
@@ -60,7 +60,7 @@
       <p class="section-subtitle">Herramientas que potencian el aprendizaje y la investigación</p>
     </div>
     <div class="recursos-grid">
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="0" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
@@ -71,7 +71,7 @@
         <p>Libros, colecciones y material de consulta para todas las etapas educativas, desde inicial hasta secundaria.</p>
       </div>
 
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="1" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -83,7 +83,7 @@
         <p>Plataformas educativas, bibliotecas virtuales y herramientas de investigación para complementar el aprendizaje.</p>
       </div>
 
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="2" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -95,7 +95,7 @@
         <p>Actividades que fomentan la lectura, el análisis crítico y el gusto por aprender de manera dinámica y participativa.</p>
       </div>
 
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="3" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -108,7 +108,7 @@
         <p>Ambientes diseñados para trabajo individual y colaborativo, con áreas silenciosas y espacios de trabajo en equipo.</p>
       </div>
 
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="4" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -118,7 +118,7 @@
         <p>Asesoría en la selección de materiales, apoyo en proyectos de investigación y guía en el uso de recursos.</p>
       </div>
 
-      <div class="recurso-card">
+      <div class="recurso-card" [attr.data-index]="5" #recursoCard>
         <div class="recurso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -140,19 +140,19 @@
       <p class="section-subtitle">Espacios diseñados para explorar, estudiar y descubrir</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Zona de lectura" loading="lazy" />
         </div>
         <figcaption>Zona de Lectura</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Espacio de investigación" loading="lazy" />
         </div>
         <figcaption>Espacio de Investigación</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Trabajo colaborativo" loading="lazy" />
         </div>
@@ -165,7 +165,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Explora nuestra biblioteca</h2>
         <p>Conoce un espacio creado para el aprendizaje, la lectura y la investigación de alto nivel.</p>
