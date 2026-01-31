@@ -24,7 +24,7 @@
 <section class="overview-section">
   <div class="container">
     <div class="overview-grid">
-      <div class="overview-card">
+      <div class="overview-card" #overviewCard>
         <h2 class="section-title">Una infancia acompañada</h2>
         <p class="lead">
           Nuestro nivel Inicial busca que cada niño alcance óptimos niveles de madurez neurológica, habilidades para el aprendizaje y desarrollo afectivo, con actividades cortas, manipulativas y lúdicas adaptadas a su ritmo natural.
@@ -48,7 +48,7 @@
         </div>
       </div>
 
-      <div class="pillars-card">
+      <div class="pillars-card" #pillarsCard>
         <h3 class="card-title">Metodología innovadora</h3>
         <p class="lead">
           Desde 1993, nuestra propuesta pedagógica se basa en más de 20 años de experiencia y en el <strong>Proyecto Optimist</strong> (Fomento de Centros de Enseñanza - España). Además, incorporamos el <strong>Aprendizaje Basado en Proyectos (ABP)</strong>, donde los niños investigan, indagan y resuelven problemas del contexto actual, logrando aprendizajes significativos y desarrollando capacidades en diferentes áreas.
@@ -69,7 +69,7 @@
       <p class="section-subtitle">Áreas curriculares diseñadas para el desarrollo integral según la edad</p>
     </div>
     <div class="plan-table-wrapper">
-      <table class="plan-table">
+      <table class="plan-table" #planTable>
         <thead>
           <tr>
             <th class="plan-table-header">
@@ -171,7 +171,7 @@
       <p class="section-subtitle">Ambientes y actividades para despertar curiosidad, creatividad y valores.</p>
     </div>
     <div class="cards-grid">
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="0" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 20l9-5-9-5-9 5 9 5z"></path>
@@ -182,7 +182,7 @@
         <p>Desarrollo del habla, escucha activa y primeros acercamientos a la lectura con enfoque lúdico.</p>
       </article>
 
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="1" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -194,7 +194,7 @@
         <p>Clasificación, seriación, conteo y resolución de problemas a través de materiales concretos.</p>
       </article>
 
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="2" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -215,15 +215,15 @@
       <p class="section-subtitle">Espacios preparados para explorar, crear y crecer con seguridad.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <img src="/assets/inicial/inicial-1.webp" alt="Aulas acogedoras de Inicial" loading="lazy" />
         <figcaption>Aulas acogedoras</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <img src="/assets/inicial/inicial-2.webp" alt="Área de psicomotricidad" loading="lazy" />
         <figcaption>Psicomotricidad</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <img src="/assets/inicial/inicial-3.webp" alt="Taller de arte y creatividad" loading="lazy" />
         <figcaption>Arte y creatividad</figcaption>
       </figure>
@@ -234,7 +234,7 @@
 <!-- CTA -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Conoce el proceso de admisión</h2>
         <p>Agenda una visita y descubre cómo acompañamos los primeros años con excelencia y calidez.</p>
