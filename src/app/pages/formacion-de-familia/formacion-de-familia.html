@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #introduccionText>
           <h2 class="section-title">Familia y Colegio, Unidos por la Educación</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -36,7 +36,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #introduccionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Formación de Familia" loading="lazy" />
         </div>
       </div>
@@ -61,7 +61,7 @@
       <p class="section-subtitle">Características que definen a las familias que forman parte de nuestra comunidad educativa</p>
     </div>
     <div class="perfil-grid">
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="0" #perfilCard>
         <div class="perfil-letter">a)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Compromiso como primeros educadores</h3>
@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="1" #perfilCard>
         <div class="perfil-letter">b)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Valores cristianos en libertad</h3>
@@ -84,7 +84,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="2" #perfilCard>
         <div class="perfil-letter">c)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Promotores de valores en la familia</h3>
@@ -95,7 +95,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="3" #perfilCard>
         <div class="perfil-letter">d)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Identificación con el modelo educativo</h3>
@@ -106,7 +106,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="4" #perfilCard>
         <div class="perfil-letter">e)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Colaboradores y participativos</h3>
@@ -118,7 +118,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="5" #perfilCard>
         <div class="perfil-letter">f)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Respeto a los compromisos</h3>
@@ -128,7 +128,7 @@
         </div>
       </div>
 
-      <div class="perfil-card">
+      <div class="perfil-card" [attr.data-index]="6" #perfilCard>
         <div class="perfil-letter">g)</div>
         <div class="perfil-content">
           <h3 class="perfil-title">Apertura y solidaridad</h3>
@@ -150,19 +150,19 @@
       <p class="section-subtitle">Momentos que fortalecen la alianza educativa</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Formación para padres" loading="lazy" />
         </div>
         <figcaption>Formación para Padres</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Actividades familiares" loading="lazy" />
         </div>
         <figcaption>Eventos Familiares</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Reuniones de padres" loading="lazy" />
         </div>
@@ -175,7 +175,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Juntos por la educación de sus hijos</h2>
         <p>Conoce cómo trabajamos en alianza con las familias para formar estudiantes íntegros y exitosos.</p>
