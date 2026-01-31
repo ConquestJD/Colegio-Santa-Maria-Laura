@@ -17,7 +17,7 @@
 <section class="historia-section">
   <div class="container">
     <div class="historia-intro">
-      <div class="intro-content">
+      <div class="intro-content" #introContent>
         <h2 class="section-title">Orígenes y Fundación</h2>
         <p class="intro-text">
           El Colegio Santa María Laura se encuentra bajo la promoción de la <strong>Asociación Civil Laura de Santa Catalina</strong>, 
@@ -30,7 +30,7 @@
           una finalidad exclusivamente educativa.
         </p>
       </div>
-      <div class="intro-image">
+      <div class="intro-image" #introImage>
         <img src="/assets/historia/laura-de-santa-catalina.png" alt="Laura de Santa Catalina" loading="lazy" />
       </div>
     </div>
@@ -45,35 +45,13 @@
       <p class="section-subtitle">Momentos clave que han marcado nuestra expansión educativa</p>
     </div>
     <div class="timeline">
-      <div class="timeline-item">
+      <div class="timeline-item" *ngFor="let item of timelineItems; let i = index" [attr.data-index]="i" #timelineItem>
         <div class="timeline-marker"></div>
         <div class="timeline-content">
-          <div class="timeline-year">1993</div>
-          <h3 class="timeline-title">Fundación y Nivel Inicial</h3>
+          <div class="timeline-year">{{ item.year }}</div>
+          <h3 class="timeline-title">{{ item.title }}</h3>
           <p class="timeline-description">
-            Fundación de la Asociación Civil Laura de Santa Catalina y reconocimiento oficial del 
-            Nivel Inicial mediante Resolución Directoral Nº 0219 – 1993 - DREA.
-          </p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <div class="timeline-year">1999</div>
-          <h3 class="timeline-title">Ampliación a Primaria</h3>
-          <p class="timeline-description">
-            Ampliación del servicio educativo al Nivel Primaria con Resolución Directoral Nº 0685 – 1999 - DREA.
-          </p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <div class="timeline-year">2007</div>
-          <h3 class="timeline-title">Ampliación a Secundaria</h3>
-          <p class="timeline-description">
-            Ampliación del servicio educativo al Nivel Secundaria con Resolución Directoral Nº 0180 – 2007 - DREA, 
-            completando así los tres niveles educativos.
+            {{ item.description }}
           </p>
         </div>
       </div>
@@ -104,43 +82,13 @@
         </div>
       </div>
       <div class="mision-highlights">
-        <div class="highlight-card">
+        <div class="highlight-card" *ngFor="let highlight of highlights; let i = index" [attr.data-index]="i" #highlightCard>
           <div class="highlight-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [innerHTML]="highlight.iconSvg"></svg>
           </div>
           <div class="highlight-content">
-            <h4>Educación Personalizada</h4>
-            <p>Atención individualizada a cada estudiante, reconociendo sus necesidades y potencialidades únicas.</p>
-          </div>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-              <path d="M2 12l10 5 10-5"></path>
-            </svg>
-          </div>
-          <div class="highlight-content">
-            <h4>Valores de Laura Montoya</h4>
-            <p>Virtudes humanas encarnadas en la Beata Laura Montoya Upegui como verdadero modelo de vida.</p>
-          </div>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-          </div>
-          <div class="highlight-content">
-            <h4>Proyecto Curricular</h4>
-            <p>Diseñado según las necesidades de aprendizaje urgentes de nuestros estudiantes.</p>
+            <h4>{{ highlight.title }}</h4>
+            <p>{{ highlight.description }}</p>
           </div>
         </div>
       </div>
