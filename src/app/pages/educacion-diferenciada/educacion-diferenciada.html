@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #educacionDiferenciadaText>
           <h2 class="section-title">Educación Diferenciada</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -37,7 +37,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #educacionDiferenciadaImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Educación Diferenciada" loading="lazy" />
         </div>
       </div>
@@ -59,7 +59,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #atencionText>
           <div class="section-badge">
             <span>Actualidad Colegio Santa María Laura</span>
           </div>
@@ -79,7 +79,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #atencionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Atención Personalizado" loading="lazy" />
         </div>
       </div>
@@ -95,7 +95,7 @@
       <p class="section-subtitle">Elementos fundamentales que caracterizan nuestro modelo educativo</p>
     </div>
     <div class="caracteristicas-grid">
-      <div class="caracteristica-card">
+      <div class="caracteristica-card" [attr.data-index]="0" #caracteristicaCard>
         <div class="caracteristica-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -107,7 +107,7 @@
         <h3>Atención Personalizada</h3>
         <p>Cada familia tiene asignada una preceptora que armoniza la acción educativa y asesora personalmente en la educación familiar.</p>
       </div>
-      <div class="caracteristica-card">
+      <div class="caracteristica-card" [attr.data-index]="1" #caracteristicaCard>
         <div class="caracteristica-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -117,7 +117,7 @@
         <h3>Alto Nivel Académico</h3>
         <p>El trabajo y estudio personal constituyen los ejes centrales del proceso de aprendizaje, fomentando la calidad personal.</p>
       </div>
-      <div class="caracteristica-card">
+      <div class="caracteristica-card" [attr.data-index]="2" #caracteristicaCard>
         <div class="caracteristica-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -128,7 +128,7 @@
         <h3>Desarrollo Integral</h3>
         <p>Desarrollo de capacidades motoras, psicomotoras, afectivas y cognitivas conforme al nivel y perfil de cada estudiante.</p>
       </div>
-      <div class="caracteristica-card">
+      <div class="caracteristica-card" [attr.data-index]="3" #caracteristicaCard>
         <div class="caracteristica-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
@@ -137,7 +137,7 @@
         <h3>Excelencia como Estilo</h3>
         <p>Promoción de la excelencia en el ser y el actuar a través del desarrollo armónico de todos los componentes del ser humano.</p>
       </div>
-      <div class="caracteristica-card">
+      <div class="caracteristica-card" [attr.data-index]="4" #caracteristicaCard>
         <div class="caracteristica-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 11l3 3L22 4"></path>
@@ -159,19 +159,19 @@
       <p class="section-subtitle">Ambientes diseñados para maximizar el potencial de cada estudiante</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Aulas especializadas" loading="lazy" />
         </div>
         <figcaption>Aulas Especializadas</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Atención personalizada" loading="lazy" />
         </div>
         <figcaption>Atención Personalizada</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Desarrollo integral" loading="lazy" />
         </div>
@@ -184,7 +184,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Descubre nuestro modelo educativo</h2>
         <p>Conoce cómo la Educación Diferenciada potencia el aprendizaje y el desarrollo integral de nuestros estudiantes.</p>
