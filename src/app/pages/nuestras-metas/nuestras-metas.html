@@ -22,11 +22,11 @@
     </div>
     <div class="mvv-grid">
       <!-- Image -->
-      <div class="mvv-image-placeholder">
+      <div class="mvv-image-placeholder" #mvvImage>
         <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Propósito Institucional" loading="lazy" />
       </div>
       <!-- Misión -->
-      <div class="mvv-card mision-card">
+      <div class="mvv-card mision-card" [attr.data-index]="0" #mvvCard>
         <div class="mvv-icon">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -44,7 +44,7 @@
       </div>
 
       <!-- Visión -->
-      <div class="mvv-card vision-card">
+      <div class="mvv-card vision-card" [attr.data-index]="1" #mvvCard>
         <div class="mvv-icon">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -62,7 +62,7 @@
       </div>
 
       <!-- Valores -->
-      <div class="mvv-card valores-card">
+      <div class="mvv-card valores-card" [attr.data-index]="2" #mvvCard>
         <div class="mvv-icon">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -73,7 +73,7 @@
         <h2 class="mvv-title">Valores</h2>
         <div class="valores-bento">
           <!-- Valor 1 - Wide Card -->
-          <div class="valor-bento-card valor-bento-card--wide">
+          <div class="valor-bento-card valor-bento-card--wide" [attr.data-index]="0" #valorBentoCard>
             <div class="valor-bento-image">
               <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Brinda formación en valores" loading="lazy" />
             </div>
@@ -87,7 +87,7 @@
           </div>
 
           <!-- Valor 2 - Wide Card -->
-          <div class="valor-bento-card valor-bento-card--wide">
+          <div class="valor-bento-card valor-bento-card--wide" [attr.data-index]="1" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -108,7 +108,7 @@
           </div>
 
           <!-- Valor 3 -->
-          <div class="valor-bento-card valor-bento-card--standard">
+          <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="2" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -126,7 +126,7 @@
           </div>
 
           <!-- Valor 4 -->
-          <div class="valor-bento-card valor-bento-card--standard">
+          <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="3" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -144,7 +144,7 @@
           </div>
 
           <!-- Valor 5 -->
-          <div class="valor-bento-card valor-bento-card--standard">
+          <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="4" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -162,7 +162,7 @@
           </div>
 
           <!-- Valor 6 -->
-          <div class="valor-bento-card valor-bento-card--standard">
+          <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="5" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -180,7 +180,7 @@
           </div>
 
           <!-- Valor 7 - Wide Card -->
-          <div class="valor-bento-card valor-bento-card--wide">
+          <div class="valor-bento-card valor-bento-card--wide" [attr.data-index]="6" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -201,7 +201,7 @@
           </div>
 
           <!-- Valor 8 - Wide Card -->
-          <div class="valor-bento-card valor-bento-card--wide">
+          <div class="valor-bento-card valor-bento-card--wide" [attr.data-index]="7" #valorBentoCard>
             <div class="valor-bento-image">
               <div class="image-placeholder-content">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -235,7 +235,7 @@
     </div>
     <div class="metas-bento">
       <!-- Excelencia Académica - Wide Card -->
-      <div class="meta-bento-card meta-bento-card--wide">
+      <div class="meta-bento-card meta-bento-card--wide" [attr.data-index]="0" #metaBentoCard>
         <div class="meta-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Excelencia Académica" loading="lazy" />
         </div>
@@ -257,7 +257,7 @@
       </div>
 
       <!-- Formación Integral - Wide Card -->
-      <div class="meta-bento-card meta-bento-card--wide">
+      <div class="meta-bento-card meta-bento-card--wide" [attr.data-index]="1" #metaBentoCard>
         <div class="meta-bento-image">
           <div class="image-placeholder-content">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -287,7 +287,7 @@
       </div>
 
       <!-- Calidad Educativa -->
-      <div class="meta-bento-card meta-bento-card--standard">
+      <div class="meta-bento-card meta-bento-card--standard" [attr.data-index]="2" #metaBentoCard>
         <div class="meta-bento-image">
           <div class="image-placeholder-content">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -310,7 +310,7 @@
       </div>
 
       <!-- Innovación Tecnológica -->
-      <div class="meta-bento-card meta-bento-card--standard">
+      <div class="meta-bento-card meta-bento-card--standard" [attr.data-index]="3" #metaBentoCard>
         <div class="meta-bento-image">
           <div class="image-placeholder-content">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -333,7 +333,7 @@
       </div>
 
       <!-- Compromiso Social -->
-      <div class="meta-bento-card meta-bento-card--standard">
+      <div class="meta-bento-card meta-bento-card--standard" [attr.data-index]="4" #metaBentoCard>
         <div class="meta-bento-image">
           <div class="image-placeholder-content">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -356,7 +356,7 @@
       </div>
 
       <!-- Comunidad Educativa -->
-      <div class="meta-bento-card meta-bento-card--standard">
+      <div class="meta-bento-card meta-bento-card--standard" [attr.data-index]="5" #metaBentoCard>
         <div class="meta-bento-image">
           <div class="image-placeholder-content">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -387,7 +387,7 @@
 <section class="vision-section">
   <div class="container">
     <div class="vision-grid">
-      <div class="vision-content">
+      <div class="vision-content" #visionContent>
         <h2 class="section-title">Horizonte Estratégico</h2>
         <p class="vision-text">
           Nuestras metas no son solo objetivos a alcanzar, sino el reflejo de nuestro compromiso 
@@ -402,7 +402,7 @@
         </p>
       </div>
       <!-- Image placeholder -->
-      <div class="vision-image-placeholder">
+      <div class="vision-image-placeholder" #visionImage>
         <div class="image-placeholder-content">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
