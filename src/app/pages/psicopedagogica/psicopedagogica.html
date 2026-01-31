@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #misionText>
           <h2 class="section-title">Nuestra Misión</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -33,7 +33,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #misionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Departamento Psicopedagógico" loading="lazy" />
         </div>
       </div>
@@ -58,7 +58,7 @@
       <p class="section-subtitle">Componentes fundamentales de nuestro servicio psicopedagógico</p>
     </div>
     <div class="apoyo-grid">
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="0" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -71,7 +71,7 @@
         <p>Proporcionar evaluaciones y programas individualizados para alumnos con necesidades educativas especiales, adaptando estrategias pedagógicas y recursos para optimizar su aprendizaje.</p>
       </div>
 
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="1" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -84,7 +84,7 @@
         <p>Ofrecer orientación a los padres para comprender y apoyar el desarrollo de sus hijos, brindando pautas y estrategias para afrontar retos académicos y emocionales.</p>
       </div>
 
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="2" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -96,7 +96,7 @@
         <p>Colaborar con los docentes para identificar y abordar dificultades de aprendizaje en el aula, proporcionando recursos y estrategias pedagógicas diferenciadas.</p>
       </div>
 
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="3" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -106,7 +106,7 @@
         <p>Desarrollar programas y talleres que fomenten el bienestar emocional y la salud mental de los estudiantes, promoviendo un ambiente de respeto y tolerancia.</p>
       </div>
 
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="4" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -119,7 +119,7 @@
         <p>Trabajar en conjunto con el equipo de inclusión para garantizar que todos los estudiantes tengan igualdad de oportunidades y acceso a una educación de calidad.</p>
       </div>
 
-      <div class="apoyo-card">
+      <div class="apoyo-card" [attr.data-index]="5" #apoyoCard>
         <div class="apoyo-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -150,7 +150,7 @@
       <p class="section-subtitle">Acompañamiento especializado para el desarrollo y aprendizaje integral</p>
     </div>
     <div class="servicios-grid">
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="0" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -161,7 +161,7 @@
         <p>Realización de evaluaciones exhaustivas para identificar las necesidades educativas de cada estudiante y diseñar planes de intervención adecuados.</p>
       </div>
 
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="1" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -173,7 +173,7 @@
         <p>Diseño de estrategias y materiales pedagógicos adaptados a las necesidades individuales de los alumnos con dificultades en el aprendizaje.</p>
       </div>
 
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="2" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -186,7 +186,7 @@
         <p>Ofrecer sesiones de asesoramiento individual o grupal para padres, abordando preocupaciones sobre el desarrollo y el rendimiento académico de sus hijos.</p>
       </div>
 
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="3" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -198,7 +198,7 @@
         <p>Impartir talleres y programas enfocados en habilidades sociales, manejo de estrés, autoestima y resolución de conflictos.</p>
       </div>
 
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="4" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -211,7 +211,7 @@
         <p>Trabajar en colaboración con los docentes para diseñar estrategias pedagógicas inclusivas y brindar apoyo en la adaptación de materiales y evaluaciones.</p>
       </div>
 
-      <div class="servicio-card">
+      <div class="servicio-card" [attr.data-index]="5" #servicioCard>
         <div class="servicio-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -230,7 +230,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #compromisoText>
           <h2 class="section-title">Nuestro Compromiso</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -245,7 +245,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #compromisoImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Compromiso Psicopedagógico" loading="lazy" />
         </div>
       </div>
@@ -261,19 +261,19 @@
       <p class="section-subtitle">Ambientes diseñados para el desarrollo y el bienestar</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Evaluación psicopedagógica" loading="lazy" />
         </div>
         <figcaption>Espacios de Evaluación</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Orientación a estudiantes" loading="lazy" />
         </div>
         <figcaption>Orientación Académica</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Apoyo especializado" loading="lazy" />
         </div>
@@ -286,7 +286,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Acompañamiento especializado para el éxito</h2>
         <p>Descubre cómo nuestro departamento psicopedagógico apoya el desarrollo integral y el aprendizaje de nuestros estudiantes.</p>
