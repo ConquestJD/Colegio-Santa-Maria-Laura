@@ -15,7 +15,7 @@
 <section class="insignia-section">
   <div class="container">
     <div class="insignia-content">
-      <div class="insignia-text">
+      <div class="insignia-text" #insigniaText>
         <div class="section-badge">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -37,7 +37,7 @@
           En sus informes y cartas misionales deja las bases de esta pedagogía.
         </p>
       </div>
-      <div class="insignia-image">
+      <div class="insignia-image" #insigniaImage>
         <img src="/assets/only-logo.png" alt="Insignia Santa María Laura" loading="lazy" />
       </div>
     </div>
@@ -62,14 +62,14 @@
     </div>
     
     <div class="logo-breakdown">
-      <div class="logo-visual">
+      <div class="logo-visual" #logoVisual>
         <div class="logo-container">
           <img src="/assets/elementos-institucionales/logo-numerado.png" alt="Logo Santa María Laura con elementos numerados" class="main-logo" />
         </div>
       </div>
 
       <div class="logo-elements">
-        <div class="element-item" data-element="1">
+        <div class="element-item" data-element="1" [attr.data-index]="0" #elementItem>
           <div class="element-number">1</div>
           <div class="element-content">
             <h3 class="element-title">La Estrella</h3>
@@ -82,7 +82,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="2">
+        <div class="element-item" data-element="2" [attr.data-index]="1" #elementItem>
           <div class="element-number">2</div>
           <div class="element-content">
             <h3 class="element-title">La Cruz</h3>
@@ -95,7 +95,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="3">
+        <div class="element-item" data-element="3" [attr.data-index]="2" #elementItem>
           <div class="element-number">3</div>
           <div class="element-content">
             <h3 class="element-title">El Azul</h3>
@@ -108,7 +108,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="4">
+        <div class="element-item" data-element="4" [attr.data-index]="3" #elementItem>
           <div class="element-number">4</div>
           <div class="element-content">
             <h3 class="element-title">El Gris</h3>
@@ -121,7 +121,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="5">
+        <div class="element-item" data-element="5" [attr.data-index]="4" #elementItem>
           <div class="element-number">5</div>
           <div class="element-content">
             <h3 class="element-title">El Rojo</h3>
@@ -134,7 +134,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="6">
+        <div class="element-item" data-element="6" [attr.data-index]="5" #elementItem>
           <div class="element-number">6</div>
           <div class="element-content">
             <h3 class="element-title">El Blanco</h3>
@@ -147,7 +147,7 @@
           </div>
         </div>
 
-        <div class="element-item" data-element="7">
+        <div class="element-item" data-element="7" [attr.data-index]="6" #elementItem>
           <div class="element-number">7</div>
           <div class="element-content">
             <h3 class="element-title">Las Letras SML</h3>
@@ -168,7 +168,7 @@
 <!-- Significado General Section -->
 <section class="significado-section">
   <div class="container">
-    <div class="significado-content">
+    <div class="significado-content" #significadoContent>
       <h2 class="section-title">El Significado de Nuestros Elementos</h2>
       <p class="significado-text">
         Cada elemento de nuestra insignia ha sido cuidadosamente diseñado para transmitir un mensaje claro 
