@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #introduccionText>
           <h2 class="section-title">Historias que Inspiran</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -33,7 +33,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #introduccionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Blog" loading="lazy" />
         </div>
       </div>
@@ -58,7 +58,7 @@
       <p class="section-subtitle">Conoce las novedades más importantes de nuestra comunidad educativa</p>
     </div>
     <div class="blog-grid">
-      <article class="blog-card" [class.blog-card--featured]="i === 0" *ngFor="let post of blogPosts; let i = index">
+      <article class="blog-card" [class.blog-card--featured]="i === 0" [attr.data-index]="i" #blogCard *ngFor="let post of blogPosts; let i = index">
         <a [routerLink]="['/blog', post.slug || post.id]" class="blog-card-link-wrapper">
           <div class="blog-card-image">
             <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
@@ -87,19 +87,19 @@
       <p class="section-subtitle">Momentos que reflejan nuestra identidad y valores</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Evento académico" loading="lazy" />
         </div>
         <figcaption>Eventos Académicos</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Actividad cultural" loading="lazy" />
         </div>
         <figcaption>Actividades Culturales</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Logros deportivos" loading="lazy" />
         </div>
@@ -112,7 +112,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Conéctate con nuestra comunidad</h2>
         <p>Descubre más noticias y actividades que reflejan la vida escolar y nuestros valores.</p>

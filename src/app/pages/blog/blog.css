@@ -592,3 +592,108 @@
     width: 70px;
   }
 }
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Initial states for animated elements */
+.intro-text-wrapper {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.intro-text-wrapper.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.intro-text-wrapper.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.intro-image {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.intro-image.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.intro-image.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.blog-card {
+  opacity: 0;
+}
+
+.blog-card.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.blog-card.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.blog-card.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.gallery-item {
+  opacity: 0;
+}
+
+.gallery-item.fade-in-left {
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.gallery-item.fade-in-right {
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.gallery-item.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.cta-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.cta-card.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
