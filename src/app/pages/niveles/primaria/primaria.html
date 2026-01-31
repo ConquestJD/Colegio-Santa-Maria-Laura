@@ -24,7 +24,7 @@
 <section class="overview-section">
   <div class="container">
     <div class="overview-grid">
-      <div class="overview-card">
+      <div class="overview-card" #overviewCard>
         <h2 class="section-title">Formación académica y humana</h2>
         <p class="lead">
           El nivel Primaria se articula de manera coherente con el nivel Inicial. Los dos primeros grados son la culminación del trabajo realizado en los primeros años, atendiendo la edad de oro del desarrollo comprendida entre los 0 y 8 años de edad.
@@ -40,7 +40,7 @@
         </div>
       </div>
 
-      <div class="program-card">
+      <div class="program-card" #programCard>
         <h3 class="card-title">Metodología y enfoque</h3>
         <p class="lead">
           Los alumnos mantienen un pensamiento concreto que precisa de realidades observables. El aprendizaje va acompañado del "hacer" más que del "oír", adaptándose a su periodo atencional que va aumentando pero sigue siendo breve y selectivo.
@@ -64,7 +64,7 @@
       <p class="section-subtitle">Áreas curriculares, talleres y tutoría diseñadas para el desarrollo integral</p>
     </div>
     <div class="plan-table-wrapper">
-      <table class="plan-table">
+      <table class="plan-table" #planTable>
         <thead>
           <tr>
             <th colspan="2" class="plan-table-header">
@@ -207,7 +207,7 @@
       <p class="section-subtitle">Competencias académicas, habilidades para la vida y ciudadanía global.</p>
     </div>
     <div class="cards-grid">
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="0" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
@@ -218,7 +218,7 @@
         <p>Lectura, escritura y expresión oral con criterios de alta exigencia y hábitos lectores.</p>
       </article>
 
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="1" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -230,7 +230,7 @@
         <p>Razonamiento, resolución de problemas y pensamiento lógico con enfoque aplicado.</p>
       </article>
 
-      <article class="info-card">
+      <article class="info-card" [attr.data-index]="2" #infoCard>
         <div class="icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M9 18h6"></path>
@@ -253,11 +253,11 @@
       <p class="section-subtitle">Tecnología, lectura, deporte y arte como parte de una experiencia integral.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <img src="/assets/primaria/primaria-1.webp" alt="Biblioteca y lectura en Primaria" loading="lazy" />
         <figcaption>Biblioteca y lectura</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <img src="/assets/primaria/primaria2.webp" alt="Aprendizaje digital y tecnología" loading="lazy" />
         <figcaption>Aprendizaje digital</figcaption>
       </figure>
@@ -268,7 +268,7 @@
 <!-- CTA -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Agenda una visita</h2>
         <p>Conoce nuestra propuesta de Primaria: rigor académico, valores y acompañamiento constante.</p>
