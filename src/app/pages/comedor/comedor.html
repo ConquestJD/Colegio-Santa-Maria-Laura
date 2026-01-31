@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #introduccionText>
           <h2 class="section-title">Nutrición con Estándares de Excelencia</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -35,7 +35,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #introduccionImage>
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Comedor" loading="lazy" />
         </div>
       </div>
@@ -60,7 +60,7 @@
       <p class="section-subtitle">Nutrición de calidad para un rendimiento académico óptimo</p>
     </div>
     <div class="compromiso-grid">
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="0" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -70,7 +70,7 @@
         <p>Combinación adecuada de proteínas, carbohidratos, vitaminas y minerales para una nutrición completa y equilibrada.</p>
       </div>
 
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="1" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -81,7 +81,7 @@
         <p>Procesos controlados, insumos frescos y supervisión constante para garantizar alimentos seguros y de alta calidad.</p>
       </div>
 
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="2" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -92,7 +92,7 @@
         <p>Espacios cómodos y supervisados que fomentan hábitos alimentarios positivos y una convivencia agradable.</p>
       </div>
 
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="3" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
@@ -104,7 +104,7 @@
         <p>Programas educativos para estudiantes y familias sobre hábitos alimentarios saludables y nutrición adecuada.</p>
       </div>
 
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="4" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -117,7 +117,7 @@
         <p>Personal capacitado y nutricionistas que supervisan el servicio y garantizan estándares de excelencia.</p>
       </div>
 
-      <div class="compromiso-card">
+      <div class="compromiso-card" [attr.data-index]="5" #compromisoCard>
         <div class="compromiso-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -138,19 +138,19 @@
       <p class="section-subtitle">Ambientes preparados para una experiencia nutritiva y agradable</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Salón principal" loading="lazy" />
         </div>
         <figcaption>Salón Principal</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Servicio de alimentos" loading="lazy" />
         </div>
         <figcaption>Servicio de Alimentos</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
         <div class="gallery-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Nutrición escolar" loading="lazy" />
         </div>
@@ -163,7 +163,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Alimentación saludable para el éxito</h2>
         <p>Conoce nuestro servicio de comedor y cómo cuidamos el bienestar de nuestros estudiantes.</p>
