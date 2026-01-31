@@ -25,7 +25,7 @@
         <span>Aniversario: 21 de Octubre</span>
       </div>
       <div class="intro-grid">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #introText>
           <h2 class="section-title">Nuestra Historia Institucional</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -44,7 +44,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #introImage>
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Nuestra Institución" loading="lazy" />
         </div>
       </div>
@@ -59,7 +59,7 @@
       <h2 class="section-title">Estructura Organizacional</h2>
       <p class="section-subtitle">Organización que garantiza la excelencia educativa y administrativa</p>
     </div>
-    <div class="organigrama-container">
+    <div class="organigrama-container" #organigramaContainer>
       <div class="org-chart">
         <!-- Nivel 1: PROMOTORA LSC -->
         <div class="org-level org-level-1">
@@ -235,7 +235,7 @@
       <p class="section-subtitle">Pilares que sostienen nuestra labor educativa</p>
     </div>
     <div class="valores-grid">
-      <div class="valor-card">
+      <div class="valor-card" [attr.data-index]="0" #valorCard>
         <div class="valor-image">
           <img src="/assets/secundaria/secundaria-1.webp" alt="Educación de Calidad" loading="lazy" />
         </div>
@@ -251,7 +251,7 @@
           <p>Profesores calificados y metodologías actualizadas para garantizar el mejor aprendizaje.</p>
         </div>
       </div>
-      <div class="valor-card">
+      <div class="valor-card" [attr.data-index]="1" #valorCard>
         <div class="valor-image">
           <img src="/assets/inicial/inicial-1.webp" alt="Formación Integral" loading="lazy" />
         </div>
@@ -268,7 +268,7 @@
           <p>Desarrollo de seres humanos educados, responsables y con mentalidad de ganadores.</p>
         </div>
       </div>
-      <div class="valor-card">
+      <div class="valor-card" [attr.data-index]="2" #valorCard>
         <div class="valor-image">
           <img src="/assets/secundaria/secundaria-2.webp" alt="Infraestructura Moderna" loading="lazy" />
         </div>
@@ -283,7 +283,7 @@
           <p>Equipos y material didáctico de última generación para profesores y alumnos.</p>
         </div>
       </div>
-      <div class="valor-card">
+      <div class="valor-card" [attr.data-index]="3" #valorCard>
         <div class="valor-image">
           <img src="/assets/primaria/primaria-1.webp" alt="Compromiso Social" loading="lazy" />
         </div>
