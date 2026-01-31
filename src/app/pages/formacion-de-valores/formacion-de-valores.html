@@ -20,7 +20,7 @@
   <div class="container">
     <div class="intro-content">
       <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper">
+        <div class="intro-text-wrapper" #perfilText>
           <h2 class="section-title">Perfil del Estudiante SML</h2>
           <div class="intro-text-content">
             <p class="lead-text">
@@ -30,7 +30,7 @@
             </p>
           </div>
         </div>
-        <div class="intro-image">
+        <div class="intro-image" #perfilImage>
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Perfil del Estudiante SML" loading="lazy" />
         </div>
       </div>
@@ -56,7 +56,7 @@
     </div>
     <div class="valores-bento">
       <!-- Valor 1 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="0" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Formación en valores" loading="lazy" />
         </div>
@@ -72,7 +72,7 @@
       </div>
 
       <!-- Valor 2 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="1" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Forma para la vida" loading="lazy" />
         </div>
@@ -90,7 +90,7 @@
       </div>
 
       <!-- Valor 3 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="2" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Identidad nacional" loading="lazy" />
         </div>
@@ -106,7 +106,7 @@
       </div>
 
       <!-- Valor 4 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="3" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Desarrolla la creatividad" loading="lazy" />
         </div>
@@ -122,7 +122,7 @@
       </div>
 
       <!-- Valor 5 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="4" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Educación doctrinal religiosa" loading="lazy" />
         </div>
@@ -137,7 +137,7 @@
       </div>
 
       <!-- Valor 6 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="5" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Formar líderes con valores" loading="lazy" />
         </div>
@@ -152,7 +152,7 @@
       </div>
 
       <!-- Valor 7 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="6" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Innovación educativa" loading="lazy" />
         </div>
@@ -167,7 +167,7 @@
       </div>
 
       <!-- Valor 8 -->
-      <div class="valor-bento-card valor-bento-card--standard">
+      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="7" #valorBentoCard>
         <div class="valor-bento-image">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Unión familia y colegio" loading="lazy" />
         </div>
@@ -190,7 +190,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Formación con valores y propósito</h2>
         <p>Descubre cómo formamos estudiantes íntegros y comprometidos con valores cristianos y humanos.</p>
