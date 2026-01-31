@@ -24,7 +24,7 @@
 <section class="overview-section">
   <div class="container">
     <div class="overview-grid">
-      <div class="overview-card">
+      <div class="overview-card" #overviewCard>
         <h2 class="section-title">Preparación universitaria integral</h2>
         <p class="lead">
           El nivel Secundaria se enlaza con Inicial y Primaria, formando parte de un programa sistematizado y articulado que considera las características físicas, intelectuales y afectivas de los estudiantes (12 a 17 años).
@@ -48,7 +48,7 @@
         </div>
       </div>
 
-      <div class="pillars-card">
+      <div class="pillars-card" #pillarsCard>
         <h3 class="card-title">Enseñanza personalizada</h3>
         <p class="lead">
           Transmitimos los elementos básicos de la cultura y afianzamos hábitos y estrategias de estudio, trabajo e investigación que favorecen el aprendizaje autónomo y el desarrollo de capacidades, formando ciudadanos responsables.
@@ -69,7 +69,7 @@
       <p class="section-subtitle">Áreas curriculares diseñadas para una formación integral y preparación universitaria</p>
     </div>
     <div class="plan-table-wrapper">
-      <table class="plan-table">
+      <table class="plan-table" #planTable>
         <thead>
           <tr>
             <th colspan="2" class="plan-table-header">
@@ -203,7 +203,7 @@
         </tbody>
       </table>
     </div>
-    <div class="plan-note">
+    <div class="plan-note" #planNote>
       <p class="lead">
         El Colegio puede implementar talleres, programas de reforzamiento u otras formas de organización curricular que respondan a las características y necesidades de los estudiantes, de acuerdo al Reglamento Interno Educativo y las disposiciones del Ministerio de Educación.
       </p>
@@ -222,11 +222,11 @@
       <p class="section-subtitle">Laboratorios, tecnología, bibliotecas y espacios para cultura y deporte.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
         <img src="/assets/secundaria/secundaria-1.webp" alt="Infraestructura y laboratorios de Secundaria" loading="lazy" />
         <figcaption>Laboratorios y tecnología</figcaption>
       </figure>
-      <figure class="gallery-item">
+      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
         <img src="/assets/secundaria/secundaria-2.webp" alt="Espacios académicos y formación integral" loading="lazy" />
         <figcaption>Espacios académicos</figcaption>
       </figure>
@@ -237,7 +237,7 @@
 <!-- CTA -->
 <section class="cta-section">
   <div class="container">
-    <div class="cta-card">
+    <div class="cta-card" #ctaCard>
       <div class="cta-text">
         <h2>Proyección universitaria con valores</h2>
         <p>Conoce nuestra Secundaria y cómo formamos líderes con propósito y excelencia académica.</p>
