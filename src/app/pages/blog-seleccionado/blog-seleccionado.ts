@@ -1366,7 +1366,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Celebrando tres décadas de excelencia educativa y formación integral',
       categoria: 'Efemérides',
       fecha: '21 Octubre, 2025',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/Feliz_Aniversario_querido_colegio.jpg',
       excerpt: 'Celebramos con gran alegría el 32 aniversario de nuestro querido Colegio Santa María Laura. Tres décadas formando estudiantes íntegros, responsables y comprometidos con la excelencia.',
       autor: 'Dirección',
       metaDescripcion: 'Celebración del 32 aniversario del Colegio Santa María Laura de Abancay. Tres décadas formando estudiantes íntegros, responsables y comprometidos con la excelencia.',
