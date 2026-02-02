@@ -553,7 +553,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Promoviendo la conciencia sobre los derechos fundamentales de la infancia',
       categoria: 'Efemérides',
       fecha: '20 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/dia_de_los_derechos_del_nino.jpg',
       excerpt: 'Celebramos el Día de los Derechos del Niño, promoviendo la conciencia sobre los derechos fundamentales de la infancia y la importancia de proteger y respetar a todos los niños.',
       autor: 'Área de Formación',
       metaDescripcion: 'Celebración del Día de los Derechos del Niño en el Colegio Santa María Laura. Promoción de los derechos fundamentales de la infancia y protección de los niños.',
