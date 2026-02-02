@@ -765,7 +765,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Reafirmando nuestro compromiso de crear espacios educativos libres de violencia y acoso',
       categoria: 'Efemérides',
       fecha: '5 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/dia_contra_violencia_acoso_escolar.jpg',
       excerpt: 'En el Día Internacional contra la Violencia y el Acoso Escolar, reafirmamos nuestro compromiso de crear ambientes seguros, respetuosos e inclusivos para todos nuestros estudiantes.',
       autor: 'Área de Convivencia Escolar',
       metaDescripcion: 'Día Internacional contra la Violencia y el Acoso Escolar en el Colegio Santa María Laura. Compromiso con ambientes seguros, respetuosos e inclusivos para todos los estudiantes.',
