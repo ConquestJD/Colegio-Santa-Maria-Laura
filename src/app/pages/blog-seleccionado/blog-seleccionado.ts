@@ -471,7 +471,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Una oportunidad para fortalecer el amor patrio y la identidad nacional',
       categoria: 'Efemérides',
       fecha: '27 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/batalla_tarapaca.jpg',
       excerpt: 'Conmemoramos la Batalla de Tarapacá, recordando el heroísmo y valentía de nuestros héroes peruanos. Una oportunidad para fortalecer el amor patrio y la identidad nacional.',
       autor: 'Área de Ciencias Sociales',
       metaDescripcion: 'Conmemoración de la Batalla de Tarapacá en el Colegio Santa María Laura. Reflexión sobre el heroísmo peruano y el fortalecimiento de la identidad nacional.',
