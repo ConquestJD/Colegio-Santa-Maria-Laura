@@ -395,7 +395,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Una fecha especial que nos invita a reflexionar sobre los valores cristianos',
       categoria: 'Religioso',
       fecha: '8 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/dia_de_la_inmaculada_concepcion.jpg',
       excerpt: 'Celebramos el Día de la Inmaculada Concepción, una fecha especial en nuestro calendario que nos invita a reflexionar sobre los valores cristianos y la fe que guía nuestra institución.',
       autor: 'Área de Formación Religiosa',
       metaDescripcion: 'Celebración del Día de la Inmaculada Concepción en el Colegio Santa María Laura. Reflexión sobre valores cristianos y la fe que caracteriza nuestra institución educativa.',
