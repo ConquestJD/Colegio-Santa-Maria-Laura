@@ -720,7 +720,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 400px;
+  width: 100%;
+}
+
+.vision-image-placeholder img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .vision-image-placeholder .image-placeholder-content {
