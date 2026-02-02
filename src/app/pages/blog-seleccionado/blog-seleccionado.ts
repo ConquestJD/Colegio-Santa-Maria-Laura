@@ -305,7 +305,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Reflexionando sobre el valor, la libertad y la identidad nacional',
       categoria: 'Efemérides',
       fecha: '9 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/conmemoracion_batalla_ayacucho.jpg',
       excerpt: 'Conmemoramos la Batalla de Ayacucho, fecha histórica que marcó la independencia de América. Nuestros estudiantes reflexionaron sobre el valor, la libertad y la identidad nacional.',
       autor: 'Área de Ciencias Sociales',
       metaDescripcion: 'Conmemoración de la Batalla de Ayacucho en el Colegio Santa María Laura. Reflexión sobre la historia, la independencia y los valores patrios en nuestros estudiantes.',
