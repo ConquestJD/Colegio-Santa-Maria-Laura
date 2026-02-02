@@ -875,7 +875,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Celebrando con orgullo la historia, cultura y tradiciones de nuestra ciudad',
       categoria: 'Efemérides',
       fecha: '3 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/feliz_151_aniversario_abancay.jpg',
       excerpt: 'Celebramos con orgullo el 151 aniversario de nuestra querida ciudad de Abancay. Nuestros estudiantes participaron en actividades que honran la historia y cultura de nuestra ciudad.',
       autor: 'Dirección',
       metaDescripcion: 'Celebración del 151 aniversario de Abancay en el Colegio Santa María Laura. Actividades que honran la historia y cultura de nuestra querida ciudad.',

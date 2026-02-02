@@ -156,7 +156,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Feliz 151 Aniversario Querida Ciudad de Abancay',
       categoria: 'Efemérides',
       fecha: '3 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/feliz_151_aniversario_abancay.jpg',
       excerpt: 'Celebramos con orgullo el 151 aniversario de nuestra querida ciudad de Abancay. Nuestros estudiantes participaron en actividades que honran la historia y cultura de nuestra ciudad.',
       autor: 'Dirección',
       metaDescripcion: 'Celebración del 151 aniversario de Abancay en el Colegio Santa María Laura. Actividades que honran la historia y cultura de nuestra querida ciudad.',
