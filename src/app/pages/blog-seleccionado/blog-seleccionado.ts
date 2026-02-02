@@ -1225,7 +1225,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Celebrando el talento artístico de nuestros estudiantes en una noche especial',
       categoria: 'Eventos',
       fecha: '25 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/serenata_laureana.jpg',
       excerpt: 'La Serenata Laureana fue una noche especial llena de música, arte y tradición. Nuestros estudiantes demostraron su talento artístico en una celebración que unió a toda la comunidad educativa.',
       autor: 'Área de Cultura',
       metaDescripcion: 'Serenata Laureana del Colegio Santa María Laura. Noche especial de música, arte y tradición donde nuestros estudiantes demuestran su talento artístico.',
@@ -1290,6 +1290,25 @@ export class BlogSeleccionado implements OnInit {
           <li><strong>Padres de Familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
           <li><strong>Directivos:</strong> Reconociendo el esfuerzo y talento de nuestros estudiantes</li>
         </ul>
+        
+        <h2>Galería de la Serenata Laureana</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/serenata_laureana1.jpg" alt="Serenata Laureana - Momentos del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/serenata_laureana2.jpg" alt="Serenata Laureana - Presentaciones musicales" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/serenata_laureana3.jpg" alt="Serenata Laureana - Expresiones artísticas" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/serenata_laureana4.jpg" alt="Serenata Laureana - Danzas y tradición" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/serenata_laureana5.jpg" alt="Serenata Laureana - Celebración cultural" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+        </div>
         
         <h2>Valores Promovidos</h2>
         <p>La <strong>Serenata Laureana</strong> promueve valores importantes:</p>

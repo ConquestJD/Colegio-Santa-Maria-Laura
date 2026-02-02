@@ -192,7 +192,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Serenata Laureana: Una Noche de Música, Arte y Tradición',
       categoria: 'Eventos',
       fecha: '25 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/serenata_laureana.jpg',
       excerpt: 'La Serenata Laureana fue una noche especial llena de música, arte y tradición. Nuestros estudiantes demostraron su talento artístico en una celebración que unió a toda la comunidad educativa.',
       autor: 'Área de Cultura',
       metaDescripcion: 'Serenata Laureana del Colegio Santa María Laura. Noche especial de música, arte y tradición donde nuestros estudiantes demuestran su talento artístico.',
