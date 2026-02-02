@@ -72,7 +72,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Campaña Navidad Laureana Solidaria: Compartiendo Alegría y Esperanza',
       categoria: 'Valores',
       fecha: '20 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/campana_navidad_laureana_solidaria.jpg',
       excerpt: 'Nuestra comunidad educativa se unió en la Campaña Navidad Laureana Solidaria, llevando alegría, esperanza y apoyo a familias necesitadas de nuestra comunidad.',
       autor: 'Área de Formación',
       metaDescripcion: 'Campaña Navidad Laureana Solidaria del Colegio Santa María Laura. Iniciativa solidaria que lleva alegría y apoyo a familias necesitadas de Abancay durante la Navidad.',

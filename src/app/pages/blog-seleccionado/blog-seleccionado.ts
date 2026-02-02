@@ -203,7 +203,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Nuestra comunidad educativa se unió para llevar alegría y apoyo a familias necesitadas',
       categoria: 'Valores',
       fecha: '20 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/campana_navidad_laureana_solidaria.jpg',
       excerpt: 'Nuestra comunidad educativa se unió en la Campaña Navidad Laureana Solidaria, llevando alegría, esperanza y apoyo a familias necesitadas de nuestra comunidad.',
       autor: 'Área de Formación',
       metaDescripcion: 'Campaña Navidad Laureana Solidaria del Colegio Santa María Laura. Iniciativa solidaria que lleva alegría y apoyo a familias necesitadas de Abancay durante la Navidad.',
@@ -244,6 +244,22 @@ export class BlogSeleccionado implements OnInit {
           <li>Actividades recreativas para niños</li>
           <li>Momentos de compartir y compañía</li>
         </ul>
+        
+        <h2>Galería de la Campaña</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/campana_navidad_laureana_solidaria1.jpg" alt="Campaña Navidad Laureana Solidaria - Momentos de la campaña" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/campana_navidad_laureana_solidaria2.jpg" alt="Campaña Navidad Laureana Solidaria - Entrega de donaciones" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/campana_navidad_laureana_solidaria3.jpg" alt="Campaña Navidad Laureana Solidaria - Actividades solidarias" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/campana_navidad_laureana_solidaria4.jpg" alt="Campaña Navidad Laureana Solidaria - Compartiendo alegría" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+        </div>
         
         <h2>Valores Promovidos</h2>
         <p>Esta campaña fortalece valores fundamentales en nuestros estudiantes:</p>
