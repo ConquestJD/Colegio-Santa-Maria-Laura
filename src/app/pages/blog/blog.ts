@@ -60,7 +60,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: '2do Día del Logro: Celebrando los Aprendizajes de Nuestros Estudiantes',
       categoria: 'Eventos',
       fecha: '15 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/2_dia_del_logro.jpg',
       excerpt: 'El Segundo Día del Logro fue una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias desarrolladas durante el año escolar.',
       autor: 'Dirección Académica',
       metaDescripcion: 'Segundo Día del Logro en el Colegio Santa María Laura. Celebración de aprendizajes, proyectos y competencias desarrolladas por nuestros estudiantes durante el año escolar.',

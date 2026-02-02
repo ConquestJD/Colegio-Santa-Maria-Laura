@@ -91,7 +91,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias',
       categoria: 'Eventos',
       fecha: '15 Diciembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/2_dia_del_logro.jpg',
       excerpt: 'El Segundo Día del Logro fue una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias desarrolladas durante el año escolar.',
       autor: 'Dirección Académica',
       metaDescripcion: 'Segundo Día del Logro en el Colegio Santa María Laura. Celebración de aprendizajes, proyectos y competencias desarrolladas por nuestros estudiantes durante el año escolar.',
@@ -152,6 +152,22 @@ export class BlogSeleccionado implements OnInit {
           <li><strong>Padres de Familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
           <li><strong>Directivos:</strong> Reconociendo el esfuerzo y dedicación de toda la comunidad educativa</li>
         </ul>
+        
+        <h2>Galería del Evento</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/2_dia_del_logro1.jpg" alt="2do Día del Logro - Momentos del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/2_dia_del_logro2.jpg" alt="2do Día del Logro - Presentaciones estudiantiles" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/2_dia_del_logro3.jpg" alt="2do Día del Logro - Proyectos destacados" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/2_dia_del_logro4.jpg" alt="2do Día del Logro - Celebración de aprendizajes" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+        </div>
         
         <h2>Reconocimientos y Logros</h2>
         <p>Durante el evento, se reconocieron diversos logros de nuestros estudiantes:</p>
