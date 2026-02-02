@@ -228,7 +228,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Conmemoración del Combate de Angamos: Honrando a Nuestros Héroes Navales',
       categoria: 'Efemérides',
       fecha: '8 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/conmemoracion_batalla_angamos.jpg',
       excerpt: 'Conmemoramos el Combate de Angamos, recordando el heroísmo del Almirante Miguel Grau y todos los héroes navales peruanos que defendieron nuestra patria con honor y valentía.',
       autor: 'Área de Ciencias Sociales',
       metaDescripcion: 'Conmemoración del Combate de Angamos en el Colegio Santa María Laura. Homenaje al Almirante Miguel Grau y los héroes navales peruanos.',
