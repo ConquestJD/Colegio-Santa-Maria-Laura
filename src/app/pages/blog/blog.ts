@@ -48,7 +48,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Día Internacional de la Educación - 24 de Enero',
       categoria: 'Efemérides',
       fecha: '24 Enero, 2025',
-      imagen: '/assets/nuestras-metas/nuestras-metas-3.png',
+      imagen: '/assets/blog/dia_internacional_de_la_educacion.jpg',
       excerpt: 'El Colegio Santa María Laura se une a la celebración mundial del Día Internacional de la Educación, reafirmando nuestro compromiso con una educación de calidad, inclusiva y equitativa.',
       autor: 'Dirección Académica',
       metaDescripcion: 'Celebración del Día Internacional de la Educación en el Colegio Santa María Laura de Abancay. Compromiso con educación de calidad, inclusiva y equitativa para todos los estudiantes.',
