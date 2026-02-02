@@ -978,7 +978,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Reflexionando sobre el valor de compartir las comidas familiares',
       categoria: 'Formación',
       fecha: '28 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/importancia_comer_en_familia.jpg',
       excerpt: 'Reflexionamos sobre la importancia de compartir las comidas en familia, un momento valioso que fortalece vínculos afectivos, transmite valores y crea recuerdos duraderos.',
       autor: 'Orientación Familiar',
       metaDescripcion: 'La importancia de comer en familia según el Colegio Santa María Laura. Cómo las comidas familiares fortalecen vínculos, transmiten valores y crean recuerdos duraderos.',
