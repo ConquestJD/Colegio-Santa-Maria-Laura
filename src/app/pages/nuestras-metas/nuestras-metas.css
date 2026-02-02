@@ -13,7 +13,7 @@
   height: 100%;
   display: flex;
   align-items: center;
-  background-image: url('/assets/inicio/inicio-bienvenido.jpg'); /* Placeholder - cambiar por imagen específica */
+  background-image: url('/assets/nuestras-metas/hero_nuestras_metas.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
