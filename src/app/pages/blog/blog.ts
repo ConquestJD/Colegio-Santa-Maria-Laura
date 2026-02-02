@@ -216,7 +216,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Día Mundial de la Salud Mental: Cuidando el Bienestar Integral',
       categoria: 'Efemérides',
       fecha: '10 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/dia_mundia_salud_mental.jpg',
       excerpt: 'En el Día Mundial de la Salud Mental, reflexionamos sobre la importancia del bienestar emocional y psicológico de nuestros estudiantes, promoviendo espacios de apoyo y acompañamiento.',
       autor: 'Área Psicopedagógica',
       metaDescripcion: 'Día Mundial de la Salud Mental en el Colegio Santa María Laura. Promoción del bienestar emocional y psicológico de nuestros estudiantes.',

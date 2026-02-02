@@ -1494,7 +1494,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Promoviendo el bienestar emocional y psicológico de nuestros estudiantes',
       categoria: 'Efemérides',
       fecha: '10 Octubre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/dia_mundia_salud_mental.jpg',
       excerpt: 'En el Día Mundial de la Salud Mental, reflexionamos sobre la importancia del bienestar emocional y psicológico de nuestros estudiantes, promoviendo espacios de apoyo y acompañamiento.',
       autor: 'Área Psicopedagógica',
       metaDescripcion: 'Día Mundial de la Salud Mental en el Colegio Santa María Laura. Promoción del bienestar emocional y psicológico de nuestros estudiantes.',
@@ -1574,6 +1574,19 @@ export class BlogSeleccionado implements OnInit {
           <li>Actividades que promueven la gratitud y positividad</li>
           <li>Espacios para compartir experiencias y apoyarse mutuamente</li>
         </ul>
+        
+        <h2>Galería del Día Mundial de la Salud Mental</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_mundia_salud_mental1.jpg" alt="Día Mundial de la Salud Mental - Actividades del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_mundia_salud_mental2.jpg" alt="Día Mundial de la Salud Mental - Talleres y charlas" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_mundia_salud_mental4.jpg" alt="Día Mundial de la Salud Mental - Promoción del bienestar" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+        </div>
         
         <h2>Factores que Promovemos para la Salud Mental</h2>
         <p>En nuestro colegio, trabajamos para promover factores protectores de la salud mental:</p>
