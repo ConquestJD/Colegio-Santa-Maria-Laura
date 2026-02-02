@@ -132,7 +132,7 @@ export class Blog implements OnInit, OnDestroy, AfterViewInit {
       titulo: 'Día de la Educación Primaria: Reconociendo la Base de la Formación',
       categoria: 'Efemérides',
       fecha: '17 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/dia_educacion_primaria.jpg',
       excerpt: 'Celebramos el Día de la Educación Primaria, reconociendo la importancia fundamental de esta etapa educativa como base sólida para el desarrollo integral de nuestros estudiantes.',
       autor: 'Nivel Primaria',
       metaDescripcion: 'Celebración del Día de la Educación Primaria en el Colegio Santa María Laura. Reconocimiento de la importancia de la educación primaria como base del desarrollo integral.',

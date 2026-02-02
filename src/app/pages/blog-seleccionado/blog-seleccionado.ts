@@ -638,7 +638,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Celebrando la importancia fundamental de la educación primaria',
       categoria: 'Efemérides',
       fecha: '17 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-2.jpg',
+      imagen: '/assets/blog/dia_educacion_primaria.jpg',
       excerpt: 'Celebramos el Día de la Educación Primaria, reconociendo la importancia fundamental de esta etapa educativa como base sólida para el desarrollo integral de nuestros estudiantes.',
       autor: 'Nivel Primaria',
       metaDescripcion: 'Celebración del Día de la Educación Primaria en el Colegio Santa María Laura. Reconocimiento de la importancia de la educación primaria como base del desarrollo integral.',
@@ -695,6 +695,22 @@ export class BlogSeleccionado implements OnInit {
           <li>Presentaciones artísticas y culturales</li>
           <li>Celebraciones que unen a toda la comunidad primaria</li>
         </ul>
+        
+        <h2>Galería del Día de la Educación Primaria</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_educacion_primaria1.jpg" alt="Día de la Educación Primaria - Actividades del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_educacion_primaria2.jpg" alt="Día de la Educación Primaria - Presentaciones estudiantiles" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_educacion_primaria3.jpg" alt="Día de la Educación Primaria - Momentos especiales" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="/assets/blog/dia_educacion_primaria4.jpg" alt="Día de la Educación Primaria - Celebración educativa" style="width: 100%; height: auto; display: block;" loading="lazy" />
+          </div>
+        </div>
         
         <h2>Competencias Desarrolladas</h2>
         <p>En nuestra educación primaria, desarrollamos competencias fundamentales:</p>
