@@ -1113,7 +1113,7 @@ export class BlogSeleccionado implements OnInit {
       subtitulo: 'Una fecha para honrar la memoria y reflexionar sobre los valores que nos legaron',
       categoria: 'Religioso',
       fecha: '1 Noviembre, 2024',
-      imagen: '/assets/nuestras-metas/nuestras-metas-1.jpg',
+      imagen: '/assets/blog/dia_todos_los_santos.jpg',
       excerpt: 'En el Día de Todos los Santos, recordamos y honramos a nuestros seres queridos que han partido, reflexionando sobre la vida, la memoria y los valores que nos legaron.',
       autor: 'Área de Formación Religiosa',
       metaDescripcion: 'Celebración del Día de Todos los Santos en el Colegio Santa María Laura. Reflexión sobre la vida, la memoria y los valores que nos legaron nuestros seres queridos.',
