@@ -16,6 +16,7 @@ interface BlogPost {
   tags?: string[];
   metaDescripcion?: string;
   keywords?: string[];
+  galeria?: Array<{ src: string; alt: string }>;
 }
 
 @Component({
@@ -153,22 +154,6 @@ export class BlogSeleccionado implements OnInit {
           <li><strong>Directivos:</strong> Reconociendo el esfuerzo y dedicación de toda la comunidad educativa</li>
         </ul>
         
-        <h2>Galería del Evento</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/2_dia_del_logro1.jpg" alt="2do Día del Logro - Momentos del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/2_dia_del_logro2.jpg" alt="2do Día del Logro - Presentaciones estudiantiles" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/2_dia_del_logro3.jpg" alt="2do Día del Logro - Proyectos destacados" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/2_dia_del_logro4.jpg" alt="2do Día del Logro - Celebración de aprendizajes" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-        </div>
-        
         <h2>Reconocimientos y Logros</h2>
         <p>Durante el evento, se reconocieron diversos logros de nuestros estudiantes:</p>
         
@@ -194,7 +179,13 @@ export class BlogSeleccionado implements OnInit {
         <p>El <strong>Segundo Día del Logro</strong> refleja nuestro compromiso continuo con la excelencia educativa. En el <strong>Colegio Santa María Laura</strong>, creemos que es fundamental reconocer y celebrar los aprendizajes de nuestros estudiantes, ya que esto fortalece su motivación y les demuestra que su esfuerzo tiene valor y significado.</p>
         
         <p>Continuaremos realizando este tipo de eventos que evidencian la calidad de la educación que brindamos y el compromiso de nuestros estudiantes con su propio aprendizaje y desarrollo integral.</p>
-      `
+      `,
+      galeria: [
+        { src: '/assets/blog/2_dia_del_logro1.jpg', alt: '2do Día del Logro - Momentos del evento' },
+        { src: '/assets/blog/2_dia_del_logro2.jpg', alt: '2do Día del Logro - Presentaciones estudiantiles' },
+        { src: '/assets/blog/2_dia_del_logro3.jpg', alt: '2do Día del Logro - Proyectos destacados' },
+        { src: '/assets/blog/2_dia_del_logro4.jpg', alt: '2do Día del Logro - Celebración de aprendizajes' }
+      ]
     },
     {
       id: 'campana-navidad-laureana-solidaria',
@@ -245,22 +236,6 @@ export class BlogSeleccionado implements OnInit {
           <li>Momentos de compartir y compañía</li>
         </ul>
         
-        <h2>Galería de la Campaña</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/campana_navidad_laureana_solidaria1.jpg" alt="Campaña Navidad Laureana Solidaria - Momentos de la campaña" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/campana_navidad_laureana_solidaria2.jpg" alt="Campaña Navidad Laureana Solidaria - Entrega de donaciones" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/campana_navidad_laureana_solidaria3.jpg" alt="Campaña Navidad Laureana Solidaria - Actividades solidarias" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/campana_navidad_laureana_solidaria4.jpg" alt="Campaña Navidad Laureana Solidaria - Compartiendo alegría" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-        </div>
-        
         <h2>Valores Promovidos</h2>
         <p>Esta campaña fortalece valores fundamentales en nuestros estudiantes:</p>
         
@@ -296,7 +271,13 @@ export class BlogSeleccionado implements OnInit {
         <p>La <strong>Campaña Navidad Laureana Solidaria</strong> no es una actividad aislada, sino parte de nuestro compromiso continuo con la formación en valores y la responsabilidad social. En el <strong>Colegio Santa María Laura</strong>, creemos que la educación debe formar ciudadanos comprometidos con el bien común y capaces de contribuir positivamente a su comunidad.</p>
         
         <p>Continuaremos realizando este tipo de iniciativas que fortalecen los valores de nuestros estudiantes y demuestran que la educación va más allá de las aulas, extendiéndose a la construcción de una sociedad más justa y solidaria.</p>
-      `
+      `,
+      galeria: [
+        { src: '/assets/blog/campana_navidad_laureana_solidaria1.jpg', alt: 'Campaña Navidad Laureana Solidaria - Momentos de la campaña' },
+        { src: '/assets/blog/campana_navidad_laureana_solidaria2.jpg', alt: 'Campaña Navidad Laureana Solidaria - Entrega de donaciones' },
+        { src: '/assets/blog/campana_navidad_laureana_solidaria3.jpg', alt: 'Campaña Navidad Laureana Solidaria - Actividades solidarias' },
+        { src: '/assets/blog/campana_navidad_laureana_solidaria4.jpg', alt: 'Campaña Navidad Laureana Solidaria - Compartiendo alegría' }
+      ]
     },
     {
       id: 'conmemoracion-batalla-ayacucho',
@@ -696,22 +677,6 @@ export class BlogSeleccionado implements OnInit {
           <li>Celebraciones que unen a toda la comunidad primaria</li>
         </ul>
         
-        <h2>Galería del Día de la Educación Primaria</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_educacion_primaria1.jpg" alt="Día de la Educación Primaria - Actividades del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_educacion_primaria2.jpg" alt="Día de la Educación Primaria - Presentaciones estudiantiles" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_educacion_primaria3.jpg" alt="Día de la Educación Primaria - Momentos especiales" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_educacion_primaria4.jpg" alt="Día de la Educación Primaria - Celebración educativa" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-        </div>
-        
         <h2>Competencias Desarrolladas</h2>
         <p>En nuestra educación primaria, desarrollamos competencias fundamentales:</p>
         
@@ -756,7 +721,13 @@ export class BlogSeleccionado implements OnInit {
         
         <h2>Compromiso con la Excelencia</h2>
         <p>El <strong>Día de la Educación Primaria</strong> refuerza nuestro compromiso de brindar una educación primaria de excelencia. En el <strong>Colegio Santa María Laura</strong>, continuaremos trabajando para que nuestros estudiantes de primaria reciban la mejor formación posible, estableciendo bases sólidas que les permitan alcanzar su máximo potencial y convertirse en ciudadanos responsables y comprometidos con el bien común.</p>
-      `
+      `,
+      galeria: [
+        { src: '/assets/blog/dia_educacion_primaria1.jpg', alt: 'Día de la Educación Primaria - Actividades del evento' },
+        { src: '/assets/blog/dia_educacion_primaria2.jpg', alt: 'Día de la Educación Primaria - Presentaciones estudiantiles' },
+        { src: '/assets/blog/dia_educacion_primaria3.jpg', alt: 'Día de la Educación Primaria - Momentos especiales' },
+        { src: '/assets/blog/dia_educacion_primaria4.jpg', alt: 'Día de la Educación Primaria - Celebración educativa' }
+      ]
     },
     {
       id: 'dia-internacional-violencia-acoso-escolar',
@@ -1291,25 +1262,6 @@ export class BlogSeleccionado implements OnInit {
           <li><strong>Directivos:</strong> Reconociendo el esfuerzo y talento de nuestros estudiantes</li>
         </ul>
         
-        <h2>Galería de la Serenata Laureana</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/serenata_laureana1.jpg" alt="Serenata Laureana - Momentos del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/serenata_laureana2.jpg" alt="Serenata Laureana - Presentaciones musicales" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/serenata_laureana3.jpg" alt="Serenata Laureana - Expresiones artísticas" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/serenata_laureana4.jpg" alt="Serenata Laureana - Danzas y tradición" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/serenata_laureana5.jpg" alt="Serenata Laureana - Celebración cultural" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-        </div>
-        
         <h2>Valores Promovidos</h2>
         <p>La <strong>Serenata Laureana</strong> promueve valores importantes:</p>
         
@@ -1357,7 +1309,14 @@ export class BlogSeleccionado implements OnInit {
         <p>La <strong>Serenata Laureana</strong> refleja nuestro compromiso de promover las artes y la cultura como parte fundamental de la formación integral. En el <strong>Colegio Santa María Laura</strong>, creemos que la educación artística es esencial para el desarrollo completo de nuestros estudiantes, y continuaremos creando espacios como este donde puedan expresar su creatividad y desarrollar sus talentos.</p>
         
         <p>Continuaremos realizando eventos culturales que celebren el arte, la música y la tradición, porque sabemos que estos momentos no solo enriquecen la vida escolar, sino que también contribuyen a formar personas más completas, sensibles y creativas.</p>
-      `
+      `,
+      galeria: [
+        { src: '/assets/blog/serenata_laureana1.jpg', alt: 'Serenata Laureana - Momentos del evento' },
+        { src: '/assets/blog/serenata_laureana2.jpg', alt: 'Serenata Laureana - Presentaciones musicales' },
+        { src: '/assets/blog/serenata_laureana3.jpg', alt: 'Serenata Laureana - Expresiones artísticas' },
+        { src: '/assets/blog/serenata_laureana4.jpg', alt: 'Serenata Laureana - Danzas y tradición' },
+        { src: '/assets/blog/serenata_laureana5.jpg', alt: 'Serenata Laureana - Celebración cultural' }
+      ]
     },
     {
       id: 'aniversario-32-colegio',
@@ -1575,19 +1534,6 @@ export class BlogSeleccionado implements OnInit {
           <li>Espacios para compartir experiencias y apoyarse mutuamente</li>
         </ul>
         
-        <h2>Galería del Día Mundial de la Salud Mental</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_mundia_salud_mental1.jpg" alt="Día Mundial de la Salud Mental - Actividades del evento" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_mundia_salud_mental2.jpg" alt="Día Mundial de la Salud Mental - Talleres y charlas" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-          <div style="overflow: hidden; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <img src="/assets/blog/dia_mundia_salud_mental4.jpg" alt="Día Mundial de la Salud Mental - Promoción del bienestar" style="width: 100%; height: auto; display: block;" loading="lazy" />
-          </div>
-        </div>
-        
         <h2>Factores que Promovemos para la Salud Mental</h2>
         <p>En nuestro colegio, trabajamos para promover factores protectores de la salud mental:</p>
         
@@ -1648,7 +1594,12 @@ export class BlogSeleccionado implements OnInit {
         <p>El <strong>Día Mundial de la Salud Mental</strong> refuerza nuestro compromiso continuo de promover el bienestar emocional y psicológico de todos nuestros estudiantes. En el <strong>Colegio Santa María Laura</strong>, reconocemos que la salud mental es tan importante como la salud física y académica, y trabajamos cada día para crear un ambiente donde nuestros estudiantes puedan desarrollarse plenamente, sentirse apoyados y alcanzar su máximo potencial.</p>
         
         <p>Continuaremos fortaleciendo nuestros programas de apoyo, promoviendo estrategias de autocuidado y asegurando que todos nuestros estudiantes tengan acceso al apoyo que necesitan para mantener y mejorar su bienestar mental.</p>
-      `
+      `,
+      galeria: [
+        { src: '/assets/blog/dia_mundia_salud_mental1.jpg', alt: 'Día Mundial de la Salud Mental - Actividades del evento' },
+        { src: '/assets/blog/dia_mundia_salud_mental2.jpg', alt: 'Día Mundial de la Salud Mental - Talleres y charlas' },
+        { src: '/assets/blog/dia_mundia_salud_mental4.jpg', alt: 'Día Mundial de la Salud Mental - Promoción del bienestar' }
+      ]
     },
     {
       id: 'conmemoracion-combate-angamos',

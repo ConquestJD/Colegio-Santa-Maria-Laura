@@ -32,6 +32,16 @@
           <div class="blog-article-content" [innerHTML]="blogPost.contenido"></div>
         </div>
 
+        <!-- Galería de Eventos -->
+        <div class="blog-gallery" *ngIf="blogPost.galeria && blogPost.galeria.length > 0">
+          <h2 class="gallery-title">Galería del Evento</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item" *ngFor="let imagen of blogPost.galeria">
+              <img [src]="imagen.src" [alt]="imagen.alt" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
         <div class="blog-article-footer">
           <div class="blog-tags" *ngIf="blogPost.tags && blogPost.tags.length > 0">
             <span class="blog-tag" *ngFor="let tag of blogPost.tags">{{ tag }}</span>
