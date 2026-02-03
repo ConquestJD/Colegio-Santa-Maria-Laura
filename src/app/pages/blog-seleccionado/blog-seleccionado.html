@@ -36,7 +36,7 @@
         <div class="blog-gallery" *ngIf="blogPost.galeria && blogPost.galeria.length > 0">
           <h2 class="gallery-title">Galería del Evento</h2>
           <div class="gallery-grid">
-            <div class="gallery-item" *ngFor="let imagen of blogPost.galeria">
+            <div class="gallery-item" *ngFor="let imagen of blogPost.galeria; let i = index" (click)="openLightbox(i)">
               <img [src]="imagen.src" [alt]="imagen.alt" loading="lazy" />
             </div>
           </div>
@@ -99,3 +99,31 @@
     </div>
   </div>
 </section>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closeLightbox()">
+  <div class="lightbox-container" (click)="$event.stopPropagation()">
+    <button class="lightbox-close" (click)="closeLightbox()" aria-label="Cerrar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" *ngIf="currentImageIndex > 0" (click)="previousImage()" aria-label="Imagen anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" *ngIf="blogPost && blogPost.galeria && currentImageIndex < blogPost.galeria.length - 1" (click)="nextImage()" aria-label="Imagen siguiente">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-image-container" *ngIf="blogPost && blogPost.galeria">
+      <img [src]="blogPost.galeria[currentImageIndex].src" [alt]="blogPost.galeria[currentImageIndex].alt" class="lightbox-image" />
+      <div class="lightbox-counter" *ngIf="blogPost.galeria.length > 1">
+        {{ currentImageIndex + 1 }} / {{ blogPost.galeria.length }}
+      </div>
+    </div>
+  </div>
+</div>

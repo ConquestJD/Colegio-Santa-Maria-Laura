@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -25,9 +25,11 @@ interface BlogPost {
   templateUrl: './blog-seleccionado.html',
   styleUrl: './blog-seleccionado.css',
 })
-export class BlogSeleccionado implements OnInit {
+export class BlogSeleccionado implements OnInit, OnDestroy {
   blogPost: BlogPost | null = null;
   relatedPosts: BlogPost[] = [];
+  isLightboxOpen: boolean = false;
+  currentImageIndex: number = 0;
 
   private allBlogPosts: BlogPost[] = [
     {
@@ -1814,5 +1816,54 @@ export class BlogSeleccionado implements OnInit {
     if (!this.blogPost) return '';
     const url = encodeURIComponent(window.location.href);
     return `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+  }
+
+  openLightbox(index: number): void {
+    this.currentImageIndex = index;
+    this.isLightboxOpen = true;
+    document.body.style.overflow = 'hidden';
+    // Agregar listener para teclado
+    document.addEventListener('keydown', this.handleKeyDown);
+  }
+
+  closeLightbox(): void {
+    this.isLightboxOpen = false;
+    document.body.style.overflow = '';
+    // Remover listener de teclado
+    document.removeEventListener('keydown', this.handleKeyDown);
+  }
+
+  nextImage(): void {
+    if (this.blogPost && this.blogPost.galeria && this.currentImageIndex < this.blogPost.galeria.length - 1) {
+      this.currentImageIndex++;
+    }
+  }
+
+  previousImage(): void {
+    if (this.currentImageIndex > 0) {
+      this.currentImageIndex--;
+    }
+  }
+
+  private handleKeyDown = (event: KeyboardEvent): void => {
+    if (!this.isLightboxOpen) return;
+    
+    switch (event.key) {
+      case 'Escape':
+        this.closeLightbox();
+        break;
+      case 'ArrowLeft':
+        this.previousImage();
+        break;
+      case 'ArrowRight':
+        this.nextImage();
+        break;
+    }
+  }
+
+  ngOnDestroy(): void {
+    // Limpiar listener de teclado y restaurar overflow del body
+    document.removeEventListener('keydown', this.handleKeyDown);
+    document.body.style.overflow = '';
   }
 }
