@@ -1,289 +1,122 @@
-<!-- Hero Carousel Section -->
-<section class="hero-carousel">
-  <div class="carousel-container">
-    <div class="carousel-slides" [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
-      <div class="carousel-slide" *ngFor="let slide of heroSlides; let i = index">
-        <div class="slide-image" [style.background-image]="'url(' + slide.image + ')'">
-          <div class="slide-overlay"></div>
-          <div class="slide-content">
-            <h1 class="slide-title">{{ slide.title }}</h1>
-            <p class="slide-subtitle">{{ slide.subtitle }}</p>
-            <a [routerLink]="slide.link" class="btn btn-hero">{{ slide.buttonText }}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Carousel Controls -->
-    <button class="carousel-btn carousel-prev" (click)="previousSlide()" aria-label="Previous slide">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <button class="carousel-btn carousel-next" (click)="nextSlide()" aria-label="Next slide">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-    
-    <!-- Carousel Indicators -->
-    <div class="carousel-indicators">
-      <button 
-        *ngFor="let slide of heroSlides; let i = index"
-        [class.active]="i === currentSlide"
-        (click)="goToSlide(i)"
-        [attr.aria-label]="'Go to slide ' + (i + 1)">
-      </button>
-    </div>
-  </div>
-</section>
+<!-- ============================================================
+     HERO VIDEO
+     ============================================================ -->
+<app-hero-video />
 
-<!-- Welcome Section -->
-<section class="welcome-section">
+<!-- ============================================================
+     WELCOME SECTION (editorial layout)
+     ============================================================ -->
+<section class="welcome" aria-label="Bienvenida">
   <div class="container">
-    <div class="welcome-content">
-      <div class="welcome-text">
-        <h2 class="section-title">Bienvenidos a Santa María Laura</h2>
-        <p class="welcome-intro">
-          Institución educativa promovida por la <strong>Asociación Civil Laura de Santa Catalina</strong>, fundada en 1993 
-          por un grupo de personalidades y profesores de Abancay, reconocida oficialmente por el Ministerio de Educación.
+    <div class="welcome__grid">
+      <!-- Text Column -->
+      <div class="welcome__text">
+        <span class="welcome__accent" aria-hidden="true"></span>
+        <h2 class="welcome__title">Bienvenidos a Santa María Laura</h2>
+
+        <p class="welcome__intro">
+          Institución educativa promovida por la
+          <strong>Asociación Civil Laura de Santa Catalina</strong>, fundada en
+          1993 por un grupo de personalidades y profesores de Abancay, reconocida
+          oficialmente por el Ministerio de Educación.
         </p>
-        <p class="welcome-description">
-          Ofrecemos una <strong>Educación Personalizada</strong> basada en los valores de la Beata Laura Montoya Upegui, 
-          formando ciudadanos libres y comprometidos con su sociedad. Nuestra oferta educativa abarca los niveles de Inicial, 
-          Primaria y Secundaria, con profesores calificados, infraestructura moderna y material didáctico actualizado.
+
+        <!-- Highlight Quote -->
+        <blockquote class="welcome__quote reveal" #welcomeQuote>
+          <svg class="welcome__quote-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <p>
+            Ofrecemos una <strong>Educación Personalizada</strong> basada en los
+            valores de la Beata Laura Montoya Upegui, formando ciudadanos libres y
+            comprometidos con su sociedad.
+          </p>
+        </blockquote>
+
+        <p class="welcome__desc">
+          Nuestra oferta educativa abarca los niveles de Inicial, Primaria y
+          Secundaria, con profesores calificados, infraestructura moderna y
+          material didáctico actualizado.
         </p>
-        <div class="welcome-stats" #welcomeStats>
-          <div class="stat-item">
-            <div class="stat-number" #statNumber1 data-target="30">0</div>
-            <div class="stat-label">Años de experiencia</div>
+
+        <!-- Stats -->
+        <div class="welcome__stats" #welcomeStats>
+          <div class="welcome__stat">
+            <span class="welcome__stat-num" #statNumber1 data-target="30">0</span>
+            <span class="welcome__stat-label">Años de experiencia</span>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" #statNumber2>21 Oct</div>
-            <div class="stat-label">Aniversario Institucional</div>
+          <div class="welcome__stat">
+            <span class="welcome__stat-num" #statNumber2>21 Oct</span>
+            <span class="welcome__stat-label">Aniversario Institucional</span>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" #statNumber3 data-target="3">0</div>
-            <div class="stat-label">Niveles Educativos</div>
+          <div class="welcome__stat">
+            <span class="welcome__stat-num" #statNumber3 data-target="3">0</span>
+            <span class="welcome__stat-label">Niveles Educativos</span>
           </div>
         </div>
       </div>
-      <div class="welcome-image" #welcomeImage>
-        <img src="/assets/inicio/inicio-bienvenido.jpg" alt="Estudiantes de Santa María Laura" class="welcome-img">
+
+      <!-- Image Column -->
+      <div class="welcome__media reveal" #welcomeImage>
+        <div class="welcome__img-wrap">
+          <img
+            src="/assets/inicio/inicio-bienvenido.jpg"
+            alt="Estudiantes de Santa María Laura"
+            loading="lazy"
+            decoding="async" />
+        </div>
+        <!-- Decorative accent -->
+        <div class="welcome__img-accent" aria-hidden="true"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
+<!-- ============================================================
+     SEPARATOR
+     ============================================================ -->
+<app-section-separator />
 
-<!-- Experiencia Laureana Section -->
-<section class="experiencia-section">
+<!-- ============================================================
+     EXPERIENCIA LAUREANA
+     ============================================================ -->
+<section class="experiencia" aria-label="La Experiencia Laureana">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">La Experiencia Laureana</h2>
-      <p class="section-subtitle">Una educación que transforma vidas y construye el futuro</p>
-    </div>
-    <div class="experiencia-grid">
-      <div 
-        class="experiencia-card" 
-        *ngFor="let item of experienciaItems; let i = index"
-        [attr.data-index]="i"
-        #experienciaCard
-      >
-        <div class="card-image">
-          <img [src]="item.image" [alt]="item.title">
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-content">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description }}</p>
-        </div>
-      </div>
-    </div>
+    <app-section-header
+      title="La Experiencia Laureana"
+      subtitle="Una educación que transforma vidas y construye el futuro" />
+    <app-experiencia-grid [items]="experienciaItems" />
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
+<!-- ============================================================
+     SEPARATOR
+     ============================================================ -->
+<app-section-separator />
 
-<!-- Niveles Educativos Section -->
-<section class="niveles-section">
+<!-- ============================================================
+     NIVELES EDUCATIVOS
+     ============================================================ -->
+<section class="niveles" aria-label="Niveles Educativos">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Niveles Educativos</h2>
-      <p class="section-subtitle">Una trayectoria educativa completa desde los primeros años hasta la preparación universitaria</p>
-    </div>
-    <div
-      class="niveles-grid"
-      [class.hover-left]="hoveredNivelIndex === 0"
-      [class.hover-middle]="hoveredNivelIndex === 1"
-      [class.hover-right]="hoveredNivelIndex === 2"
-      #nivelesGrid
-    >
-      <div
-        class="nivel-card"
-        *ngFor="let nivel of nivelesEducativos; let i = index"
-        (mouseenter)="onNivelEnter(i)"
-        (mouseleave)="onNivelLeave()"
-        [attr.data-index]="i"
-        #nivelCard
-      >
-        <div class="nivel-image">
-          <img [src]="nivel.image" [alt]="nivel.nombre">
-          <div class="nivel-title-overlay">
-            <h3 class="nivel-title-image">{{ nivel.nombre }}</h3>
-          </div>
-          <div class="nivel-overlay">
-            <div class="nivel-overlay-content">
-              <div class="nivel-badge">{{ nivel.badge }}</div>
-              <h3>{{ nivel.nombre }}</h3>
-              <p>{{ nivel.descripcion }}</p>
-              <ul class="nivel-features">
-                <li *ngFor="let feature of nivel.features">{{ feature }}</li>
-              </ul>
-            </div>
-            <a [routerLink]="nivel.link" class="btn-nivel-circle" aria-label="Explorar {{ nivel.nombre }}">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <app-section-header
+      title="Niveles Educativos"
+      subtitle="Una trayectoria educativa completa desde los primeros años hasta la preparación universitaria" />
+    <app-niveles-grid [niveles]="nivelesEducativos" />
   </div>
 </section>
 
-<!-- Somos la Familia Laureana Section -->
-<section class="admission-section">
-  <div class="admission-background">
-    <div class="admission-overlay"></div>
-    <div class="container">
-      <div class="admission-content">
-        <div class="admission-badge">Admisión 2026</div>
-        <header class="admission-hero" #admissionHero>
-          <div class="admission-hero__left" #admissionHeroLeft>
-            <div class="admission-hero__title">
-              <img class="admission-hero__logo" src="/assets/only-logo.png" alt="Santa María Laura" />
-              <div class="admission-hero__text">
-                <div class="admission-kicker">Somos</div>
-                <h2 class="admission-title">la Familia Laureana</h2>
-              </div>
-            </div>
-          </div>
+<!-- ============================================================
+     ADMISIÓN 2026
+     ============================================================ -->
+<app-admission-bento [deadline]="admissionDeadline" />
 
-          <div class="admission-hero__right" #admissionHeroRight>
-            <p class="admission-description">
-              Una comunidad educativa que acompaña, inspira y forma con excelencia académica y valores.
-              Conoce nuestro proceso de admisión 2026 y descubre la experiencia Laureana.
-            </p>
-
-            <div class="admission-actions admission-actions--top">
-              <a routerLink="/admision" class="btn btn-admission-primary">Iniciar Admisión</a>
-              <a routerLink="/admision" class="btn btn-admission-secondary">Ver Requisitos</a>
-            </div>
-          </div>
-        </header>
-
-        <div class="admission-bento" #admissionBento>
-          <a class="bento-card bento-card--hero" routerLink="/admision" [attr.data-index]="0">
-            <img src="/assets/inicio/inicio-bienvenido.jpg" alt="Somos la Familia Laureana" loading="lazy" />
-            <div class="bento-overlay">
-              <div class="bento-eyebrow">Somos la Familia Laureana</div>
-              <div class="bento-title">Vive la experiencia SML</div>
-              <div class="bento-cta">
-                <span>Ver admisión</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </div>
-            </div>
-          </a>
-
-          <div class="bento-card bento-card--img" [attr.data-index]="1">
-            <img src="/assets/inicio/inicio-metodologia-innovadora.webp" alt="Metodología Innovadora" loading="lazy" />
-            <div class="bento-overlay bento-overlay--simple">
-              <div class="bento-title">Metodología innovadora</div>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--img" [attr.data-index]="2">
-            <img src="/assets/inicio/inicio-tecnologia-educativa.webp" alt="Tecnología Educativa" loading="lazy" />
-            <div class="bento-overlay bento-overlay--simple">
-              <div class="bento-title">Tecnología educativa</div>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--img" [attr.data-index]="3">
-            <img src="/assets/inicio/inicio-deportes.jpg" alt="Deportes y arte" loading="lazy" />
-            <div class="bento-overlay bento-overlay--simple">
-              <div class="bento-title">Deportes y arte</div>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--img" [attr.data-index]="4">
-            <img src="/assets/inicio/inicio-vida-espiritual.jpg" alt="Vida espiritual" loading="lazy" />
-            <div class="bento-overlay bento-overlay--simple">
-              <div class="bento-title">Vida espiritual</div>
-            </div>
-          </div>
-        </div>
-        <div class="admission-features">
-          <div class="admission-feature">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>Proceso de selección transparente</span>
-          </div>
-          <div class="admission-feature">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>Becas y programas de apoyo</span>
-          </div>
-          <div class="admission-feature">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>Inscripciones hasta [fecha]</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Afiliaciones Infinite Carousel -->
-<section class="afiliaciones-section">
+<!-- ============================================================
+     AFILIACIONES
+     ============================================================ -->
+<section class="afiliaciones" aria-label="Afiliaciones y Certificaciones">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Nuestras Afiliaciones y Certificaciones</h2>
-      <p class="section-subtitle">Reconocimientos que respaldan nuestra excelencia educativa</p>
-    </div>
-    <div class="carousel-wrapper">
-      <div class="afiliaciones-carousel">
-        <div class="afiliacion-item" *ngFor="let afiliacion of afiliaciones">
-          <img [src]="afiliacion.logo" [alt]="afiliacion.nombre">
-        </div>
-        <!-- Duplicado para efecto infinito -->
-        <div class="afiliacion-item" *ngFor="let afiliacion of afiliaciones">
-          <img [src]="afiliacion.logo" [alt]="afiliacion.nombre">
-        </div>
-      </div>
-    </div>
+    <app-section-header
+      title="Nuestras Afiliaciones y Certificaciones"
+      subtitle="Reconocimientos que respaldan nuestra excelencia educativa" />
   </div>
+  <app-afiliaciones-marquee [items]="afiliaciones" />
 </section>
