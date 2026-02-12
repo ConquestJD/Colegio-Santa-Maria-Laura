@@ -1,98 +1,184 @@
 <nav class="navbar" [class.navbar-transparent]="isAtTop" [class.navbar-solid]="!isAtTop">
-  <header class="top-header" [class.hidden]="!isAtTop">
-    <div class="top-header-container">
-      <div class="contact-info animate-slide-in-left">
-        <div class="contact-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          <span>Lun - Vie: 8:00 AM - 4:00 PM</span>
-        </div>
-        <div class="contact-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
-            <path d="M3 7l9 6 9-6"></path>
-          </svg>
-          <span>info&#64;santamarialaura.edu</span>
-        </div>
-      </div>
 
-      <div class="social-links animate-slide-in-right">
-        <a href="https://www.facebook.com/santamarialaura.edu.pe" aria-label="Facebook" target="_blank" rel="noopener" class="social-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-          </svg>
+  <!-- ══ Top Bar ══ -->
+  <div class="top-bar" [class.is-hidden]="!isAtTop">
+    <div class="top-bar__inner">
+      <div class="top-bar__left">
+        <span class="top-bar__item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Lun - Vie: 8:00 AM - 4:00 PM
+        </span>
+        <span class="top-bar__item top-bar__item--email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          info&#64;santamarialaura.edu
+        </span>
+      </div>
+      <div class="top-bar__right">
+        <a href="https://www.facebook.com/santamarialaura.edu.pe" aria-label="Facebook" target="_blank" rel="noopener" class="top-bar__social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
         </a>
-        <a href="https://api.whatsapp.com/send?phone=51983615460&text=Hola%20Institución%20Educativa%20Privada%20Santa%20Maria%20Laura%20de%20Abancay:%20Quiero%20saber%20mas%20información%20sobre%20el%20colegio%20Santa%20Maria%20Laura" aria-label="WhatsApp" target="_blank" rel="noopener" class="social-link">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-          </svg>
+        <a href="https://api.whatsapp.com/send?phone=51983615460&text=Hola%20Institución%20Educativa%20Privada%20Santa%20Maria%20Laura%20de%20Abancay:%20Quiero%20saber%20mas%20información%20sobre%20el%20colegio%20Santa%20Maria%20Laura" aria-label="WhatsApp" target="_blank" rel="noopener" class="top-bar__social">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         </a>
       </div>
     </div>
-  </header>
-  <div class="navbar-container">
-    <a routerLink="/" class="logo-container">
-      <div class="logo-shield">
-        <img src="/assets/logo-sml-claro.png" alt="Santa María Laura - Logo" class="logo-image animate-zoom-in">
+  </div>
+
+  <!-- ══ Main Navigation Bar ══ -->
+  <div class="nav-bar">
+    <div class="nav-bar__inner">
+
+      <!-- Logo -->
+      <a routerLink="/" class="nav-bar__logo" aria-label="Inicio - Santa María Laura">
+        <img src="/assets/logo-sml-claro.png" alt="Santa María Laura" class="nav-bar__logo-img" />
+      </a>
+
+      <!-- Hamburger -->
+      <button
+        type="button"
+        class="nav-bar__burger"
+        [class.is-open]="isMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-label="Menú de navegación">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="nav-bar__menu" [class.is-open]="isMenuOpen()">
+        <ul class="nav-bar__list">
+          <!-- Inicio -->
+          <li>
+            <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}" class="nav-bar__link">Inicio</a>
+          </li>
+
+          <!-- Nuestra Institución (dropdown) -->
+          <li
+            class="nav-bar__dd"
+            [class.is-open]="openDropdown() === 'institucion'"
+            (mouseenter)="onDropdownMouseEnter('institucion')"
+            (mouseleave)="onDropdownMouseLeave()"
+            (focusin)="onDropdownFocusIn('institucion')"
+            (focusout)="onDropdownFocusOut()">
+            <button
+              type="button"
+              class="nav-bar__link nav-bar__link--dd"
+              (click)="onDropdownClick($event, 'institucion')"
+              [attr.aria-expanded]="openDropdown() === 'institucion'"
+              aria-haspopup="true">
+              Nuestra Institución
+              <svg class="nav-bar__chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="nav-bar__panel" [class.is-open]="openDropdown() === 'institucion'">
+              <span class="nav-bar__panel-label">Nuestra Institución</span>
+              <a routerLink="/historia" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Historia
+              </a>
+              <a routerLink="/nuestras-metas" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                Nuestras Metas
+              </a>
+              <a routerLink="/nuestra-institucion" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Nuestra Institución
+              </a>
+              <a routerLink="/elementos-institucionales" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Elementos Institucionales
+              </a>
+              <a routerLink="/infraestructura" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                Infraestructura
+              </a>
+            </div>
+          </li>
+
+          <!-- Niveles (dropdown) -->
+          <li
+            class="nav-bar__dd"
+            [class.is-open]="openDropdown() === 'niveles'"
+            (mouseenter)="onDropdownMouseEnter('niveles')"
+            (mouseleave)="onDropdownMouseLeave()"
+            (focusin)="onDropdownFocusIn('niveles')"
+            (focusout)="onDropdownFocusOut()">
+            <button
+              type="button"
+              class="nav-bar__link nav-bar__link--dd"
+              (click)="onDropdownClick($event, 'niveles')"
+              [attr.aria-expanded]="openDropdown() === 'niveles'"
+              aria-haspopup="true">
+              Niveles
+              <svg class="nav-bar__chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="nav-bar__panel" [class.is-open]="openDropdown() === 'niveles'">
+              <span class="nav-bar__panel-label">Niveles Educativos</span>
+              <a routerLink="/niveles/inicial" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 12 3 12 0v-5"/></svg>
+                Inicial
+              </a>
+              <a routerLink="/niveles/primaria" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+                Primaria
+              </a>
+              <a routerLink="/niveles/secundaria" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                Secundaria
+              </a>
+            </div>
+          </li>
+
+          <!-- Servicios (dropdown — replaces Educación) -->
+          <li
+            class="nav-bar__dd"
+            [class.is-open]="openDropdown() === 'servicios'"
+            (mouseenter)="onDropdownMouseEnter('servicios')"
+            (mouseleave)="onDropdownMouseLeave()"
+            (focusin)="onDropdownFocusIn('servicios')"
+            (focusout)="onDropdownFocusOut()">
+            <button
+              type="button"
+              class="nav-bar__link nav-bar__link--dd"
+              (click)="onDropdownClick($event, 'servicios')"
+              [attr.aria-expanded]="openDropdown() === 'servicios'"
+              aria-haspopup="true">
+              Servicios
+              <svg class="nav-bar__chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div class="nav-bar__panel" [class.is-open]="openDropdown() === 'servicios'">
+              <span class="nav-bar__panel-label">Servicios</span>
+              <a routerLink="/biblioteca" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Biblioteca
+              </a>
+              <a routerLink="/comedor" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                Comedor
+              </a>
+              <a routerLink="/psicopedagogica" class="nav-bar__panel-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Psicopedagógica
+              </a>
+            </div>
+          </li>
+
+          <!-- Blog -->
+          <li>
+            <a routerLink="/blog" routerLinkActive="is-active" class="nav-bar__link">Blog</a>
+          </li>
+
+          <!-- CTA Admisión -->
+          <li class="nav-bar__cta-wrap">
+            <a routerLink="/admision" routerLinkActive="is-active" class="nav-bar__cta">
+              Admisión
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
-    </a>
-
-    <!-- Mobile menu button -->
-    <button class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
-
-    <!-- Desktop Navigation -->
-    <div class="nav-menu" [class.open]="isMenuOpen()">
-      <ul class="nav-list">
-        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="animate-slide-up-fade">Inicio</a></li>
-        
-        <li class="dropdown" [class.open]="openDropdown() === 'institucion'" (mouseenter)="onDropdownMouseEnter('institucion')" (mouseleave)="onDropdownMouseLeave()">
-          <a (click)="onDropdownClick($event, 'institucion')" class="dropdown-toggle animate-slide-up-fade">
-            Nuestra Institución <span class="arrow">▼</span>
-          </a>
-          <ul class="dropdown-menu" [class.show]="openDropdown() === 'institucion'">
-            <li><a routerLink="/historia" class="animate-slide-up-fade">Historia</a></li>
-            <li><a routerLink="/nuestras-metas" class="animate-slide-up-fade">Nuestras Metas</a></li>
-            <li><a routerLink="/nuestra-institucion" class="animate-slide-up-fade">Nuestra Institución</a></li>
-            <li><a routerLink="/elementos-institucionales" class="animate-slide-up-fade">Elementos Institucionales</a></li>
-            <li><a routerLink="/infraestructura" class="animate-slide-up-fade">Infraestructura</a></li>
-          </ul>
-        </li>
-
-        <li class="dropdown" [class.open]="openDropdown() === 'niveles'" (mouseenter)="onDropdownMouseEnter('niveles')" (mouseleave)="onDropdownMouseLeave()">
-          <a (click)="onDropdownClick($event, 'niveles')" class="dropdown-toggle animate-slide-up-fade">
-            Niveles <span class="arrow">▼</span>
-          </a>
-          <ul class="dropdown-menu" [class.show]="openDropdown() === 'niveles'">
-            <li><a routerLink="/niveles/inicial" class="animate-slide-up-fade">Inicial</a></li>
-            <li><a routerLink="/niveles/primaria" class="animate-slide-up-fade">Primaria</a></li>
-            <li><a routerLink="/niveles/secundaria" class="animate-slide-up-fade">Secundaria</a></li>
-          </ul>
-        </li>
-
-        <li class="dropdown" [class.open]="openDropdown() === 'educacion'" (mouseenter)="onDropdownMouseEnter('educacion')" (mouseleave)="onDropdownMouseLeave()">
-          <a (click)="onDropdownClick($event, 'educacion')" class="dropdown-toggle animate-slide-up-fade">
-            Educación <span class="arrow">▼</span>
-          </a>
-          <ul class="dropdown-menu" [class.show]="openDropdown() === 'educacion'">
-            <li><a routerLink="/educacion-formativa" class="animate-slide-up-fade">Educación Formativa</a></li>
-            <li><a routerLink="/educacion-diferenciada" class="animate-slide-up-fade">Educación Diferenciada</a></li>
-            <li><a routerLink="/formacion-de-valores" class="animate-slide-up-fade">Formación de Valores</a></li>
-            <li><a routerLink="/formacion-de-familia" class="animate-slide-up-fade">Formación de Familia</a></li>
-            <li><a routerLink="/psicopedagogica" class="animate-slide-up-fade">Psicopedagógica</a></li>
-          </ul>
-        </li>
-
-        <li><a routerLink="/biblioteca" routerLinkActive="active" class="animate-slide-up-fade">Biblioteca</a></li>
-        <li><a routerLink="/comedor" routerLinkActive="active" class="animate-slide-up-fade">Comedor</a></li>
-        <li><a routerLink="/blog" routerLinkActive="active" class="animate-slide-up-fade">Blog</a></li>
-        <li class="nav-cta"><a routerLink="/admision" routerLinkActive="active" class="nav-cta-link animate-slide-up-fade">Admisión</a></li>
-      </ul>
     </div>
   </div>
 </nav>
