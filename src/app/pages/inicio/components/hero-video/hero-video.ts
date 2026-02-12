@@ -1,14 +1,12 @@
 import {
   Component,
-  OnInit,
   OnDestroy,
   AfterViewInit,
   ViewChild,
   ElementRef,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  inject,
   PLATFORM_ID,
+  inject,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -18,18 +16,19 @@ import { isPlatformBrowser } from '@angular/common';
   styleUrl: './hero-video.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeroVideo implements OnInit, OnDestroy, AfterViewInit {
+export class HeroVideo implements AfterViewInit, OnDestroy {
   @ViewChild('bgVideo') videoRef!: ElementRef<HTMLVideoElement>;
 
   readonly videoSrc = '/assets/inicio/hero/hero-video.mp4';
   readonly posterSrc = '/assets/inicio/hero/hero1.jpg';
 
-  enableHeroVideo = false;
-
   private isBrowser: boolean;
-  private observer: IntersectionObserver | null = null;
   private visibilityHandler: (() => void) | null = null;
-  private cdr = inject(ChangeDetectorRef);
+  private firstInteractionHandler: (() => void) | null = null;
+  private canPlayHandler: (() => void) | null = null;
+  private playingHandler: (() => void) | null = null;
+  private bootstrapTimer: ReturnType<typeof setInterval> | null = null;
+  private bootstrapTimeout: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     this.isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -37,59 +36,99 @@ export class HeroVideo implements OnInit, OnDestroy, AfterViewInit {
 
   /* ── Lifecycle ── */
 
-  ngOnInit() {
-    if (!this.isBrowser) return;
-    this.enableHeroVideo = this.shouldEnableVideo();
-    this.cdr.markForCheck();
-  }
-
   ngAfterViewInit() {
-    if (!this.isBrowser || !this.enableHeroVideo) return;
+    if (!this.isBrowser) return;
 
     const video = this.videoRef?.nativeElement;
     if (!video) return;
 
-    // Attempt autoplay (silent catch for browsers that block it)
-    video.play().catch(() => {});
+    // En algunos navegadores el autoplay solo funciona si estas props
+    // tambien estan seteadas por JS (ademas del HTML).
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+
+    const tryPlay = () => {
+      video.play().catch(() => {});
+    };
+
+    // Primer intento inmediato + micro-reintentos (algunas veces metadata tarda).
+    tryPlay();
+    setTimeout(tryPlay, 120);
+    setTimeout(tryPlay, 420);
+
+    // Reintentar cuando el video ya tiene buffer suficiente.
+    this.canPlayHandler = () => tryPlay();
+    video.addEventListener('loadeddata', this.canPlayHandler, { passive: true });
+    video.addEventListener('canplay', this.canPlayHandler, { passive: true });
+
+    // Fallback por política de autoplay: al primer gesto del usuario, reproducir.
+    this.firstInteractionHandler = () => {
+      tryPlay();
+      this.removeFirstInteractionListeners();
+    };
+    window.addEventListener('pointerdown', this.firstInteractionHandler, { passive: true, capture: true });
+    window.addEventListener('keydown', this.firstInteractionHandler, { passive: true, capture: true });
+
+    // Bootstrap defensivo: intentar play durante los primeros segundos
+    // hasta que realmente entre en estado "playing".
+    this.playingHandler = () => this.stopBootstrap();
+    video.addEventListener('playing', this.playingHandler, { passive: true });
+    this.bootstrapTimer = setInterval(() => {
+      if (!document.hidden && video.paused) {
+        tryPlay();
+      }
+    }, 450);
+    this.bootstrapTimeout = setTimeout(() => this.stopBootstrap(), 6000);
 
     // Page Visibility API — pause when tab is hidden
     this.visibilityHandler = () => {
       if (document.hidden) {
         video.pause();
       } else {
-        video.play().catch(() => {});
+        tryPlay();
       }
     };
     document.addEventListener('visibilitychange', this.visibilityHandler);
 
-    // IntersectionObserver — pause when hero is off-screen
-    this.observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!document.hidden) video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    this.observer.observe(video);
   }
 
   ngOnDestroy() {
-    this.observer?.disconnect();
+    const video = this.videoRef?.nativeElement;
+    if (video && this.playingHandler) {
+      video.removeEventListener('playing', this.playingHandler);
+    }
+    if (video && this.canPlayHandler) {
+      video.removeEventListener('loadeddata', this.canPlayHandler);
+      video.removeEventListener('canplay', this.canPlayHandler);
+    }
+
+    this.stopBootstrap();
     if (this.visibilityHandler) {
       document.removeEventListener('visibilitychange', this.visibilityHandler);
     }
+    this.removeFirstInteractionListeners();
   }
 
-  /* ── Helpers ── */
+  private removeFirstInteractionListeners(): void {
+    if (!this.firstInteractionHandler) return;
+    const handler = this.firstInteractionHandler;
+    this.firstInteractionHandler = null;
+    window.removeEventListener('pointerdown', handler, true);
+    window.removeEventListener('keydown', handler, true);
+  }
 
-  private shouldEnableVideo(): boolean {
-    // Respect prefers-reduced-motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    // Disable on small viewports to save bandwidth / battery
-    if (window.innerWidth <= 768) return false;
-    return true;
+  private stopBootstrap(): void {
+    if (this.bootstrapTimer) {
+      clearInterval(this.bootstrapTimer);
+      this.bootstrapTimer = null;
+    }
+    if (this.bootstrapTimeout) {
+      clearTimeout(this.bootstrapTimeout);
+      this.bootstrapTimeout = null;
+    }
   }
 }

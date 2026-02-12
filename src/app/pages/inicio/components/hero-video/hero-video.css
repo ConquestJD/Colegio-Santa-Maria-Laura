@@ -20,7 +20,7 @@
   inset: 0;
 }
 
-/* ── Video ── */
+/* ── Video (always in DOM, CSS hides on mobile/reduced-motion) ── */
 .hero-video__video {
   position: absolute;
   inset: 0;
@@ -28,9 +28,10 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  z-index: 1;
 }
 
-/* ── Fallback image (mobile / reduced-motion) ── */
+/* ── Fallback image (always below video, visible when video is hidden) ── */
 .hero-video__fallback {
   position: absolute;
   inset: 0;
@@ -38,12 +39,14 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  z-index: 0;
 }
 
 /* ── Overlay (very subtle) ── */
 .hero-video__overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.10) 0%,
@@ -53,12 +56,13 @@
   pointer-events: none;
 }
 
-/* ── Top mask (navbar contrast: dark band so links are readable) ── */
+/* ── Top mask (navbar contrast) ── */
 .hero-video__mask-top {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
+  z-index: 3;
   height: min(220px, 28vh);
   background: linear-gradient(
     180deg,
@@ -70,12 +74,16 @@
 }
 
 /* ================================================================
-   RESPONSIVE
+   RESPONSIVE — hide video on mobile (save bandwidth/battery)
    ================================================================ */
 @media (max-width: 768px) {
   .hero-video {
     height: 75svh;
     min-height: 400px;
+  }
+
+  .hero-video__video {
+    display: none;
   }
 }
 
@@ -87,7 +95,7 @@
 }
 
 /* ================================================================
-   REDUCED MOTION
+   REDUCED MOTION — hide video, show poster image
    ================================================================ */
 @media (prefers-reduced-motion: reduce) {
   .hero-video__video {

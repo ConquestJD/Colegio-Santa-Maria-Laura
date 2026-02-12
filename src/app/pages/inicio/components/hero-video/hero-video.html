@@ -1,24 +1,27 @@
 <section class="hero-video" aria-label="Hero video Santa María Laura">
   <div class="hero-video__media">
 
-    @if (enableHeroVideo) {
-      <video
-        #bgVideo
-        class="hero-video__video"
-        autoplay muted loop playsinline
-        preload="metadata"
-        [attr.poster]="posterSrc">
-        <source [src]="videoSrc" type="video/mp4" />
-      </video>
-    } @else {
-      <img
-        class="hero-video__fallback"
-        [src]="posterSrc"
-        alt="Santa María Laura"
-        fetchpriority="high"
-        loading="eager"
-        decoding="async" />
-    }
+    <!-- Video: siempre en el DOM. autoplay+muted funciona nativamente sin JS.
+         CSS lo oculta en mobile / reduced-motion. -->
+    <video
+      #bgVideo
+      class="hero-video__video"
+      autoplay muted loop playsinline
+      preload="auto"
+      [poster]="posterSrc">
+      <source [src]="videoSrc" type="video/mp4" />
+    </video>
+
+    <!-- Fallback image: siempre presente debajo del video.
+         En desktop se ve el poster del video y luego el video lo tapa.
+         En mobile/reduced-motion el CSS oculta el video y esta imagen queda visible. -->
+    <img
+      class="hero-video__fallback"
+      [src]="posterSrc"
+      alt="Santa María Laura"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async" />
 
     <div class="hero-video__overlay" aria-hidden="true"></div>
     <div class="hero-video__mask-top" aria-hidden="true"></div>
