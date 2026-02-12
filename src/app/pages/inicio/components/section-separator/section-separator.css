@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-2) 0;
+}
+
+.sep__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border) 40%, var(--border) 60%, transparent 100%);
+}
+
+.sep__logo {
+  flex-shrink: 0;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sep__logo img {
+  width: 72px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.sep:hover .sep__logo img {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .sep__logo {
+    padding: 0 var(--space-4);
+  }
+
+  .sep__logo img {
+    width: 56px;
+  }
+}
