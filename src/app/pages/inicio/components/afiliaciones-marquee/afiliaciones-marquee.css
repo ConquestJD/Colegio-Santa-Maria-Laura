@@ -1,0 +1,95 @@
+/* ================================================================
+   AFILIACIONES MARQUEE — Infinite scroll with fade edges
+   ================================================================ */
+:host { display: block; }
+
+.marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: var(--space-5) 0;
+
+  /* Fade edges */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--space-5);
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+/* Pause on hover */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Item ── */
+.marquee__item {
+  flex-shrink: 0;
+  width: clamp(200px, 22vw, 340px);
+  height: clamp(110px, 14vw, 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.marquee__item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.marquee__item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.marquee__item:hover img {
+  transform: scale(1.05);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+  .marquee__track {
+    gap: var(--space-4);
+    animation-duration: 25s;
+  }
+}
+
+@media (max-width: 480px) {
+  .marquee__track {
+    gap: var(--space-3);
+    animation-duration: 20s;
+  }
+}

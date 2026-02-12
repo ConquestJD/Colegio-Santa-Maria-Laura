@@ -1,0 +1,15 @@
+<div class="marquee" aria-label="Carrusel de afiliaciones y certificaciones">
+  <div class="marquee__track">
+    @for (item of items; track $index) {
+      <div class="marquee__item">
+        <img [src]="item.logo" [alt]="item.nombre" loading="lazy" decoding="async" />
+      </div>
+    }
+    <!-- Duplicate for seamless loop -->
+    @for (item of items; track $index) {
+      <div class="marquee__item" aria-hidden="true">
+        <img [src]="item.logo" [alt]="item.nombre" loading="lazy" decoding="async" />
+      </div>
+    }
+  </div>
+</div>
