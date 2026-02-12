@@ -1,0 +1,96 @@
+/* ================================================================
+   HERO VIDEO — Full-bleed, minimal, premium
+   ================================================================ */
+:host {
+  display: block;
+}
+
+.hero-video {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #0b1220;
+}
+
+.hero-video__media {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Video ── */
+.hero-video__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Fallback image (mobile / reduced-motion) ── */
+.hero-video__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Overlay (very subtle) ── */
+.hero-video__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.10) 0%,
+    rgba(0, 0, 0, 0.06) 40%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Top mask (navbar contrast: dark band so links are readable) ── */
+.hero-video__mask-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(220px, 28vh);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 18, 32, 0.85) 0%,
+    rgba(11, 18, 32, 0.4) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+  .hero-video {
+    height: 75svh;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-video {
+    height: 65svh;
+    min-height: 360px;
+  }
+}
+
+/* ================================================================
+   REDUCED MOTION
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video__video {
+    display: none;
+  }
+}
