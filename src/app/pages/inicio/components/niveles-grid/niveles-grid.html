@@ -1,0 +1,61 @@
+<div
+  class="niv-grid"
+  [class.hover-0]="hoveredIndex === 0"
+  [class.hover-1]="hoveredIndex === 1"
+  [class.hover-2]="hoveredIndex === 2">
+
+  @for (nivel of niveles; track nivel.nombre) {
+    <div
+      class="niv-card reveal"
+      [class.is-expanded]="expandedIndex === $index"
+      [attr.data-delay]="$index * 120"
+      (mouseenter)="onEnter($index)"
+      (mouseleave)="onLeave()"
+      (click)="toggle($index)"
+      (keydown.enter)="toggle($index)"
+      (keydown.space)="toggle($index); $event.preventDefault()"
+      tabindex="0"
+      role="button"
+      [attr.aria-expanded]="expandedIndex === $index"
+      [attr.aria-label]="'Nivel ' + nivel.nombre + '. ' + nivel.badge"
+      #card>
+
+      <!-- Image -->
+      <div class="niv-card__img">
+        <img [src]="nivel.image" [alt]="nivel.nombre" loading="lazy" decoding="async" />
+
+        <!-- Title bar (visible when NOT expanded/hovered) -->
+        <div class="niv-card__title-bar">
+          <h3>{{ nivel.nombre }}</h3>
+          <span class="niv-card__hint" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+
+        <!-- Detail overlay -->
+        <div class="niv-card__overlay">
+          <div class="niv-card__overlay-inner">
+            <span class="niv-card__badge">{{ nivel.badge }}</span>
+            <h3 class="niv-card__name">{{ nivel.nombre }}</h3>
+            <p class="niv-card__desc">{{ nivel.descripcion }}</p>
+            <ul class="niv-card__features">
+              @for (f of nivel.features; track $index) {
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  {{ f }}
+                </li>
+              }
+            </ul>
+          </div>
+          <a
+            [routerLink]="nivel.link"
+            class="niv-card__link"
+            [attr.aria-label]="'Explorar ' + nivel.nombre"
+            (click)="$event.stopPropagation()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,308 @@
+/* ================================================================
+   NIVELES EDUCATIVOS — Desktop hover-expand + mobile accordion
+   ================================================================ */
+:host { display: block; }
+
+.niv-grid {
+  display: flex;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+/* ── Card ── */
+.niv-card {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition:
+    flex 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.niv-card__img {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+}
+
+.niv-card__img > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Title Bar (bottom of image, visible by default) ── */
+.niv-card__title-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-5) var(--space-5);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: opacity 0.35s ease;
+}
+
+.niv-card__title-bar h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.niv-card__hint {
+  display: none; /* Only on mobile */
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Detail Overlay ── */
+.niv-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 58, 138, 0.94);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-6);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.niv-card__overlay-inner {
+  color: #fff;
+  text-align: center;
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.niv-card__badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-3);
+}
+
+.niv-card__name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  line-height: 1.15;
+}
+
+.niv-card__desc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  opacity: 0.92;
+  margin-bottom: var(--space-4);
+}
+
+.niv-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.niv-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.niv-card__features li svg {
+  flex-shrink: 0;
+  color: var(--sml-red);
+  margin-top: 2px;
+}
+
+/* Circle link button */
+.niv-card__link {
+  position: absolute;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--sml-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: 0 4px 14px rgba(196, 30, 58, 0.4);
+  transition: all 0.25s ease;
+  opacity: 0;
+}
+
+.niv-card__link:hover {
+  background: var(--sml-red-dark);
+  transform: scale(1.08);
+}
+
+.niv-card__link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ================================================================
+   DESKTOP — hover reveal + flex expansion
+   ================================================================ */
+@media (hover: hover) and (pointer: fine) {
+  .niv-card__hint { display: none; }
+
+  .niv-card:hover .niv-card__overlay,
+  .niv-card:focus-within .niv-card__overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .niv-card:hover .niv-card__title-bar,
+  .niv-card:focus-within .niv-card__title-bar {
+    opacity: 0;
+  }
+
+  .niv-card:hover .niv-card__link,
+  .niv-card:focus-within .niv-card__link {
+    opacity: 1;
+  }
+
+  /* Flex expansion */
+  .niv-grid.hover-0 .niv-card:nth-child(1) { flex: 1.6 1 0; }
+  .niv-grid.hover-0 .niv-card:nth-child(2),
+  .niv-grid.hover-0 .niv-card:nth-child(3) { flex: 0.7 1 0; }
+
+  .niv-grid.hover-1 .niv-card:nth-child(2) { flex: 1.6 1 0; }
+  .niv-grid.hover-1 .niv-card:nth-child(1),
+  .niv-grid.hover-1 .niv-card:nth-child(3) { flex: 0.7 1 0; }
+
+  .niv-grid.hover-2 .niv-card:nth-child(3) { flex: 1.6 1 0; }
+  .niv-grid.hover-2 .niv-card:nth-child(1),
+  .niv-grid.hover-2 .niv-card:nth-child(2) { flex: 0.7 1 0; }
+
+  .niv-grid.hover-0 .niv-card:nth-child(1),
+  .niv-grid.hover-1 .niv-card:nth-child(2),
+  .niv-grid.hover-2 .niv-card:nth-child(3) {
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+/* ================================================================
+   MOBILE / TOUCH — accordion toggle
+   ================================================================ */
+@media (hover: none), (max-width: 1024px) {
+  .niv-grid {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .niv-card {
+    flex: none;
+  }
+
+  .niv-card__img {
+    height: 320px;
+  }
+
+  .niv-card__hint {
+    display: flex;
+    transition: transform 0.3s ease;
+  }
+
+  .niv-card.is-expanded .niv-card__hint {
+    transform: rotate(180deg);
+  }
+
+  .niv-card.is-expanded .niv-card__overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .niv-card.is-expanded .niv-card__title-bar {
+    opacity: 0;
+  }
+
+  .niv-card.is-expanded .niv-card__link {
+    opacity: 1;
+  }
+}
+
+/* ── Keyboard focus (all devices) ── */
+.niv-card:focus-visible {
+  outline: 3px solid var(--sml-blue-light);
+  outline-offset: 2px;
+}
+
+.niv-card:focus-within .niv-card__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.niv-card:focus-within .niv-card__title-bar {
+  opacity: 0;
+}
+
+.niv-card:focus-within .niv-card__link {
+  opacity: 1;
+}
+
+/* ================================================================
+   RESPONSIVE fine-tuning
+   ================================================================ */
+@media (max-width: 768px) {
+  .niv-card__img {
+    height: 280px;
+  }
+
+  .niv-card__name {
+    font-size: 1.5rem;
+  }
+
+  .niv-card__overlay {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .niv-card__img {
+    height: 240px;
+  }
+
+  .niv-card__overlay {
+    padding: var(--space-4);
+  }
+
+  .niv-card__desc {
+    font-size: 0.875rem;
+  }
+
+  .niv-card__features li {
+    font-size: 0.8125rem;
+  }
+}
