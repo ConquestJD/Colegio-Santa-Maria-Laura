@@ -18,7 +18,7 @@
   height: 100%;
   display: flex;
   align-items: center;
-  background-image: url('/assets/secundaria/secundario-hero.png');
+  background-image: url('/assets/secundaria/secundario-hero.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -558,7 +558,7 @@
 .gallery-section {
   position: relative;
   padding: 5.5rem 0;
-  background-image: url('/assets/secundaria/bg-infraestructura-alto-desempeno.png');
+  background-image: url('/assets/secundaria/bg-infraestructura-alto-desempeno.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

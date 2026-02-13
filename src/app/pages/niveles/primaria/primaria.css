@@ -18,7 +18,7 @@
   height: 100%;
   display: flex;
   align-items: center;
-  background-image: url('/assets/primaria/primaria-hero.png');
+  background-image: url('/assets/primaria/primaria-hero.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -456,7 +456,7 @@
 .areas-section {
   position: relative;
   padding: 5.5rem 0;
-  background-image: url('/assets/primaria/bg-areas-de-desarrollo.png');
+  background-image: url('/assets/primaria/bg-areas-de-desarrollo.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
