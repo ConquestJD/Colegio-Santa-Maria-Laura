@@ -258,7 +258,7 @@
 .valor-card-image {
   position: relative;
   width: 100%;
-  height: 280px;
+  height: 360px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -336,7 +336,7 @@
 
   .valor-card-image {
     order: 1;
-    height: 240px;
+    height: 300px;
   }
 
   .valor-card-image img {
