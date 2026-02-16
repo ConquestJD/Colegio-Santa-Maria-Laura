@@ -10,17 +10,17 @@ import { CommonModule } from '@angular/common';
 export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('mvvImage') mvvImage!: ElementRef;
   @ViewChildren('mvvCard') mvvCards!: QueryList<ElementRef>;
-  @ViewChildren('valorBentoCard') valorBentoCards!: QueryList<ElementRef>;
+  @ViewChildren('valorCard') valorCards!: QueryList<ElementRef>;
   @ViewChild('visionContent') visionContent!: ElementRef;
   @ViewChild('visionImage') visionImage!: ElementRef;
 
   private mvvImageObserver: IntersectionObserver | null = null;
   private mvvCardsObserver: IntersectionObserver | null = null;
-  private valorBentoObserver: IntersectionObserver | null = null;
+  private valorCardObserver: IntersectionObserver | null = null;
   private visionObserver: IntersectionObserver | null = null;
   private hasAnimatedMvvImage = false;
   private animatedMvvCards = new Set<number>();
-  private animatedValorBentoCards = new Set<number>();
+  private animatedValorCards = new Set<number>();
   private hasAnimatedVisionContent = false;
   private hasAnimatedVisionImage = false;
   private lastScrollY = 0;
@@ -42,8 +42,8 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
     if (this.mvvCardsObserver) {
       this.mvvCardsObserver.disconnect();
     }
-    if (this.valorBentoObserver) {
-      this.valorBentoObserver.disconnect();
+    if (this.valorCardObserver) {
+      this.valorCardObserver.disconnect();
     }
     if (this.visionObserver) {
       this.visionObserver.disconnect();
@@ -83,12 +83,12 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
           }
         });
 
-        // Reset valor bento cards
-        this.valorBentoCards.forEach((card) => {
+        // Reset valor cards
+        this.valorCards.forEach((card) => {
           const cardRect = card.nativeElement?.getBoundingClientRect();
           if (cardRect && cardRect.bottom < 0) {
             const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
-            this.animatedValorBentoCards.delete(cardIndex);
+            this.animatedValorCards.delete(cardIndex);
             card.nativeElement.classList.remove('fade-in-left', 'fade-in-right', 'fade-in-up');
           }
         });
@@ -170,16 +170,16 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
       });
     }
 
-    // Observer para valor bento cards
-    this.valorBentoObserver = new IntersectionObserver(
+    // Observer para valor cards
+    this.valorCardObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
-            if (this.isScrollingDown || !this.animatedValorBentoCards.has(cardIndex)) {
-              if (!this.animatedValorBentoCards.has(cardIndex)) {
-                this.animateValorBentoCard(entry.target as HTMLElement, cardIndex);
-                this.animatedValorBentoCards.add(cardIndex);
+            if (this.isScrollingDown || !this.animatedValorCards.has(cardIndex)) {
+              if (!this.animatedValorCards.has(cardIndex)) {
+                this.animateValorCard(entry.target as HTMLElement, cardIndex);
+                this.animatedValorCards.add(cardIndex);
               }
             }
           }
@@ -191,18 +191,18 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
       }
     );
 
-    this.valorBentoCards.changes.subscribe(() => {
-      this.valorBentoCards.forEach((card) => {
-        if (card.nativeElement && this.valorBentoObserver) {
-          this.valorBentoObserver.observe(card.nativeElement);
+    this.valorCards.changes.subscribe(() => {
+      this.valorCards.forEach((card) => {
+        if (card.nativeElement && this.valorCardObserver) {
+          this.valorCardObserver.observe(card.nativeElement);
         }
       });
     });
 
-    if (this.valorBentoCards.length > 0) {
-      this.valorBentoCards.forEach((card) => {
-        if (card.nativeElement && this.valorBentoObserver) {
-          this.valorBentoObserver.observe(card.nativeElement);
+    if (this.valorCards.length > 0) {
+      this.valorCards.forEach((card) => {
+        if (card.nativeElement && this.valorCardObserver) {
+          this.valorCardObserver.observe(card.nativeElement);
         }
       });
     }
@@ -264,9 +264,15 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  animateValorBentoCard(card: HTMLElement, index: number) {
-    // Alternar animaciones: fade-in-left para pares, fade-in-right para impares
-    if (index % 2 === 0) {
+  animateValorCard(card: HTMLElement, index: number) {
+    // Variar animaciones: left, right, up, left, right
+    if (index === 0) {
+      card.classList.add('fade-in-left');
+    } else if (index === 1) {
+      card.classList.add('fade-in-right');
+    } else if (index === 2) {
+      card.classList.add('fade-in-up');
+    } else if (index === 3) {
       card.classList.add('fade-in-left');
     } else {
       card.classList.add('fade-in-right');

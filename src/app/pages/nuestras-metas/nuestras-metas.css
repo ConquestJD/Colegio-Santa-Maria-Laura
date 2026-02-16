@@ -213,6 +213,16 @@
     linear-gradient(180deg, #F8FAFC 0%, #ffffff 30%, #F1F5F9 70%, #ffffff 100%);
 }
 
+.valores-section-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: #1E3A8A;
+  margin: 0 0 3rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
 .valor-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -935,20 +945,20 @@
   animation: fadeInRight 0.8s ease forwards;
 }
 
-.valor-bento-card {
+.valor-card {
   opacity: 0;
 }
 
-.valor-bento-card.fade-in-left {
-  animation: fadeInLeft 0.8s ease forwards;
+.valor-card.fade-in-left {
+  animation: fadeInLeft 0.7s ease forwards;
 }
 
-.valor-bento-card.fade-in-right {
-  animation: fadeInRight 0.8s ease forwards;
+.valor-card.fade-in-right {
+  animation: fadeInRight 0.7s ease forwards;
 }
 
-.valor-bento-card.fade-in-up {
-  animation: fadeInUp 0.8s ease forwards;
+.valor-card.fade-in-up {
+  animation: fadeInUp 0.7s ease forwards;
 }
 
 .meta-bento-card {
