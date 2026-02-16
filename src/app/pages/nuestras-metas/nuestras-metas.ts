@@ -11,19 +11,16 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('mvvImage') mvvImage!: ElementRef;
   @ViewChildren('mvvCard') mvvCards!: QueryList<ElementRef>;
   @ViewChildren('valorBentoCard') valorBentoCards!: QueryList<ElementRef>;
-  @ViewChildren('metaBentoCard') metaBentoCards!: QueryList<ElementRef>;
   @ViewChild('visionContent') visionContent!: ElementRef;
   @ViewChild('visionImage') visionImage!: ElementRef;
 
   private mvvImageObserver: IntersectionObserver | null = null;
   private mvvCardsObserver: IntersectionObserver | null = null;
   private valorBentoObserver: IntersectionObserver | null = null;
-  private metaBentoObserver: IntersectionObserver | null = null;
   private visionObserver: IntersectionObserver | null = null;
   private hasAnimatedMvvImage = false;
   private animatedMvvCards = new Set<number>();
   private animatedValorBentoCards = new Set<number>();
-  private animatedMetaBentoCards = new Set<number>();
   private hasAnimatedVisionContent = false;
   private hasAnimatedVisionImage = false;
   private lastScrollY = 0;
@@ -47,9 +44,6 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
     }
     if (this.valorBentoObserver) {
       this.valorBentoObserver.disconnect();
-    }
-    if (this.metaBentoObserver) {
-      this.metaBentoObserver.disconnect();
     }
     if (this.visionObserver) {
       this.visionObserver.disconnect();
@@ -95,16 +89,6 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
           if (cardRect && cardRect.bottom < 0) {
             const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
             this.animatedValorBentoCards.delete(cardIndex);
-            card.nativeElement.classList.remove('fade-in-left', 'fade-in-right', 'fade-in-up');
-          }
-        });
-
-        // Reset meta bento cards
-        this.metaBentoCards.forEach((card) => {
-          const cardRect = card.nativeElement?.getBoundingClientRect();
-          if (cardRect && cardRect.bottom < 0) {
-            const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
-            this.animatedMetaBentoCards.delete(cardIndex);
             card.nativeElement.classList.remove('fade-in-left', 'fade-in-right', 'fade-in-up');
           }
         });
@@ -223,43 +207,6 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
       });
     }
 
-    // Observer para meta bento cards
-    this.metaBentoObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
-            if (this.isScrollingDown || !this.animatedMetaBentoCards.has(cardIndex)) {
-              if (!this.animatedMetaBentoCards.has(cardIndex)) {
-                this.animateMetaBentoCard(entry.target as HTMLElement, cardIndex);
-                this.animatedMetaBentoCards.add(cardIndex);
-              }
-            }
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: '50px'
-      }
-    );
-
-    this.metaBentoCards.changes.subscribe(() => {
-      this.metaBentoCards.forEach((card) => {
-        if (card.nativeElement && this.metaBentoObserver) {
-          this.metaBentoObserver.observe(card.nativeElement);
-        }
-      });
-    });
-
-    if (this.metaBentoCards.length > 0) {
-      this.metaBentoCards.forEach((card) => {
-        if (card.nativeElement && this.metaBentoObserver) {
-          this.metaBentoObserver.observe(card.nativeElement);
-        }
-      });
-    }
-
     // Observer para vision section
     this.visionObserver = new IntersectionObserver(
       (entries) => {
@@ -318,15 +265,6 @@ export class NuestrasMetas implements OnInit, OnDestroy, AfterViewInit {
   }
 
   animateValorBentoCard(card: HTMLElement, index: number) {
-    // Alternar animaciones: fade-in-left para pares, fade-in-right para impares
-    if (index % 2 === 0) {
-      card.classList.add('fade-in-left');
-    } else {
-      card.classList.add('fade-in-right');
-    }
-  }
-
-  animateMetaBentoCard(card: HTMLElement, index: number) {
     // Alternar animaciones: fade-in-left para pares, fade-in-right para impares
     if (index % 2 === 0) {
       card.classList.add('fade-in-left');
