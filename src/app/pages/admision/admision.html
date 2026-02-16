@@ -73,22 +73,44 @@
   <div class="separator-line"></div>
 </div>
 
-<!-- Pasos de Matrícula Section -->
-<section class="pasos-section">
+<!-- Requisitos Section -->
+<section class="requisitos-section">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Pasos para Matricularse</h2>
-      <p class="section-subtitle">Proceso simple y transparente para garantizar tu vacante</p>
+      <h2 class="section-title">Requisitos de Admisión</h2>
+      <p class="section-subtitle">Documentación necesaria para el proceso de matrícula</p>
     </div>
-    <div class="pasos-timeline">
-      <div class="paso-item" *ngFor="let paso of pasos; let i = index">
-        <div class="paso-number">{{ i + 1 }}</div>
-        <div class="paso-content">
-          <h3>{{ paso.titulo }}</h3>
-          <p>{{ paso.descripcion }}</p>
-        </div>
-      </div>
+    <ul class="requisitos-list">
+      <li class="requisito-item" *ngFor="let req of requisitos">
+        <span class="requisito-text">{{ req.texto }}</span>
+        <span class="requisito-badge" *ngIf="req.soloSecundaria">Solo secundaria</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Section Separator -->
+<div class="section-separator">
+  <div class="separator-line"></div>
+  <div class="separator-logo">
+    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+  </div>
+  <div class="separator-line"></div>
+</div>
+
+<!-- Beneficios Section -->
+<section class="beneficios-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Beneficios</h2>
+      <p class="section-subtitle">Descuentos disponibles para nuestras familias</p>
     </div>
+    <ul class="beneficios-list">
+      <li class="beneficio-item" *ngFor="let beneficio of beneficios">
+        <span class="beneficio-icon">✓</span>
+        <span>{{ beneficio }}</span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -124,10 +146,6 @@
             <span class="precio-label">Matrícula:</span>
             <span class="precio-valor">S/ {{ precio.matricula }}</span>
           </div>
-          <div class="precio-item">
-            <span class="precio-label">Inscripción:</span>
-            <span class="precio-valor">S/ {{ precio.inscripcion }}</span>
-          </div>
         </div>
         <a href="#contacto" class="precio-btn">Solicitar Información</a>
       </div>
@@ -162,7 +180,8 @@
           <div class="contacto-content">
             <h3>Teléfono</h3>
             <p>+51 983 615 460</p>
-            <p>Lun - Vie: 8:00 AM - 4:00 PM</p>
+            <p>Lun - Vie: 8:00 AM - 2:00 PM y 4:00 PM - 6:00 PM</p>
+            <p>Sáb: 9:00 AM - 1:00 PM (previa cita)</p>
           </div>
         </div>
 
@@ -189,8 +208,8 @@
           </div>
           <div class="contacto-content">
             <h3>Dirección</h3>
-            <p>Abancay, Apurímac, Perú</p>
-            <p>Visítanos de lunes a viernes</p>
+            <p>Av. 28 de Abril N° 126</p>
+            <p>A media cuadra del Coliseo Pueblo Libre, Abancay</p>
           </div>
         </div>
 

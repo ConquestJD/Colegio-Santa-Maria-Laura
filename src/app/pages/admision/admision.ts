@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
-interface Paso {
-  titulo: string;
-  descripcion: string;
+interface Requisito {
+  texto: string;
+  soloSecundaria?: boolean;
 }
 
 interface Precio {
@@ -12,7 +12,6 @@ interface Precio {
   edad: string;
   pension: string;
   matricula: string;
-  inscripcion: string;
 }
 
 interface FAQ {
@@ -30,50 +29,39 @@ export class Admision {
   selectedNivel: string | null = null;
   openFaq: number | null = null;
 
-  pasos: Paso[] = [
-    {
-      titulo: 'Solicitud de Información',
-      descripcion: 'Comunícate con nosotros por teléfono, email o WhatsApp para solicitar información sobre el proceso de admisión y vacantes disponibles.'
-    },
-    {
-      titulo: 'Visita y Entrevista',
-      descripcion: 'Agenda una visita guiada al colegio y una entrevista familiar para conocer nuestra propuesta educativa y resolver todas tus dudas.'
-    },
-    {
-      titulo: 'Evaluación Diagnóstica',
-      descripcion: 'El postulante realizará una evaluación diagnóstica acorde al grado solicitado para identificar su nivel académico y necesidades educativas.'
-    },
-    {
-      titulo: 'Entrega de Documentación',
-      descripcion: 'Presenta la documentación requerida: partida de nacimiento, DNI, certificados de estudios anteriores y ficha de inscripción completa.'
-    },
-    {
-      titulo: 'Resultados y Matrícula',
-      descripcion: 'Recibirás la comunicación de resultados. Si es aceptado, procede con el pago de matrícula e inscripción para asegurar tu vacante.'
-    }
+  requisitos: Requisito[] = [
+    { texto: 'Ficha de admisión' },
+    { texto: 'Copia de DNI del alumno y los padres o apoderados' },
+    { texto: 'Partida de nacimiento' },
+    { texto: 'Ficha de matrícula del año anterior' },
+    { texto: 'Constancia de no adeudo de la IE de procedencia' },
+    { texto: 'Certificado de conducta', soloSecundaria: true },
+    { texto: 'Recibo de pago' }
+  ];
+
+  beneficios: string[] = [
+    '10% de descuento en pensión del segundo y tercer hijo',
+    '5% de descuento por el pago al contado de todas las pensiones'
   ];
 
   precios: Precio[] = [
     {
       nivel: 'Inicial',
       edad: '3-5 años',
-      pension: '350',
-      matricula: '450',
-      inscripcion: '200'
+      pension: '349',
+      matricula: '265'
     },
     {
       nivel: 'Primaria',
       edad: '6-11 años',
-      pension: '380',
-      matricula: '500',
-      inscripcion: '250'
+      pension: '349',
+      matricula: '265'
     },
     {
       nivel: 'Secundaria',
       edad: '12-16 años',
-      pension: '420',
-      matricula: '550',
-      inscripcion: '300'
+      pension: '349',
+      matricula: '265'
     }
   ];
 
@@ -84,15 +72,15 @@ export class Admision {
     },
     {
       pregunta: '¿Qué documentos necesito para la matrícula?',
-      respuesta: 'Necesitas: partida de nacimiento del estudiante, DNI del estudiante y padres, certificados de estudios anteriores (si aplica), ficha de inscripción completa, y fotos tamaño carnet.'
+      respuesta: 'Necesitas: ficha de admisión, copia de DNI del alumno y los padres o apoderados, partida de nacimiento, ficha de matrícula del año anterior, constancia de no adeudo de la IE de procedencia, certificado de conducta (solo secundaria) y recibo de pago.'
     },
     {
       pregunta: '¿Hay algún examen de admisión?',
       respuesta: 'Realizamos una evaluación diagnóstica que nos permite conocer el nivel académico del postulante y adaptar nuestro apoyo educativo. No es un examen eliminatorio, sino una herramienta para brindar mejor atención.'
     },
     {
-      pregunta: '¿Ofrecen becas o descuentos?',
-      respuesta: 'Sí, ofrecemos programas de becas y descuentos para familias con múltiples hijos, casos especiales y estudiantes destacados. Consulta con nuestro equipo de admisión para más información.'
+      pregunta: '¿Ofrecen descuentos?',
+      respuesta: 'Sí. Ofrecemos 10% de descuento en pensión para el segundo y tercer hijo, y 5% de descuento por el pago al contado de todas las pensiones.'
     },
     {
       pregunta: '¿Cuántas vacantes hay disponibles?',
