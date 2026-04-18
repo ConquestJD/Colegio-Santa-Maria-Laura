@@ -1,262 +1,217 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-badge">Nivel Primaria · 6 a 11 años</div>
-          <h1 class="hero-title">Primaria</h1>
-          <p class="hero-subtitle">
-            Bases sólidas en lectura, matemática, ciencia y valores: aprendemos con rigor, curiosidad y propósito.
-          </p>
-          <div class="hero-actions">
-            <a routerLink="/admision" class="btn btn-primary">Admisión</a>
-            <a routerLink="/niveles/secundaria" class="btn btn-secondary">Proyección a Secundaria</a>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero v-hero--primaria" aria-labelledby="prim-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/primaria/primaria-hero.webp"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Niveles</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Primaria</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-hero__meta">Nivel Primaria · 6 a 11 años</span>
+      <span class="v-kicker v-kicker--light">Formación académica y humana</span>
+      <h1 id="prim-hero-title" class="v-hero__title">
+        Aprendemos con <em>rigor</em>,<br />
+        curiosidad y propósito.
+      </h1>
+      <p class="v-hero__subtitle">
+        Bases sólidas en lectura, matemática, ciencia y valores. Una etapa clave donde se
+        consolidan las competencias que acompañarán al estudiante toda su vida.
+      </p>
+      <div class="v-hero__actions">
+        <a routerLink="/admision" class="btn btn--primary">Conocer Admisión</a>
+        <a routerLink="/niveles/secundaria" class="btn btn--outline-white">Proyección a Secundaria</a>
+      </div>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. PROPUESTA — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="prim-intro-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Propuesta pedagógica</span>
+        <h2 id="prim-intro-title" class="v-split__title">
+          Formación <em>intelectual</em><br />
+          y moral para toda la vida.
+        </h2>
+        <p class="v-split__lead">
+          El nivel Primaria se articula de manera coherente con el nivel Inicial. Los dos
+          primeros grados culminan el trabajo realizado en los primeros años, atendiendo la
+          edad de oro del desarrollo infantil.
+        </p>
+        <p class="v-split__body">
+          Promovemos el desarrollo sistemático del pensamiento: observación, clasificación,
+          relación, ordenamiento y comparación, así como el fortalecimiento de la voluntad, el
+          cultivo de la afectividad y el desarrollo físico-corporal.
+        </p>
+        <div class="v-pills">
+          <span class="v-pill">Pensamiento concreto</span>
+          <span class="v-pill">Aprendizaje activo</span>
+          <span class="v-pill">TIC y Makerspace</span>
+          <span class="v-pill">Competencias transversales</span>
+        </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/primaria/bg-areas-de-desarrollo.webp"
+            alt="Áreas de desarrollo en Primaria"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     3. METODOLOGÍA — Dark numbered
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="prim-met-title">
+  <div class="container">
+    <header class="v-intro v-intro--left js-reveal">
+      <span class="v-kicker v-kicker--light">Áreas de desarrollo</span>
+      <h2 id="prim-met-title" class="v-intro__title">
+        Competencias que <em>forman</em><br />
+        ciudadanos del mañana.
+      </h2>
+      <p class="v-intro__sub">
+        Un enfoque por competencias que integra conocimiento, habilidades y valores en cada
+        experiencia académica.
+      </p>
+    </header>
+
+    <ul class="v-numbered" role="list">
+      @for (a of areas; track a.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__number">{{ a.num }}</span>
+          <div class="v-numbered__body">
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.text }}</p>
           </div>
-        </div>
-      </div>
-    </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- Propuesta -->
-<section class="overview-section">
+<!-- ==============================================================
+     4. PLAN DE ESTUDIOS
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="prim-plan-title">
   <div class="container">
-    <div class="overview-grid">
-      <div class="overview-card" #overviewCard>
-        <h2 class="section-title">Formación académica y humana</h2>
-        <p class="lead">
-          El nivel Primaria se articula de manera coherente con el nivel Inicial. Los dos primeros grados son la culminación del trabajo realizado en los primeros años, atendiendo la edad de oro del desarrollo comprendida entre los 0 y 8 años de edad.
-        </p>
-        <p class="lead">
-          Ofrecemos formación intelectual y moral que será imprescindible para el crecimiento personal, promoviendo el desarrollo sistemático de capacidades del pensamiento: observación, clasificación, relación, ordenamiento y comparación, así como el fortalecimiento de la voluntad, el cultivo de la afectividad y el desarrollo físico-corporal.
-        </p>
-        <div class="badges">
-          <span class="pill">Pensamiento concreto</span>
-          <span class="pill">Aprendizaje activo</span>
-          <span class="pill">TIC y Makerspace</span>
-          <span class="pill">Competencias transversales</span>
-        </div>
-      </div>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Plan de Estudios</span>
+      <h2 id="prim-plan-title" class="v-intro__title">
+        Áreas, talleres y <em>tutoría</em><br />
+        para el desarrollo integral.
+      </h2>
+      <p class="v-intro__sub">
+        Un plan diseñado para el dominio académico y el acompañamiento formativo de cada
+        estudiante.
+      </p>
+    </header>
 
-      <div class="program-card" #programCard>
-        <h3 class="card-title">Metodología y enfoque</h3>
-        <p class="lead">
-          Los alumnos mantienen un pensamiento concreto que precisa de realidades observables. El aprendizaje va acompañado del "hacer" más que del "oír", adaptándose a su periodo atencional que va aumentando pero sigue siendo breve y selectivo.
-        </p>
-        <p class="lead">
-          Desarrollamos competencias transversales de trabajo autónomo y manejo de entornos virtuales a través de la plataforma digital y <strong>Makerspace</strong>, herramienta que ayuda a imaginar soluciones utilizando recursos disponibles, dominar lenguajes de programación y resolver problemas apoyándose en las TIC.
-        </p>
-        <p class="lead">
-          Nuestro enfoque responde a un <strong>enfoque por competencias</strong>, orientando todas las acciones pedagógicas tanto en modalidad a distancia como presencial.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Plan de Estudios -->
-<section class="plan-estudios-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Plan de Estudios</h2>
-      <p class="section-subtitle">Áreas curriculares, talleres y tutoría diseñadas para el desarrollo integral</p>
-    </div>
-    <div class="plan-table-wrapper">
-      <table class="plan-table" #planTable>
+    <div class="plan-wrap js-reveal">
+      <table class="v-plan">
         <thead>
           <tr>
-            <th colspan="2" class="plan-table-header">
-              <div class="plan-header-content">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-                <span>Plan de Estudios Nivel Primaria</span>
-              </div>
-            </th>
+            <th scope="col" colspan="2">Plan de Estudios · Nivel Primaria</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="plan-category-row">
-            <td colspan="2" class="plan-table-category">
-              <div class="category-content">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-                <span>ÁREAS CURRICULARES</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Matemáticas</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Comunicación</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Personal Social</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Ciencia y Tecnología</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Tutoría</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Formación Religiosa</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Educación Física</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Arte y Cultura</span>
-              </div>
-            </td>
-          </tr>
-          <tr class="plan-category-row">
-            <td colspan="2" class="plan-table-category">
-              <div class="category-content">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-                <span>TALLERES</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Taller de Inglés</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>TIC</span>
-              </div>
-            </td>
-          </tr>
+          @for (block of plan; track block.cat) {
+            <tr>
+              <td class="v-plan__cat" colspan="2">{{ block.cat }}</td>
+            </tr>
+            @for (a of block.areas; track a) {
+              <tr>
+                <td colspan="2">{{ a }}</td>
+              </tr>
+            }
+          }
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- Áreas -->
-<section class="areas-section">
+<!-- ==============================================================
+     5. GALERÍA
+     ============================================================== -->
+<section class="v-section" aria-labelledby="prim-gal-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Áreas de desarrollo</h2>
-      <p class="section-subtitle">Competencias académicas, habilidades para la vida y ciudadanía global.</p>
-    </div>
-    <div class="cards-grid">
-      <article class="info-card" [attr.data-index]="0" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-        </div>
-        <h3>Comunicación</h3>
-        <p>Lectura, escritura y expresión oral con criterios de alta exigencia y hábitos lectores.</p>
-      </article>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Nuestros espacios</span>
+      <h2 id="prim-gal-title" class="v-intro__title">
+        Ambientes y <em>recursos</em><br />
+        para aprender mejor.
+      </h2>
+    </header>
 
-      <article class="info-card" [attr.data-index]="1" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M8 12h8"></path>
-            <path d="M12 8v8"></path>
-          </svg>
-        </div>
-        <h3>Matemática</h3>
-        <p>Razonamiento, resolución de problemas y pensamiento lógico con enfoque aplicado.</p>
-      </article>
-
-      <article class="info-card" [attr.data-index]="2" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M9 18h6"></path>
-            <path d="M10 22h4"></path>
-            <path d="M12 2a7 7 0 0 0-4 12c.5.5 1 1.5 1 2h6c0-.5.5-1.5 1-2a7 7 0 0 0-4-12z"></path>
-          </svg>
-        </div>
-        <h3>STEAM</h3>
-        <p>Proyectos que integran ciencia, tecnología, arte y creatividad para aprender haciendo.</p>
-      </article>
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.src) {
+        <figure class="v-gallery__item v-gallery__item--wide">
+          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
+          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
+        </figure>
+      }
     </div>
   </div>
 </section>
 
-<!-- Galería -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Ambientes y recursos</h2>
-      <p class="section-subtitle">Tecnología, lectura, deporte y arte como parte de una experiencia integral.</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <img src="/assets/primaria/primaria-1.webp" alt="Biblioteca y lectura en Primaria" loading="lazy" />
-        <figcaption>Biblioteca y lectura</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <img src="/assets/primaria/primaria2.webp" alt="Aprendizaje digital y tecnología" loading="lazy" />
-        <figcaption>Aprendizaje digital</figcaption>
-      </figure>
-    </div>
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="prim-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/primaria/primaria-hero.webp" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Agenda una visita</h2>
-        <p>Conoce nuestra propuesta de Primaria: rigor académico, valores y acompañamiento constante.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/niveles/inicial" class="btn btn-secondary">Ver Inicial</a>
-      </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="prim-cierre-title" class="v-cierre__quote">
+      Bases académicas <em>sólidas</em>,<br />
+      valores que trascienden.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce nuestra propuesta y agenda una visita con el equipo de admisión.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/niveles/inicial" class="btn btn--outline-white">Ver Inicial</a>
     </div>
   </div>
 </section>
