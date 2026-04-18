@@ -1,198 +1,201 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Educación Diferenciada</h1>
-          <p class="hero-subtitle">
-            Un modelo educativo que reconoce y respeta las diferencias naturales, optimizando el aprendizaje a través de pedagogías específicas conforme al nivel y perfil de cada estudiante.
-          </p>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="ed-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/nuestras-metas-1.jpg"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Modelo Educativo</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Educación Diferenciada</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Modelo Educativo</span>
+      <h1 id="ed-hero-title" class="v-hero__title">
+        Una educación que<br />
+        <em>respeta</em> las diferencias<br />
+        y potencia a cada estudiante.
+      </h1>
+      <p class="v-hero__subtitle">
+        Reconocemos y respetamos las diferencias naturales, optimizando el aprendizaje a
+        través de pedagogías específicas conforme al nivel y perfil de cada estudiante.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. PRINCIPIO — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ed-principio-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Principio pedagógico</span>
+        <h2 id="ed-principio-title" class="v-split__title">
+          Educación <em>diferenciada</em><br />
+          en cada nivel y grado.
+        </h2>
+        <p class="v-split__lead">
+          Conforme al nivel del estudiante y al perfil de estudiante que se tiene como fin, el
+          colegio busca <strong>la educación diferenciada en cada uno de los niveles</strong> y
+          dentro de éstos en cada uno de los años.
+        </p>
+        <p class="v-split__body">
+          Buscamos el desarrollo integral de la persona y, de modo específico, las capacidades
+          motoras, psicomotoras, afectivas y cognitivas, de acuerdo al nivel de formación y al
+          tipo de formación que los padres buscan al concretar el servicio educativo con el
+          colegio.
+        </p>
+        <div class="v-split__highlight">
+          La excelencia en el ser y el actuar es una consecuencia del desarrollo armónico de
+          la personalidad y de la exigencia personal por mejorar.
         </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-1.jpg"
+            alt="Educación Diferenciada"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Educación Diferenciada Section -->
-<section class="educacion-diferenciada-section">
+<!-- ==============================================================
+     3. PRECEPTORÍA — Dark editorial split
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="ed-atencion-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #educacionDiferenciadaText>
-          <h2 class="section-title">Educación Diferenciada</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Conforme al nivel del estudiante y al perfil de estudiante que se tiene como fin, el colegio busca 
-              la <strong>educación diferenciada en cada uno de los niveles</strong> y dentro de éstos en cada uno de 
-              los años, buscando en general el desarrollo Integral de la persona y, de modo específico, las capacidades 
-              motoras, psicomotoras, afectivas y cognitivas, de acuerdo al nivel de formación del estudiante y al tipo 
-              de formación que buscan los padres a la hora de concretar el servicio educativo con el colegio.
-            </p>
-            <p class="lead-text highlight-text">
-              Promueve la excelencia como estilo de vida: La excelencia en el ser y el actuar es una consecuencia del 
-              desarrollo armónico de la personalidad y de la exigencia personal por mejorar todos los componentes del 
-              ser humano: físicos, cognoscitivos, psicológicos, sociales, estéticos y éticos.
-            </p>
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker v-kicker--light">Sistema de preceptoría</span>
+        <h2 id="ed-atencion-title" class="v-split__title">
+          Atención <em>personalizada</em><br />
+          para cada familia.
+        </h2>
+        <p class="v-split__lead">
+          El colegio SML pone sus recursos educativos al servicio de las familias.
+          <strong>Cada familia tiene asignada una preceptora</strong> que se responsabiliza de
+          armonizar la acción educativa de todos los profesores con cada hijo y de asesorarle
+          personalmente en su acción educativa familiar.
+        </p>
+        <p class="v-split__body">
+          Organizamos la educación de tal manera que el trabajo y el estudio personal del
+          estudiante constituyan los ejes centrales de su proceso de aprendizaje, teniendo en
+          cuenta la psicología diferencial y evolutiva de cada etapa.
+        </p>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure v-split__figure--wide">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-2.jpg"
+            alt="Atención personalizada"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     4. PILARES — Numbered list
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ed-pilares-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Pilares de la propuesta</span>
+      <h2 id="ed-pilares-title" class="v-intro__title">
+        Elementos que <em>sostienen</em><br />
+        nuestro modelo.
+      </h2>
+      <p class="v-intro__sub">
+        Principios pedagógicos consolidados que garantizan una formación rigurosa, humana y
+        coherente.
+      </p>
+    </header>
+
+    <ul class="v-numbered" role="list">
+      @for (p of pillars; track p.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__number">{{ p.num }}</span>
+          <div class="v-numbered__body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
           </div>
-        </div>
-        <div class="intro-image" #educacionDiferenciadaImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Educación Diferenciada" loading="lazy" />
-        </div>
-      </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. FRASE
+     ============================================================== -->
+<section class="v-section v-section--subtle v-section--tight" aria-labelledby="ed-frase">
+  <div class="container">
+    <div class="v-frase js-reveal" id="ed-frase">
+      <span class="v-frase__mark" aria-hidden="true">“</span>
+      <p class="v-frase__quote">
+        Promovemos la <em>excelencia</em> como estilo de vida: consecuencia del desarrollo
+        armónico de todas las dimensiones del ser humano.
+      </p>
+      <span class="v-frase__attr">Modelo Educativo · Santa María Laura</span>
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="ed-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/primaria/primaria-1.webp" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Atención Personalizado Section -->
-<section class="atencion-section">
-  <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper" #atencionText>
-          <div class="section-badge">
-            <span>Actualidad Colegio Santa María Laura</span>
-          </div>
-          <h2 class="section-title">Atención Personalizado</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              El colegio SML pone sus recursos educativos al servicio de las familias. <strong>Cada familia tiene asignada 
-              una preceptora</strong> que se responsabiliza de armonizar la acción educativa de todos los profesores con cada 
-              hijo y de asesorarle personalmente en su acción educativa familiar.
-            </p>
-            <p class="lead-text">
-              <strong>Procura un alto nivel académico:</strong> Se organiza la educación de tal manera que el trabajo y el 
-              estudio personal del alumno(a) constituyan los ejes centrales de su proceso de aprendizaje, teniendo en cuenta 
-              la psicología diferencial y evolutiva de los niños y jóvenes. Se pretende fomentar la calidad personal y, a través 
-              de un estimulante y riguroso plan de estudios, promover en el alumno la adquisición de los aprendizajes 
-              metacognitivos básicos: aprender a pensar y aprender a aprender.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #atencionImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Atención Personalizado" loading="lazy" />
-        </div>
-      </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
     </div>
-  </div>
-</section>
-
-<!-- Características Section -->
-<section class="caracteristicas-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Pilares de la Educación Diferenciada</h2>
-      <p class="section-subtitle">Elementos fundamentales que caracterizan nuestro modelo educativo</p>
-    </div>
-    <div class="caracteristicas-grid">
-      <div class="caracteristica-card" [attr.data-index]="0" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Atención Personalizada</h3>
-        <p>Cada familia tiene asignada una preceptora que armoniza la acción educativa y asesora personalmente en la educación familiar.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="1" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Alto Nivel Académico</h3>
-        <p>El trabajo y estudio personal constituyen los ejes centrales del proceso de aprendizaje, fomentando la calidad personal.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="2" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Desarrollo Integral</h3>
-        <p>Desarrollo de capacidades motoras, psicomotoras, afectivas y cognitivas conforme al nivel y perfil de cada estudiante.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="3" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
-          </svg>
-        </div>
-        <h3>Excelencia como Estilo</h3>
-        <p>Promoción de la excelencia en el ser y el actuar a través del desarrollo armónico de todos los componentes del ser humano.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="4" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-        </div>
-        <h3>Aprender a Aprender</h3>
-        <p>Promoción de aprendizajes metacognitivos básicos: aprender a pensar y aprender a aprender de manera autónoma.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Galería Section -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Experiencias Educativas</h2>
-      <p class="section-subtitle">Ambientes diseñados para maximizar el potencial de cada estudiante</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Aulas especializadas" loading="lazy" />
-        </div>
-        <figcaption>Aulas Especializadas</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Atención personalizada" loading="lazy" />
-        </div>
-        <figcaption>Atención Personalizada</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Desarrollo integral" loading="lazy" />
-        </div>
-        <figcaption>Desarrollo Integral</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Descubre nuestro modelo educativo</h2>
-        <p>Conoce cómo la Educación Diferenciada potencia el aprendizaje y el desarrollo integral de nuestros estudiantes.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+    <h2 id="ed-cierre-title" class="v-cierre__quote">
+      Una educación pensada<br />
+      para <em>cada persona</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce cómo nuestra Educación Diferenciada acompaña a cada estudiante en su camino hacia
+      la excelencia.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/educacion-formativa" class="btn btn--outline-white">Ver Educación Formativa</a>
     </div>
   </div>
 </section>
