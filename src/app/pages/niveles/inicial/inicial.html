@@ -1,266 +1,234 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-badge">Nivel Inicial · 3 a 5 años</div>
-          <h1 class="hero-title">Inicial</h1>
-          <p class="hero-subtitle">
-            Primeros aprendizajes con afecto, juego y excelencia pedagógica: una base sólida para toda la vida.
-          </p>
-          <div class="hero-actions">
-            <a routerLink="/admision" class="btn btn-primary">Admisión</a>
-            <a routerLink="/niveles/primaria" class="btn btn-secondary">Continuidad a Primaria</a>
-          </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero v-hero--inicial" aria-labelledby="inicial-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/inicial/inicial-hero.webp"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Niveles</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Inicial</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-hero__meta">Nivel Inicial · 3 a 5 años</span>
+      <span class="v-kicker v-kicker--light">Primera Etapa Formativa</span>
+      <h1 id="inicial-hero-title" class="v-hero__title">
+        Una infancia <em>acompañada</em>,<br />
+        con excelencia y afecto.
+      </h1>
+      <p class="v-hero__subtitle">
+        Los primeros aprendizajes son la base más sólida para toda la vida. En Santa María
+        Laura acompañamos cada etapa con metodología de alto nivel y un trato profundamente
+        humano.
+      </p>
+      <div class="v-hero__actions">
+        <a routerLink="/admision" class="btn btn--primary">Conocer Admisión</a>
+        <a routerLink="/niveles/primaria" class="btn btn--outline-white">Continuidad a Primaria</a>
+      </div>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. OVERVIEW — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="inicial-overview-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Propuesta educativa</span>
+        <h2 id="inicial-overview-title" class="v-split__title">
+          Los primeros años<br />
+          marcan <em>toda una vida</em>.
+        </h2>
+        <p class="v-split__lead">
+          Nuestro nivel Inicial busca que cada niño alcance óptimos niveles de madurez
+          neurológica, habilidades para el aprendizaje y desarrollo afectivo, con actividades
+          cortas, manipulativas y lúdicas adaptadas a su ritmo natural.
+        </p>
+        <p class="v-split__body">
+          Trabajamos en estrecha colaboración con las familias, reconociendo que el ambiente
+          familiar es fundamental. Familia y colegio forman dos ámbitos equilibrados y
+          coherentes en valores, sentando las bases más firmes para una educación de calidad.
+        </p>
+        <div class="v-split__highlight">
+          Acompañamos el inicio de la vida escolar con seriedad pedagógica y un trato
+          profundamente humano.
+        </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/inicial/bg_experiencias-que-forman.webp"
+            alt="Experiencias que forman en Nivel Inicial"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
+        <div class="v-split__caption">
+          <div class="v-split__caption-title">Proyecto Optimist</div>
+          <div class="v-split__caption-text">Fomento de Centros de Enseñanza · España</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Overview -->
-<section class="overview-section">
+<!-- ==============================================================
+     3. METODOLOGÍA — Dark numbered editorial
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="inicial-metod-title">
   <div class="container">
-    <div class="overview-grid">
-      <div class="overview-card" #overviewCard>
-        <h2 class="section-title">Una infancia acompañada</h2>
-        <p class="lead">
-          Nuestro nivel Inicial busca que cada niño alcance óptimos niveles de madurez neurológica, habilidades para el aprendizaje y desarrollo afectivo, con actividades cortas, manipulativas y lúdicas adaptadas a su ritmo natural.
-        </p>
-        <p class="lead">
-          Trabajamos en estrecha colaboración con las familias, reconociendo que el ambiente familiar es fundamental. La familia y el colegio forman dos ámbitos equilibrados y coherentes en valores, sentando las bases más firmes para una educación de calidad.
-        </p>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-number">3–5</div>
-            <div class="stat-label">Años</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">20+</div>
-            <div class="stat-label">Años de experiencia</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">360°</div>
-            <div class="stat-label">Formación integral</div>
-          </div>
-        </div>
-      </div>
+    <header class="v-intro v-intro--left js-reveal">
+      <span class="v-kicker v-kicker--light">Metodología innovadora</span>
+      <h2 id="inicial-metod-title" class="v-intro__title">
+        Experiencias que <em>forman</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Un enfoque pedagógico que combina más de 20 años de experiencia con proyectos de
+        vanguardia, adaptado al ritmo natural de cada niño.
+      </p>
+    </header>
 
-      <div class="pillars-card" #pillarsCard>
-        <h3 class="card-title">Metodología innovadora</h3>
-        <p class="lead">
-          Desde 1993, nuestra propuesta pedagógica se basa en más de 20 años de experiencia y en el <strong>Proyecto Optimist</strong> (Fomento de Centros de Enseñanza - España). Además, incorporamos el <strong>Aprendizaje Basado en Proyectos (ABP)</strong>, donde los niños investigan, indagan y resuelven problemas del contexto actual, logrando aprendizajes significativos y desarrollando capacidades en diferentes áreas.
-        </p>
-        <p class="lead">
-          Cada alumno cuenta con un <strong>Proyecto Personal de Mejora</strong>, involucrando activamente a los padres de familia en el proceso formativo.
-        </p>
-      </div>
-    </div>
+    <ul class="v-numbered" role="list">
+      @for (e of experiencias; track e.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__number">{{ e.num }}</span>
+          <div class="v-numbered__body">
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- Plan de Estudios -->
-<section class="plan-estudios-section">
+<!-- ==============================================================
+     4. PLAN DE ESTUDIOS
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="inicial-plan-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Plan de Estudios</h2>
-      <p class="section-subtitle">Áreas curriculares diseñadas para el desarrollo integral según la edad</p>
-    </div>
-    <div class="plan-table-wrapper">
-      <table class="plan-table" #planTable>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Plan de Estudios</span>
+      <h2 id="inicial-plan-title" class="v-intro__title">
+        Áreas curriculares<br />
+        para el desarrollo <em>integral</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Cada área está diseñada para acompañar el crecimiento progresivo del niño según su
+        edad y etapa madurativa.
+      </p>
+    </header>
+
+    <div class="plan-wrap js-reveal">
+      <table class="v-plan">
         <thead>
           <tr>
-            <th class="plan-table-header">
-              <div class="plan-header-content">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-                <span>Áreas Curriculares</span>
-              </div>
-            </th>
-            <th class="plan-table-age">
-              <div class="age-header-content">
-                <span>0 a 2 años</span>
-              </div>
-            </th>
-            <th class="plan-table-age">
-              <div class="age-header-content">
-                <span>3 a 5 años</span>
-              </div>
-            </th>
+            <th scope="col">Áreas Curriculares</th>
+            <th scope="col">0 a 2 años</th>
+            <th scope="col">3 a 5 años</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="plan-table-area">Matemáticas</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Comunicación</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Personal Social</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Ciencia y Tecnología</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Psicomotricidad</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Formación Religiosa</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Arte</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">Taller de Inglés</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">TIC</td>
-            <td class="plan-table-empty">
-              <div class="empty-content">—</div>
-            </td>
-            <td class="plan-table-check">
-              <div class="check-content">✓</div>
-            </td>
-          </tr>
+          @for (r of plan; track r.area) {
+            <tr>
+              <td>{{ r.area }}</td>
+              <td>
+                @if (r.t1) {
+                  <span class="v-plan__check">✓</span>
+                } @else {
+                  <span class="v-plan__dash">—</span>
+                }
+              </td>
+              <td>
+                @if (r.t2) {
+                  <span class="v-plan__check">✓</span>
+                } @else {
+                  <span class="v-plan__dash">—</span>
+                }
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<!-- Experiencias -->
-<section class="experiencias-section">
+<!-- ==============================================================
+     5. GALERÍA — Ambientes
+     ============================================================== -->
+<section class="v-section" aria-labelledby="inicial-gal-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Experiencias que forman</h2>
-      <p class="section-subtitle">Ambientes y actividades para despertar curiosidad, creatividad y valores.</p>
-    </div>
-    <div class="cards-grid">
-      <article class="info-card" [attr.data-index]="0" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 20l9-5-9-5-9 5 9 5z"></path>
-            <path d="M12 12l9-5-9-5-9 5 9 5z"></path>
-          </svg>
-        </div>
-        <h3>Lenguaje y comunicación</h3>
-        <p>Desarrollo del habla, escucha activa y primeros acercamientos a la lectura con enfoque lúdico.</p>
-      </article>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Nuestros espacios</span>
+      <h2 id="inicial-gal-title" class="v-intro__title">
+        Ambientes <em>preparados</em><br />
+        para aprender con seguridad.
+      </h2>
+      <p class="v-intro__sub">
+        Aulas y talleres cuidadosamente diseñados para explorar, crear y crecer acompañados.
+      </p>
+    </header>
 
-      <article class="info-card" [attr.data-index]="1" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M8 12h8"></path>
-            <path d="M12 8v8"></path>
-          </svg>
-        </div>
-        <h3>Pensamiento lógico</h3>
-        <p>Clasificación, seriación, conteo y resolución de problemas a través de materiales concretos.</p>
-      </article>
-
-      <article class="info-card" [attr.data-index]="2" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </div>
-        <h3>Educación emocional</h3>
-        <p>Reconocimiento de emociones, empatía y hábitos de convivencia en comunidad.</p>
-      </article>
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.src) {
+        <figure class="v-gallery__item">
+          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
+          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
+        </figure>
+      }
     </div>
   </div>
 </section>
 
-<!-- Galería -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Ambientes para aprender</h2>
-      <p class="section-subtitle">Espacios preparados para explorar, crear y crecer con seguridad.</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <img src="/assets/inicial/inicial-1.webp" alt="Aulas acogedoras de Inicial" loading="lazy" />
-        <figcaption>Aulas acogedoras</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <img src="/assets/inicial/inicial-2.webp" alt="Área de psicomotricidad" loading="lazy" />
-        <figcaption>Psicomotricidad</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <img src="/assets/inicial/inicial-3.webp" alt="Taller de arte y creatividad" loading="lazy" />
-        <figcaption>Arte y creatividad</figcaption>
-      </figure>
-    </div>
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="inicial-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/inicial/inicial-hero.webp" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Conoce el proceso de admisión</h2>
-        <p>Agenda una visita y descubre cómo acompañamos los primeros años con excelencia y calidez.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="inicial-cierre-title" class="v-cierre__quote">
+      Los <em>primeros pasos</em> de una<br />
+      educación hecha con propósito.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce el proceso de admisión y agenda una visita para acompañarte en esta importante
+      decisión.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
