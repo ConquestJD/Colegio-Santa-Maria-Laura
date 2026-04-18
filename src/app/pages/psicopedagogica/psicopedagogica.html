@@ -1,300 +1,224 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Psicopedagogía</h1>
-          <p class="hero-subtitle">
-            Acompañamiento especializado para identificar, prevenir y atender las necesidades educativas de nuestros estudiantes, potenciando sus fortalezas y apoyando sus áreas de desarrollo.
-          </p>
-        </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="psi-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/nuestras-metas-3.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Servicios</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Psicopedagogía</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Servicios Educativos</span>
+      <h1 id="psi-hero-title" class="v-hero__title">
+        Acompañamos el<br />
+        <em>desarrollo integral</em><br />
+        de cada estudiante.
+      </h1>
+      <p class="v-hero__subtitle">
+        Departamento psicopedagógico permanente que identifica, previene y atiende las
+        necesidades educativas de nuestros estudiantes, potenciando sus fortalezas y
+        apoyando sus áreas de desarrollo.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. MISIÓN — Split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="psi-mision-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-3.png"
+            alt="Departamento Psicopedagógico"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
+      </div>
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Nuestra misión</span>
+        <h2 id="psi-mision-title" class="v-split__title">
+          Un entorno educativo<br />
+          <em>inclusivo</em> y de calidad.
+        </h2>
+        <p class="v-split__lead">
+          Brindamos <strong>apoyo integral a estudiantes, padres y docentes</strong>,
+          promoviendo el desarrollo emocional, cognitivo y social de cada niño y
+          adolescente.
+        </p>
+        <p class="v-split__body">
+          Somos una de las pocas escuelas en contar con un área psicopedagógica permanente,
+          lo que nos permite brindar acompañamiento continuo y especializado a toda nuestra
+          comunidad educativa.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Misión Section -->
-<section class="mision-section">
+<!-- ==============================================================
+     3. FRASE
+     ============================================================== -->
+<section class="v-section v-section--tight" aria-labelledby="psi-frase">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #misionText>
-          <h2 class="section-title">Nuestra Misión</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestro servicio de psicopedagogía en el Colegio Santa María Laura tiene como <strong>misión principal brindar 
-              apoyo integral a los estudiantes, padres y docentes</strong>, promoviendo el desarrollo emocional, cognitivo y 
-              social de cada niño y adolescente, garantizando así un entorno educativo inclusivo y de calidad.
-            </p>
-            <p class="lead-text highlight-text">
-              Si nuestros estudiantes se sienten escuchados y felices, aprenden mejor.
-            </p>
+    <div class="v-frase js-reveal" id="psi-frase">
+      <span class="v-frase__mark" aria-hidden="true">“</span>
+      <p class="v-frase__quote">
+        Si nuestros estudiantes se sienten <em>escuchados y felices</em>, aprenden mejor.
+      </p>
+      <span class="v-frase__attr">Propuesta Institucional · Santa María Laura</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     4. ÁREAS DE APOYO — Numbered list on dark band
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="psi-areas-title">
+  <div class="container">
+    <header class="v-intro v-intro--light js-reveal">
+      <span class="v-kicker v-kicker--light">Áreas de apoyo</span>
+      <h2 id="psi-areas-title" class="v-intro__title">
+        Componentes <em>fundamentales</em><br />
+        de nuestro servicio.
+      </h2>
+      <p class="v-intro__sub">
+        Seis áreas que estructuran el acompañamiento integral a estudiantes, familias y
+        docentes.
+      </p>
+    </header>
+
+    <ul class="v-numbered" role="list">
+      @for (a of areas; track a.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__num">{{ a.num }}</span>
+          <div class="v-numbered__body">
+            <h3 class="v-numbered__title">{{ a.title }}</h3>
+            <p class="v-numbered__text">{{ a.text }}</p>
           </div>
-        </div>
-        <div class="intro-image" #misionImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Departamento Psicopedagógico" loading="lazy" />
-        </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. SERVICIOS OFRECIDOS — Attr grid
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="psi-servicios-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Servicios ofrecidos</span>
+      <h2 id="psi-servicios-title" class="v-intro__title">
+        Acompañamiento <em>especializado</em><br />
+        para el desarrollo integral.
+      </h2>
+      <p class="v-intro__sub">
+        Un ecosistema de servicios que atiende las dimensiones académica, emocional y
+        social.
+      </p>
+    </header>
+
+    <div class="v-attr-grid js-reveal" role="list">
+      @for (s of servicios; track s.title; let i = $index) {
+        <article class="v-attr" role="listitem">
+          <span class="v-attr__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3 class="v-attr__title">{{ s.title }}</h3>
+          <p class="v-attr__text">{{ s.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     6. COMPROMISO — Reverse split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="psi-compromiso-title">
+  <div class="container">
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Nuestro compromiso</span>
+        <h2 id="psi-compromiso-title" class="v-split__title">
+          Cada estudiante alcanza<br />
+          su máximo <em>potencial</em>.
+        </h2>
+        <p class="v-split__lead">
+          Creemos en la importancia de brindar un <strong>entorno educativo inclusivo</strong>
+          donde cada estudiante pueda alcanzar su máximo potencial.
+        </p>
+        <p class="v-split__body">
+          Nuestro servicio de psicopedagogía es una pieza fundamental en la consecución de
+          este objetivo, trabajando de la mano con padres, docentes y estudiantes para
+          crear un ambiente de aprendizaje enriquecedor y equitativo.
+        </p>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-1.jpg"
+            alt="Compromiso Psicopedagógico"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+<!-- ==============================================================
+     7. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="psi-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Apoyo Section -->
-<section class="apoyo-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Áreas de Apoyo</h2>
-      <p class="section-subtitle">Componentes fundamentales de nuestro servicio psicopedagógico</p>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
     </div>
-    <div class="apoyo-grid">
-      <div class="apoyo-card" [attr.data-index]="0" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Apoyo Individualizado</h3>
-        <p>Proporcionar evaluaciones y programas individualizados para alumnos con necesidades educativas especiales, adaptando estrategias pedagógicas y recursos para optimizar su aprendizaje.</p>
-      </div>
-
-      <div class="apoyo-card" [attr.data-index]="1" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Orientación a Padres</h3>
-        <p>Ofrecer orientación a los padres para comprender y apoyar el desarrollo de sus hijos, brindando pautas y estrategias para afrontar retos académicos y emocionales.</p>
-      </div>
-
-      <div class="apoyo-card" [attr.data-index]="2" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Asesoramiento Docente</h3>
-        <p>Colaborar con los docentes para identificar y abordar dificultades de aprendizaje en el aula, proporcionando recursos y estrategias pedagógicas diferenciadas.</p>
-      </div>
-
-      <div class="apoyo-card" [attr.data-index]="3" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </div>
-        <h3>Promoción de la Salud Mental</h3>
-        <p>Desarrollar programas y talleres que fomenten el bienestar emocional y la salud mental de los estudiantes, promoviendo un ambiente de respeto y tolerancia.</p>
-      </div>
-
-      <div class="apoyo-card" [attr.data-index]="4" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Integración Inclusiva</h3>
-        <p>Trabajar en conjunto con el equipo de inclusión para garantizar que todos los estudiantes tengan igualdad de oportunidades y acceso a una educación de calidad.</p>
-      </div>
-
-      <div class="apoyo-card" [attr.data-index]="5" #apoyoCard>
-        <div class="apoyo-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Evaluación y Seguimiento</h3>
-        <p>Realizar evaluaciones psicopedagógicas periódicas para identificar avances, necesidades y ajustar las estrategias de intervención según sea necesario.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Servicios Section -->
-<section class="servicios-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Servicios Ofrecidos</h2>
-      <p class="section-subtitle">Acompañamiento especializado para el desarrollo y aprendizaje integral</p>
-    </div>
-    <div class="servicios-grid">
-      <div class="servicio-card" [attr.data-index]="0" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Evaluación Psicopedagógica</h3>
-        <p>Realización de evaluaciones exhaustivas para identificar las necesidades educativas de cada estudiante y diseñar planes de intervención adecuados.</p>
-      </div>
-
-      <div class="servicio-card" [attr.data-index]="1" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Apoyo en Dificultades de Aprendizaje</h3>
-        <p>Diseño de estrategias y materiales pedagógicos adaptados a las necesidades individuales de los alumnos con dificultades en el aprendizaje.</p>
-      </div>
-
-      <div class="servicio-card" [attr.data-index]="2" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Asesoramiento a Padres</h3>
-        <p>Ofrecer sesiones de asesoramiento individual o grupal para padres, abordando preocupaciones sobre el desarrollo y el rendimiento académico de sus hijos.</p>
-      </div>
-
-      <div class="servicio-card" [attr.data-index]="3" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Talleres y Programas de Desarrollo</h3>
-        <p>Impartir talleres y programas enfocados en habilidades sociales, manejo de estrés, autoestima y resolución de conflictos.</p>
-      </div>
-
-      <div class="servicio-card" [attr.data-index]="4" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Colaboración con Docentes</h3>
-        <p>Trabajar en colaboración con los docentes para diseñar estrategias pedagógicas inclusivas y brindar apoyo en la adaptación de materiales y evaluaciones.</p>
-      </div>
-
-      <div class="servicio-card" [attr.data-index]="5" #servicioCard>
-        <div class="servicio-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-        </div>
-        <h3>Remisión a Especialistas</h3>
-        <p>En casos que lo requieran, ofrecer orientación y remisión a profesionales de la salud mental o médicos especializados.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Compromiso Section -->
-<section class="compromiso-section">
-  <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper" #compromisoText>
-          <h2 class="section-title">Nuestro Compromiso</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              En el Colegio Santa María Laura, creemos en la importancia de brindar un <strong>entorno educativo inclusivo</strong> 
-              donde cada estudiante pueda alcanzar su máximo potencial. Nuestro servicio de psicopedagogía es una pieza fundamental 
-              en la consecución de este objetivo, trabajando de la mano con padres, docentes y estudiantes para crear un ambiente 
-              de aprendizaje enriquecedor y equitativo.
-            </p>
-            <p class="lead-text">
-              Somos una de las pocas escuelas en contar con un área psicopedagógica permanente, lo que nos permite brindar 
-              acompañamiento continuo y especializado a toda nuestra comunidad educativa.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #compromisoImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Compromiso Psicopedagógico" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Galería Section -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Espacios de Acompañamiento</h2>
-      <p class="section-subtitle">Ambientes diseñados para el desarrollo y el bienestar</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Evaluación psicopedagógica" loading="lazy" />
-        </div>
-        <figcaption>Espacios de Evaluación</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Orientación a estudiantes" loading="lazy" />
-        </div>
-        <figcaption>Orientación Académica</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Apoyo especializado" loading="lazy" />
-        </div>
-        <figcaption>Programas de Apoyo</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Acompañamiento especializado para el éxito</h2>
-        <p>Descubre cómo nuestro departamento psicopedagógico apoya el desarrollo integral y el aprendizaje de nuestros estudiantes.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+    <h2 id="psi-cierre-title" class="v-cierre__quote">
+      Acompañamiento especializado<br />
+      para el <em>éxito</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Descubre cómo nuestro departamento psicopedagógico apoya el desarrollo integral y el
+      aprendizaje de nuestros estudiantes.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
