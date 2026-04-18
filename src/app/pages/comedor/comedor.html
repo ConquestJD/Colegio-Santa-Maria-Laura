@@ -1,177 +1,182 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Comedor</h1>
-          <p class="hero-subtitle">
-            Alimentación saludable y balanceada para potenciar el desarrollo físico, cognitivo y emocional de nuestros estudiantes.
-          </p>
-        </div>
-      </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="com-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/nuestras-metas-2.jpg"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Servicios</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Comedor</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Servicios Educativos</span>
+      <h1 id="com-hero-title" class="v-hero__title">
+        Alimentación<br />
+        <em>saludable</em> que<br />
+        sostiene el aprendizaje.
+      </h1>
+      <p class="v-hero__subtitle">
+        Menús balanceados elaborados por profesionales en nutrición que potencian el
+        desarrollo físico, cognitivo y emocional de nuestros estudiantes.
+      </p>
     </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- Introducción Section -->
-<section class="introduccion-section">
+<!-- ==============================================================
+     2. NUTRICIÓN CON ESTÁNDARES DE EXCELENCIA — Split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="com-split-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #introduccionText>
-          <h2 class="section-title">Nutrición con Estándares de Excelencia</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestro comedor ofrece <strong>menús balanceados, elaborados por profesionales en nutrición</strong>, que garantizan 
-              una alimentación saludable y adecuada para cada etapa de crecimiento. Promovemos hábitos alimentarios responsables 
-              en un ambiente seguro y agradable.
-            </p>
-            <p class="lead-text">
-              Nuestro servicio incluye menús diarios diseñados por nutricionistas especializados, opciones saludables adaptadas 
-              a edades y necesidades nutricionales, protocolos de higiene con estándares de seguridad alimentaria, ambiente 
-              supervisado para fomentar hábitos alimentarios positivos, y educación nutricional para estudiantes y familias.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #introduccionImage>
+    <div class="v-split">
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
           <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Comedor" loading="lazy" />
-        </div>
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
+      </div>
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Nuestro servicio</span>
+        <h2 id="com-split-title" class="v-split__title">
+          Nutrición con estándares<br />
+          de <em>excelencia</em>.
+        </h2>
+        <p class="v-split__lead">
+          Nuestro comedor ofrece <strong>menús balanceados, elaborados por profesionales
+          en nutrición</strong>, que garantizan una alimentación saludable y adecuada para
+          cada etapa de crecimiento.
+        </p>
+        <p class="v-split__body">
+          Incluye menús diarios diseñados por nutricionistas, protocolos de higiene con
+          estándares de seguridad alimentaria, ambiente supervisado para fomentar hábitos
+          positivos y educación nutricional para estudiantes y familias.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Compromiso Section -->
-<section class="compromiso-section">
+<!-- ==============================================================
+     3. COMPROMISO — Numbered pillars on dark band
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="com-pilares-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Compromiso con la Salud</h2>
-      <p class="section-subtitle">Nutrición de calidad para un rendimiento académico óptimo</p>
-    </div>
-    <div class="compromiso-grid">
-      <div class="compromiso-card" [attr.data-index]="0" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-        </div>
-        <h3>Menú Balanceado</h3>
-        <p>Combinación adecuada de proteínas, carbohidratos, vitaminas y minerales para una nutrición completa y equilibrada.</p>
-      </div>
+    <header class="v-intro v-intro--light js-reveal">
+      <span class="v-kicker v-kicker--light">Compromiso con la salud</span>
+      <h2 id="com-pilares-title" class="v-intro__title">
+        Nutrición de <em>calidad</em><br />
+        para un rendimiento óptimo.
+      </h2>
+      <p class="v-intro__sub">
+        Seis atributos que definen nuestro servicio de comedor y sostienen el bienestar
+        integral de los estudiantes.
+      </p>
+    </header>
 
-      <div class="compromiso-card" [attr.data-index]="1" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Calidad y Seguridad</h3>
-        <p>Procesos controlados, insumos frescos y supervisión constante para garantizar alimentos seguros y de alta calidad.</p>
-      </div>
+    <ul class="v-numbered" role="list">
+      @for (a of atributos; track a.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__num">{{ a.num }}</span>
+          <div class="v-numbered__body">
+            <h3 class="v-numbered__title">{{ a.title }}</h3>
+            <p class="v-numbered__text">{{ a.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
 
-      <div class="compromiso-card" [attr.data-index]="2" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-        </div>
-        <h3>Ambiente Saludable</h3>
-        <p>Espacios cómodos y supervisados que fomentan hábitos alimentarios positivos y una convivencia agradable.</p>
-      </div>
-
-      <div class="compromiso-card" [attr.data-index]="3" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Educación Nutricional</h3>
-        <p>Programas educativos para estudiantes y familias sobre hábitos alimentarios saludables y nutrición adecuada.</p>
-      </div>
-
-      <div class="compromiso-card" [attr.data-index]="4" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Supervisión Profesional</h3>
-        <p>Personal capacitado y nutricionistas que supervisan el servicio y garantizan estándares de excelencia.</p>
-      </div>
-
-      <div class="compromiso-card" [attr.data-index]="5" #compromisoCard>
-        <div class="compromiso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </div>
-        <h3>Bienestar Integral</h3>
-        <p>Comprometidos con el bienestar físico, cognitivo y emocional de nuestros estudiantes a través de una alimentación adecuada.</p>
-      </div>
+<!-- ==============================================================
+     4. FRASE
+     ============================================================== -->
+<section class="v-section v-section--tight" aria-labelledby="com-frase">
+  <div class="container">
+    <div class="v-frase js-reveal" id="com-frase">
+      <span class="v-frase__mark" aria-hidden="true">“</span>
+      <p class="v-frase__quote">
+        Una <em>alimentación adecuada</em> es la base del desarrollo físico, cognitivo y
+        emocional de nuestros estudiantes.
+      </p>
+      <span class="v-frase__attr">Propuesta Institucional · Santa María Laura</span>
     </div>
   </div>
 </section>
 
-<!-- Galería Section -->
-<section class="gallery-section">
+<!-- ==============================================================
+     5. ESPACIOS — Gallery
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="com-gallery-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Espacios y Servicio</h2>
-      <p class="section-subtitle">Ambientes preparados para una experiencia nutritiva y agradable</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Salón principal" loading="lazy" />
-        </div>
-        <figcaption>Salón Principal</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Servicio de alimentos" loading="lazy" />
-        </div>
-        <figcaption>Servicio de Alimentos</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Nutrición escolar" loading="lazy" />
-        </div>
-        <figcaption>Nutrición Escolar</figcaption>
-      </figure>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Espacios y servicio</span>
+      <h2 id="com-gallery-title" class="v-intro__title">
+        Ambientes para una<br />
+        experiencia <em>nutritiva</em>.
+      </h2>
+    </header>
+
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.title; let i = $index) {
+        <figure class="v-gallery__item" [class.v-gallery__item--wide]="i === 0">
+          <img [src]="g.img" [alt]="g.title" loading="lazy" />
+          <figcaption>
+            <strong>{{ g.title }}</strong>
+            <span>{{ g.caption }}</span>
+          </figcaption>
+        </figure>
+      }
     </div>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Alimentación saludable para el éxito</h2>
-        <p>Conoce nuestro servicio de comedor y cómo cuidamos el bienestar de nuestros estudiantes.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="com-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
+  </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="com-cierre-title" class="v-cierre__quote">
+      Alimentación saludable<br />
+      para el <em>éxito</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce nuestro servicio de comedor y cómo cuidamos el bienestar de nuestros
+      estudiantes.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
