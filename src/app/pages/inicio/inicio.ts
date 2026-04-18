@@ -1,126 +1,215 @@
 import {
   Component,
   OnDestroy,
-  ViewChild,
   ElementRef,
   AfterViewInit,
+  inject,
 } from '@angular/core';
-/* Sub-components */
+
+/* Sub-components kept / reused */
 import { HeroVideo } from './components/hero-video/hero-video';
-import { SectionSeparator } from './components/section-separator/section-separator';
-import { SectionHeader } from './components/section-header/section-header';
-import { ExperienciaGrid } from './components/experiencia-grid/experiencia-grid';
-import { NivelesGrid } from './components/niveles-grid/niveles-grid';
-import { AdmissionBento } from './components/admission-bento/admission-bento';
 import { AfiliacionesMarquee } from './components/afiliaciones-marquee/afiliaciones-marquee';
+
+/* ──────────────────────────────────────────────
+   TYPES
+   ────────────────────────────────────────────── */
+interface Pillar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+interface Nivel {
+  numeral: string;
+  nombre: string;
+  rango: string;
+  descripcion: string;
+  features: string[];
+  image: string;
+  link: string;
+}
+
+interface Diferenciador {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+interface AdmisionStep {
+  index: string;
+  title: string;
+  description: string;
+}
+
+interface InstitutionalFact {
+  value: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-inicio',
-  imports: [
-    HeroVideo,
-    SectionSeparator,
-    SectionHeader,
-    ExperienciaGrid,
-    NivelesGrid,
-    AdmissionBento,
-    AfiliacionesMarquee,
-  ],
+  imports: [HeroVideo, AfiliacionesMarquee],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
 export class Inicio implements AfterViewInit, OnDestroy {
-  /* ── Welcome section refs ── */
-  @ViewChild('welcomeStats') welcomeStats!: ElementRef;
-  @ViewChild('welcomeImage') welcomeImage!: ElementRef;
-  @ViewChild('welcomeQuote') welcomeQuote!: ElementRef;
-  @ViewChild('statNumber1') statNumber1!: ElementRef;
-  @ViewChild('statNumber2') statNumber2!: ElementRef;
-  @ViewChild('statNumber3') statNumber3!: ElementRef;
-
-  private welcomeObserver: IntersectionObserver | null = null;
-  private imageObserver: IntersectionObserver | null = null;
-  private quoteObserver: IntersectionObserver | null = null;
-  private hasAnimatedStats = false;
-  private hasAnimatedImage = false;
-
   /* ── Admission deadline ── */
   admissionDeadline = '15 de marzo de 2026';
 
   /* ──────────────────────────────────────────────
-     DATA ARRAYS (unchanged content)
+     INSTITUTIONAL FACTS (intro band)
      ────────────────────────────────────────────── */
-  experienciaItems = [
+  facts: InstitutionalFact[] = [
+    { value: '1993', label: 'Año de fundación' },
+    { value: 'MINEDU', label: 'Reconocimiento oficial' },
+    { value: 'I · II · III', label: 'Niveles educativos' },
+    { value: 'Abancay', label: 'Apurímac — Perú' },
+  ];
+
+  /* ──────────────────────────────────────────────
+     PILARES EDUCATIVOS
+     ────────────────────────────────────────────── */
+  pilares: Pillar[] = [
     {
-      image: '/assets/inicio/inicio-metodologia-innovadora.webp',
-      title: 'Metodología Innovadora',
+      index: '01',
+      title: 'Excelencia académica',
       description:
-        'Aprendizaje activo y colaborativo que desarrolla el pensamiento crítico y la creatividad.',
+        'Un programa curricular riguroso y actualizado, orientado al pensamiento crítico, la investigación y la preparación universitaria.',
     },
     {
-      image: '/assets/inicio/inicio-tecnologia-educativa.webp',
-      title: 'Tecnología Educativa',
+      index: '02',
+      title: 'Formación en valores',
       description:
-        'Integración de herramientas tecnológicas de última generación en el proceso de enseñanza.',
+        'Inspirados en el legado de la Beata Laura Montoya Upegui, cultivamos la fe, la integridad y el compromiso con la comunidad.',
     },
     {
-      image: '/assets/inicio/inicio-deportes.jpg',
-      title: 'Deportes y Arte',
+      index: '03',
+      title: 'Acompañamiento personalizado',
       description:
-        'Programas deportivos y artísticos que complementan la formación académica integral.',
+        'Cada estudiante es reconocido en su individualidad. Docentes, tutores y equipo psicopedagógico trabajan en conjunto.',
     },
     {
-      image: '/assets/inicio/inicio-vida-espiritual.jpg',
-      title: 'Vida Espiritual',
+      index: '04',
+      title: 'Innovación educativa',
       description:
-        'Formación en valores cristianos que guían el desarrollo personal y comunitario.',
+        'Metodologías activas, tecnología aplicada y un ambiente de aprendizaje que prepara para los retos del siglo XXI.',
     },
   ];
 
-  nivelesEducativos = [
+  /* ──────────────────────────────────────────────
+     NIVELES EDUCATIVOS
+     ────────────────────────────────────────────── */
+  niveles: Nivel[] = [
     {
+      numeral: 'I',
       nombre: 'Inicial',
-      badge: '3-5 años',
-      image: '/assets/inicio/inicio-inicial.webp',
+      rango: '3 – 5 años',
       descripcion:
-        'Desarrollo integral de habilidades básicas y estimulación temprana en un ambiente seguro y acogedor.',
+        'El primer encuentro con el aprendizaje en un entorno seguro, afectivo y estimulante, diseñado para despertar la curiosidad y sentar bases firmes.',
       features: [
-        'Ambientes diseñados para el aprendizaje lúdico',
+        'Ambientes pensados para la exploración guiada',
         'Estimulación temprana especializada',
-        'Desarrollo de habilidades sociales',
-        'Preparación para la primaria',
+        'Desarrollo socioemocional y lenguaje',
+        'Tránsito armónico hacia la primaria',
       ],
+      image: '/assets/inicio/inicio-inicial.webp',
       link: '/niveles/inicial',
     },
     {
+      numeral: 'II',
       nombre: 'Primaria',
-      badge: '6-11 años',
-      image: '/assets/inicio/inicio-primaria.webp',
+      rango: '6 – 11 años',
       descripcion:
-        'Construcción de bases sólidas en conocimientos fundamentales, valores y habilidades para la vida.',
+        'Consolidamos hábitos de estudio, pensamiento lógico y valores humanos. Una etapa que construye el carácter académico y personal de nuestros estudiantes.',
       features: [
-        'Programa académico riguroso',
-        'Formación en valores cristianos',
-        'Desarrollo de competencias básicas',
-        'Preparación para secundaria',
+        'Currículo académico riguroso',
+        'Formación cristiana y ciudadana',
+        'Desarrollo de competencias comunicativas',
+        'Preparación sólida para la secundaria',
       ],
+      image: '/assets/inicio/inicio-primaria.webp',
       link: '/niveles/primaria',
     },
     {
+      numeral: 'III',
       nombre: 'Secundaria',
-      badge: '12-16 años',
-      image: '/assets/inicio/inicio-secundaria.webp',
+      rango: '12 – 16 años',
       descripcion:
-        'Preparación integral para la universidad y el mundo profesional con excelencia académica.',
+        'Preparación integral para la universidad y la vida profesional, con exigencia académica, orientación vocacional y liderazgo con sentido ético.',
       features: [
         'Preparación universitaria avanzada',
-        'Orientación vocacional',
-        'Programas de liderazgo',
+        'Orientación vocacional personalizada',
+        'Programas de liderazgo y proyección social',
         'Alta tasa de ingreso universitario',
       ],
+      image: '/assets/inicio/inicio-secundaria.webp',
       link: '/niveles/secundaria',
     },
   ];
 
+  /* ──────────────────────────────────────────────
+     DIFERENCIADORES
+     ────────────────────────────────────────────── */
+  diferenciadores: Diferenciador[] = [
+    {
+      icon: 'M12 2a5 5 0 0 1 5 5v3h1a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h1V7a5 5 0 0 1 5-5Zm3 8V7a3 3 0 0 0-6 0v3h6Z',
+      title: 'Reconocimiento oficial',
+      description:
+        'Institución autorizada por el Ministerio de Educación del Perú, con trayectoria reconocida en la región Apurímac.',
+    },
+    {
+      icon: 'M12 3 2 8l10 5 10-5-10-5Zm0 8L2 6v6l10 5 10-5V6l-10 5Zm0 6L4 13v2a8 8 0 0 0 16 0v-2l-8 4Z',
+      title: 'Docentes calificados',
+      description:
+        'Un cuerpo docente formado, vocacional y en constante actualización pedagógica al servicio de cada estudiante.',
+    },
+    {
+      icon: 'M3 21V9l9-6 9 6v12h-6v-7h-6v7H3Z',
+      title: 'Infraestructura moderna',
+      description:
+        'Aulas, laboratorios y espacios deportivos diseñados para una experiencia educativa completa, segura y actualizada.',
+    },
+    {
+      icon: 'M12 2 2 7v6c0 5 4 9 10 11 6-2 10-6 10-11V7L12 2Zm-1 15-4-4 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7Z',
+      title: 'Formación integral',
+      description:
+        'Academia, arte, deporte, espiritualidad y acompañamiento emocional: una propuesta que forma personas, no solo alumnos.',
+    },
+  ];
+
+  /* ──────────────────────────────────────────────
+     ADMISIÓN — STEPS
+     ────────────────────────────────────────────── */
+  admisionSteps: AdmisionStep[] = [
+    {
+      index: '01',
+      title: 'Informes iniciales',
+      description:
+        'Solicita información sobre niveles, vacantes disponibles y el calendario del proceso.',
+    },
+    {
+      index: '02',
+      title: 'Visita guiada',
+      description:
+        'Agenda una visita al campus para conocer nuestras instalaciones y propuesta educativa.',
+    },
+    {
+      index: '03',
+      title: 'Entrevista familiar',
+      description:
+        'Un encuentro cercano con dirección académica para alinear expectativas y proyecto educativo.',
+    },
+    {
+      index: '04',
+      title: 'Matrícula',
+      description:
+        'Formaliza el ingreso de tu hijo(a) a la comunidad educativa Santa María Laura.',
+    },
+  ];
+
+  /* ──────────────────────────────────────────────
+     AFILIACIONES
+     ────────────────────────────────────────────── */
   afiliaciones = [
     { nombre: 'DREA Apurímac', logo: '/assets/inicio/afiliaciones/drea-apurimac.png' },
     { nombre: 'Ministerio de Educación de Perú', logo: '/assets/inicio/afiliaciones/logo-minedu.png' },
@@ -132,122 +221,31 @@ export class Inicio implements AfterViewInit, OnDestroy {
   ];
 
   /* ──────────────────────────────────────────────
-     LIFECYCLE
+     REVEAL ANIMATIONS (class-based, observer driven)
      ────────────────────────────────────────────── */
+  private host = inject(ElementRef<HTMLElement>);
+  private revealObserver: IntersectionObserver | null = null;
+
   ngAfterViewInit() {
-    if (typeof window !== 'undefined') {
-      this.setupWelcomeAnimations();
-    }
-  }
+    if (typeof window === 'undefined') return;
 
-  ngOnDestroy() {
-    this.welcomeObserver?.disconnect();
-    this.imageObserver?.disconnect();
-    this.quoteObserver?.disconnect();
-  }
-
-  /* ──────────────────────────────────────────────
-     WELCOME SECTION ANIMATIONS
-     ────────────────────────────────────────────── */
-  private setupWelcomeAnimations() {
-    /* Stats counter */
-    this.welcomeObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !this.hasAnimatedStats) {
-            this.animateStats();
-            this.hasAnimatedStats = true;
-            this.welcomeObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '40px' }
-    );
-
-    /* Image reveal */
-    this.imageObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !this.hasAnimatedImage) {
-            entry.target.classList.add('is-visible');
-            this.hasAnimatedImage = true;
-            this.imageObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '40px' }
-    );
-
-    /* Quote reveal */
-    this.quoteObserver = new IntersectionObserver(
+    this.revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            this.quoteObserver?.unobserve(entry.target);
+            this.revealObserver?.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
     );
 
-    if (this.welcomeStats?.nativeElement) {
-      this.welcomeObserver.observe(this.welcomeStats.nativeElement);
-    }
-    if (this.welcomeImage?.nativeElement) {
-      this.imageObserver.observe(this.welcomeImage.nativeElement);
-    }
-    if (this.welcomeQuote?.nativeElement) {
-      this.quoteObserver.observe(this.welcomeQuote.nativeElement);
-    }
+    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
+    nodes.forEach((el) => this.revealObserver?.observe(el));
   }
 
-  private animateStats() {
-    if (this.statNumber1?.nativeElement) {
-      const target = parseInt(
-        this.statNumber1.nativeElement.getAttribute('data-target') || '30',
-        10
-      );
-      this.animateCounter(this.statNumber1.nativeElement, 0, target, 2000, '+');
-    }
-
-    if (this.statNumber2?.nativeElement) {
-      this.statNumber2.nativeElement.textContent = '21 Oct';
-      this.statNumber2.nativeElement.classList.add('animate-in');
-    }
-
-    if (this.statNumber3?.nativeElement) {
-      const target = parseInt(
-        this.statNumber3.nativeElement.getAttribute('data-target') || '3',
-        10
-      );
-      this.animateCounter(this.statNumber3.nativeElement, 0, target, 2000);
-    }
-  }
-
-  private animateCounter(
-    el: HTMLElement,
-    start: number,
-    end: number,
-    duration: number,
-    prefix = ''
-  ) {
-    const t0 = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - t0) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      const value = Math.floor(start + (end - start) * ease);
-      el.textContent = prefix ? `${prefix}${value}` : `${value}`;
-      el.classList.add('animate-in');
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        el.textContent = prefix ? `${prefix}${end}` : `${end}`;
-      }
-    };
-
-    requestAnimationFrame(tick);
+  ngOnDestroy() {
+    this.revealObserver?.disconnect();
   }
 }

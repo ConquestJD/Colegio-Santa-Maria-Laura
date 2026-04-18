@@ -1,122 +1,316 @@
 <!-- ============================================================
-     HERO VIDEO
+     HERO VIDEO (unchanged)
      ============================================================ -->
 <app-hero-video ngSkipHydration />
 
 <!-- ============================================================
-     WELCOME SECTION (editorial layout)
+     1. INSTITUTIONAL INTRO — Editorial asymmetric split
      ============================================================ -->
-<section class="welcome" aria-label="Bienvenida">
+<section class="intro" aria-labelledby="intro-title">
   <div class="container">
-    <div class="welcome__grid">
-      <!-- Text Column -->
-      <div class="welcome__text">
-        <span class="welcome__accent" aria-hidden="true"></span>
-        <h2 class="welcome__title">Bienvenidos a Santa María Laura</h2>
+    <div class="intro__grid">
+      <!-- Text column -->
+      <div class="intro__text js-reveal">
+        <span class="kicker">
+          <span class="kicker__mark" aria-hidden="true"></span>
+          Colegio Santa María Laura · desde 1993
+        </span>
 
-        <p class="welcome__intro">
-          Institución educativa promovida por la
-          <strong>Asociación Civil Laura de Santa Catalina</strong>, fundada en
-          1993 por un grupo de personalidades y profesores de Abancay, reconocida
-          oficialmente por el Ministerio de Educación.
+        <h2 id="intro-title" class="intro__title">
+          Una educación sólida,<br />
+          <em>humana</em> y de <em>excelencia</em>.
+        </h2>
+
+        <p class="intro__lead">
+          Somos una institución educativa peruana promovida por la
+          <strong>Asociación Civil Laura de Santa Catalina</strong>, reconocida
+          oficialmente por el Ministerio de Educación. Formamos estudiantes
+          preparados para la universidad y comprometidos con su comunidad.
         </p>
 
-        <!-- Highlight Quote -->
-        <blockquote class="welcome__quote reveal" #welcomeQuote>
-          <svg class="welcome__quote-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-          <p>
-            Ofrecemos una <strong>Educación Personalizada</strong> basada en los
-            valores de la Beata Laura Montoya Upegui, formando ciudadanos libres y
-            comprometidos con su sociedad.
-          </p>
-        </blockquote>
-
-        <p class="welcome__desc">
-          Nuestra oferta educativa abarca los niveles de Inicial, Primaria y
-          Secundaria, con profesores calificados, infraestructura moderna y
-          material didáctico actualizado.
+        <p class="intro__body">
+          Inspirados en el legado de la Beata Laura Montoya Upegui, ofrecemos
+          una educación personalizada que integra exigencia académica,
+          formación cristiana y acompañamiento cercano en cada etapa del
+          estudiante.
         </p>
 
-        <!-- Stats -->
-        <div class="welcome__stats" #welcomeStats>
-          <div class="welcome__stat">
-            <span class="welcome__stat-num" #statNumber1 data-target="30">0</span>
-            <span class="welcome__stat-label">Años de experiencia</span>
-          </div>
-          <div class="welcome__stat">
-            <span class="welcome__stat-num" #statNumber2>21 Oct</span>
-            <span class="welcome__stat-label">Aniversario Institucional</span>
-          </div>
-          <div class="welcome__stat">
-            <span class="welcome__stat-num" #statNumber3 data-target="3">0</span>
-            <span class="welcome__stat-label">Niveles Educativos</span>
-          </div>
+        <div class="intro__signature">
+          <span class="intro__signature-line" aria-hidden="true"></span>
+          <span class="intro__signature-text">Dirección General</span>
         </div>
       </div>
 
-      <!-- Image Column -->
-      <div class="welcome__media reveal" #welcomeImage>
-        <div class="welcome__img-wrap">
+      <!-- Media column -->
+      <div class="intro__media js-reveal">
+        <figure class="intro__figure">
           <img
             src="/assets/inicio/inicio-bienvenido.jpg"
-            alt="Estudiantes de Santa María Laura"
+            alt="Comunidad educativa Santa María Laura"
             loading="lazy"
             decoding="async" />
-        </div>
-        <!-- Decorative accent -->
-        <div class="welcome__img-accent" aria-hidden="true"></div>
+          <figcaption class="intro__caption">
+            <span class="intro__caption-num">30<span>+</span></span>
+            <span class="intro__caption-label">Años formando<br />estudiantes de excelencia</span>
+          </figcaption>
+        </figure>
+        <span class="intro__frame" aria-hidden="true"></span>
       </div>
+    </div>
+
+    <!-- Institutional facts band -->
+    <ul class="facts" role="list">
+      @for (fact of facts; track fact.label) {
+        <li class="facts__item">
+          <span class="facts__value">{{ fact.value }}</span>
+          <span class="facts__label">{{ fact.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. PILARES — Editorial numbered list
+     ============================================================ -->
+<section class="pilares" aria-labelledby="pilares-title">
+  <div class="container">
+    <div class="pilares__grid">
+      <!-- Left: editorial heading -->
+      <header class="pilares__head js-reveal">
+        <span class="kicker">
+          <span class="kicker__mark" aria-hidden="true"></span>
+          Propuesta educativa
+        </span>
+        <h2 id="pilares-title" class="pilares__title">
+          Cuatro pilares que definen nuestra
+          <em>manera de enseñar</em>.
+        </h2>
+        <p class="pilares__intro">
+          Una propuesta pedagógica integral donde cada pilar se articula con
+          el siguiente para formar estudiantes competentes, íntegros y con
+          visión de futuro.
+        </p>
+      </header>
+
+      <!-- Right: numbered pillars -->
+      <ol class="pilares__list js-reveal">
+        @for (pilar of pilares; track pilar.index) {
+          <li class="pilar">
+            <span class="pilar__num">{{ pilar.index }}</span>
+            <div class="pilar__body">
+              <h3 class="pilar__title">{{ pilar.title }}</h3>
+              <p class="pilar__desc">{{ pilar.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     SEPARATOR
+     3. NIVELES — Alternating editorial rows
      ============================================================ -->
-<app-section-separator />
-
-<!-- ============================================================
-     EXPERIENCIA LAUREANA
-     ============================================================ -->
-<section class="experiencia" aria-label="La Experiencia Laureana">
+<section class="niveles" aria-labelledby="niveles-title">
   <div class="container">
-    <app-section-header
-      title="La Experiencia Laureana"
-      subtitle="Una educación que transforma vidas y construye el futuro" />
-    <app-experiencia-grid [items]="experienciaItems" />
+    <header class="section-intro js-reveal">
+      <span class="kicker kicker--center">
+        <span class="kicker__mark" aria-hidden="true"></span>
+        Trayectoria educativa
+      </span>
+      <h2 id="niveles-title" class="section-intro__title">
+        Una formación continua, desde los primeros años
+        <em>hasta la universidad</em>.
+      </h2>
+      <p class="section-intro__sub">
+        Tres niveles articulados que garantizan continuidad académica,
+        acompañamiento personalizado y crecimiento integral.
+      </p>
+    </header>
+
+    <div class="niveles__stack">
+      @for (nivel of niveles; track nivel.numeral; let i = $index) {
+        <article
+          class="nivel js-reveal"
+          [class.nivel--reverse]="i % 2 === 1">
+          <div class="nivel__media">
+            <img
+              [src]="nivel.image"
+              [alt]="'Nivel ' + nivel.nombre"
+              loading="lazy"
+              decoding="async" />
+            <span class="nivel__numeral" aria-hidden="true">{{ nivel.numeral }}</span>
+          </div>
+
+          <div class="nivel__content">
+            <span class="nivel__badge">{{ nivel.rango }}</span>
+            <h3 class="nivel__title">{{ nivel.nombre }}</h3>
+            <p class="nivel__desc">{{ nivel.descripcion }}</p>
+
+            <ul class="nivel__features" role="list">
+              @for (f of nivel.features; track f) {
+                <li>
+                  <span class="nivel__bullet" aria-hidden="true"></span>
+                  <span>{{ f }}</span>
+                </li>
+              }
+            </ul>
+
+            <a [href]="nivel.link" class="nivel__link">
+              Conocer nivel {{ nivel.nombre }}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
   </div>
 </section>
 
 <!-- ============================================================
-     SEPARATOR
+     4. DIFERENCIADORES — Dark institutional band
      ============================================================ -->
-<app-section-separator />
-
-<!-- ============================================================
-     NIVELES EDUCATIVOS
-     ============================================================ -->
-<section class="niveles" aria-label="Niveles Educativos">
+<section class="diferencia" aria-labelledby="diferencia-title">
   <div class="container">
-    <app-section-header
-      title="Niveles Educativos"
-      subtitle="Una trayectoria educativa completa desde los primeros años hasta la preparación universitaria" />
-    <app-niveles-grid [niveles]="nivelesEducativos" />
+    <header class="diferencia__head js-reveal">
+      <span class="kicker kicker--light">
+        <span class="kicker__mark kicker__mark--light" aria-hidden="true"></span>
+        Nuestros diferenciadores
+      </span>
+      <h2 id="diferencia-title" class="diferencia__title">
+        Lo que distingue a
+        <em>Santa María Laura</em>.
+      </h2>
+    </header>
+
+    <ul class="diferencia__grid js-reveal" role="list">
+      @for (item of diferenciadores; track item.title) {
+        <li class="dif">
+          <div class="dif__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path [attr.d]="item.icon"/>
+            </svg>
+          </div>
+          <h3 class="dif__title">{{ item.title }}</h3>
+          <p class="dif__desc">{{ item.description }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
 <!-- ============================================================
-     ADMISIÓN 2026
+     5. ADMISIÓN 2026 — Editorial split with steps
      ============================================================ -->
-<app-admission-bento [deadline]="admissionDeadline" />
+<section class="admision" aria-labelledby="admision-title">
+  <div class="container">
+    <div class="admision__grid">
+      <div class="admision__info js-reveal">
+        <span class="kicker">
+          <span class="kicker__mark" aria-hidden="true"></span>
+          Admisión 2026
+        </span>
+        <h2 id="admision-title" class="admision__title">
+          Inicia el camino de tu hijo(a) en una institución de
+          <em>excelencia</em>.
+        </h2>
+        <p class="admision__desc">
+          El proceso de admisión 2026 se encuentra abierto. Conoce de cerca
+          nuestra propuesta educativa, visita el campus y asegura una vacante
+          en los niveles Inicial, Primaria o Secundaria.
+        </p>
+
+        <div class="admision__deadline">
+          <span class="admision__deadline-label">Cierre de postulaciones</span>
+          <span class="admision__deadline-date">{{ admissionDeadline }}</span>
+        </div>
+
+        <div class="admision__actions">
+          <a href="/admision" class="btn btn--primary">Iniciar postulación</a>
+          <a href="/admision" class="btn btn--ghost">Solicitar informes</a>
+        </div>
+      </div>
+
+      <ol class="admision__steps js-reveal">
+        @for (step of admisionSteps; track step.index) {
+          <li class="step">
+            <span class="step__num">{{ step.index }}</span>
+            <div class="step__body">
+              <h3 class="step__title">{{ step.title }}</h3>
+              <p class="step__desc">{{ step.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
 
 <!-- ============================================================
-     AFILIACIONES
+     6. RESPALDO INSTITUCIONAL — Afiliaciones
      ============================================================ -->
-<section class="afiliaciones" aria-label="Afiliaciones y Certificaciones">
+<section class="respaldo" aria-labelledby="respaldo-title">
   <div class="container">
-    <app-section-header
-      title="Nuestras Afiliaciones y Certificaciones"
-      subtitle="Reconocimientos que respaldan nuestra excelencia educativa" />
+    <header class="section-intro section-intro--tight js-reveal">
+      <span class="kicker kicker--center">
+        <span class="kicker__mark" aria-hidden="true"></span>
+        Respaldo institucional
+      </span>
+      <h2 id="respaldo-title" class="section-intro__title">
+        Afiliaciones y certificaciones que
+        <em>nos respaldan</em>.
+      </h2>
+      <p class="section-intro__sub">
+        Formamos parte de una red de instituciones educativas reconocidas
+        oficialmente, con alianzas estratégicas que fortalecen nuestra
+        propuesta académica.
+      </p>
+    </header>
   </div>
   <app-afiliaciones-marquee [items]="afiliaciones" />
+</section>
+
+<!-- ============================================================
+     7. CIERRE INSTITUCIONAL — Full-bleed premium closing
+     ============================================================ -->
+<section class="cierre" aria-labelledby="cierre-title">
+  <div class="cierre__bg" aria-hidden="true">
+    <img
+      src="/assets/inicio/inicio-bienvenido.jpg"
+      alt=""
+      loading="lazy"
+      decoding="async" />
+    <span class="cierre__overlay"></span>
+  </div>
+
+  <div class="container">
+    <div class="cierre__content js-reveal">
+      <span class="cierre__monogram" aria-hidden="true">
+        <img src="/assets/only-logo.png" alt="" width="48" height="48" loading="lazy" />
+      </span>
+
+      <h2 id="cierre-title" class="cierre__title">
+        Formamos personas antes que alumnos.<br />
+        <em>Así se construye una educación que trasciende.</em>
+      </h2>
+
+      <p class="cierre__text">
+        Descubre por qué cientos de familias eligen Santa María Laura como
+        la institución educativa para sus hijos.
+      </p>
+
+      <div class="cierre__actions">
+        <a href="/admision" class="btn btn--primary">Postular al colegio</a>
+        <a href="/nuestra-institucion" class="cierre__link">
+          Conoce nuestra institución
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
