@@ -1,204 +1,165 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Formación de Valores</h1>
-          <p class="hero-subtitle">
-            Desarrollo de una sólida formación ética y moral basada en valores cristianos, preparando a nuestros estudiantes para ser ciudadanos responsables y líderes con propósito.
-          </p>
-        </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="fv-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/lideres_con_valores.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Formación</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Formación de Valores</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Propuesta Formativa</span>
+      <h1 id="fv-hero-title" class="v-hero__title">
+        Formamos <em>personas</em><br />
+        íntegras, líderes<br />
+        con propósito.
+      </h1>
+      <p class="v-hero__subtitle">
+        Desarrollo de una sólida formación ética y moral basada en valores humanos y
+        cristianos, preparando a nuestros estudiantes para ser ciudadanos responsables.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. PERFIL — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="fv-perfil-title">
+  <div class="container">
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Perfil del estudiante SML</span>
+        <h2 id="fv-perfil-title" class="v-split__title">
+          Un perfil <em>integral</em><br />
+          para los retos del mundo.
+        </h2>
+        <p class="v-split__lead">
+          Nuestro modelo educativo forma estudiantes con un perfil integral que combina
+          <strong>valores humanos, competencias académicas y habilidades para la vida</strong>,
+          preparándolos para enfrentar los desafíos del mundo actual con excelencia y
+          propósito.
+        </p>
+        <p class="v-split__body">
+          La formación en valores no es un curso aislado sino la columna vertebral del
+          proyecto educativo, presente en cada espacio, experiencia y relación.
+        </p>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-3.png"
+            alt="Perfil del Estudiante SML"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Perfil del Estudiante Section -->
-<section class="perfil-section">
+<!-- ==============================================================
+     3. VALORES — Editorial media rows
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="fv-valores-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper" #perfilText>
-          <h2 class="section-title">Perfil del Estudiante SML</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestro modelo educativo forma estudiantes con un perfil integral que combina <strong>valores humanos, 
-              competencias académicas y habilidades para la vida</strong>, preparándolos para enfrentar los desafíos 
-              del mundo actual con excelencia y propósito.
-            </p>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Nuestros valores</span>
+      <h2 id="fv-valores-title" class="v-intro__title">
+        Ocho <em>principios</em> que<br />
+        guían nuestra formación.
+      </h2>
+      <p class="v-intro__sub">
+        Principios sólidos que inspiran nuestro día a día y perfilan el tipo de persona que
+        queremos formar.
+      </p>
+    </header>
+
+    <div class="valores-stack">
+      @for (v of valores; track v.num; let i = $index) {
+        <article class="v-media-row js-reveal" [class.v-media-row--reverse]="i % 2 === 1">
+          <div class="v-media-row__media">
+            <figure class="v-media-row__figure">
+              <img [src]="v.img" [alt]="v.title" loading="lazy" />
+              <span class="v-media-row__overlay-num" aria-hidden="true">{{ v.num }}</span>
+            </figure>
           </div>
-        </div>
-        <div class="intro-image" #perfilImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Perfil del Estudiante SML" loading="lazy" />
-        </div>
-      </div>
+          <div class="v-media-row__text">
+            <span class="v-kicker v-media-row__kicker">Valor {{ v.num }}</span>
+            <h3 class="v-media-row__title">{{ v.title }}</h3>
+            <p>{{ v.text }}</p>
+          </div>
+        </article>
+      }
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Valores Section -->
-<section class="valores-section">
+<!-- ==============================================================
+     4. FRASE
+     ============================================================== -->
+<section class="v-section v-section--tight" aria-labelledby="fv-frase">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Valores</h2>
-      <p class="section-subtitle">Principios fundamentales que guían nuestra formación integral</p>
-    </div>
-    <div class="valores-bento">
-      <!-- Valor 1 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="0" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Formación en valores" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">1</div>
-          <h3 class="valor-bento-title">Brinda formación en valores</h3>
-          <p class="valor-bento-description">
-            Procura el desarrollo de virtudes humanas como medio de perfeccionamiento personal y de servicio a la sociedad, 
-            en el que esté siempre presente el amor a la verdad, la libertad y el respeto de la dignidad de toda persona. 
-            Se establece un Plan de Orientación que guía la acción educativa hacia el desarrollo de la voluntad.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 2 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="1" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Forma para la vida" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">2</div>
-          <h3 class="valor-bento-title">Forma para la vida</h3>
-          <p class="valor-bento-description">
-            La educación que imparte el colegio SML no se circunscribe solamente al ámbito escolar, sino que incluye en su 
-            currículo aspectos tales como el mundo de la familia y del trabajo, el medio ambiente, la sociedad, las relaciones 
-            interpersonales, la afectividad y la preparación para el cambio, entre otros. A través del conocimiento de su entorno 
-            y el desarrollo de habilidades para la convivencia, el alumno logra ubicarse y comprender el mundo en el que vive 
-            y es capaz de aceptar los retos y aportar para el desarrollo de la sociedad.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 3 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="2" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Identidad nacional" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">3</div>
-          <h3 class="valor-bento-title">Promueve la identidad nacional y el carácter internacional</h3>
-          <p class="valor-bento-description">
-            Incorporan al Proyecto Educativo los valores lingüísticos y culturales del medio, promoviendo el desarrollo adecuado 
-            de su identidad nacional. Además de ello, cada alumno(a) debe estar conectado al mundo y abierto a otras culturas, 
-            por lo cual debe dominar una segunda lengua, como el inglés que le permita una comunicación internacional.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 4 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="3" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Desarrolla la creatividad" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">4</div>
-          <h3 class="valor-bento-title">Desarrolla la creatividad</h3>
-          <p class="valor-bento-description">
-            Las actividades culturales y artísticas forman parte del Plan Curricular Integral. A través de ellas se adquiere 
-            actitudes creativas para la vida diaria, privilegiando, a la vez, el aprendizaje autónomo a través del descubrimiento 
-            y la investigación.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 5 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="4" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Educación doctrinal religiosa" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">5</div>
-          <h3 class="valor-bento-title">Imparte educación doctrinal religiosa y formación espiritual</h3>
-          <p class="valor-bento-description">
-            Con el mayor respeto a la libertad de las conciencias, se organizan actividades de formación doctrinal religiosa y 
-            de atención espiritual para los alumnos(as), maestros, personal no docente y padres de familia que voluntariamente lo deseen.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 6 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="5" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Formar líderes con valores" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">6</div>
-          <h3 class="valor-bento-title">Busca formar líderes con valores</h3>
-          <p class="valor-bento-description">
-            Se pretende educar en los alumnos una serie de valores humanos que los capacite para convertirse en los líderes que 
-            la sociedad actual necesita, haciendo énfasis en la formación de la conciencia social.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 7 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="6" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Innovación educativa" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">7</div>
-          <h3 class="valor-bento-title">Promueve la innovación educativa</h3>
-          <p class="valor-bento-description">
-            La actualización permanente del profesorado confiere al colegio un carácter innovador en tecnología educativa y 
-            creatividad pedagógica.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valor 8 -->
-      <div class="valor-bento-card valor-bento-card--standard" [attr.data-index]="7" #valorBentoCard>
-        <div class="valor-bento-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Unión familia y colegio" loading="lazy" />
-        </div>
-        <div class="valor-bento-overlay valor-bento-overlay--simple">
-          <div class="valor-bento-number">8</div>
-          <h3 class="valor-bento-title">Procura la unión entre la familia y el colegio</h3>
-          <p class="valor-bento-description">
-            El colegio SML es consciente de que su influencia educativa, por grande que sea, no tiene la hondura, ni la extensión, 
-            ni la continuidad del ambiente familiar; nuestros colegios desempeñan un rol complementario antes que sustituto. Se busca, 
-            por ende, que la familia y el colegio sean dos ámbitos equilibrados y coherentes en valores, lo cual sienta las bases 
-            más firmes para una educación de calidad.
-          </p>
-        </div>
-      </div>
+    <div class="v-frase js-reveal" id="fv-frase">
+      <span class="v-frase__mark" aria-hidden="true">“</span>
+      <p class="v-frase__quote">
+        Buscamos formar <em>líderes</em> que la sociedad actual necesita, con énfasis en la
+        formación de la conciencia social.
+      </p>
+      <span class="v-frase__attr">Propuesta Educativa · Santa María Laura</span>
     </div>
   </div>
 </section>
 
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Formación con valores y propósito</h2>
-        <p>Descubre cómo formamos estudiantes íntegros y comprometidos con valores cristianos y humanos.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+<!-- ==============================================================
+     5. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="fv-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
+  </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="fv-cierre-title" class="v-cierre__quote">
+      Formación con <em>valores</em><br />
+      y propósito.
+    </h2>
+    <p class="v-cierre__text">
+      Descubre cómo formamos estudiantes íntegros y comprometidos con valores humanos y
+      cristianos.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/formacion-de-familia" class="btn btn--outline-white">Formación de Familia</a>
     </div>
   </div>
 </section>
