@@ -1,98 +1,353 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Nuestra Historia</h1>
-          <p class="hero-subtitle">Una tradición de excelencia educativa que perdura a través del tiempo</p>
-        </div>
-      </div>
+<!-- ============================================================
+     1. HERO — Premium editorial hero
+     ============================================================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <img
+      src="/assets/historia/historia_hero.webp"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async" />
+    <span class="hero__overlay"></span>
+    <span class="hero__pattern"></span>
+  </div>
+
+  <div class="container hero__container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span class="breadcrumb__sep" aria-hidden="true">·</span>
+      <a href="/nuestra-institucion">Nuestra Institución</a>
+      <span class="breadcrumb__sep" aria-hidden="true">·</span>
+      <span class="breadcrumb__current" aria-current="page">Historia</span>
+    </nav>
+
+    <div class="hero__content js-reveal">
+      <span class="kicker kicker--light">
+        <span class="kicker__mark" aria-hidden="true"></span>
+        Legado institucional · Desde 1993
+      </span>
+
+      <h1 id="hero-title" class="hero__title">
+        Nuestra <em>Historia</em>.<br />
+        Tres décadas de educación<br />
+        con <em>propósito</em>.
+      </h1>
+
+      <p class="hero__subtitle">
+        La trayectoria de una institución educativa reconocida por el
+        Ministerio de Educación, que nació en Abancay en 1993 y sigue
+        formando generaciones con excelencia y valores.
+      </p>
     </div>
+
+    <!-- Hero meta row -->
+    <ul class="hero__stats js-reveal" role="list">
+      @for (stat of heroStats; track stat.label) {
+        <li class="hero__stat">
+          <span class="hero__stat-value">{{ stat.value }}</span>
+          <span class="hero__stat-label">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
+
+    <!-- Scroll hint -->
+    <span class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-label">Descubrir</span>
+      <span class="hero__scroll-line"></span>
+    </span>
   </div>
 </section>
 
-<!-- Historia Content Section -->
-<section class="historia-section">
+<!-- ============================================================
+     2. ORÍGENES — Apertura institucional (editorial asymmetric)
+     ============================================================ -->
+<section class="origenes" aria-labelledby="origenes-title">
   <div class="container">
-    <div class="historia-intro">
-      <div class="intro-content" #introContent>
-        <h2 class="section-title">Orígenes y Fundación</h2>
-        <p class="intro-text">
-          El Colegio Santa María Laura se encuentra bajo la promoción de la <strong>Asociación Civil Laura de Santa Catalina</strong>, 
-          una asociación civil sin fines de lucro fundada como iniciativa de un grupo de personalidades y profesores de Abancay en 1993, 
-          año en que Abancay cumplía 119 años de fundación.
+    <div class="origenes__grid">
+      <!-- Text column -->
+      <div class="origenes__text js-reveal">
+        <span class="kicker">
+          <span class="kicker__mark" aria-hidden="true"></span>
+          Orígenes · 1993
+        </span>
+
+        <h2 id="origenes-title" class="origenes__title">
+          Una institución que nace del
+          <em>compromiso</em> educativo de Abancay.
+        </h2>
+
+        <p class="origenes__lead">
+          El Colegio Santa María Laura se encuentra bajo la promoción de la
+          <strong>Asociación Civil Laura de Santa Catalina</strong>, una
+          asociación sin fines de lucro fundada como iniciativa de un grupo
+          de personalidades y profesores de Abancay en 1993, año en que la
+          ciudad cumplía 119 años de fundación.
         </p>
-        <p class="intro-text">
-          La Asociación Civil Laura de Santa Catalina funda la Institución Educativa Particular LSC, reconocida como tal por el 
-          Ministerio de Educación según <strong>Resolución Directoral Nº 0219 – 1993 - DREA</strong> para el Nivel Inicial, cumpliendo 
-          una finalidad exclusivamente educativa.
+
+        <p class="origenes__body">
+          Desde sus primeros años, la Asociación Civil Laura de Santa
+          Catalina se propuso ofrecer una educación personalizada, con
+          vocación formativa y profundamente arraigada en los valores
+          humanos. La Institución Educativa Particular LSC fue reconocida
+          oficialmente por el Ministerio de Educación mediante la Resolución
+          Directoral Nº 0219 – 1993 – DREA, para el Nivel Inicial, cumpliendo
+          desde entonces una finalidad exclusivamente educativa.
+        </p>
+
+        <div class="origenes__signature">
+          <span class="origenes__signature-line" aria-hidden="true"></span>
+          <span class="origenes__signature-text">
+            Asociación Civil Laura de Santa Catalina
+          </span>
+        </div>
+      </div>
+
+      <!-- Media column -->
+      <div class="origenes__media js-reveal">
+        <figure class="origenes__figure">
+          <img
+            src="/assets/historia/laura-de-santa-catalina.webp"
+            alt="Retrato de Laura de Santa Catalina"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+
+        <aside class="origenes__detail">
+          <span class="origenes__detail-label">Resolución fundacional</span>
+          <span class="origenes__detail-value">RD Nº 0219</span>
+          <span class="origenes__detail-meta">1993 · DREA Apurímac</span>
+        </aside>
+
+        <span class="origenes__frame" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- Institutional facts band -->
+    <ul class="facts js-reveal" role="list">
+      @for (fact of institutionalFacts; track fact.label) {
+        <li class="facts__item">
+          <span class="facts__value">{{ fact.value }}</span>
+          <span class="facts__label">{{ fact.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. FRASE — Pull-quote narrativa
+     ============================================================ -->
+<section class="frase" aria-label="Reflexión institucional">
+  <div class="container">
+    <div class="frase__wrap js-reveal">
+      <span class="frase__mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.5 6C5.9 6 3 8.9 3 12.5V18h6v-5H6.5C6.5 10.6 7.9 9 9.5 9V6Zm11 0C16.9 6 14 8.9 14 12.5V18h6v-5h-2.5c0-2.4 1.4-4 3-4V6Z" opacity="0.9"/>
+        </svg>
+      </span>
+
+      <blockquote class="frase__quote">
+        <p>
+          Formar a cada estudiante en libertad, en valores y con
+          <em>excelencia académica</em>: una convicción fundacional que, tres
+          décadas después, sigue guiando cada decisión institucional.
+        </p>
+      </blockquote>
+
+      <footer class="frase__footer">
+        <span class="frase__line" aria-hidden="true"></span>
+        <span class="frase__attrib">Identidad educativa · Santa María Laura</span>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. TRAYECTORIA — Timeline editorial vertical
+     ============================================================ -->
+<section class="trayectoria" aria-labelledby="trayectoria-title">
+  <div class="container">
+    <header class="section-intro js-reveal">
+      <span class="kicker kicker--center">
+        <span class="kicker__mark" aria-hidden="true"></span>
+        Nuestra trayectoria
+      </span>
+      <h2 id="trayectoria-title" class="section-intro__title">
+        Hitos que han marcado nuestra
+        <em>evolución institucional</em>.
+      </h2>
+      <p class="section-intro__sub">
+        Una cronología de expansión académica: del Nivel Inicial al
+        Secundario, articulando una propuesta educativa integral
+        reconocida oficialmente en cada etapa.
+      </p>
+    </header>
+
+    <ol class="timeline">
+      @for (entry of timeline; track entry.year; let last = $last) {
+        <li class="t-entry js-reveal" [class.t-entry--last]="last">
+          <div class="t-entry__rail" aria-hidden="true">
+            <span class="t-entry__dot"></span>
+            <span class="t-entry__line"></span>
+          </div>
+
+          <div class="t-entry__year" aria-hidden="true">{{ entry.year }}</div>
+
+          <div class="t-entry__body">
+            <span class="t-entry__year-sr sr-only">{{ entry.year }}</span>
+            <span class="t-entry__badge">{{ entry.nivel }}</span>
+            <h3 class="t-entry__title">{{ entry.title }}</h3>
+            <p class="t-entry__desc">{{ entry.description }}</p>
+            <span class="t-entry__resolution">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 3h-8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z M14 3v6h6 M9 13h6 M9 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{ entry.resolution }}
+            </span>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. MISIÓN — Editorial split with numbered pillars
+     ============================================================ -->
+<section class="mision" aria-labelledby="mision-title">
+  <div class="container">
+    <div class="mision__grid">
+      <!-- Text column -->
+      <div class="mision__text js-reveal">
+        <span class="kicker">
+          <span class="kicker__mark" aria-hidden="true"></span>
+          Misión histórica
+        </span>
+
+        <h2 id="mision-title" class="mision__title">
+          Una educación que responde al mundo moderno,
+          <em>sin renunciar</em> a sus valores.
+        </h2>
+
+        <p class="mision__desc">
+          La Institución Educativa <strong>Laura de Santa Catalina</strong>,
+          respondiendo a las exigencias del mundo moderno, asume el reto de
+          brindar a la sociedad abanquina una educación sustentada en la
+          <em>Educación Personalizada</em>, nutrida de los más elevados
+          valores humanos encarnados en las virtudes de la Beata
+          <strong>Laura Montoya Upegui</strong>, verdadero modelo de vida.
+        </p>
+
+        <p class="mision__desc">
+          Para hacer posible este compromiso, la institución ha formulado
+          su Proyecto Curricular atendiendo las necesidades de aprendizaje
+          más urgentes de los estudiantes que acuden a sus aulas.
         </p>
       </div>
-      <div class="intro-image" #introImage>
-        <img src="/assets/historia/laura-de-santa-catalina.webp" alt="Laura de Santa Catalina" loading="lazy" />
-      </div>
+
+      <!-- Pillars column -->
+      <ol class="mision__pilares js-reveal">
+        @for (pilar of pilares; track pilar.index) {
+          <li class="m-pilar">
+            <span class="m-pilar__num">{{ pilar.index }}</span>
+            <div class="m-pilar__body">
+              <h3 class="m-pilar__title">{{ pilar.title }}</h3>
+              <p class="m-pilar__desc">{{ pilar.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- Timeline Section -->
-<section class="timeline-section">
+<!-- ============================================================
+     6. LEGADO — Compromiso con Abancay (dark institutional band)
+     ============================================================ -->
+<section class="legado" aria-labelledby="legado-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Nuestra Trayectoria</h2>
-      <p class="section-subtitle">Momentos clave que han marcado nuestra expansión educativa</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item" *ngFor="let item of timelineItems; let i = index" [attr.data-index]="i" #timelineItem>
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <div class="timeline-year">{{ item.year }}</div>
-          <h3 class="timeline-title">{{ item.title }}</h3>
-          <p class="timeline-description">
-            {{ item.description }}
-          </p>
-        </div>
+    <div class="legado__grid">
+      <header class="legado__head js-reveal">
+        <span class="kicker kicker--light">
+          <span class="kicker__mark kicker__mark--light" aria-hidden="true"></span>
+          Legado institucional
+        </span>
+        <h2 id="legado-title" class="legado__title">
+          Un compromiso sostenido con
+          <em>Abancay</em> y sus familias.
+        </h2>
+      </header>
+
+      <div class="legado__body js-reveal">
+        <p>
+          Durante más de tres décadas, el Colegio Santa María Laura ha
+          formado generaciones de estudiantes que hoy aportan al desarrollo
+          de Abancay, Apurímac y el país. Nuestra vocación educativa se
+          traduce en un acompañamiento continuo, una propuesta académica
+          rigurosa y un profundo respeto por la identidad cultural de
+          nuestra región.
+        </p>
+
+        <p>
+          Miramos al futuro con la convicción de quienes construyen
+          comunidad: con visión de largo plazo, fidelidad a nuestros valores
+          fundacionales y apertura permanente a las demandas educativas del
+          presente.
+        </p>
       </div>
+
+      <ul class="legado__stats js-reveal" role="list">
+        @for (stat of legadoStats; track stat.label) {
+          <li class="legado__stat">
+            <span class="legado__stat-value">{{ stat.value }}</span>
+            <span class="legado__stat-label">{{ stat.label }}</span>
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- Misión Section -->
-<section class="valores-section">
+<!-- ============================================================
+     7. CIERRE — Full-bleed institutional closing
+     ============================================================ -->
+<section class="cierre" aria-labelledby="cierre-title">
+  <div class="cierre__bg" aria-hidden="true">
+    <img
+      src="/assets/inicio/inicio-bienvenido.jpg"
+      alt=""
+      loading="lazy"
+      decoding="async" />
+    <span class="cierre__overlay"></span>
+  </div>
+
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Nuestra Misión</h2>
-      <p class="section-subtitle">Comprometidos con la excelencia educativa y la formación integral</p>
-    </div>
-    <div class="mision-grid">
-      <div class="mision-content">
-        <div class="mision-text">
-          <p class="mision-description">
-            La Institución Educativa "Laura de Santa Catalina" respondiendo a las exigencias del mundo moderno, 
-            asume el reto de brindar a la sociedad Abanquina una educación que se sustenta en la <strong>Educación Personalizada</strong>, 
-            que se nutre de los más elevados valores humanos, encarnados en las Virtudes de la Beata <strong>Laura Montoya Upegui</strong>, 
-            verdadero modelo de vida.
-          </p>
-          <p class="mision-description">
-            Para hacer posible este compromiso, la institución ha formulado el Proyecto Curricular de la Institución Educativa, 
-            teniendo en cuenta las necesidades de aprendizaje urgentes que tienen los estudiantes que acuden a esta Institución.
-          </p>
-        </div>
-      </div>
-      <div class="mision-highlights">
-        <div class="highlight-card" *ngFor="let highlight of highlights; let i = index" [attr.data-index]="i" #highlightCard>
-          <div class="highlight-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" [innerHTML]="highlight.iconSvg"></svg>
-          </div>
-          <div class="highlight-content">
-            <h4>{{ highlight.title }}</h4>
-            <p>{{ highlight.description }}</p>
-          </div>
-        </div>
+    <div class="cierre__content js-reveal">
+      <span class="cierre__monogram" aria-hidden="true">
+        <img src="/assets/only-logo.png" alt="" width="48" height="48" loading="lazy" />
+      </span>
+
+      <h2 id="cierre-title" class="cierre__title">
+        Una historia que se sigue escribiendo cada día.<br />
+        <em>Ven a formar parte de ella.</em>
+      </h2>
+
+      <p class="cierre__text">
+        Descubre cómo Santa María Laura puede ser el lugar donde la historia
+        educativa de tu hijo(a) comience a tomar forma.
+      </p>
+
+      <div class="cierre__actions">
+        <a href="/admision" class="btn btn--primary">Conocer admisión 2026</a>
+        <a href="/nuestra-institucion" class="cierre__link">
+          Explorar nuestra institución
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
 </section>
-

@@ -1,290 +1,148 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ViewChildren, ElementRef, QueryList } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnDestroy,
+  AfterViewInit,
+  ElementRef,
+  inject,
+} from '@angular/core';
+
+/* ──────────────────────────────────────────────
+   TYPES
+   ────────────────────────────────────────────── */
+interface TimelineEntry {
+  year: string;
+  title: string;
+  description: string;
+  resolution: string;
+  nivel: string;
+}
+
+interface Pilar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+interface Fact {
+  value: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-historia',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './historia.html',
   styleUrl: './historia.css',
 })
-export class Historia implements OnInit, OnDestroy, AfterViewInit {
-  @ViewChild('introContent') introContent!: ElementRef;
-  @ViewChild('introImage') introImage!: ElementRef;
-  @ViewChildren('timelineItem') timelineItemRefs!: QueryList<ElementRef>;
-  @ViewChildren('highlightCard') highlightCards!: QueryList<ElementRef>;
+export class Historia implements AfterViewInit, OnDestroy {
+  /* ──────────────────────────────────────────────
+     HERO STATS
+     ────────────────────────────────────────────── */
+  heroStats: Fact[] = [
+    { value: '30+', label: 'Años de trayectoria' },
+    { value: 'III', label: 'Niveles educativos' },
+    { value: 'MINEDU', label: 'Reconocimiento oficial' },
+  ];
 
-  private introObserver: IntersectionObserver | null = null;
-  private timelineObserver: IntersectionObserver | null = null;
-  private highlightsObserver: IntersectionObserver | null = null;
-  private hasAnimatedIntro = false;
-  private hasAnimatedImage = false;
-  private animatedTimelineItems = new Set<number>();
-  private animatedHighlightCards = new Set<number>();
-  private lastScrollY = 0;
-  private isScrollingDown = true;
+  /* ──────────────────────────────────────────────
+     INSTITUTIONAL FACTS (bajo la sección de orígenes)
+     ────────────────────────────────────────────── */
+  institutionalFacts: Fact[] = [
+    { value: '1993', label: 'Año de fundación' },
+    { value: 'Abancay', label: 'Apurímac · Perú' },
+    { value: 'RD 0219', label: 'Reconocimiento inicial' },
+    { value: 'ACLSC', label: 'Promotora institucional' },
+  ];
 
-  timelineItems = [
+  /* ──────────────────────────────────────────────
+     TIMELINE — Trayectoria institucional
+     ────────────────────────────────────────────── */
+  timeline: TimelineEntry[] = [
     {
       year: '1993',
       title: 'Fundación y Nivel Inicial',
-      description: 'Fundación de la Asociación Civil Laura de Santa Catalina y reconocimiento oficial del Nivel Inicial mediante Resolución Directoral Nº 0219 – 1993 - DREA.'
+      description:
+        'Nace la Asociación Civil Laura de Santa Catalina, promovida por un grupo de personalidades y profesores de Abancay. Ese mismo año obtiene el reconocimiento oficial del Ministerio de Educación para el Nivel Inicial.',
+      resolution: 'RD Nº 0219 – 1993 – DREA',
+      nivel: 'Inicial',
     },
     {
       year: '1999',
-      title: 'Ampliación a Primaria',
-      description: 'Ampliación del servicio educativo al Nivel Primaria con Resolución Directoral Nº 0685 – 1999 - DREA.'
+      title: 'Ampliación al Nivel Primaria',
+      description:
+        'Seis años después, la institución amplía formalmente su servicio educativo al Nivel Primaria, consolidando una propuesta académica continua desde los primeros años de escolaridad.',
+      resolution: 'RD Nº 0685 – 1999 – DREA',
+      nivel: 'Primaria',
     },
     {
       year: '2007',
-      title: 'Ampliación a Secundaria',
-      description: 'Ampliación del servicio educativo al Nivel Secundaria con Resolución Directoral Nº 0180 – 2007 - DREA, completando así los tres niveles educativos.'
-    }
+      title: 'Ampliación al Nivel Secundaria',
+      description:
+        'Se completa la oferta educativa con el Nivel Secundaria, articulando una trayectoria integral desde Inicial hasta Secundaria y preparando a nuestros estudiantes para la vida universitaria.',
+      resolution: 'RD Nº 0180 – 2007 – DREA',
+      nivel: 'Secundaria',
+    },
   ];
 
-  highlights = [
+  /* ──────────────────────────────────────────────
+     PILARES DE LA MISIÓN
+     ────────────────────────────────────────────── */
+  pilares: Pilar[] = [
     {
-      title: 'Educación Personalizada',
-      description: 'Atención individualizada a cada estudiante, reconociendo sus necesidades y potencialidades únicas.',
-      iconSvg: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>`
+      index: '01',
+      title: 'Educación personalizada',
+      description:
+        'Acompañamos a cada estudiante de manera individualizada, reconociendo sus necesidades, talentos y potencialidades únicas.',
     },
     {
-      title: 'Valores de Laura Montoya',
-      description: 'Virtudes humanas encarnadas en la Beata Laura Montoya Upegui como verdadero modelo de vida.',
-      iconSvg: `<path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>`
+      index: '02',
+      title: 'Valores de Laura Montoya Upegui',
+      description:
+        'Formamos en virtudes humanas inspiradas en el testimonio de la Beata Laura Montoya Upegui, verdadero modelo de vida y entrega.',
     },
     {
-      title: 'Proyecto Curricular',
-      description: 'Diseñado según las necesidades de aprendizaje urgentes de nuestros estudiantes.',
-      iconSvg: `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>`
-    }
+      index: '03',
+      title: 'Proyecto curricular propio',
+      description:
+        'Diseñado para responder a las exigencias del mundo moderno y a las necesidades reales de aprendizaje de nuestros estudiantes.',
+    },
   ];
 
-  ngOnInit() {}
+  /* ──────────────────────────────────────────────
+     LEGADO STATS
+     ────────────────────────────────────────────── */
+  legadoStats: Fact[] = [
+    { value: '3', label: 'Décadas de servicio educativo' },
+    { value: '3', label: 'Niveles formativos articulados' },
+    { value: '1', label: 'Comunidad educativa unida' },
+  ];
+
+  /* ──────────────────────────────────────────────
+     REVEAL ANIMATIONS
+     ────────────────────────────────────────────── */
+  private host = inject(ElementRef<HTMLElement>);
+  private revealObserver: IntersectionObserver | null = null;
 
   ngAfterViewInit() {
-    // Solo ejecutar en el navegador
-    if (typeof window !== 'undefined') {
-      this.setupScrollAnimations();
-    }
+    if (typeof window === 'undefined') return;
+
+    this.revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.revealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
+    nodes.forEach((el) => this.revealObserver?.observe(el));
   }
 
   ngOnDestroy() {
-    if (this.introObserver) {
-      this.introObserver.disconnect();
-    }
-    if (this.timelineObserver) {
-      this.timelineObserver.disconnect();
-    }
-    if (this.highlightsObserver) {
-      this.highlightsObserver.disconnect();
-    }
-  }
-
-  setupScrollAnimations() {
-    // Verificar que estamos en el navegador (no en SSR)
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    // Inicializar lastScrollY
-    this.lastScrollY = window.scrollY;
-
-    // Track scroll direction
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      this.isScrollingDown = currentScrollY >= this.lastScrollY;
-      this.lastScrollY = currentScrollY;
-
-      // Reset animation flags when scrolling up past the section
-      if (!this.isScrollingDown) {
-        const introContentRect = this.introContent?.nativeElement?.getBoundingClientRect();
-        const introImageRect = this.introImage?.nativeElement?.getBoundingClientRect();
-        
-        if (introContentRect && introContentRect.bottom < 0) {
-          this.hasAnimatedIntro = false;
-          this.resetIntroContent();
-        }
-        if (introImageRect && introImageRect.bottom < 0) {
-          this.hasAnimatedImage = false;
-          this.resetIntroImage();
-        }
-
-        // Reset timeline items
-        this.timelineItemRefs.forEach((item) => {
-          const itemRect = item.nativeElement?.getBoundingClientRect();
-          if (itemRect && itemRect.bottom < 0) {
-            const itemIndex = parseInt(item.nativeElement.getAttribute('data-index') || '0');
-            this.animatedTimelineItems.delete(itemIndex);
-            item.nativeElement.classList.remove('fade-in-left', 'fade-in-right', 'fade-in-up');
-          }
-        });
-
-        // Reset highlight cards
-        this.highlightCards.forEach((card) => {
-          const cardRect = card.nativeElement?.getBoundingClientRect();
-          if (cardRect && cardRect.bottom < 0) {
-            const cardIndex = parseInt(card.nativeElement.getAttribute('data-index') || '0');
-            this.animatedHighlightCards.delete(cardIndex);
-            card.nativeElement.classList.remove('fade-in-left', 'fade-in-up', 'fade-in-right');
-          }
-        });
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Observer para intro content (fade-in-left)
-    this.introObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (this.isScrollingDown || !this.hasAnimatedIntro) {
-              if (!this.hasAnimatedIntro && entry.target === this.introContent?.nativeElement) {
-                this.animateIntroContent();
-                this.hasAnimatedIntro = true;
-              }
-              if (!this.hasAnimatedImage && entry.target === this.introImage?.nativeElement) {
-                this.animateIntroImage();
-                this.hasAnimatedImage = true;
-              }
-            }
-          }
-        });
-      },
-      {
-        threshold: 0.2,
-        rootMargin: '50px'
-      }
-    );
-
-    // Observar los elementos de intro
-    if (this.introContent?.nativeElement) {
-      this.introObserver.observe(this.introContent.nativeElement);
-    }
-    if (this.introImage?.nativeElement) {
-      this.introObserver.observe(this.introImage.nativeElement);
-    }
-
-    // Observer para timeline items
-    this.timelineObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const itemIndex = parseInt(entry.target.getAttribute('data-index') || '0');
-            if (this.isScrollingDown || !this.animatedTimelineItems.has(itemIndex)) {
-              if (!this.animatedTimelineItems.has(itemIndex)) {
-                this.animateTimelineItem(entry.target as HTMLElement, itemIndex);
-                this.animatedTimelineItems.add(itemIndex);
-              }
-            }
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: '50px'
-      }
-    );
-
-    // Observar las timeline items después de que se rendericen
-    this.timelineItemRefs.changes.subscribe(() => {
-      this.timelineItemRefs.forEach((item) => {
-        if (item.nativeElement && this.timelineObserver) {
-          this.timelineObserver.observe(item.nativeElement);
-        }
-      });
-    });
-
-    // Observar las timeline items iniciales si ya están disponibles
-    if (this.timelineItemRefs.length > 0) {
-      this.timelineItemRefs.forEach((item) => {
-        if (item.nativeElement && this.timelineObserver) {
-          this.timelineObserver.observe(item.nativeElement);
-        }
-      });
-    }
-
-    // Observer para highlight cards
-    this.highlightsObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0');
-            if (this.isScrollingDown || !this.animatedHighlightCards.has(cardIndex)) {
-              if (!this.animatedHighlightCards.has(cardIndex)) {
-                this.animateHighlightCard(entry.target as HTMLElement, cardIndex);
-                this.animatedHighlightCards.add(cardIndex);
-              }
-            }
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: '50px'
-      }
-    );
-
-    // Observar las highlight cards después de que se rendericen
-    this.highlightCards.changes.subscribe(() => {
-      this.highlightCards.forEach((card) => {
-        if (card.nativeElement && this.highlightsObserver) {
-          this.highlightsObserver.observe(card.nativeElement);
-        }
-      });
-    });
-
-    // Observar las highlight cards iniciales si ya están disponibles
-    if (this.highlightCards.length > 0) {
-      this.highlightCards.forEach((card) => {
-        if (card.nativeElement && this.highlightsObserver) {
-          this.highlightsObserver.observe(card.nativeElement);
-        }
-      });
-    }
-  }
-
-  animateIntroContent() {
-    if (this.introContent?.nativeElement) {
-      this.introContent.nativeElement.classList.add('fade-in-left');
-    }
-  }
-
-  resetIntroContent() {
-    if (this.introContent?.nativeElement) {
-      this.introContent.nativeElement.classList.remove('fade-in-left');
-    }
-  }
-
-  animateIntroImage() {
-    if (this.introImage?.nativeElement) {
-      this.introImage.nativeElement.classList.add('fade-in-right');
-    }
-  }
-
-  resetIntroImage() {
-    if (this.introImage?.nativeElement) {
-      this.introImage.nativeElement.classList.remove('fade-in-right');
-    }
-  }
-
-  animateTimelineItem(item: HTMLElement, index: number) {
-    // Alternar animaciones: fade-in-left para impares, fade-in-right para pares
-    if (index % 2 === 0) {
-      item.classList.add('fade-in-left');
-    } else {
-      item.classList.add('fade-in-right');
-    }
-  }
-
-  animateHighlightCard(card: HTMLElement, index: number) {
-    // Primera card: fade-in-left, segunda: fade-in-up, tercera: fade-in-right
-    if (index === 0) {
-      card.classList.add('fade-in-left');
-    } else if (index === 1) {
-      card.classList.add('fade-in-up');
-    } else {
-      card.classList.add('fade-in-right');
-    }
+    this.revealObserver?.disconnect();
   }
 }
