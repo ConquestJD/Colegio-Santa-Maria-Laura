@@ -1,378 +1,241 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Educación Formativa</h1>
-          <p class="hero-subtitle">
-            Desarrollo integral de competencias académicas, habilidades para la vida y valores que preparan a nuestros estudiantes para el éxito personal y profesional.
-          </p>
-        </div>
-      </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero v-hero--primaria" aria-labelledby="ef-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/formacion_integral.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Modelo Educativo</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Educación Formativa</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Modelo Educativo Laureano</span>
+      <h1 id="ef-hero-title" class="v-hero__title">
+        Formación para<br />
+        la <em>excelencia</em> personal,<br />
+        académica y profesional.
+      </h1>
+      <p class="v-hero__subtitle">
+        Desarrollamos competencias académicas sólidas junto con habilidades socioemocionales,
+        pensamiento crítico y valores que preparan a nuestros estudiantes para los desafíos
+        del mundo actual.
+      </p>
     </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- Propuesta Section -->
-<section class="propuesta-section">
+<!-- ==============================================================
+     2. PROPUESTA — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ef-propuesta-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #propuestaText>
-          <h2 class="section-title">Formación para la Excelencia</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestra propuesta de Educación Formativa integra el desarrollo de <strong>competencias académicas sólidas</strong> 
-              con el fortalecimiento de habilidades socioemocionales, pensamiento crítico y valores fundamentales. 
-              Preparamos a nuestros estudiantes para enfrentar los desafíos del mundo actual con confianza y excelencia.
-            </p>
-            <p class="lead-text">
-              A través de metodologías activas, proyectos interdisciplinarios y evaluación formativa, creamos un 
-              ambiente de aprendizaje que potencia el desarrollo integral de cada estudiante.
-            </p>
-          </div>
-          <div class="badges">
-            <span class="pill">Competencias académicas</span>
-            <span class="pill">Habilidades socioemocionales</span>
-            <span class="pill">Pensamiento crítico</span>
-            <span class="pill">Valores fundamentales</span>
-          </div>
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Nuestra propuesta</span>
+        <h2 id="ef-propuesta-title" class="v-split__title">
+          Un <em>sistema educativo</em><br />
+          personalizado e integral.
+        </h2>
+        <p class="v-split__lead">
+          Promovemos la <strong>educación de la persona humana como tal</strong>, fundamentando
+          nuestra acción pedagógica en un ideario común y en un plan curricular integral
+          uniforme y coordinado, desarrollado en un ambiente de libertad y responsabilidad.
+        </p>
+        <p class="v-split__body">
+          A través de metodologías activas, proyectos interdisciplinarios y evaluación
+          formativa creamos un ambiente de aprendizaje que potencia el desarrollo integral
+          de cada estudiante.
+        </p>
+        <div class="v-pills">
+          <span class="v-pill">Competencias académicas</span>
+          <span class="v-pill">Habilidades socioemocionales</span>
+          <span class="v-pill">Pensamiento crítico</span>
+          <span class="v-pill">Valores fundamentales</span>
         </div>
-        <div class="intro-image" #propuestaImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Educación Formativa" loading="lazy" />
-        </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-2.jpg"
+            alt="Educación Formativa"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Sistema Educativo Section -->
-<section class="sistema-educativo-section">
+<!-- ==============================================================
+     3. ABP — Editorial dark band with acronym
+     ============================================================== -->
+<section class="v-section v-section--dark abp-section" aria-labelledby="ef-abp-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid intro-grid-reverse">
-        <div class="intro-text-wrapper" #sistemaText>
-          <h2 class="section-title">Sistema Educativo Personalizado e Integral</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Que promueve la <strong>educación de la persona humana como tal</strong>, fundamentando su acción pedagógica 
-              en un Ideario común y en un Plan Curricular Integral uniforme y coordinado, que se desarrolla en un 
-              ambiente de libertad y responsabilidad.
-            </p>
-          </div>
+    <div class="abp-grid">
+      <div class="abp-grid__lead js-reveal">
+        <span class="v-kicker v-kicker--light">Aquí aplicamos la metodología</span>
+        <div class="abp-acronym" aria-hidden="true">
+          <span>A</span><span>B</span><span>P</span>
         </div>
-        <div class="intro-image" #sistemaImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Sistema Educativo Personalizado" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Metodología ABP Hero Section -->
-<section class="abp-hero-section">
-  <div class="abp-hero-background">
-    <div class="abp-hero-overlay"></div>
-    <div class="container">
-      <div class="abp-hero-content" #abpHero>
-        <div class="abp-badge">
-          <span class="abp-badge-text">Aquí aplicamos</span>
-          <span class="abp-badge-label">La metodología</span>
-        </div>
-        <div class="abp-acronym">
-          <span class="abp-letter abp-a">A</span>
-          <span class="abp-letter abp-b">B</span>
-          <span class="abp-letter abp-p">P</span>
-        </div>
-        <p class="abp-full-name">Aprendizaje Basado en Proyectos</p>
-        <p class="abp-description">
-          Para hacer práctico y útil el conocimiento todo el tiempo, ya que fomenta:
+        <h2 id="ef-abp-title" class="abp-full">Aprendizaje Basado en Proyectos</h2>
+        <p class="abp-desc">
+          Una metodología que hace práctico y útil el conocimiento todo el tiempo, promoviendo
+          en nuestros estudiantes el desarrollo de capacidades de alto nivel.
         </p>
       </div>
+
+      <ul class="abp-list js-reveal" role="list">
+        @for (b of abpBenefits; track b) {
+          <li>
+            <span class="abp-list__bullet" aria-hidden="true"></span>
+            <span>{{ b }}</span>
+          </li>
+        }
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- Metodología Section -->
-<section class="metodologia-section">
+<!-- ==============================================================
+     4. CARACTERÍSTICAS — Numbered editorial
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ef-caract-title">
   <div class="container">
-    <div class="metodologia-content">
-      <div class="metodologia-text" #metodologiaText>
-        <ul class="metodologia-list">
-          <li>
-            <div class="list-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </div>
-            <span>El pensamiento crítico</span>
-          </li>
-          <li>
-            <div class="list-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <span>El trabajo en equipo</span>
-          </li>
-          <li>
-            <div class="list-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                <path d="M2 17l10 5 10-5"></path>
-                <path d="M2 12l10 5 10-5"></path>
-              </svg>
-            </div>
-            <span>La creatividad y la innovación</span>
-          </li>
-          <li>
-            <div class="list-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <span>La reflexión</span>
-          </li>
-          <li>
-            <div class="list-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                <polyline points="7 3 7 8 15 8"></polyline>
-              </svg>
-            </div>
-            <span>El aprendizaje autónomo en casa</span>
-          </li>
-        </ul>
-      </div>
-      <div class="metodologia-gallery" #metodologiaGallery>
-        <div class="metodologia-image-main">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Proyectos ABP" loading="lazy" />
-        </div>
-        <div class="metodologia-image-grid">
-          <div class="metodologia-image-item">
-            <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Aprendizaje colaborativo" loading="lazy" />
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Características distintivas</span>
+      <h2 id="ef-caract-title" class="v-intro__title">
+        Elementos que hacen <em>única</em><br />
+        nuestra propuesta educativa.
+      </h2>
+      <p class="v-intro__sub">
+        Un sistema pedagógico coherente, construido desde la experiencia y alineado con las
+        mejores prácticas educativas.
+      </p>
+    </header>
+
+    <ul class="v-numbered" role="list">
+      @for (p of pillars; track p.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__number">{{ p.num }}</span>
+          <div class="v-numbered__body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
           </div>
-          <div class="metodologia-image-item">
-            <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Proyectos estudiantiles" loading="lazy" />
-          </div>
-        </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. COMPETENCIAS — Attribute grid
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="ef-comp-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Competencias clave</span>
+      <h2 id="ef-comp-title" class="v-intro__title">
+        Habilidades que <em>preparan</em><br />
+        para la vida.
+      </h2>
+    </header>
+
+    <div class="v-attr-grid js-reveal">
+      @for (c of competencias; track c.title) {
+        <article class="v-attr">
+          <h3 class="v-attr__title">{{ c.title }}</h3>
+          <p class="v-attr__text">{{ c.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     6. CONVENIOS — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ef-conv-title">
+  <div class="container">
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Convenios institucionales</span>
+        <h2 id="ef-conv-title" class="v-split__title">
+          Asesoramiento <em>pedagógico</em><br />
+          permanente.
+        </h2>
+        <p class="v-split__lead">
+          Contamos con <strong>asesoramiento pedagógico permanente</strong> de Universidades e
+          Instituciones en convenio, tanto nacionales como extranjeras, y una plana docente
+          conformada por profesores egresados de facultades de Educación y áreas de
+          especialización.
+        </p>
+        <p class="v-split__body">
+          Estos convenios nos permiten mantenernos actualizados con las mejores prácticas
+          educativas y garantizar una formación de excelencia para nuestros estudiantes.
+        </p>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-2.jpg"
+            alt="Convenios institucionales"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Características Section -->
-<section class="caracteristicas-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Características Distintivas</h2>
-      <p class="section-subtitle">Elementos que hacen única nuestra propuesta educativa</p>
-    </div>
-    <div class="caracteristicas-grid">
-      <div class="caracteristica-card" [attr.data-index]="0" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Metodologías Activas</h3>
-        <p>Promueven el aprendizaje significativo y la participación activa de los estudiantes en su proceso educativo.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="1" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Proyectos Interdisciplinarios</h3>
-        <p>Conectan el conocimiento con la realidad, permitiendo a los estudiantes ver la aplicación práctica de lo aprendido.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="2" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Evaluación Formativa</h3>
-        <p>Guía el proceso de aprendizaje de manera continua, permitiendo ajustes y mejoras constantes.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="3" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
-        </div>
-        <h3>Tecnología Educativa</h3>
-        <p>Integrada para potenciar el aprendizaje y desarrollar competencias digitales del siglo XXI.</p>
-      </div>
-      <div class="caracteristica-card" [attr.data-index]="4" #caracteristicaCard>
-        <div class="caracteristica-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Acompañamiento Personalizado</h3>
-        <p>Reconoce las fortalezas de cada estudiante y proporciona apoyo individualizado para su desarrollo.</p>
-      </div>
-    </div>
+<!-- ==============================================================
+     7. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="ef-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/secundaria/secundaria-1.webp" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-</section>
-
-<!-- Competencias Section -->
-<section class="competencias-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Competencias que desarrollamos</h2>
-      <p class="section-subtitle">Habilidades y conocimientos que preparan a nuestros estudiantes para la vida</p>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
     </div>
-    <div class="cards-grid">
-      <article class="info-card" [attr.data-index]="0" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Competencias académicas</h3>
-        <p>Desarrollo sólido en todas las áreas del conocimiento con profundidad y rigor científico, preparando para estudios superiores.</p>
-      </article>
-
-      <article class="info-card" [attr.data-index]="1" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Habilidades socioemocionales</h3>
-        <p>Desarrollo de la inteligencia emocional, autoconocimiento, empatía y habilidades de comunicación interpersonal.</p>
-      </article>
-
-      <article class="info-card" [attr.data-index]="2" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Pensamiento crítico</h3>
-        <p>Capacidad de analizar, evaluar y sintetizar información para tomar decisiones fundamentadas y resolver problemas.</p>
-      </article>
-
-      <article class="info-card" [attr.data-index]="3" #infoCard>
-        <div class="icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-        </div>
-        <h3>Aprendizaje autónomo</h3>
-        <p>Desarrollo de hábitos de estudio, gestión del tiempo y capacidad para aprender de manera independiente y permanente.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- Convenios Section -->
-<section class="convenios-section">
-  <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #conveniosText>
-          <h2 class="section-title">Convenio con las Instituciones</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              El colegio Santa María Laura recibe <strong>asesoramiento pedagógico permanente</strong> de Universidades, 
-              Instituciones de convenio, tanto nacionales como extranjeras, y cuentan en su plana docente con profesores 
-              egresados de las facultades de Educación y otras, así como de docentes de especialización.
-            </p>
-            <p class="lead-text">
-              Estos convenios nos permiten mantenernos actualizados con las mejores prácticas educativas y garantizar 
-              una formación de excelencia para nuestros estudiantes.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #conveniosImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Convenios Institucionales" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Galería Section -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Experiencias Formativas</h2>
-      <p class="section-subtitle">Momentos de aprendizaje que transforman y enriquecen</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Proyectos interdisciplinarios" loading="lazy" />
-        </div>
-        <figcaption>Proyectos Interdisciplinarios</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Aprendizaje colaborativo" loading="lazy" />
-        </div>
-        <figcaption>Trabajo en Equipo</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Investigación escolar" loading="lazy" />
-        </div>
-        <figcaption>Investigación y Ciencia</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Descubre nuestra propuesta educativa</h2>
-        <p>Conoce cómo la Educación Formativa prepara a nuestros estudiantes para un futuro de excelencia y propósito.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+    <h2 id="ef-cierre-title" class="v-cierre__quote">
+      Educación que <em>forma</em><br />
+      personas, no solo estudiantes.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce nuestra propuesta educativa y cómo acompañamos a cada estudiante en su camino
+      hacia la excelencia.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
