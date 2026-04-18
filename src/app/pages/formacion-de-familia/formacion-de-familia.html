@@ -1,189 +1,187 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Formación de Familia</h1>
-          <p class="hero-subtitle">
-            Fortalecemos la alianza entre familia y colegio, reconociendo que la educación es una responsabilidad compartida que requiere comunicación, compromiso y colaboración constante.
-          </p>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="ff-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/Familia_y_colegio.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Formación</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Formación de Familia</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Alianza Educativa</span>
+      <h1 id="ff-hero-title" class="v-hero__title">
+        Familia y colegio,<br />
+        <em>unidos</em> por una<br />
+        misma educación.
+      </h1>
+      <p class="v-hero__subtitle">
+        Fortalecemos la alianza entre familia y colegio reconociendo que la educación es una
+        responsabilidad compartida que requiere comunicación, compromiso y colaboración
+        constante.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. ALIANZA — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="ff-intro-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Alianza educativa</span>
+        <h2 id="ff-intro-title" class="v-split__title">
+          La familia, el <em>primer</em><br />
+          espacio de educación.
+        </h2>
+        <p class="v-split__lead">
+          Creemos firmemente que la educación es más efectiva cuando
+          <strong>familia y colegio trabajan juntos</strong>. Por ello desarrollamos programas
+          de formación para padres, espacios de diálogo y actividades que fortalecen la
+          relación familia-colegio.
+        </p>
+        <p class="v-split__body">
+          El perfil de los padres de familia del Colegio Santa María Laura refleja el
+          compromiso y la responsabilidad que asumen como primeros educadores de sus hijos,
+          trabajando en armonía con la institución para lograr una educación de excelencia.
+        </p>
+        <div class="v-split__highlight">
+          Creamos una red de apoyo sólida para el desarrollo integral de nuestros estudiantes.
         </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/nuestras-metas/nuestras-metas-1.jpg"
+            alt="Formación de Familia"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Introducción Section -->
-<section class="introduccion-section">
+<!-- ==============================================================
+     3. PERFIL DE PADRES — Editorial grid
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="ff-perfil-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #introduccionText>
-          <h2 class="section-title">Familia y Colegio, Unidos por la Educación</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Creemos firmemente que la educación es más efectiva cuando <strong>familia y colegio trabajan juntos</strong>. 
-              Por ello, desarrollamos programas de formación para padres, espacios de diálogo, comunicación permanente 
-              y actividades que fortalecen la relación familia-colegio, creando una red de apoyo sólida para el desarrollo 
-              integral de nuestros estudiantes.
-            </p>
-            <p class="lead-text">
-              El perfil de los padres de familia del Colegio Santa María Laura refleja el compromiso y la responsabilidad 
-              que asumen como primeros educadores de sus hijos, trabajando en armonía con la institución para lograr una 
-              educación de excelencia.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #introduccionImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Formación de Familia" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Perfil de los padres</span>
+      <h2 id="ff-perfil-title" class="v-intro__title">
+        Familias <em>comprometidas</em><br />
+        con una educación de excelencia.
+      </h2>
+      <p class="v-intro__sub">
+        Características que definen a las familias que forman parte de nuestra comunidad
+        educativa Laureana.
+      </p>
+    </header>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Perfil Padres Section -->
-<section class="perfil-padres-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Perfil de los Padres de Familia</h2>
-      <p class="section-subtitle">Características que definen a las familias que forman parte de nuestra comunidad educativa</p>
-    </div>
     <div class="perfil-grid">
-      <div class="perfil-card" [attr.data-index]="0" #perfilCard>
-        <div class="perfil-letter">a)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Compromiso como primeros educadores</h3>
-          <p class="perfil-description">
-            Están comprometidos con el rol de primeros educadores de sus hijos en forma responsable y coherente, 
-            dispuestos a formarse permanente y adecuadamente para ejercer esta responsabilidad.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="1" #perfilCard>
-        <div class="perfil-letter">b)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Valores cristianos en libertad</h3>
-          <p class="perfil-description">
-            En un ambiente de libertad cultivan los valores cristianos, incentivando en sus hijos una vida consecuente 
-            con los principios de la fe. Si practican otra religión, deberán ser respetuosos de la orientación cristiana 
-            que se da en el colegio.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="2" #perfilCard>
-        <div class="perfil-letter">c)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Promotores de valores en la familia</h3>
-          <p class="perfil-description">
-            Son promotores de los valores en la familia, cuidando de crear un ambiente formativo en el hogar a través 
-            de la ejemplaridad y el cultivo de las buenas relaciones.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="3" #perfilCard>
-        <div class="perfil-letter">d)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Identificación con el modelo educativo</h3>
-          <p class="perfil-description">
-            Están identificados con el modelo educativo, principios, normas y disposiciones del colegio SML; realizan 
-            y hacen concordar con el colegio las acciones que les competa ejecutar en bien de la educación de sus hijos.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="4" #perfilCard>
-        <div class="perfil-letter">e)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Colaboradores y participativos</h3>
-          <p class="perfil-description">
-            Son colaboradores, solidarios y participativos en la comunidad escolar, apoyando - en lo que les fuere pertinente 
-            hacer- las iniciativas para el mejoramiento del colegio de conformidad a las normas legales y reglamentarias emitidas 
-            por las Autoridades Administrativas Educativas correspondientes.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="5" #perfilCard>
-        <div class="perfil-letter">f)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Respeto a los compromisos</h3>
-          <p class="perfil-description">
-            Son respetuosos de todos sus compromisos con la institución. Se muestran puntuales y cumplidos con los mismos.
-          </p>
-        </div>
-      </div>
-
-      <div class="perfil-card" [attr.data-index]="6" #perfilCard>
-        <div class="perfil-letter">g)</div>
-        <div class="perfil-content">
-          <h3 class="perfil-title">Apertura y solidaridad</h3>
-          <p class="perfil-description">
-            Son abiertos, respetuosos y solidarios con las otras familias, integrándose con ellas en la acción educadora 
-            que el colegio realiza como complemento a la tarea educativa que se realiza en el hogar.
-          </p>
-        </div>
-      </div>
+      @for (p of perfiles; track p.letter) {
+        <article class="perfil-card js-reveal">
+          <span class="perfil-card__letter">{{ p.letter }}</span>
+          <div class="perfil-card__body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+          </div>
+        </article>
+      }
     </div>
   </div>
 </section>
 
-<!-- Galería Section -->
-<section class="gallery-section">
+<!-- ==============================================================
+     4. FRASE
+     ============================================================== -->
+<section class="v-section v-section--tight" aria-labelledby="ff-frase">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Encuentros Familiares</h2>
-      <p class="section-subtitle">Momentos que fortalecen la alianza educativa</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Formación para padres" loading="lazy" />
-        </div>
-        <figcaption>Formación para Padres</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Actividades familiares" loading="lazy" />
-        </div>
-        <figcaption>Eventos Familiares</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Reuniones de padres" loading="lazy" />
-        </div>
-        <figcaption>Espacios de Diálogo</figcaption>
-      </figure>
+    <div class="v-frase js-reveal" id="ff-frase">
+      <span class="v-frase__mark" aria-hidden="true">“</span>
+      <p class="v-frase__quote">
+        La familia es el <em>primer ámbito</em> educativo. El colegio, su aliado más
+        cercano.
+      </p>
+      <span class="v-frase__attr">Comunidad Educativa Santa María Laura</span>
     </div>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta-section">
+<!-- ==============================================================
+     5. GALERÍA
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="ff-gal-title">
   <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Juntos por la educación de sus hijos</h2>
-        <p>Conoce cómo trabajamos en alianza con las familias para formar estudiantes íntegros y exitosos.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Encuentros familiares</span>
+      <h2 id="ff-gal-title" class="v-intro__title">
+        Momentos que <em>fortalecen</em><br />
+        la alianza educativa.
+      </h2>
+    </header>
+
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.src) {
+        <figure class="v-gallery__item">
+          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
+          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="ff-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
+  </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="ff-cierre-title" class="v-cierre__quote">
+      Juntos por la educación<br />
+      de <em>sus hijos</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce cómo trabajamos en alianza con las familias para formar estudiantes íntegros.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/formacion-de-valores" class="btn btn--outline-white">Formación de Valores</a>
     </div>
   </div>
 </section>
