@@ -1,1135 +1,167 @@
-/* Hero Section */
-.page-hero {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 400px;
-  overflow: hidden;
+/* ================================================================
+   NUESTRAS METAS — Page-specific styles
+   Uses the global editorial system (v-* classes in styles.css).
+   ================================================================ */
+
+:host {
+  display: block;
+  background: #fff;
 }
 
-.hero-background {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  background-image: url('/assets/nuestras-metas/hero_nuestras_metas.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #ffffff;
-}
-
-.hero-background > .container {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(11, 18, 40, 0.75) 0%, rgba(17, 27, 60, 0.70) 40%, rgba(30, 58, 138, 0.65) 100%);
-  background-image: url('data:image/svg+xml,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0v120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/></pattern></defs><rect width="100%25" height="100%25" fill="url(%23p)"/></svg>');
-}
-
-.hero-overlay::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 200px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-overlay::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  height: 400px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 40%, transparent 70%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  width: 100%;
+.v-intro__title--left {
   text-align: left;
-  padding: 0;
 }
 
-.hero-text {
-  max-width: 700px;
-}
-
-.hero-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
-  line-height: 1.1;
-  margin: 0 0 1rem;
-  font-weight: 800;
-}
-
-.hero-subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  line-height: 1.7;
-  opacity: 0.92;
-  margin: 0;
-  max-width: 66ch;
-}
-
-/* Container */
-.container {
-  max-width: 1700px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-/* Misión, Visión y Valores Section */
-.mision-vision-valores-section {
-  padding: 6rem 0;
-  background:
-    radial-gradient(1200px 600px at 20% 10%, rgba(30, 58, 138, 0.10), transparent 55%),
-    radial-gradient(1000px 520px at 90% 30%, rgba(196, 30, 58, 0.08), transparent 60%),
-    linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);
-}
-
-.mvv-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 2.5rem;
-  align-items: stretch;
-}
-
-.mvv-card {
-  background-color: #ffffff;
-  border-radius: 20px;
-  padding: 3rem;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
-  transition: all 0.4s ease;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.mvv-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #1E3A8A 0%, #C41E3A 100%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
-}
-
-.mvv-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(600px 200px at 10% 0%, rgba(30, 58, 138, 0.08), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.mvv-card:hover::before {
-  transform: scaleX(1);
-}
-
-.mvv-card:hover::after {
-  opacity: 1;
-}
-
-.mvv-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 26px 70px rgba(15, 23, 42, 0.16);
-}
-
-.mvv-icon {
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  margin-bottom: 2rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.25);
-}
-
-.mision-card:hover .mvv-icon {
-  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
-  transform: scale(1.1) rotate(-5deg);
-}
-
-.vision-card:hover .mvv-icon {
-  background: linear-gradient(135deg, #C41E3A 0%, #A01A2E 100%);
-  transform: scale(1.1) rotate(5deg);
-}
-
-
-.mvv-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.5rem, 2vw, 2rem);
-  font-weight: 700;
-  color: #1E3A8A;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-}
-
-.mvv-description {
-  font-size: 1.0625rem;
-  color: #64748B;
-  line-height: 1.8;
-  flex: 1;
-}
-
-/* Valores - Secciones detalladas */
-.valores-detalle-section {
-  padding: 5rem 0 7rem;
-  background:
-    radial-gradient(1200px 600px at 80% 20%, rgba(30, 58, 138, 0.06), transparent 55%),
-    radial-gradient(1000px 500px at 20% 80%, rgba(196, 30, 58, 0.05), transparent 60%),
-    linear-gradient(180deg, #F8FAFC 0%, #ffffff 30%, #F1F5F9 70%, #ffffff 100%);
-}
-
-.valores-section-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-  color: #1E3A8A;
-  margin: 0 0 3rem;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.valor-card {
+/* ── Misión / Visión grid ── */
+.mv-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
-  align-items: center;
-  background: #ffffff;
-  border-radius: 24px;
-  overflow: hidden;
-  margin-bottom: 2.5rem;
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.valor-card:last-child {
-  margin-bottom: 0;
-}
-
-.valor-card:hover {
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 8px 24px rgba(30, 58, 138, 0.08);
-  transform: translateY(-4px);
-  border-color: rgba(30, 58, 138, 0.15);
-}
-
-.valor-card--image-right .valor-card-image {
-  order: 2;
-}
-
-.valor-card--image-right .valor-card-content {
-  order: 1;
-}
-
-.valor-card-image {
-  position: relative;
-  width: 100%;
-  height: 360px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.valor-card-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(30, 58, 138, 0.03) 0%, rgba(196, 30, 58, 0.02) 100%);
-  pointer-events: none;
-}
-
-.valor-card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.valor-card:hover .valor-card-image img {
-  transform: scale(1.05);
-}
-
-.valor-card-content {
-  padding: 3rem 3.5rem;
-  position: relative;
-}
-
-.valor-card-number {
-  display: inline-block;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #C41E3A;
-  letter-spacing: 0.15em;
-  margin-bottom: 0.75rem;
-  opacity: 0.9;
-}
-
-.valor-card-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-  font-weight: 700;
-  color: #1E3A8A;
-  margin: 0 0 1.25rem;
-  line-height: 1.3;
-  position: relative;
-}
-
-.valor-card-title::after {
-  content: '';
-  position: absolute;
-  bottom: -0.5rem;
-  left: 0;
-  width: 48px;
-  height: 4px;
-  background: linear-gradient(90deg, #1E3A8A 0%, #C41E3A 100%);
-  border-radius: 2px;
-}
-
-.valor-card-text {
-  font-size: 1.0625rem;
-  color: #475569;
-  line-height: 1.85;
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .valor-card,
-  .valor-card--image-right {
-    grid-template-columns: 1fr;
-  }
-
-  .valor-card-image {
-    order: 1;
-    height: 300px;
-  }
-
-  .valor-card-image img {
-    height: 100%;
-  }
-
-  .valor-card-content {
-    order: 2;
-    padding: 2.5rem 2rem;
-  }
-
-  .valor-card--image-right .valor-card-image,
-  .valor-card--image-right .valor-card-content {
-    order: unset;
-  }
-}
-
-/* Valores Bento Grid */
-.valores-bento {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: auto;
+  grid-template-rows: auto auto;
   gap: 2rem;
-  margin-top: 2rem;
-  max-width: 100%;
-  width: 100%;
 }
-
-.valor-bento-card {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.4s ease;
-  border: 1px solid #E2E8F0;
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.valor-bento-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-}
-
-.valor-bento-card--wide {
-  grid-column: span 2;
-  grid-row: span 1;
-  min-height: 460px;
-}
-
-.valor-bento-card--standard {
-  grid-column: span 1;
-  grid-row: span 1;
-  min-height: 460px;
-}
-
-.valor-bento-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
-  border: 2px dashed #CBD5E1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-
-.valor-bento-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.15);
-  transition: transform 0.4s ease;
-}
-
-.valor-bento-card:hover .valor-bento-image img {
-  transform: scale(1.25);
-}
-
-.valor-bento-image .image-placeholder-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: #94A3B8;
-  text-align: center;
-  padding: 2rem;
-}
-
-.valor-bento-image .image-placeholder-content svg {
-  width: 96px;
-  height: 96px;
-  opacity: 0.5;
-}
-
-.valor-bento-image .image-placeholder-content span {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #64748B;
-}
-
-.valor-bento-overlay {
-  position: absolute;
-  inset: 0;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem;
-  z-index: 2;
-  color: #ffffff;
-  transition: background 0.4s ease;
-}
-
-.valor-bento-card:hover .valor-bento-overlay {
-  background: linear-gradient(to top, rgba(30, 58, 138, 0.95) 0%, rgba(30, 58, 138, 0.85) 50%, transparent 100%);
-}
-
-.valor-bento-overlay--simple {
-  background: transparent;
-  padding: 1.5rem;
-  transition: background 0.4s ease;
-}
-
-.valor-bento-card:hover .valor-bento-overlay--simple {
-  background: linear-gradient(to top, rgba(30, 58, 138, 0.9) 0%, rgba(30, 58, 138, 0.7) 60%, transparent 100%);
-}
-
-.valor-bento-number {
-  width: 48px;
-  height: 48px;
-  background: rgba(30, 58, 138, 0.9);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.valor-bento-card:hover .valor-bento-number {
-  transform: scale(1.1) rotate(5deg);
-  background: rgba(196, 30, 58, 0.4);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.valor-bento-overlay--simple .valor-bento-number {
-  width: 40px;
-  height: 40px;
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
-  background: rgba(30, 58, 138, 0.9);
-}
-
-.valor-bento-card:hover .valor-bento-overlay--simple .valor-bento-number {
-  background: rgba(196, 30, 58, 0.4);
-}
-
-.valor-bento-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #1E3A8A;
-  margin: 0;
-  line-height: 1.3;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 0.75rem 1.25rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.4s ease;
-}
-
-.valor-bento-card:hover .valor-bento-title {
-  color: #ffffff;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
-}
-
-.valor-bento-overlay--simple .valor-bento-title {
-  font-size: 1.125rem;
-}
-
-.valor-bento-description {
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-top: 1rem;
-  opacity: 0;
-  color: #ffffff;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease;
-}
-
-.valor-bento-card:hover .valor-bento-description {
-  opacity: 0.95;
-  max-height: 200px;
-  margin-top: 1rem;
-}
-
-/* MVV grid sizing */
-.mision-card {
-  grid-column: span 5;
-}
-
-.vision-card {
-  grid-column: span 5;
-}
-
-.mvv-image-placeholder {
-  grid-column: span 2;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-}
-
-.mvv-image-placeholder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.image-placeholder-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: #94A3B8;
-  text-align: center;
-  padding: 2rem;
-}
-
-.image-placeholder-content svg {
-  width: 64px;
-  height: 64px;
-  opacity: 0.5;
-}
-
-.image-placeholder-content span {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: #64748B;
-}
-
-/* Metas Section */
-.metas-section {
-  padding: 6rem 0;
-  background: linear-gradient(180deg, #ffffff 0%, #F8FAFC 100%);
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.section-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  color: #1E3A8A;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.section-subtitle {
-  font-size: 1.125rem;
-  color: #64748B;
-  margin-top: 1rem;
-}
-
-/* Bento Grid for Metas */
-.metas-bento {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: auto;
-  gap: 2rem;
-  max-width: 100%;
-  width: 100%;
-}
-
-.meta-bento-card {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.4s ease;
-  border: 1px solid #E2E8F0;
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.meta-bento-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-}
-
-.meta-bento-card--wide {
-  grid-column: span 2;
-  grid-row: span 1;
-  min-height: 360px;
-}
-
-.meta-bento-card--standard {
-  grid-column: span 1;
-  grid-row: span 1;
-  min-height: 360px;
-}
-
-.meta-bento-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
-  border: 2px dashed #CBD5E1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-}
-
-.meta-bento-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.15);
-  transition: transform 0.4s ease;
-}
-
-.meta-bento-card:hover .meta-bento-image img {
-  transform: scale(1.25);
-}
-
-.meta-bento-image .image-placeholder-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  color: #94A3B8;
-  text-align: center;
-  padding: 2rem;
-}
-
-.meta-bento-image .image-placeholder-content svg {
-  width: 96px;
-  height: 96px;
-  opacity: 0.5;
-}
-
-.meta-bento-image .image-placeholder-content span {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #64748B;
-}
-
-.meta-bento-overlay {
-  position: absolute;
-  inset: 0;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem;
-  z-index: 2;
-  color: #ffffff;
-  transition: background 0.4s ease;
-}
-
-.meta-bento-card:hover .meta-bento-overlay {
-  background: linear-gradient(to top, rgba(30, 58, 138, 0.95) 0%, rgba(30, 58, 138, 0.85) 50%, transparent 100%);
-}
-
-.meta-bento-overlay--simple {
-  background: transparent;
-  padding: 1.5rem;
-  transition: background 0.4s ease;
-}
-
-.meta-bento-card:hover .meta-bento-overlay--simple {
-  background: linear-gradient(to top, rgba(30, 58, 138, 0.9) 0%, rgba(30, 58, 138, 0.7) 60%, transparent 100%);
-}
-
-.meta-bento-icon {
-  width: 64px;
-  height: 64px;
-  background: rgba(30, 58, 138, 0.9);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  margin-bottom: 1.25rem;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.meta-bento-card:hover .meta-bento-icon {
-  transform: scale(1.1) rotate(5deg);
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.meta-bento-overlay--simple .meta-bento-icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 1rem;
-  background: rgba(30, 58, 138, 0.9);
-}
-
-.meta-bento-card:hover .meta-bento-overlay--simple .meta-bento-icon {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.meta-bento-overlay--simple .meta-bento-icon svg {
-  width: 32px;
-  height: 32px;
-}
-
-.meta-bento-title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #1E3A8A;
-  margin: 0;
-  line-height: 1.2;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 0.75rem 1.25rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.4s ease;
-}
-
-.meta-bento-card:hover .meta-bento-title {
-  color: #ffffff;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
-}
-
-.meta-bento-overlay--simple .meta-bento-title {
-  font-size: 1.375rem;
-}
-
-.meta-bento-description {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  margin-top: 1rem;
-  opacity: 0;
-  color: #ffffff;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease;
-}
-
-.meta-bento-card:hover .meta-bento-description {
-  opacity: 0.95;
-  max-height: 300px;
-  margin-top: 1rem;
-}
-
-/* Visión Section */
-.vision-section {
-  padding: 6rem 0;
-  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
-  color: #ffffff;
-}
-
-.vision-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.vision-content {
-  text-align: left;
-}
-
-.vision-content .section-title {
-  color: #ffffff;
+.mv-grid__intro {
+  grid-column: 1 / -1;
+  max-width: 760px;
   margin-bottom: 2rem;
 }
 
-.vision-text {
-  font-size: 1.125rem;
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-  opacity: 0.95;
+.mv-card {
+  position: relative;
+  padding: clamp(2rem, 3vw, 2.75rem);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
 }
+.mv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -25px rgba(15, 23, 42, 0.25);
+  border-color: transparent;
+}
+.mv-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: clamp(2rem, 3vw, 2.75rem);
+  width: 3px;
+  height: 44px;
+  background: var(--sml-red);
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mv-card:hover::before { height: 64px; }
 
-.vision-image-placeholder {
-  border-radius: 20px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px dashed rgba(255, 255, 255, 0.3);
-  display: flex;
+.mv-card--vision::before { background: var(--sml-blue); }
+
+.mv-card__tag {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sml-red);
+  margin-bottom: 1.25rem;
+}
+.mv-card--vision .mv-card__tag { color: var(--sml-blue); }
+
+.mv-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 500;
+  color: var(--text-900);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin-bottom: 1.25rem;
+}
+
+.mv-card__text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-600);
+}
+
+/* ── Valores editorial rows ── */
+.valores-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 7vw, 6rem);
+}
+
+.valor-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+.valor-row--reverse .valor-row__media { order: 2; }
+.valor-row--reverse .valor-row__text { order: 1; }
+
+.valor-row__media {
+  position: relative;
+}
+.valor-row__figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-subtle);
+  box-shadow: 0 30px 60px -25px rgba(15, 23, 42, 0.35);
+}
+.valor-row__figure img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 2.5rem;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.valor-row__figure:hover img { transform: scale(1.04); }
+
+.valor-row__num {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--sml-red);
+  opacity: 0.18;
+  top: -0.3em;
+  right: -0.15em;
+  pointer-events: none;
+}
+.valor-row--reverse .valor-row__num { right: auto; left: -0.15em; }
+
+.valor-row__text {
+  max-width: 540px;
+}
+.valor-row__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.625rem);
+  font-weight: 500;
+  color: var(--text-900);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 1rem 0 1.25rem;
+}
+.valor-row__body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-600);
 }
 
-.vision-image-placeholder img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.vision-image-placeholder .image-placeholder-content {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.vision-image-placeholder .image-placeholder-content svg {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.vision-image-placeholder .image-placeholder-content span {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Initial states for animated elements */
-.mvv-image-placeholder {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.mvv-image-placeholder.fade-in-right {
-  animation: fadeInRight 0.8s ease forwards;
-}
-
-.mvv-card {
-  opacity: 0;
-}
-
-.mvv-card.fade-in-left {
-  animation: fadeInLeft 0.8s ease forwards;
-}
-
-.mvv-card.fade-in-up {
-  animation: fadeInUp 0.8s ease forwards;
-}
-
-.mvv-card.fade-in-right {
-  animation: fadeInRight 0.8s ease forwards;
-}
-
-.valor-card {
-  opacity: 0;
-}
-
-.valor-card.fade-in-left {
-  animation: fadeInLeft 0.7s ease forwards;
-}
-
-.valor-card.fade-in-right {
-  animation: fadeInRight 0.7s ease forwards;
-}
-
-.valor-card.fade-in-up {
-  animation: fadeInUp 0.7s ease forwards;
-}
-
-.meta-bento-card {
-  opacity: 0;
-}
-
-.meta-bento-card.fade-in-left {
-  animation: fadeInLeft 0.8s ease forwards;
-}
-
-.meta-bento-card.fade-in-right {
-  animation: fadeInRight 0.8s ease forwards;
-}
-
-.meta-bento-card.fade-in-up {
-  animation: fadeInUp 0.8s ease forwards;
-}
-
-.vision-content {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.vision-content.fade-in-left {
-  animation: fadeInLeft 0.8s ease forwards;
-}
-
-.vision-image-placeholder {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.vision-image-placeholder.fade-in-right {
-  animation: fadeInRight 0.8s ease forwards;
-}
-
-/* Responsive Design */
+/* ── Responsive ── */
 @media (max-width: 1024px) {
-  .mvv-grid {
+  .mv-grid { grid-template-columns: 1fr; }
+  .mv-grid__intro { grid-column: auto; }
+  .valor-row {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-
-  .mision-card,
-  .vision-card,
-  .mvv-image-placeholder {
-    grid-column: auto;
-  }
-
-  .metas-bento {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: auto;
-  }
-
-  .meta-bento-card--wide {
-    grid-column: span 2;
-    grid-row: span 1;
-    min-height: 280px;
-  }
-
-  .meta-bento-card--standard {
-    grid-column: span 1;
-    grid-row: span 1;
-    min-height: 280px;
-  }
-
-  .vision-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
+  .valor-row--reverse .valor-row__media,
+  .valor-row--reverse .valor-row__text { order: initial; }
 }
-
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.5rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.25rem;
-  }
-
-  .section-title {
-    font-size: 2.25rem;
-  }
-
-  .mvv-card {
-    padding: 2rem;
-  }
-
-  .mvv-title {
-    font-size: 1.75rem;
-  }
-
-  .valores-bento {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto;
-  }
-
-  .valor-bento-card--wide {
-    grid-column: span 2;
-    grid-row: span 1;
-    min-height: 280px;
-  }
-
-  .valor-bento-card--standard {
-    grid-column: span 1;
-    grid-row: span 1;
-    min-height: 280px;
-  }
-
-  .metas-bento {
-    grid-template-columns: 1fr;
-  }
-
-  .meta-bento-card--hero {
-    grid-column: span 1;
-    min-height: 280px;
-  }
-
-  .meta-bento-card--standard {
-    grid-column: span 1;
-  }
-}
-
-@media (max-width: 480px) {
-  .page-hero {
-    height: 100vh;
-    min-height: 400px;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-
-  .section-title {
-    font-size: 1.75rem;
-  }
-
-  .meta-title {
-    font-size: 1.5rem;
-  }
-
-  .mvv-description,
-  .meta-description,
-  .vision-text {
-    font-size: 1rem;
-  }
-
-  .valores-bento {
-    grid-template-columns: 1fr;
-  }
-
-  .valor-bento-card--hero {
-    grid-column: span 1;
-    min-height: 280px;
-  }
-
-  .valor-bento-card--standard {
-    grid-column: span 1;
-  }
-
-  .mvv-image-placeholder,
-  .metas-image-placeholder,
-  .vision-image-placeholder {
-    min-height: 250px;
-  }
-}
-

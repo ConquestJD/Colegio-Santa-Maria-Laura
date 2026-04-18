@@ -1,158 +1,217 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Nuestras Metas</h1>
-          <p class="hero-subtitle">Objetivos estratégicos que guían nuestro compromiso con la excelencia educativa</p>
+<!-- ==============================================================
+     1. HERO — Premium institutional hero
+     ============================================================== -->
+<section class="v-hero v-hero--primaria" aria-labelledby="metas-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/hero_nuestras_metas.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Institucional</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Nuestras Metas</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Propósito Institucional</span>
+      <h1 id="metas-hero-title" class="v-hero__title">
+        Formar personas<br />
+        de <em>excelencia</em> con<br />
+        <em>propósito</em>.
+      </h1>
+      <p class="v-hero__subtitle">
+        Una propuesta educativa centrada en la persona, inspirada en la
+        <strong>Pedagogía del Amor</strong> de la Madre Laura Montoya Upegui, que busca
+        formar seres humanos íntegros, competentes y comprometidos con su sociedad.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value" [innerHTML]="f.value"></span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. MISIÓN Y VISIÓN — Editorial split with highlight card
+     ============================================================== -->
+<section class="v-section" aria-labelledby="mv-title">
+  <div class="container">
+    <div class="mv-grid">
+      <div class="mv-grid__intro js-reveal">
+        <span class="v-kicker">Identidad</span>
+        <h2 id="mv-title" class="v-intro__title v-intro__title--left">
+          Lo que somos<br />
+          <em>y hacia dónde</em> vamos.
+        </h2>
+        <p class="v-intro__sub">
+          La misión y la visión orientan nuestro trabajo educativo. Son la brújula que
+          alinea cada decisión pedagógica y cada interacción con estudiantes y familias.
+        </p>
+      </div>
+
+      <article class="mv-card mv-card--mision js-reveal">
+        <span class="mv-card__tag">Misión</span>
+        <h3 class="mv-card__title">Colaborar con la familia en la educación de sus hijos.</h3>
+        <p class="mv-card__text">
+          Brindamos a nuestros estudiantes de Inicial, Primaria y Secundaria un servicio
+          educativo rico en oportunidades para el desarrollo de sus potencialidades afectivas,
+          cognitivas y artísticas, formando personas competentes para la vida personal, social,
+          laboral y ciudadana, sustentadas en valores humanos y cristianos.
+        </p>
+      </article>
+
+      <article class="mv-card mv-card--vision js-reveal">
+        <span class="mv-card__tag">Visión</span>
+        <h3 class="mv-card__title">Ser reconocidos como uno de los mejores colegios.</h3>
+        <p class="mv-card__text">
+          Inspirados en la obra de la Madre Laura Montoya Upegui y el amor compasivo de Jesús
+          Maestro, aplicamos con éxito la educación personalizada, respondemos con creatividad
+          a los nuevos retos y formamos niños y jóvenes capaces de analizar la realidad con
+          pensamiento crítico y dar solución a los problemas de su tiempo.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     3. FRASE / PULL QUOTE — institutional phrase
+     ============================================================== -->
+<section class="v-section v-section--subtle v-section--tight">
+  <div class="container">
+    <div class="v-frase js-reveal">
+      <div class="v-frase__mark" aria-hidden="true">“</div>
+      <p class="v-frase__quote">
+        Educar al estilo Laureano es formar <em>personas íntegras</em>, capaces de analizar la
+        realidad con pensamiento crítico y de dar soluciones a sus propios problemas.
+      </p>
+      <span class="v-frase__attr">Ideario Institucional SML</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     4. VALORES — Editorial numbered list with portraits
+     ============================================================== -->
+<section class="v-section" aria-labelledby="valores-title">
+  <div class="container">
+    <header class="v-intro v-intro--left js-reveal">
+      <span class="v-kicker">Principios formativos</span>
+      <h2 id="valores-title" class="v-intro__title">
+        Los <em>valores</em> que<br />
+        nos definen.
+      </h2>
+      <p class="v-intro__sub">
+        Cinco principios que atraviesan toda la experiencia educativa en Santa María Laura,
+        desde el aula hasta el hogar, y que sostienen la formación de cada estudiante.
+      </p>
+    </header>
+
+    <div class="valores-grid">
+      @for (v of valores; track v.num; let i = $index) {
+        <article
+          class="valor-row js-reveal"
+          [class.valor-row--reverse]="i % 2 === 1"
+        >
+          <div class="valor-row__media">
+            <figure class="valor-row__figure">
+              <img [src]="v.image" [alt]="v.title" loading="lazy" />
+            </figure>
+            <span class="valor-row__num" aria-hidden="true">{{ v.num }}</span>
+          </div>
+          <div class="valor-row__text">
+            <span class="v-kicker v-kicker--red">Valor {{ v.num }}</span>
+            <h3 class="valor-row__title">{{ v.title }}</h3>
+            <p class="valor-row__body">{{ v.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. APRENDIZAJE ÚTIL — Editorial split
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="aprendizaje-title">
+  <div class="container">
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Horizonte estratégico</span>
+        <h2 id="aprendizaje-title" class="v-split__title">
+          Aprendizaje útil y<br />
+          <em>formación en valores</em>.
+        </h2>
+        <p class="v-split__lead">
+          Nuestra propuesta pedagógica se basa en el modelo de
+          <strong>educación personalizada</strong>, que asegura los tres principios de
+          nuestro ideario: educación centrada en el estudiante, formación integral de
+          calidad y educación en valores.
+        </p>
+        <p class="v-split__body">
+          Esto permite responder a las necesidades específicas de cada etapa —Inicial,
+          Primaria y Secundaria— y hacer posibles aprendizajes significativos, alineados
+          con las demandas del mundo contemporáneo y fieles a nuestro estilo educativo.
+        </p>
+        <div class="v-pills">
+          <span class="v-pill">Educación centrada en el estudiante</span>
+          <span class="v-pill">Formación integral</span>
+          <span class="v-pill">Educación en valores</span>
         </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure v-split__figure--wide">
+          <img
+            src="/assets/nuestras-metas/Horizonte_estrategico.png"
+            alt="Horizonte estratégico"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Misión, Visión y Valores Section -->
-<section class="mision-vision-valores-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Propósito Institucional</h2>
-      <p class="section-subtitle">Lo que hacemos, hacia dónde vamos y cómo actuamos como comunidad educativa</p>
-    </div>
-    <div class="mvv-grid">
-      <!-- Image -->
-      <div class="mvv-image-placeholder" #mvvImage>
-        <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Propósito Institucional" loading="lazy" />
-      </div>
-      <!-- Misión -->
-      <div class="mvv-card mision-card" [attr.data-index]="0" #mvvCard>
-        <div class="mvv-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-        </div>
-        <h2 class="mvv-title">Misión</h2>
-        <p class="mvv-description">
-          La misión de la I.E. es colaborar con cada una de las familias en la educación de sus hijos, a este respecto, 
-          nuestra labor es brindar a nuestros estudiantes de inicial, primaria y secundaria un servicio educativo rico en 
-          oportunidades para el desarrollo de sus potencialidades y capacidades (afectivas, cognitivas y artísticas) a fin 
-          de formar personas competentes para desenvolverse con éxito en su vida personal, social, laboral y ciudadana 
-          cuyo fundamento sean los valores Humanos y Cristianos.
-        </p>
-      </div>
-
-      <!-- Visión -->
-      <div class="mvv-card vision-card" [attr.data-index]="1" #mvvCard>
-        <div class="mvv-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </div>
-        <h2 class="mvv-title">Visión</h2>
-        <p class="mvv-description">
-          Somos una entidad Educativa que, inspirados en la obra y virtudes de la Madre Laura Montoya Upegui y el amor 
-          compasivo de Jesús maestro, asume el compromiso de ser reconocidos por la sociedad como uno de los mejores colegios, 
-          que aplica con éxito la educación personalizada; de responder a los nuevos retos de la educación, de manera eficiente, 
-          creativa e innovadora, ofreciendo a la sociedad Niños y Jóvenes capaces de analizar la realidad con pensamiento 
-          crítico y creativo, con la capacidad de dar soluciones a sus propios problemas y decididos a asumir grandes riesgos.
-        </p>
-      </div>
-
-    </div>
+<!-- ==============================================================
+     6. CIERRE — Institutional closing
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/formacion_integral.png" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-</section>
-
-<!-- Valores - Secciones detalladas -->
-<section class="valores-detalle-section">
-  <div class="container">
-    <h2 class="valores-section-title">Valores del colegio</h2>
-    <article class="valor-card valor-card--image-left" [attr.data-index]="0" #valorCard>
-      <div class="valor-card-image">
-        <img src="/assets/nuestras-metas/Brinda_formacion_en_valores.png" alt="Responsabilidad" loading="lazy" />
-      </div>
-      <div class="valor-card-content">
-        <span class="valor-card-number">01</span>
-        <h3 class="valor-card-title">Responsabilidad</h3>
-        <p class="valor-card-text">
-          Promovemos en nuestros estudiantes el cumplimiento consciente de sus deberes y obligaciones, tanto académicas como personales. La responsabilidad implica asumir las consecuencias de las propias acciones, cumplir con los compromisos adquiridos y actuar con constancia en la búsqueda de la excelencia.
-        </p>
-      </div>
-    </article>
-
-    <article class="valor-card valor-card--image-right" [attr.data-index]="1" #valorCard>
-      <div class="valor-card-image">
-        <img src="/assets/nuestras-metas/Forma_para_la_vida.png" alt="Puntualidad e igualdad" loading="lazy" />
-      </div>
-      <div class="valor-card-content">
-        <span class="valor-card-number">02</span>
-        <h3 class="valor-card-title">Puntualidad e igualdad</h3>
-        <p class="valor-card-text">
-          Valoramos el respeto por el tiempo propio y ajeno, llegando a tiempo a las actividades escolares y asumiendo la puntualidad como un acto de consideración hacia los demás. Junto con la igualdad, tratamos a todos los miembros de nuestra comunidad con equidad, reconociendo la dignidad de cada persona sin distinción.
-        </p>
-      </div>
-    </article>
-
-    <article class="valor-card valor-card--image-left" [attr.data-index]="2" #valorCard>
-      <div class="valor-card-image">
-        <img src="/assets/nuestras-metas/Promuebe_indentidad_nacional.png" alt="El respeto" loading="lazy" />
-      </div>
-      <div class="valor-card-content">
-        <span class="valor-card-number">03</span>
-        <h3 class="valor-card-title">El respeto</h3>
-        <p class="valor-card-text">
-          Fomentamos el respeto mutuo entre estudiantes, docentes y familias. El respeto se manifiesta en la escucha atenta, en el trato cordial, en el cuidado de los espacios compartidos y en la valoración de las ideas y creencias de los demás, construyendo un ambiente de convivencia armónica.
-        </p>
-      </div>
-    </article>
-
-    <article class="valor-card valor-card--image-right" [attr.data-index]="3" #valorCard>
-      <div class="valor-card-image">
-        <img src="/assets/nuestras-metas/lideres_con_valores.png" alt="El liderazgo" loading="lazy" />
-      </div>
-      <div class="valor-card-content">
-        <span class="valor-card-number">04</span>
-        <h3 class="valor-card-title">El liderazgo</h3>
-        <p class="valor-card-text">
-          Formamos jóvenes capaces de inspirar, guiar y servir a los demás con integridad. El liderazgo que promovemos se basa en el ejemplo, la escucha, el trabajo en equipo y la capacidad de tomar decisiones que beneficien al conjunto, preparando a nuestros estudiantes para ser agentes de cambio positivo.
-        </p>
-      </div>
-    </article>
-
-    <article class="valor-card valor-card--image-left" [attr.data-index]="4" #valorCard>
-      <div class="valor-card-image">
-        <img src="/assets/nuestras-metas/Familia_y_colegio.png" alt="La honestidad" loading="lazy" />
-      </div>
-      <div class="valor-card-content">
-        <span class="valor-card-number">05</span>
-        <h3 class="valor-card-title">La honestidad</h3>
-        <p class="valor-card-text">
-          Cultivamos la honestidad como base de la confianza y de las relaciones auténticas. Ser honestos implica decir la verdad, actuar con transparencia, reconocer los propios errores y actuar con coherencia entre lo que se piensa, se dice y se hace, formando personas íntegras y confiables.
-        </p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- Aprendizaje útil y formación en valores Section -->
-<section class="vision-section">
-  <div class="container">
-    <div class="vision-grid">
-      <div class="vision-content" #visionContent>
-        <h2 class="section-title">Aprendizaje útil y formación en valores para aprender y vivir mejor</h2>
-        <p class="vision-text">
-          Nuestra propuesta pedagógica se basa en el modelo de educación personalizada, que asegura los principios pedagógicos de nuestro ideario: educación centrada en el estudiante, educación integral de calidad y educación en valores.
-        </p>
-        <p class="vision-text">
-          Esto permite responder a las necesidades de los estudiantes de inicial, primaria y secundaria, haciendo posible aprendizajes significativos que corresponden a nuestro estilo educativo.
-        </p>
-      </div>
-      <!-- Image placeholder -->
-      <div class="vision-image-placeholder" #visionImage>
-        <img src="/assets/nuestras-metas/Horizonte_estrategico.png" alt="Aprendizaje útil y formación en valores" loading="lazy" />
-      </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="cierre-title" class="v-cierre__quote">
+      Formamos personas <em>íntegras</em> para una sociedad que demanda liderazgo con valores.
+    </h2>
+    <p class="v-cierre__text">
+      Conozca nuestra propuesta educativa y descubra cómo Santa María Laura acompaña a cada
+      estudiante en el camino de la excelencia y el servicio.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Iniciar Admisión 2026</a>
+      <a routerLink="/historia" class="btn btn--outline-white">Nuestra Historia</a>
     </div>
   </div>
 </section>
