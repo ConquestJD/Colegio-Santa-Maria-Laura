@@ -1,306 +1,218 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-badge">Nivel Secundaria · 12 a 17 años</div>
-          <h1 class="hero-title">Secundaria</h1>
-          <p class="hero-subtitle">
-            Preparación universitaria, pensamiento crítico y liderazgo con valores: excelencia para competir en el mundo.
-          </p>
-          <div class="hero-actions">
-            <a routerLink="/admision" class="btn btn-primary">Admisión</a>
-            <a routerLink="/blog" class="btn btn-secondary">Vida académica</a>
-          </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero v-hero--secundaria" aria-labelledby="sec-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/secundaria/secundario-hero.webp"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Niveles</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Secundaria</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-hero__meta">Nivel Secundaria · 12 a 17 años</span>
+      <span class="v-kicker v-kicker--light">Preparación universitaria integral</span>
+      <h1 id="sec-hero-title" class="v-hero__title">
+        <em>Excelencia</em> académica,<br />
+        liderazgo con valores.
+      </h1>
+      <p class="v-hero__subtitle">
+        Formamos jóvenes con pensamiento crítico, sólida preparación universitaria y una
+        identidad clara, listos para asumir los desafíos del mundo contemporáneo.
+      </p>
+      <div class="v-hero__actions">
+        <a routerLink="/admision" class="btn btn--primary">Conocer Admisión</a>
+        <a routerLink="/blog" class="btn btn--outline-white">Vida Académica</a>
+      </div>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. PROPUESTA — Editorial split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="sec-intro-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Propuesta educativa</span>
+        <h2 id="sec-intro-title" class="v-split__title">
+          Formamos para la <em>vida</em>,<br />
+          el trabajo y el futuro.
+        </h2>
+        <p class="v-split__lead">
+          El nivel Secundaria se enlaza con Inicial y Primaria, formando parte de un programa
+          sistematizado y articulado que considera las características físicas, intelectuales
+          y afectivas de los estudiantes.
+        </p>
+        <p class="v-split__body">
+          Profundizamos el aprendizaje con una formación científica humanista y técnica que
+          afianza la identidad personal y social, preparando para el ejercicio de la
+          ciudadanía y el acceso a niveles superiores de estudio.
+        </p>
+        <div class="v-split__highlight">
+          La meta es clara: formar estudiantes preparados, íntegros y con mentalidad ganadora
+          para un mundo cada vez más exigente.
         </div>
+      </div>
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img
+            src="/assets/secundaria/bg-infraestructura-alto-desempeno.webp"
+            alt="Infraestructura de alto desempeño"
+            loading="lazy"
+          />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Overview -->
-<section class="overview-section">
+<!-- ==============================================================
+     3. ENFOQUE — Dark numbered
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="sec-met-title">
   <div class="container">
-    <div class="overview-grid">
-      <div class="overview-card" #overviewCard>
-        <h2 class="section-title">Preparación universitaria integral</h2>
-        <p class="lead">
-          El nivel Secundaria se enlaza con Inicial y Primaria, formando parte de un programa sistematizado y articulado que considera las características físicas, intelectuales y afectivas de los estudiantes (12 a 17 años).
-        </p>
-        <p class="lead">
-          Profundizamos el aprendizaje con una formación científica humanista y técnica que afianza la identidad personal y social. Formamos para la vida, el trabajo, la convivencia democrática, el ejercicio de la ciudadanía y el acceso a niveles superiores de estudio.
-        </p>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-number">12–17</div>
-            <div class="stat-label">Años</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">30+</div>
-            <div class="stat-label">Años de experiencia</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">100%</div>
-            <div class="stat-label">Preparación universitaria</div>
-          </div>
-        </div>
-      </div>
+    <header class="v-intro v-intro--left js-reveal">
+      <span class="v-kicker v-kicker--light">Enfoque pedagógico</span>
+      <h2 id="sec-met-title" class="v-intro__title">
+        Cuatro ejes que sostienen<br />
+        nuestra <em>secundaria</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Una propuesta académica exigente, humanista y personalizada, articulada bajo
+        principios claros.
+      </p>
+    </header>
 
-      <div class="pillars-card" #pillarsCard>
-        <h3 class="card-title">Enseñanza personalizada</h3>
-        <p class="lead">
-          Transmitimos los elementos básicos de la cultura y afianzamos hábitos y estrategias de estudio, trabajo e investigación que favorecen el aprendizaje autónomo y el desarrollo de capacidades, formando ciudadanos responsables.
-        </p>
-        <p class="lead">
-          Nuestro modelo educativo permite una enseñanza personalizada, atendiendo a los diferentes intereses y motivaciones de los estudiantes, considerando sus características, necesidades y derechos.
-        </p>
-      </div>
-    </div>
+    <ul class="v-numbered" role="list">
+      @for (p of pillars; track p.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__number">{{ p.num }}</span>
+          <div class="v-numbered__body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- Plan de Estudios -->
-<section class="plan-estudios-section">
+<!-- ==============================================================
+     4. PLAN DE ESTUDIOS
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="sec-plan-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Plan de Estudios</h2>
-      <p class="section-subtitle">Áreas curriculares diseñadas para una formación integral y preparación universitaria</p>
-    </div>
-    <div class="plan-table-wrapper">
-      <table class="plan-table" #planTable>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Plan de Estudios</span>
+      <h2 id="sec-plan-title" class="v-intro__title">
+        Áreas curriculares y <em>talleres</em><br />
+        para una formación completa.
+      </h2>
+      <p class="v-intro__sub">
+        El colegio puede implementar talleres y programas de reforzamiento complementarios
+        dentro de nuestra línea de formación integral.
+      </p>
+    </header>
+
+    <div class="plan-wrap js-reveal">
+      <table class="v-plan">
         <thead>
           <tr>
-            <th colspan="2" class="plan-table-header">
-              <div class="plan-header-content">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-                <span>Plan de Estudios Nivel Secundaria</span>
-              </div>
-            </th>
+            <th scope="col" colspan="2">Plan de Estudios · Nivel Secundaria</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="plan-category-row">
-            <td colspan="2" class="plan-table-category">
-              <div class="category-content">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-                <span>ÁREAS CURRICULARES</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Comunicación</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Lenguaje</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Comprensión Lingüística</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Literatura</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>R.V.</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Matemática: Aritmética, Álgebra, Geometría, Trigonometría, RM</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Ciencias Sociales: Historia del Perú y Universal, Geografía, Económica</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Desarrollo Personal y Ciudadanía</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Educación Religiosa</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Arte y Cultura</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Educación Física</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Educación para el Trabajo</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Inglés</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Ciencia y Tecnología: Biología, Física, Química</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Tutoría y Orientación Educativa</span>
-              </div>
-            </td>
-          </tr>
-          <tr class="plan-category-row">
-            <td colspan="2" class="plan-table-category">
-              <div class="category-content">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-                <span>TALLERES</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Oratoria</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Ajedrez</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Etiqueta Social</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Básquet</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Vóley</span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="plan-table-area">
-              <div class="area-content">
-                <span>Canto</span>
-              </div>
-            </td>
-          </tr>
+          @for (block of plan; track block.cat) {
+            <tr>
+              <td class="v-plan__cat" colspan="2">{{ block.cat }}</td>
+            </tr>
+            @for (a of block.areas; track a) {
+              <tr>
+                <td colspan="2">{{ a }}</td>
+              </tr>
+            }
+          }
         </tbody>
       </table>
     </div>
-    <div class="plan-note" #planNote>
-      <p class="lead">
-        El Colegio puede implementar talleres, programas de reforzamiento u otras formas de organización curricular que respondan a las características y necesidades de los estudiantes, de acuerdo al Reglamento Interno Educativo y las disposiciones del Ministerio de Educación.
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. GALERÍA
+     ============================================================== -->
+<section class="v-section" aria-labelledby="sec-gal-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Infraestructura</span>
+      <h2 id="sec-gal-title" class="v-intro__title">
+        Espacios para el <em>alto desempeño</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Laboratorios, tecnología, bibliotecas y ambientes pensados para el estudio y el
+        desarrollo integral.
       </p>
-      <p class="lead">
-        Ofrecemos <strong>talleres extracurriculares virtuales</strong> de carácter voluntario, complementarios al Plan de estudios académico, dentro de nuestra línea de formación integral.
-      </p>
+    </header>
+
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.src) {
+        <figure class="v-gallery__item v-gallery__item--wide">
+          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
+          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
+        </figure>
+      }
     </div>
   </div>
 </section>
 
-<!-- Galería -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Infraestructura para el alto desempeño</h2>
-      <p class="section-subtitle">Laboratorios, tecnología, bibliotecas y espacios para cultura y deporte.</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <img src="/assets/secundaria/secundaria-1.webp" alt="Infraestructura y laboratorios de Secundaria" loading="lazy" />
-        <figcaption>Laboratorios y tecnología</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <img src="/assets/secundaria/secundaria-2.webp" alt="Espacios académicos y formación integral" loading="lazy" />
-        <figcaption>Espacios académicos</figcaption>
-      </figure>
-    </div>
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="sec-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/secundaria/secundario-hero.webp" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Proyección universitaria con valores</h2>
-        <p>Conoce nuestra Secundaria y cómo formamos líderes con propósito y excelencia académica.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/niveles/primaria" class="btn btn-secondary">Ver Primaria</a>
-      </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="sec-cierre-title" class="v-cierre__quote">
+      Proyección <em>universitaria</em><br />
+      con valores que trascienden.
+    </h2>
+    <p class="v-cierre__text">
+      Conoce cómo formamos líderes íntegros con excelencia académica y mentalidad global.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/niveles/primaria" class="btn btn--outline-white">Ver Primaria</a>
     </div>
   </div>
 </section>
