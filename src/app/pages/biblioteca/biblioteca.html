@@ -1,179 +1,166 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Biblioteca</h1>
-          <p class="hero-subtitle">
-            Un espacio de lectura, investigación y aprendizaje que impulsa la curiosidad intelectual y la excelencia académica.
-          </p>
-        </div>
+<!-- ==============================================================
+     1. HERO
+     ============================================================== -->
+<section class="v-hero" aria-labelledby="bib-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/nuestras-metas/nuestras-metas-1.jpg"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span>Servicios</span>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Biblioteca</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Servicios Educativos</span>
+      <h1 id="bib-hero-title" class="v-hero__title">
+        Un espacio<br />
+        para <em>leer</em>,<br />
+        investigar y pensar.
+      </h1>
+      <p class="v-hero__subtitle">
+        Nuestra biblioteca impulsa la curiosidad intelectual y la excelencia académica a
+        través de ambientes modernos, colecciones actualizadas y acompañamiento
+        profesional.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. APRENDER A TRAVÉS DE LA LECTURA — Split
+     ============================================================== -->
+<section class="v-section" aria-labelledby="bib-split-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure">
+          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Biblioteca escolar" loading="lazy" />
+        </figure>
+        <span class="v-split__frame" aria-hidden="true"></span>
+      </div>
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Enfoque pedagógico</span>
+        <h2 id="bib-split-title" class="v-split__title">
+          Aprender a través<br />
+          de la <em>lectura</em>.
+        </h2>
+        <p class="v-split__lead">
+          Nuestra biblioteca es un <strong>espacio moderno y acogedor</strong> que promueve
+          el hábito lector, la investigación y el aprendizaje autónomo. Cuenta con
+          colecciones físicas y digitales, recursos actualizados y ambientes que favorecen
+          el estudio individual y colaborativo.
+        </p>
+        <p class="v-split__body">
+          Ofrecemos un catálogo con literatura infantil, juvenil y académica; préstamo con
+          orientación personalizada; actividades lectoras para fortalecer la comprensión;
+          y acceso digital a recursos y bases de datos educativas.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Introducción Section -->
-<section class="introduccion-section">
+<!-- ==============================================================
+     3. RECURSOS — Numbered list over dark band
+     ============================================================== -->
+<section class="v-section v-section--dark" aria-labelledby="bib-recursos-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #introduccionText>
-          <h2 class="section-title">Aprender a través de la Lectura</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              Nuestra biblioteca es un <strong>espacio moderno y acogedor</strong> que promueve el hábito lector, la investigación 
-              y el aprendizaje autónomo. Cuenta con colecciones físicas y digitales, recursos actualizados y ambientes que 
-              favorecen el estudio individual y colaborativo.
-            </p>
-            <p class="lead-text">
-              Ofrecemos un catálogo actualizado con literatura infantil, juvenil y académica, espacios de estudio para trabajo 
-              individual y en equipo, préstamo de materiales con orientación personalizada, actividades lectoras para fortalecer 
-              comprensión y análisis, y acceso digital a recursos y bases de datos educativas.
-            </p>
+    <header class="v-intro v-intro--light js-reveal">
+      <span class="v-kicker v-kicker--light">Recursos y experiencias</span>
+      <h2 id="bib-recursos-title" class="v-intro__title">
+        Herramientas que <em>potencian</em><br />
+        el aprendizaje.
+      </h2>
+      <p class="v-intro__sub">
+        Todo lo que nuestro estudiante necesita para aprender, investigar y descubrir
+        nuevos mundos a través de la lectura.
+      </p>
+    </header>
+
+    <ul class="v-numbered" role="list">
+      @for (r of recursos; track r.num) {
+        <li class="v-numbered__item js-reveal">
+          <span class="v-numbered__num">{{ r.num }}</span>
+          <div class="v-numbered__body">
+            <h3 class="v-numbered__title">{{ r.title }}</h3>
+            <p class="v-numbered__text">{{ r.text }}</p>
           </div>
-        </div>
-        <div class="intro-image" #introduccionImage>
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Biblioteca" loading="lazy" />
-        </div>
-      </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     4. AMBIENTES — Gallery
+     ============================================================== -->
+<section class="v-section" aria-labelledby="bib-gallery-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Ambientes de lectura</span>
+      <h2 id="bib-gallery-title" class="v-intro__title">
+        Espacios para <em>explorar</em>,<br />
+        estudiar y descubrir.
+      </h2>
+    </header>
+
+    <div class="v-gallery js-reveal">
+      @for (g of galleries; track g.title; let i = $index) {
+        <figure class="v-gallery__item" [class.v-gallery__item--wide]="i === 0">
+          <img [src]="g.img" [alt]="g.title" loading="lazy" />
+          <figcaption>
+            <strong>{{ g.title }}</strong>
+            <span>{{ g.caption }}</span>
+          </figcaption>
+        </figure>
+      }
     </div>
   </div>
 </section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
+<!-- ==============================================================
+     5. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="bib-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
   </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Recursos Section -->
-<section class="recursos-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Recursos y Experiencias</h2>
-      <p class="section-subtitle">Herramientas que potencian el aprendizaje y la investigación</p>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
     </div>
-    <div class="recursos-grid">
-      <div class="recurso-card" [attr.data-index]="0" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-        </div>
-        <h3>Fondo Bibliográfico</h3>
-        <p>Libros, colecciones y material de consulta para todas las etapas educativas, desde inicial hasta secundaria.</p>
-      </div>
-
-      <div class="recurso-card" [attr.data-index]="1" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
-        </div>
-        <h3>Recursos Digitales</h3>
-        <p>Plataformas educativas, bibliotecas virtuales y herramientas de investigación para complementar el aprendizaje.</p>
-      </div>
-
-      <div class="recurso-card" [attr.data-index]="2" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        <h3>Programas Lectores</h3>
-        <p>Actividades que fomentan la lectura, el análisis crítico y el gusto por aprender de manera dinámica y participativa.</p>
-      </div>
-
-      <div class="recurso-card" [attr.data-index]="3" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <h3>Espacios de Estudio</h3>
-        <p>Ambientes diseñados para trabajo individual y colaborativo, con áreas silenciosas y espacios de trabajo en equipo.</p>
-      </div>
-
-      <div class="recurso-card" [attr.data-index]="4" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-        </div>
-        <h3>Orientación Personalizada</h3>
-        <p>Asesoría en la selección de materiales, apoyo en proyectos de investigación y guía en el uso de recursos.</p>
-      </div>
-
-      <div class="recurso-card" [attr.data-index]="5" #recursoCard>
-        <div class="recurso-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </div>
-        <h3>Préstamo de Materiales</h3>
-        <p>Sistema de préstamo organizado con seguimiento y renovación de materiales bibliográficos y recursos educativos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Galería Section -->
-<section class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Ambientes de Lectura</h2>
-      <p class="section-subtitle">Espacios diseñados para explorar, estudiar y descubrir</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="Zona de lectura" loading="lazy" />
-        </div>
-        <figcaption>Zona de Lectura</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-3.png" alt="Espacio de investigación" loading="lazy" />
-        </div>
-        <figcaption>Espacio de Investigación</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Trabajo colaborativo" loading="lazy" />
-        </div>
-        <figcaption>Trabajo Colaborativo</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Explora nuestra biblioteca</h2>
-        <p>Conoce un espacio creado para el aprendizaje, la lectura y la investigación de alto nivel.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+    <h2 id="bib-cierre-title" class="v-cierre__quote">
+      Explora nuestra <em>biblioteca</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Un espacio creado para el aprendizaje, la lectura y la investigación de alto nivel.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
