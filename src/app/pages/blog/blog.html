@@ -1,126 +1,297 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Blog</h1>
-          <p class="hero-subtitle">
-            Noticias, logros y experiencias que reflejan la vida académica y el compromiso del Colegio Santa María Laura.
-          </p>
-        </div>
+<!-- ==============================================================
+     1. HERO EDITORIAL
+     ============================================================== -->
+<section class="v-hero v-hero--sm blog-hero" aria-labelledby="blog-hero-title">
+  <div class="v-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/blog/serenata_laureana.jpg"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="v-hero__overlay"></span>
+    <span class="v-hero__pattern"></span>
+  </div>
+
+  <div class="container v-hero__container">
+    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Blog</span>
+    </nav>
+
+    <div class="v-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Actualidad institucional</span>
+      <h1 id="blog-hero-title" class="v-hero__title">
+        Historias que<br />
+        <em>inspiran</em> nuestra<br />
+        vida escolar.
+      </h1>
+      <p class="v-hero__subtitle">
+        Noticias, logros y experiencias que reflejan la vida académica y el compromiso del
+        Colegio Santa María Laura.
+      </p>
+    </div>
+
+    <ul class="v-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="v-hero__stat-value">{{ f.value }}</span>
+          <span class="v-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. INTRO — Brief editorial lead
+     ============================================================== -->
+<section class="v-section v-section--tight" aria-labelledby="blog-intro-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Editorial Santa María Laura</span>
+      <h2 id="blog-intro-title" class="v-intro__title">
+        Un espacio para <em>celebrar</em><br />
+        el aprendizaje y los valores.
+      </h2>
+      <p class="v-intro__sub">
+        Noticias institucionales, proyectos educativos, vida cultural y deportiva,
+        reconocimientos estudiantiles y orientación para familias — cuidadosamente
+        compartidos por cada área del colegio.
+      </p>
+    </header>
+  </div>
+</section>
+
+<!-- ==============================================================
+     3. FILTER BAR — Search + categories
+     ============================================================== -->
+<section class="blog-toolbar js-reveal" aria-label="Filtros de publicaciones">
+  <div class="container">
+    <div class="blog-toolbar__inner">
+      <label class="blog-search" aria-label="Buscar publicaciones">
+        <svg class="blog-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="search"
+          class="blog-search__input"
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSelectCategory(selectedCategory)"
+          placeholder="Buscar por título, categoría o autor…"
+          autocomplete="off"
+        />
+        @if (searchQuery) {
+          <button
+            type="button"
+            class="blog-search__clear"
+            (click)="searchQuery = ''; onSelectCategory(selectedCategory)"
+            aria-label="Limpiar búsqueda"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        }
+      </label>
+
+      <div class="blog-chips" role="tablist" aria-label="Categorías">
+        @for (c of categories; track c.key) {
+          <button
+            type="button"
+            role="tab"
+            class="blog-chip"
+            [class.is-active]="selectedCategory === c.key"
+            [attr.aria-selected]="selectedCategory === c.key"
+            (click)="onSelectCategory(c.key)"
+          >
+            <span class="blog-chip__label">{{ c.label }}</span>
+            <span class="blog-chip__count">{{ c.count }}</span>
+          </button>
+        }
       </div>
     </div>
   </div>
 </section>
 
-<!-- Introducción Section -->
-<section class="introduccion-section">
+<!-- ==============================================================
+     4. FEATURED + GRID
+     ============================================================== -->
+<section class="v-section blog-list" aria-labelledby="blog-list-title">
   <div class="container">
-    <div class="intro-content">
-      <div class="intro-grid">
-        <div class="intro-text-wrapper" #introduccionText>
-          <h2 class="section-title">Historias que Inspiran</h2>
-          <div class="intro-text-content">
-            <p class="lead-text">
-              En nuestro blog compartimos <strong>experiencias educativas, proyectos innovadores, actividades culturales</strong> 
-              y logros de nuestros estudiantes. Es un espacio para celebrar el aprendizaje, los valores y la vida en comunidad.
-            </p>
-            <p class="lead-text">
-              Encontrarás noticias institucionales y comunicados oficiales, proyectos educativos y aprendizaje basado en experiencias, 
-              vida cultural y deportiva del colegio, reconocimientos y logros estudiantiles, y orientación a familias con temas formativos.
-            </p>
-          </div>
-        </div>
-        <div class="intro-image" #introduccionImage>
-          <img src="/assets/blog/dia_internacional_de_la_educacion.jpg" alt="Blog" loading="lazy" />
-        </div>
+    <header class="blog-list__header js-reveal">
+      <div>
+        <h2 id="blog-list-title" class="blog-list__title">
+          @if (selectedCategory === 'todas' && !searchQuery) {
+            <span>Publicaciones <em>recientes</em></span>
+          } @else if (searchQuery) {
+            <span>Resultados para “<em>{{ searchQuery }}</em>”</span>
+          } @else {
+            <span>En <em>{{ selectedCategory | titlecase }}</em></span>
+          }
+        </h2>
+        <p class="blog-list__count">
+          {{ filteredPosts.length }} publicación{{ filteredPosts.length === 1 ? '' : 'es' }}
+        </p>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
+      @if (selectedCategory !== 'todas' || searchQuery) {
+        <button type="button" class="blog-list__reset" (click)="onClearFilters()">
+          <span>Limpiar filtros</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+      }
+    </header>
 
-<!-- Posts Section -->
-<section class="posts-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Publicaciones Recientes</h2>
-      <p class="section-subtitle">Conoce las novedades más importantes de nuestra comunidad educativa</p>
-    </div>
-    <div class="blog-grid">
-      <article class="blog-card" [class.blog-card--featured]="i === 0" [attr.data-index]="i" #blogCard *ngFor="let post of blogPosts; let i = index">
-        <a [routerLink]="['/blog', post.slug || post.id]" class="blog-card-link-wrapper">
-          <div class="blog-card-image">
-            <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
-            <div class="blog-card-category">{{ post.categoria }}</div>
-          </div>
-          <div class="blog-card-content">
-            <div class="blog-card-meta">
-              <span class="blog-card-date">{{ post.fecha }}</span>
-              <span class="blog-card-author" *ngIf="post.autor">{{ post.autor }}</span>
+    @if (filteredPosts.length === 0) {
+      <!-- Empty state -->
+      <div class="blog-empty js-reveal">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3 class="blog-empty__title">Sin resultados</h3>
+        <p class="blog-empty__text">
+          No encontramos publicaciones con los criterios actuales. Intenta con otra
+          categoría o limpia los filtros para ver todas las publicaciones.
+        </p>
+        <button type="button" class="btn btn--primary" (click)="onClearFilters()">
+          Ver todas las publicaciones
+        </button>
+      </div>
+    } @else {
+      @if (featuredPost) {
+        <!-- Featured post — editorial split card -->
+        <article class="blog-featured js-reveal">
+          <a [routerLink]="['/blog', featuredPost.slug || featuredPost.id]" class="blog-featured__link">
+            <div class="blog-featured__media">
+              <img [src]="featuredPost.imagen" [alt]="featuredPost.titulo" loading="lazy" />
+              <span class="blog-featured__badge">Destacado</span>
             </div>
-            <h3 class="blog-card-title">{{ post.titulo }}</h3>
-            <p class="blog-card-excerpt">{{ post.excerpt }}</p>
-            <span class="blog-card-link">Leer más →</span>
-          </div>
-        </a>
-      </article>
-    </div>
+            <div class="blog-featured__body">
+              <div class="blog-featured__meta">
+                <span class="blog-featured__category">{{ featuredPost.categoria }}</span>
+                <span class="blog-featured__sep" aria-hidden="true">·</span>
+                <time>{{ featuredPost.fecha }}</time>
+                @if (featuredPost.autor) {
+                  <span class="blog-featured__sep" aria-hidden="true">·</span>
+                  <span>{{ featuredPost.autor }}</span>
+                }
+              </div>
+              <h3 class="blog-featured__title">{{ featuredPost.titulo }}</h3>
+              <p class="blog-featured__excerpt">{{ featuredPost.excerpt }}</p>
+              <span class="blog-featured__cta">
+                Leer publicación
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      }
+
+      @if (recentPosts.length > 0) {
+        <!-- Recent grid -->
+        <div class="blog-grid">
+          @for (post of recentPosts; track post.id) {
+            <article class="blog-card js-reveal">
+              <a [routerLink]="['/blog', post.slug || post.id]" class="blog-card__link">
+                <div class="blog-card__media">
+                  <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
+                  <span class="blog-card__category">{{ post.categoria }}</span>
+                </div>
+                <div class="blog-card__body">
+                  <div class="blog-card__meta">
+                    <time>{{ post.fecha }}</time>
+                    @if (post.autor) {
+                      <span class="blog-card__sep" aria-hidden="true">·</span>
+                      <span>{{ post.autor }}</span>
+                    }
+                  </div>
+                  <h3 class="blog-card__title">{{ post.titulo }}</h3>
+                  <p class="blog-card__excerpt">{{ post.excerpt }}</p>
+                  <span class="blog-card__cta">
+                    Leer más
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+          }
+        </div>
+      }
+    }
   </div>
 </section>
 
-<!-- Galería Section -->
-<section class="gallery-section">
+<!-- ==============================================================
+     5. CATEGORÍAS DESTACADAS
+     ============================================================== -->
+<section class="v-section v-section--subtle" aria-labelledby="blog-cats-title">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Vida Escolar</h2>
-      <p class="section-subtitle">Momentos que reflejan nuestra identidad y valores</p>
-    </div>
-    <div class="gallery-grid">
-      <figure class="gallery-item" [attr.data-index]="0" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/blog/dia_internacional_de_la_educacion.jpg" alt="Evento académico" loading="lazy" />
-        </div>
-        <figcaption>Eventos Académicos</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="1" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/blog/2_dia_del_logro.jpg" alt="Actividad cultural" loading="lazy" />
-        </div>
-        <figcaption>Actividades Culturales</figcaption>
-      </figure>
-      <figure class="gallery-item" [attr.data-index]="2" #galleryItem>
-        <div class="gallery-image">
-          <img src="/assets/blog/campana_navidad_laureana_solidaria.jpg" alt="Logros deportivos" loading="lazy" />
-        </div>
-        <figcaption>Logros Deportivos</figcaption>
-      </figure>
-    </div>
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Explora por tema</span>
+      <h2 id="blog-cats-title" class="v-intro__title">
+        Navega el blog por <em>categoría</em>.
+      </h2>
+    </header>
+
+    <ul class="blog-cats js-reveal" role="list">
+      @for (c of categories; track c.key) {
+        @if (c.key !== 'todas') {
+          <li>
+            <button type="button" class="blog-cat-card" (click)="onSelectCategory(c.key)">
+              <span class="blog-cat-card__count">{{ c.count }}</span>
+              <span class="blog-cat-card__name">{{ c.label }}</span>
+              <span class="blog-cat-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </button>
+          </li>
+        }
+      }
+    </ul>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card" #ctaCard>
-      <div class="cta-text">
-        <h2>Conéctate con nuestra comunidad</h2>
-        <p>Descubre más noticias y actividades que reflejan la vida escolar y nuestros valores.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/admision" class="btn btn-primary">Ir a Admisión</a>
-        <a routerLink="/" class="btn btn-secondary">Volver al Inicio</a>
-      </div>
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="blog-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img src="/assets/blog/Feliz_Aniversario_querido_colegio.jpg" alt="" loading="lazy" />
+    <span class="v-cierre__overlay"></span>
+  </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="blog-cierre-title" class="v-cierre__quote">
+      Conéctate con nuestra<br />
+      <em>comunidad</em>.
+    </h2>
+    <p class="v-cierre__text">
+      Descubre más actividades, logros y valores que definen la vida escolar en Santa
+      María Laura.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
     </div>
   </div>
 </section>
