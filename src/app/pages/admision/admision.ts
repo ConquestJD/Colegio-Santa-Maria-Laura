@@ -94,7 +94,7 @@ export class Admision implements AfterViewInit, OnDestroy {
       imagen: '/assets/inicial/inicial-hero.webp',
       grados: '3, 4 y 5 años',
       enfoque: ['Desarrollo afectivo', 'Juego educativo', 'Estimulación temprana'],
-      route: '/inicial',
+      route: '/niveles/inicial',
     },
     {
       id: 'primaria',
@@ -107,7 +107,7 @@ export class Admision implements AfterViewInit, OnDestroy {
       imagen: '/assets/primaria/primaria-hero.webp',
       grados: '1° a 6° grado',
       enfoque: ['Hábitos de estudio', 'Razonamiento matemático', 'Comprensión lectora'],
-      route: '/primaria',
+      route: '/niveles/primaria',
     },
     {
       id: 'secundaria',
@@ -120,7 +120,7 @@ export class Admision implements AfterViewInit, OnDestroy {
       imagen: '/assets/secundaria/secundario-hero.webp',
       grados: '1° a 5° año',
       enfoque: ['Preparación preuniversitaria', 'Acompañamiento vocacional', 'Formación en valores'],
-      route: '/secundaria',
+      route: '/niveles/secundaria',
     },
   ];
 
