@@ -1,269 +1,391 @@
-<!-- Hero Section -->
-<section class="page-hero">
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">Infraestructura</h1>
-          <p class="hero-subtitle">Instalaciones modernas diseñadas para potenciar el aprendizaje y la excelencia educativa</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Infraestructura Intro Section -->
-<section class="infraestructura-intro-section">
-  <div class="container">
-    <div class="intro-content">
-      <div class="intro-text-content">
-        <h2 class="section-title">Espacios Educativos de Vanguardia</h2>
-        <p class="intro-text">
-          El Colegio Santa María Laura cuenta con una infraestructura moderna y funcional, diseñada 
-          específicamente para crear ambientes óptimos de aprendizaje. Nuestras instalaciones han sido 
-          planificadas con el objetivo de proporcionar a nuestros estudiantes espacios seguros, cómodos 
-          y equipados con tecnología de última generación.
-        </p>
-        <p class="intro-text">
-          Cada espacio ha sido pensado para fomentar la creatividad, el trabajo colaborativo y el desarrollo 
-          integral de nuestros estudiantes, asegurando que tengan acceso a los recursos necesarios para 
-          alcanzar su máximo potencial académico y personal.
-        </p>
-      </div>
-      <div class="intro-image">
-        <img src="/assets/infraestructura/infrasetructura-campus-escolar.webp" alt="Campus escolar Santa María Laura" loading="lazy" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section Separator -->
-<div class="section-separator">
-  <div class="separator-line"></div>
-  <div class="separator-logo">
-    <img src="/assets/only-logo.png" alt="Santa María Laura" />
-  </div>
-  <div class="separator-line"></div>
-</div>
-
-<!-- Galería de Infraestructura -->
-<section class="galeria-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Nuestras Instalaciones</h2>
-      <p class="section-subtitle">Conoce nuestros espacios educativos y áreas comunes diseñados para la excelencia</p>
-    </div>
+<!-- ==============================================================
+     1. HERO — Cinematic campus entry
+     ============================================================== -->
+<section class="infra-hero" aria-labelledby="infra-hero-title">
+  <div class="infra-hero__bg" aria-hidden="true">
+    <img
+      src="/assets/infraestructura/infrasetructura-campus-escolar.webp"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="infra-hero__overlay"></span>
+    <span class="infra-hero__grain"></span>
   </div>
 
-  <!-- Campus Escolar -->
-  <div class="infraestructura-zone" [attr.data-index]="0" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infrasetructura-campus-escolar.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Campus Escolar</h3>
-          <p class="zone-description">
-            Nuestro campus cuenta con amplias áreas verdes, espacios de recreación y una infraestructura moderna 
-            que proporciona un ambiente seguro y acogedor para el desarrollo integral de nuestros estudiantes.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="container infra-hero__container">
+    <nav class="v-breadcrumb infra-hero__crumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span class="v-breadcrumb__sep">/</span>
+      <span class="v-breadcrumb__current">Infraestructura</span>
+    </nav>
 
-  <!-- Entrada Principal -->
-  <div class="infraestructura-zone" [attr.data-index]="1" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-entrada-principal.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Entrada Principal</h3>
-          <p class="zone-description">
-            Acceso principal diseñado con seguridad y funcionalidad, contando con áreas de recepción y 
-            control de acceso para garantizar la seguridad de toda nuestra comunidad educativa.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Aulas Modernas -->
-  <div class="infraestructura-zone" [attr.data-index]="2" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-aulas-modernas.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Aulas Modernas</h3>
-          <p class="zone-description">
-            Espacios amplios y bien iluminados equipados con tecnología interactiva, proyectores, pizarras 
-            inteligentes y mobiliario ergonómico diseñado para facilitar el aprendizaje activo.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Aulas Adecuadas -->
-  <div class="infraestructura-zone" [attr.data-index]="3" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-aulas-adecuadas.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Aulas Adecuadas</h3>
-          <p class="zone-description">
-            Ambientes educativos diseñados específicamente para cada nivel, con iluminación natural optimizada, 
-            climatización adecuada y espacios que promueven la concentración y el aprendizaje colaborativo.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Aula de Informática -->
-  <div class="infraestructura-zone" [attr.data-index]="4" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-aula-informatica-moderna.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Aula de Informática</h3>
-          <p class="zone-description">
-            Laboratorio de cómputo con equipos de última generación, software educativo especializado y 
-            conexión a internet de alta velocidad para el desarrollo de competencias digitales del siglo XXI.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Nivel Inicial -->
-  <div class="infraestructura-zone" [attr.data-index]="5" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-nivel-inicial.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Nivel Inicial</h3>
-          <p class="zone-description">
-            Espacios especialmente diseñados para los más pequeños, con áreas de juego, aprendizaje y 
-            descanso que fomentan el desarrollo psicomotriz y cognitivo en un ambiente seguro y estimulante.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Área de Juegos Infantil -->
-  <div class="infraestructura-zone" [attr.data-index]="6" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-area-de-juegos-infantil.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Área de Juegos Infantil</h3>
-          <p class="zone-description">
-            Zona de recreación segura y colorida diseñada para estimular la creatividad, el desarrollo físico 
-            y la interacción social de nuestros estudiantes más pequeños durante sus momentos de esparcimiento.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Módulos Educativos -->
-  <div class="infraestructura-zone" [attr.data-index]="7" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-modulos.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Módulos Educativos</h3>
-          <p class="zone-description">
-            Espacios modulares organizados por áreas académicas que facilitan la especialización y el 
-            trabajo colaborativo entre docentes y estudiantes, optimizando el uso de recursos educativos.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobiliario -->
-  <div class="infraestructura-zone" [attr.data-index]="8" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-moviliario.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Mobiliario</h3>
-          <p class="zone-description">
-            Equipamiento ergonómico y funcional seleccionado para garantizar la comodidad y el bienestar 
-            de nuestros estudiantes, adaptado a las necesidades de cada nivel educativo y actividad.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Interior del Colegio -->
-  <div class="infraestructura-zone" [attr.data-index]="9" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-interior-del-colegio.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Interior del Colegio</h3>
-          <p class="zone-description">
-            Espacios interiores diseñados con iluminación natural, ventilación adecuada y decoración que 
-            crea un ambiente acogedor y propicio para el aprendizaje y la convivencia estudiantil.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Exteriores del Colegio -->
-  <div class="infraestructura-zone" [attr.data-index]="10" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-exteriores-del-colegio.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--left">
-          <h3 class="zone-title">Exteriores del Colegio</h3>
-          <p class="zone-description">
-            Áreas exteriores amplias con jardines, patios y espacios abiertos que permiten actividades 
-            al aire libre, recreación y el contacto con la naturaleza como parte de la formación integral.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Oficinas Administrativas -->
-  <div class="infraestructura-zone" [attr.data-index]="11" #zoneCard>
-    <div class="zone-background" style="background-image: url('/assets/infraestructura/infraestructura-oficinas-interior.webp');">
-      <div class="zone-overlay"></div>
-      <div class="container">
-        <div class="zone-content zone-content--right">
-          <h3 class="zone-title">Oficinas Administrativas</h3>
-          <p class="zone-description">
-            Espacios administrativos modernos y funcionales donde nuestro equipo de gestión atiende 
-            las necesidades de estudiantes y familias, garantizando un servicio eficiente y de calidad.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Seguridad Section -->
-<section class="seguridad-section">
-  <div class="container">
-    <div class="seguridad-content">
-      <h2 class="section-title">Seguridad y Bienestar</h2>
-      <p class="seguridad-text">
-        La seguridad de nuestros estudiantes es nuestra prioridad. Nuestras instalaciones cuentan 
-        con sistemas de seguridad modernos, protocolos de emergencia establecidos y personal 
-        capacitado para garantizar un ambiente seguro y protegido en todo momento.
+    <div class="infra-hero__content js-reveal">
+      <span class="v-kicker v-kicker--light">Recorrido institucional</span>
+      <h1 id="infra-hero-title" class="infra-hero__title">
+        Un campus pensado<br />
+        para <em>educar</em>,<br />
+        cuidar e <em>inspirar</em>.
+      </h1>
+      <p class="infra-hero__subtitle">
+        Doce ambientes institucionales diseñados para acompañar el aprendizaje, el juego,
+        la convivencia y la formación integral de cada estudiante de Santa María Laura.
       </p>
-      <p class="seguridad-text">
-        Además, todos nuestros espacios están diseñados y mantenidos siguiendo los más altos 
-        estándares de seguridad, accesibilidad y bienestar, asegurando que nuestros estudiantes 
-        puedan aprender y desarrollarse en un ambiente óptimo y protegido.
+
+      <div class="infra-hero__actions">
+        <a href="#recorrido" class="btn btn--primary">Iniciar recorrido</a>
+        <a href="#seguridad" class="btn btn--outline-white">Seguridad y bienestar</a>
+      </div>
+    </div>
+
+    <ul class="infra-hero__stats js-reveal" role="list">
+      @for (f of facts; track f.label) {
+        <li>
+          <span class="infra-hero__stat-value">{{ f.value }}</span>
+          <span class="infra-hero__stat-label">{{ f.label }}</span>
+        </li>
+      }
+    </ul>
+
+    <a href="#intro" class="infra-hero__scroll" aria-label="Desplazar a la introducción">
+      <span class="infra-hero__scroll-line" aria-hidden="true"></span>
+      <span class="infra-hero__scroll-text">Descubrir</span>
+    </a>
+  </div>
+</section>
+
+<!-- ==============================================================
+     2. INTRO — Editorial split
+     ============================================================== -->
+<section id="intro" class="v-section" aria-labelledby="infra-intro-title">
+  <div class="container">
+    <div class="v-split">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker">Filosofía del espacio</span>
+        <h2 id="infra-intro-title" class="v-split__title">
+          Cada ambiente es<br />
+          una <em>intención pedagógica</em>.
+        </h2>
+        <p class="v-split__lead">
+          En Santa María Laura la infraestructura no es un telón de fondo: es parte
+          activa de la propuesta educativa.
+        </p>
+        <p class="v-split__body">
+          Cada aula, patio, laboratorio y pasillo ha sido pensado para potenciar una
+          forma específica de aprender, convivir y crecer. Iluminación natural,
+          ergonomía, tecnología educativa, amplitud, seguridad y calidez conviven en un
+          campus institucional donde las familias encuentran el entorno que sus hijos
+          merecen.
+        </p>
+        <ul class="infra-facts" role="list">
+          <li>
+            <span class="infra-facts__mark">A</span>
+            <span>Aulas modernas equipadas con tecnología interactiva</span>
+          </li>
+          <li>
+            <span class="infra-facts__mark">B</span>
+            <span>Ambientes diferenciados para cada nivel educativo</span>
+          </li>
+          <li>
+            <span class="infra-facts__mark">C</span>
+            <span>Áreas verdes, recreación y contacto con la naturaleza</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="v-split__media js-reveal">
+        <figure class="v-split__figure v-split__figure--wide">
+          <img
+            src="/assets/infraestructura/infraestructura-interior-del-colegio.webp"
+            alt="Interior del Colegio Santa María Laura"
+            loading="lazy"
+          />
+        </figure>
+        <div class="v-split__frame" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     3. RECORRIDO — Immersive zone navigator (stage + index)
+     ============================================================== -->
+<section
+  id="recorrido"
+  class="infra-tour"
+  aria-labelledby="infra-tour-title"
+>
+  <div class="container">
+    <header class="infra-tour__intro v-intro v-intro--left js-reveal">
+      <span class="v-kicker">Explora los espacios</span>
+      <h2 id="infra-tour-title" class="v-intro__title">
+        Un recorrido por<br />
+        nuestro <em>campus</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Selecciona una categoría o navega entre los doce ambientes institucionales del
+        colegio. Cada espacio responde a una intención pedagógica precisa.
       </p>
+    </header>
+
+    <!-- Category filter -->
+    <div class="infra-cats js-reveal" role="tablist" aria-label="Categorías de espacios">
+      @for (c of categories; track c.key) {
+        <button
+          type="button"
+          role="tab"
+          class="infra-cat"
+          [class.is-active]="selectedCategory === c.key"
+          [attr.aria-selected]="selectedCategory === c.key"
+          (click)="onSelectCategory(c.key)"
+        >
+          <span class="infra-cat__label">{{ c.label }}</span>
+          <span class="infra-cat__count">{{ c.count }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Main navigator: stage + zone index -->
+    <div class="infra-stage js-reveal" [attr.data-zone]="activeZone.id">
+      <div class="infra-stage__frame">
+        <!-- All images layered; active one fades in with ken-burns -->
+        @for (z of visibleZones; track z.id; let i = $index) {
+          <figure
+            class="infra-stage__slide"
+            [class.is-active]="i === activeZoneIndex"
+            [attr.aria-hidden]="i === activeZoneIndex ? null : 'true'"
+          >
+            <img [src]="z.image" [alt]="z.title" loading="lazy" />
+          </figure>
+        }
+        <span class="infra-stage__overlay" aria-hidden="true"></span>
+        <span class="infra-stage__grain" aria-hidden="true"></span>
+
+        <!-- Zone caption over image -->
+        <div class="infra-stage__caption" [attr.aria-live]="'polite'">
+          <span class="infra-stage__num">{{ activeZone.num }}</span>
+          <h3 class="infra-stage__title">{{ activeZone.title }}</h3>
+          <p class="infra-stage__pedagogy">{{ activeZone.pedagogia }}</p>
+        </div>
+
+        <!-- Autoplay indicator (keyed to restart the CSS animation on change) -->
+        <div class="infra-stage__progress" aria-hidden="true">
+          @for (tick of [activeZoneIndex + '-' + selectedCategory + '-' + isAutoplay]; track tick) {
+            <span
+              class="infra-stage__progress-bar"
+              [class.is-running]="isAutoplay"
+            ></span>
+          }
+        </div>
+      </div>
+
+      <!-- Controls row: counter + prev/next + autoplay toggle -->
+      <div class="infra-stage__controls">
+        <div class="infra-stage__counter" aria-live="polite">
+          <span class="infra-stage__counter-current">{{ activeZoneIndex + 1 | number:'2.0-0' }}</span>
+          <span class="infra-stage__counter-sep" aria-hidden="true">—</span>
+          <span class="infra-stage__counter-total">{{ activeTotal | number:'2.0-0' }}</span>
+        </div>
+
+        <div class="infra-stage__buttons">
+          <button
+            type="button"
+            class="infra-stage__btn"
+            (click)="onPrev()"
+            aria-label="Espacio anterior"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="infra-stage__btn infra-stage__btn--autoplay"
+            (click)="toggleAutoplay()"
+            [attr.aria-label]="isAutoplay ? 'Pausar recorrido automático' : 'Iniciar recorrido automático'"
+          >
+            @if (isAutoplay) {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            }
+          </button>
+          <button
+            type="button"
+            class="infra-stage__btn"
+            (click)="onNext()"
+            aria-label="Espacio siguiente"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Description panel -->
+      <div class="infra-stage__panel">
+        <p>{{ activeZone.description }}</p>
+      </div>
+    </div>
+
+    <!-- Zone index — navigable list -->
+    <ol class="infra-index js-reveal" role="list">
+      @for (z of visibleZones; track z.id; let i = $index) {
+        <li
+          class="infra-index__item"
+          [class.is-active]="i === activeZoneIndex"
+        >
+          <button
+            type="button"
+            class="infra-index__btn"
+            (click)="onSelectZone(i)"
+            [attr.aria-current]="i === activeZoneIndex ? 'true' : null"
+          >
+            <span class="infra-index__num">{{ z.num }}</span>
+            <span class="infra-index__label">{{ z.title }}</span>
+            <span class="infra-index__arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ==============================================================
+     4. MOSAICO — Editorial bento of all spaces
+     ============================================================== -->
+<section class="v-section v-section--subtle infra-mosaic-section" aria-labelledby="infra-mosaic-title">
+  <div class="container">
+    <header class="v-intro js-reveal">
+      <span class="v-kicker">Todo el campus</span>
+      <h2 id="infra-mosaic-title" class="v-intro__title">
+        Cada espacio, una <em>mirada</em>.
+      </h2>
+      <p class="v-intro__sub">
+        Un mosaico editorial de los doce ambientes del colegio. Haz clic en cualquier
+        espacio para abrirlo en el recorrido.
+      </p>
+    </header>
+
+    <div class="infra-mosaic js-reveal" role="list">
+      @for (z of zones; track z.id; let i = $index) {
+        <button
+          type="button"
+          class="infra-mosaic__tile"
+          [ngClass]="getMosaicClass(i)"
+          (click)="onJumpToZone(z.id)"
+          [attr.aria-label]="'Abrir ' + z.title + ' en el recorrido'"
+        >
+          <img [src]="z.image" [alt]="z.title" loading="lazy" />
+          <span class="infra-mosaic__overlay" aria-hidden="true"></span>
+          <div class="infra-mosaic__body">
+            <span class="infra-mosaic__num">{{ z.num }}</span>
+            <h3 class="infra-mosaic__title">{{ z.title }}</h3>
+            <p class="infra-mosaic__text">{{ z.pedagogia }}</p>
+            <span class="infra-mosaic__cta">
+              Ver espacio
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     5. SEGURIDAD Y BIENESTAR — Dark editorial band
+     ============================================================== -->
+<section id="seguridad" class="v-section v-section--dark infra-security" aria-labelledby="infra-security-title">
+  <div class="infra-security__bg" aria-hidden="true">
+    <img
+      src="/assets/infraestructura/infraestructura-entrada-principal.webp"
+      alt=""
+      loading="lazy"
+    />
+    <span class="infra-security__overlay"></span>
+  </div>
+
+  <div class="container">
+    <div class="v-split v-split--reverse">
+      <div class="v-split__text js-reveal">
+        <span class="v-kicker v-kicker--light">Seguridad y bienestar</span>
+        <h2 id="infra-security-title" class="v-split__title">
+          Un entorno donde<br />
+          los estudiantes pueden<br />
+          <em>aprender con tranquilidad</em>.
+        </h2>
+        <p class="v-split__lead">
+          La seguridad es la base de toda experiencia educativa. Por eso Santa María
+          Laura mantiene protocolos activos, infraestructura certificada y personal
+          capacitado en cada turno, día tras día.
+        </p>
+        <p class="v-split__body">
+          Nuestros ambientes son revisados y mantenidos bajo los más altos estándares
+          para que cada estudiante, desde Inicial hasta Secundaria, pueda desarrollarse
+          con plena tranquilidad.
+        </p>
+      </div>
+
+      <div class="v-split__media js-reveal infra-security__pillars">
+        <ol class="infra-pillars" role="list">
+          @for (p of pillars; track p.num) {
+            <li class="infra-pillar">
+              <span class="infra-pillar__num">{{ p.num }}</span>
+              <div class="infra-pillar__body">
+                <h3 class="infra-pillar__title">{{ p.title }}</h3>
+                <p class="infra-pillar__text">{{ p.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     6. CIERRE
+     ============================================================== -->
+<section class="v-cierre" aria-labelledby="infra-cierre-title">
+  <div class="v-cierre__bg" aria-hidden="true">
+    <img
+      src="/assets/infraestructura/infraestructura-exteriores-del-colegio.webp"
+      alt=""
+      loading="lazy"
+    />
+    <span class="v-cierre__overlay"></span>
+  </div>
+  <div class="v-cierre__content js-reveal">
+    <div class="v-cierre__monogram">
+      <img src="/assets/only-logo.png" alt="Santa María Laura" />
+    </div>
+    <h2 id="infra-cierre-title" class="v-cierre__quote">
+      Ven a <em>conocer</em><br />
+      el colegio en persona.
+    </h2>
+    <p class="v-cierre__text">
+      Agenda una visita guiada y descubre por qué nuestras familias eligen Santa María
+      Laura para la formación integral de sus hijos.
+    </p>
+    <div class="v-cierre__actions">
+      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
+      <a routerLink="/contacto" class="btn btn--outline-white">Agendar visita</a>
     </div>
   </div>
 </section>
