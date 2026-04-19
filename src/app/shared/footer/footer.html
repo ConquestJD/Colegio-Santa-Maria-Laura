@@ -1,117 +1,196 @@
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-content">
-      <!-- Logo and About Section -->
-      <div class="footer-section footer-section--main">
-        <div class="footer-logo">
-          <div class="logo-shield">
-            <img src="/assets/logo-sml-claro.png" alt="Santa María Laura - Logo" class="logo-image">
-          </div>
-        </div>
-        <p class="footer-description">
-          Institución Educativa promovida por la <strong>Asociación Civil Laura de Santa Catalina</strong>, 
-          formando personas íntegras con valores cristianos y excelencia académica desde 1993.
+<footer class="ft" aria-labelledby="ft-heading">
+  <div class="ft__pattern" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TOP BAND · Institutional CTA
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="ft-cta" aria-label="Invitación institucional">
+    <div class="ft-cta__inner">
+      <div class="ft-cta__text">
+        <span class="ft-cta__kicker">Admisión 2026 · Vacantes limitadas</span>
+        <h2 id="ft-heading" class="ft-cta__title">
+          ¿Listo para formar parte de <em>nuestra comunidad</em>?
+        </h2>
+        <p class="ft-cta__lead">
+          Agenda una visita guiada al campus o inicia el proceso de admisión.
+          Estamos para acompañarte en cada paso.
         </p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/santamarialaura.edu.pe" aria-label="Facebook" target="_blank" rel="noopener" class="social-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      </div>
+      <div class="ft-cta__actions">
+        <a routerLink="/admision" class="ft-cta__btn ft-cta__btn--primary">
+          Iniciar admisión
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="ft-cta__btn ft-cta__btn--ghost">
+          Hablar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN BLOCK · Brand + Columns + Contact
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="ft-main">
+    <div class="ft-main__inner">
+
+      <!-- Brand block -->
+      <section class="ft-brand" aria-label="Identidad institucional">
+        <a routerLink="/" class="ft-brand__logo" aria-label="Inicio">
+          <img src="/assets/logo-sml-claro.png" alt="Santa María Laura" />
+        </a>
+        <h3 class="ft-brand__title">Santa María Laura</h3>
+        <p class="ft-brand__tagline">
+          Institución Educativa Privada promovida por la
+          <strong>Asociación Civil Laura de Santa Catalina</strong>.
+        </p>
+        <p class="ft-brand__text">
+          Formamos personas íntegras a través de una propuesta educativa
+          con rigor académico, valores cristianos y acompañamiento cercano desde
+          <strong>1993</strong>.
+        </p>
+
+        <ul class="ft-brand__facts" role="list">
+          <li>
+            <span class="ft-brand__fact-value">32+</span>
+            <span class="ft-brand__fact-label">Años formando familias</span>
+          </li>
+          <li>
+            <span class="ft-brand__fact-value">3</span>
+            <span class="ft-brand__fact-label">Niveles educativos</span>
+          </li>
+        </ul>
+
+        <div class="ft-brand__socials" role="list" aria-label="Redes sociales">
+          <a [href]="facebookUrl" target="_blank" rel="noopener" class="ft-social" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
               <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
             </svg>
           </a>
-          <a href="https://api.whatsapp.com/send?phone=51983615460&text=Hola%20Institución%20Educativa%20Privada%20Santa%20Maria%20Laura%20de%20Abancay:%20Quiero%20saber%20mas%20información%20sobre%20el%20colegio%20Santa%20Maria%20Laura" aria-label="WhatsApp" target="_blank" rel="noopener" class="social-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener" class="ft-social" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
             </svg>
           </a>
+          <a [href]="'mailto:' + email" class="ft-social" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </a>
         </div>
-      </div>
+      </section>
 
-      <!-- Quick Links Section -->
-      <div class="footer-section">
-        <h4 class="footer-heading">Enlaces Rápidos</h4>
-        <ul class="footer-links">
-          <li><a routerLink="/">Inicio</a></li>
-          <li><a routerLink="/historia">Historia</a></li>
-          <li><a routerLink="/nuestra-institucion">Nuestra Institución</a></li>
-          <li><a routerLink="/admision">Admisión</a></li>
-        </ul>
-      </div>
+      <!-- Columns · Navigation -->
+      <nav class="ft-nav" aria-label="Enlaces institucionales">
+        @for (col of columns; track col.label) {
+          <div class="ft-col">
+            <h4 class="ft-col__title">{{ col.label }}</h4>
+            <ul class="ft-col__list" role="list">
+              @for (link of col.links; track link.href) {
+                <li>
+                  <a [routerLink]="link.href" class="ft-col__link">
+                    <span class="ft-col__link-dot" aria-hidden="true"></span>
+                    {{ link.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
 
-      <!-- Levels Section -->
-      <div class="footer-section">
-        <h4 class="footer-heading">Niveles Educativos</h4>
-        <ul class="footer-links">
-          <li><a routerLink="/niveles/inicial">Inicial</a></li>
-          <li><a routerLink="/niveles/primaria">Primaria</a></li>
-          <li><a routerLink="/niveles/secundaria">Secundaria</a></li>
-        </ul>
-      </div>
+      <!-- Contact block -->
+      <section class="ft-contact" aria-label="Contacto">
+        <h4 class="ft-col__title">Contacto</h4>
 
-      <!-- Contact Section -->
-      <div class="footer-section">
-        <h4 class="footer-heading">Contacto</h4>
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="contact-text">
-              <span class="contact-label">Dirección</span>
-              <span class="contact-value">Av. 28 de Abril N° 126, a media cuadra del Coliseo Pueblo Libre, Abancay</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-            </div>
-            <div class="contact-text">
-              <span class="contact-label">Teléfono</span>
-              <a href="tel:+51983615460" class="contact-value">+51 983 615 460</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <div class="contact-text">
-              <span class="contact-label">Horario</span>
-              <span class="contact-value">Lun-Vie: 8AM-2PM y 4PM-6PM | Sáb: 9AM-1PM (previa cita)</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
-              </svg>
-            </div>
-            <div class="contact-text">
-              <span class="contact-label">Email</span>
-              <a href="mailto:info@santamarialaura.edu.pe" class="contact-value">info@santamarialaura.edu.pe</a>
-            </div>
-          </div>
+        <a [href]="'tel:+' + telefonoRaw" class="ft-contact__item">
+          <span class="ft-contact__icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <span class="ft-contact__body">
+            <span class="ft-contact__label">Teléfono</span>
+            <span class="ft-contact__value">{{ telefono }}</span>
+          </span>
+        </a>
+
+        <a [href]="'mailto:' + email" class="ft-contact__item">
+          <span class="ft-contact__icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </span>
+          <span class="ft-contact__body">
+            <span class="ft-contact__label">Correo</span>
+            <span class="ft-contact__value">{{ email }}</span>
+          </span>
+        </a>
+
+        <div class="ft-contact__item is-static">
+          <span class="ft-contact__icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <span class="ft-contact__body">
+            <span class="ft-contact__label">Dirección</span>
+            <span class="ft-contact__value">{{ direccion }}</span>
+            <span class="ft-contact__meta">{{ direccionDetalle }}</span>
+          </span>
         </div>
-      </div>
+
+        <div class="ft-contact__item is-static">
+          <span class="ft-contact__icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+          </span>
+          <span class="ft-contact__body">
+            <span class="ft-contact__label">Horario de atención</span>
+            <span class="ft-contact__value">{{ horario }}</span>
+            <span class="ft-contact__meta">{{ horarioSabado }}</span>
+          </span>
+        </div>
+      </section>
     </div>
+  </div>
 
-    <!-- Footer Bottom -->
-    <div class="footer-bottom">
-      <div class="footer-bottom-content">
-        <p class="footer-copyright">
-          &copy; {{ currentYear }} Institución Educativa Privada Santa María Laura. 
-          Promovida por la Asociación Civil Laura de Santa Catalina. Todos los derechos reservados.
-        </p>
-        <p class="footer-credit">
-          Desarrollado por <a href="https://neoweb.website" target="_blank" rel="noopener" class="credit-link">Neoweb</a>
-        </p>
+  <!-- ═══════════════════════════════════════════════════════════
+       BOTTOM · Copyright + NeoWeb credit
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="ft-bottom">
+    <div class="ft-bottom__inner">
+      <div class="ft-bottom__copy">
+        <span class="ft-bottom__brand">© {{ currentYear }} · Santa María Laura</span>
+        <span class="ft-bottom__sep" aria-hidden="true"></span>
+        <span class="ft-bottom__text">
+          Institución Educativa Privada · Asociación Civil Laura de Santa Catalina · Todos los derechos reservados.
+        </span>
+      </div>
+
+      <div class="ft-bottom__credit">
+        <span class="ft-bottom__credit-label">Diseño y desarrollo</span>
+        <a
+          href="https://neoweb.website"
+          target="_blank"
+          rel="noopener"
+          class="ft-bottom__credit-link"
+          aria-label="NeoWeb · Diseño y desarrollo web"
+        >
+          <span class="ft-bottom__credit-name">NeoWeb</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
