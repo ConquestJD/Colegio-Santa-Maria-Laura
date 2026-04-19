@@ -86,6 +86,13 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Body-lock when mobile navbar drawer is open */
+html.is-nav-locked,
+html.is-nav-locked body {
+  overflow: hidden;
+  touch-action: none;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--text-700);
