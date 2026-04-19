@@ -1,129 +1,327 @@
-<!-- Hero Section -->
-<section class="blog-hero">
-  <div class="blog-hero-background" *ngIf="blogPost">
-    <div class="blog-hero-overlay"></div>
-    <div class="container">
-      <div class="blog-hero-content">
-        <div class="blog-hero-breadcrumb">
-          <a routerLink="/blog" class="breadcrumb-link">← Volver al Blog</a>
-        </div>
-        <div class="blog-hero-meta">
-          <span class="blog-hero-category">{{ blogPost.categoria }}</span>
-          <span class="blog-hero-date">{{ blogPost.fecha }}</span>
-          <span class="blog-hero-author" *ngIf="blogPost.autor">{{ blogPost.autor }}</span>
-        </div>
-        <h1 class="blog-hero-title">{{ blogPost.titulo }}</h1>
-        <p class="blog-hero-subtitle" *ngIf="blogPost.subtitulo">{{ blogPost.subtitulo }}</p>
-      </div>
-    </div>
+@if (blogPost) {
+  <!-- ============================================================
+       0. READING PROGRESS BAR
+       ============================================================ -->
+  <div class="post-progress" aria-hidden="true">
+    <div class="post-progress__bar" [style.width.%]="readingProgress"></div>
   </div>
-</section>
 
-<!-- Blog Content Section -->
-<section class="blog-content-section" *ngIf="blogPost">
-  <div class="container">
-    <div class="blog-content-wrapper">
-      <article class="blog-article">
-        <div class="blog-article-image">
-          <img [src]="blogPost.imagen" [alt]="blogPost.titulo" loading="lazy" />
-        </div>
-        
-        <div class="blog-article-body">
-          <div class="blog-article-content" [innerHTML]="blogPost.contenido"></div>
-        </div>
+  <!-- ============================================================
+       1. EDITORIAL HERO — breadcrumb, category, title, meta
+       ============================================================ -->
+  <header class="post-hero" aria-labelledby="post-hero-title">
+    <div class="post-hero__bg" aria-hidden="true">
+      <img [src]="blogPost.imagen" [alt]="" loading="eager" fetchpriority="high" decoding="async" />
+      <span class="post-hero__overlay"></span>
+    </div>
 
-        <!-- Galería de Eventos -->
-        <div class="blog-gallery" *ngIf="blogPost.galeria && blogPost.galeria.length > 0">
-          <h2 class="gallery-title">Galería del Evento</h2>
-          <div class="gallery-grid">
-            <div class="gallery-item" *ngFor="let imagen of blogPost.galeria; let i = index" (click)="openLightbox(i)">
-              <img [src]="imagen.src" [alt]="imagen.alt" loading="lazy" />
+    <div class="container post-hero__container">
+      <nav class="v-breadcrumb post-hero__crumb" aria-label="Ruta de navegación">
+        <a routerLink="/">Inicio</a>
+        <span class="v-breadcrumb__sep">/</span>
+        <a routerLink="/blog">Blog</a>
+        <span class="v-breadcrumb__sep">/</span>
+        <span class="v-breadcrumb__current">{{ blogPost.categoria }}</span>
+      </nav>
+
+      <div class="post-hero__content js-reveal">
+        <span class="post-hero__category">{{ blogPost.categoria }}</span>
+        <h1 id="post-hero-title" class="post-hero__title">{{ blogPost.titulo }}</h1>
+        @if (blogPost.subtitulo) {
+          <p class="post-hero__subtitle">{{ blogPost.subtitulo }}</p>
+        }
+
+        <div class="post-hero__meta">
+          @if (blogPost.autor) {
+            <div class="post-hero__author">
+              <span class="post-hero__author-mark" aria-hidden="true">
+                {{ blogPost.autor.charAt(0) }}
+              </span>
+              <div>
+                <span class="post-hero__author-label">Por</span>
+                <span class="post-hero__author-name">{{ blogPost.autor }}</span>
+              </div>
             </div>
-          </div>
+            <span class="post-hero__dot" aria-hidden="true"></span>
+          }
+          <time class="post-hero__date">{{ blogPost.fecha }}</time>
+          <span class="post-hero__dot" aria-hidden="true"></span>
+          <span class="post-hero__read">{{ readingTime }} min de lectura</span>
         </div>
+      </div>
+    </div>
+  </header>
 
-        <div class="blog-article-footer">
-          <div class="blog-tags" *ngIf="blogPost.tags && blogPost.tags.length > 0">
-            <span class="blog-tag" *ngFor="let tag of blogPost.tags">{{ tag }}</span>
+  <!-- ============================================================
+       2. ARTICLE BODY — constrained editorial reading column
+       ============================================================ -->
+  <article class="post-article">
+    <div class="container">
+      <div class="post-article__grid">
+        <aside class="post-aside" aria-label="Compartir publicación">
+          <div class="post-aside__sticky">
+            <span class="post-aside__label">Compartir</span>
+            <ul class="post-aside__list" role="list">
+              <li>
+                <a [href]="getWhatsAppShareUrl()" target="_blank" rel="noopener" aria-label="Compartir en WhatsApp" class="post-share-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a [href]="getFacebookShareUrl()" target="_blank" rel="noopener" aria-label="Compartir en Facebook" class="post-share-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a [href]="getTwitterShareUrl()" target="_blank" rel="noopener" aria-label="Compartir en X" class="post-share-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2H21.5l-7.5 8.57L23 22h-6.828l-5.356-6.99L4.7 22H1.44l8.04-9.182L1 2h6.99l4.84 6.4L18.244 2Zm-2.396 18h1.89L7.238 4H5.21l10.638 16Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <button type="button" (click)="copyLink()" aria-label="Copiar enlace" class="post-share-btn post-share-btn--copy">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </button>
+              </li>
+            </ul>
           </div>
-          <div class="blog-share">
-            <span class="share-label">Compartir:</span>
-            <a [href]="getWhatsAppShareUrl()" target="_blank" rel="noopener" class="share-btn" aria-label="Compartir en WhatsApp">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-              </svg>
-            </a>
-            <a [href]="getFacebookShareUrl()" target="_blank" rel="noopener" class="share-btn" aria-label="Compartir en Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
+        </aside>
 
-      <!-- Related Posts -->
-      <aside class="blog-sidebar" *ngIf="relatedPosts.length > 0">
-        <h3 class="sidebar-title">Publicaciones Relacionadas</h3>
-        <div class="related-posts">
-          <article class="related-post" *ngFor="let post of relatedPosts">
-            <a [routerLink]="['/blog', post.slug || post.id]" class="related-post-link">
-              <div class="related-post-image">
-                <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
+        <div class="post-article__main">
+          <div class="post-lead">
+            <p>{{ blogPost.excerpt }}</p>
+          </div>
+
+          <div class="post-prose" [innerHTML]="blogPost.contenido"></div>
+
+          <!-- Tags + share (inline, at end of article) -->
+          <footer class="post-footer">
+            @if (blogPost.tags?.length) {
+              <div class="post-tags" aria-label="Etiquetas del artículo">
+                <span class="post-tags__label">Etiquetas</span>
+                <ul class="post-tags__list" role="list">
+                  @for (tag of blogPost.tags; track tag) {
+                    <li class="post-tag">{{ tag }}</li>
+                  }
+                </ul>
               </div>
-              <div class="related-post-content">
-                <span class="related-post-category">{{ post.categoria }}</span>
-                <h4 class="related-post-title">{{ post.titulo }}</h4>
-                <span class="related-post-date">{{ post.fecha }}</span>
+            }
+            <div class="post-footer__share">
+              <span class="post-footer__share-label">¿Te gustó? Compártelo</span>
+              <div class="post-footer__share-row">
+                <a [href]="getWhatsAppShareUrl()" target="_blank" rel="noopener" class="post-share-btn post-share-btn--ghost" aria-label="Compartir en WhatsApp">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                  </svg>
+                </a>
+                <a [href]="getFacebookShareUrl()" target="_blank" rel="noopener" class="post-share-btn post-share-btn--ghost" aria-label="Compartir en Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                  </svg>
+                </a>
+                <a [href]="getTwitterShareUrl()" target="_blank" rel="noopener" class="post-share-btn post-share-btn--ghost" aria-label="Compartir en X">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2H21.5l-7.5 8.57L23 22h-6.828l-5.356-6.99L4.7 22H1.44l8.04-9.182L1 2h6.99l4.84 6.4L18.244 2Zm-2.396 18h1.89L7.238 4H5.21l10.638 16Z"/>
+                  </svg>
+                </a>
+                <button type="button" (click)="copyLink()" class="post-share-btn post-share-btn--ghost" aria-label="Copiar enlace">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </button>
               </div>
-            </a>
-          </article>
+            </div>
+          </footer>
         </div>
-      </aside>
+      </div>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card">
-      <div class="cta-text">
-        <h2>¿Te gustó esta publicación?</h2>
-        <p>Explora más noticias y actividades que reflejan la vida escolar y nuestros valores.</p>
-      </div>
-      <div class="cta-actions">
-        <a routerLink="/blog" class="btn btn-primary">Ver Más Publicaciones</a>
-        <a routerLink="/admision" class="btn btn-secondary">Ir a Admisión</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- ============================================================
+       3. GALLERY — editorial grid + lightbox
+       ============================================================ -->
+  @if (blogPost.galeria && blogPost.galeria.length > 0) {
+    <section class="v-section v-section--subtle post-gallery" aria-labelledby="post-gallery-title">
+      <div class="container">
+        <header class="v-intro js-reveal">
+          <span class="v-kicker">Galería del evento</span>
+          <h2 id="post-gallery-title" class="v-intro__title">
+            Momentos de la <em>jornada</em>.
+          </h2>
+          <p class="v-intro__sub">
+            Haz clic en cualquier imagen para verla en detalle.
+          </p>
+        </header>
 
-<!-- Lightbox Modal -->
-<div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closeLightbox()">
-  <div class="lightbox-container" (click)="$event.stopPropagation()">
-    <button class="lightbox-close" (click)="closeLightbox()" aria-label="Cerrar">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-    <button class="lightbox-nav lightbox-prev" *ngIf="currentImageIndex > 0" (click)="previousImage()" aria-label="Imagen anterior">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-    <button class="lightbox-nav lightbox-next" *ngIf="blogPost && blogPost.galeria && currentImageIndex < blogPost.galeria.length - 1" (click)="nextImage()" aria-label="Imagen siguiente">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
-    <div class="lightbox-image-container" *ngIf="blogPost && blogPost.galeria">
-      <img [src]="blogPost.galeria[currentImageIndex].src" [alt]="blogPost.galeria[currentImageIndex].alt" class="lightbox-image" />
-      <div class="lightbox-counter" *ngIf="blogPost.galeria.length > 1">
-        {{ currentImageIndex + 1 }} / {{ blogPost.galeria.length }}
+        <div class="post-gallery__grid js-reveal">
+          @for (imagen of blogPost.galeria; track imagen.src; let i = $index) {
+            <button
+              type="button"
+              class="post-gallery__item"
+              [class.post-gallery__item--wide]="i === 0"
+              (click)="openLightbox(i)"
+              [attr.aria-label]="'Ampliar imagen: ' + imagen.alt"
+            >
+              <img [src]="imagen.src" [alt]="imagen.alt" loading="lazy" />
+              <span class="post-gallery__zoom" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </span>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================
+       4. RELATED POSTS
+       ============================================================ -->
+  @if (relatedPosts.length > 0) {
+    <section class="v-section post-related" aria-labelledby="post-related-title">
+      <div class="container">
+        <header class="post-related__header js-reveal">
+          <div>
+            <span class="v-kicker">Seguir leyendo</span>
+            <h2 id="post-related-title" class="post-related__title">
+              Publicaciones <em>relacionadas</em>.
+            </h2>
+          </div>
+          <a routerLink="/blog" class="post-related__all">
+            Ver todo el blog
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </header>
+
+        <div class="post-related__grid">
+          @for (post of relatedPosts; track post.id) {
+            <article class="post-related-card js-reveal">
+              <a [routerLink]="['/blog', post.slug || post.id]" class="post-related-card__link">
+                <div class="post-related-card__media">
+                  <img [src]="post.imagen" [alt]="post.titulo" loading="lazy" />
+                  <span class="post-related-card__category">{{ post.categoria }}</span>
+                </div>
+                <div class="post-related-card__body">
+                  <time class="post-related-card__date">{{ post.fecha }}</time>
+                  <h3 class="post-related-card__title">{{ post.titulo }}</h3>
+                  <span class="post-related-card__cta">
+                    Leer publicación
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================
+       5. CIERRE / CTA
+       ============================================================ -->
+  <section class="v-cierre" aria-labelledby="post-cierre-title">
+    <div class="v-cierre__bg" aria-hidden="true">
+      <img [src]="blogPost.imagen" alt="" loading="lazy" />
+      <span class="v-cierre__overlay"></span>
+    </div>
+    <div class="v-cierre__content js-reveal">
+      <div class="v-cierre__monogram">
+        <img src="/assets/only-logo.png" alt="Santa María Laura" />
+      </div>
+      <h2 id="post-cierre-title" class="v-cierre__quote">
+        Una <em>comunidad</em> que<br />
+        celebra el aprendizaje.
+      </h2>
+      <p class="v-cierre__text">
+        Explora más noticias y actividades que reflejan la vida escolar y nuestros
+        valores.
+      </p>
+      <div class="v-cierre__actions">
+        <a routerLink="/blog" class="btn btn--primary">Ver más publicaciones</a>
+        <a routerLink="/admision" class="btn btn--outline-white">Ir a Admisión</a>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+
+  <!-- ============================================================
+       6. LIGHTBOX MODAL
+       ============================================================ -->
+  @if (isLightboxOpen && blogPost.galeria) {
+    <div class="post-lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen" (click)="closeLightbox()">
+      <div class="post-lightbox__shell" (click)="$event.stopPropagation()">
+        <button class="post-lightbox__close" (click)="closeLightbox()" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        @if (currentImageIndex > 0) {
+          <button class="post-lightbox__nav post-lightbox__nav--prev" (click)="previousImage()" aria-label="Imagen anterior">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        }
+        @if (currentImageIndex < blogPost.galeria.length - 1) {
+          <button class="post-lightbox__nav post-lightbox__nav--next" (click)="nextImage()" aria-label="Imagen siguiente">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        }
+
+        <figure class="post-lightbox__stage">
+          <img
+            [src]="blogPost.galeria[currentImageIndex].src"
+            [alt]="blogPost.galeria[currentImageIndex].alt"
+            class="post-lightbox__image"
+          />
+          <figcaption class="post-lightbox__caption">
+            <span>{{ blogPost.galeria[currentImageIndex].alt }}</span>
+            @if (blogPost.galeria.length > 1) {
+              <span class="post-lightbox__counter">
+                {{ currentImageIndex + 1 }} / {{ blogPost.galeria.length }}
+              </span>
+            }
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  }
+} @else {
+  <!-- Fallback — post not found -->
+  <section class="post-missing">
+    <div class="container">
+      <div class="post-missing__card">
+        <span class="v-kicker">Publicación</span>
+        <h1 class="post-missing__title">Publicación no encontrada</h1>
+        <p>
+          La publicación que buscas no existe o fue movida. Puedes volver al blog para
+          explorar las últimas noticias de nuestra comunidad.
+        </p>
+        <a routerLink="/blog" class="btn btn--primary">Volver al Blog</a>
+      </div>
+    </div>
+  </section>
+}

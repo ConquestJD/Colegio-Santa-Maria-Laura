@@ -1,6 +1,17 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 interface BlogPost {
   id: string;
@@ -24,12 +35,24 @@ interface BlogPost {
   imports: [RouterLink, CommonModule],
   templateUrl: './blog-seleccionado.html',
   styleUrl: './blog-seleccionado.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BlogSeleccionado implements OnInit, OnDestroy {
+export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
   blogPost: BlogPost | null = null;
   relatedPosts: BlogPost[] = [];
   isLightboxOpen: boolean = false;
   currentImageIndex: number = 0;
+  readingProgress = 0;
+  readingTime = 0;
+
+  private host = inject(ElementRef<HTMLElement>);
+  private cdr = inject(ChangeDetectorRef);
+  private platformId = inject(PLATFORM_ID);
+  private revealObserver: IntersectionObserver | null = null;
+
+  private get isBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
+  }
 
   private allBlogPosts: BlogPost[] = [
     {
@@ -1734,120 +1757,189 @@ export class BlogSeleccionado implements OnInit, OnDestroy {
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit() {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       const blogSlug = params['id'];
-      // Buscar por slug primero, si no existe buscar por id (retrocompatibilidad)
-      this.blogPost = this.allBlogPosts.find(post => post.slug === blogSlug || post.id === blogSlug) || null;
-      
+      this.blogPost =
+        this.allBlogPosts.find(
+          (post) => post.slug === blogSlug || post.id === blogSlug
+        ) || null;
+
       if (this.blogPost) {
-        // Actualizar meta tags para SEO
         this.updateMetaTags();
-        
-        // Obtener posts relacionados (misma categoría, excluyendo el actual)
-        this.relatedPosts = this.allBlogPosts
-          .filter(post => post.categoria === this.blogPost!.categoria && post.id !== this.blogPost!.id)
-          .slice(0, 3);
+        this.readingTime = this.estimateReadingTime(this.blogPost.contenido);
+
+        const sameCategory = this.allBlogPosts.filter(
+          (post) =>
+            post.categoria === this.blogPost!.categoria &&
+            post.id !== this.blogPost!.id
+        );
+        this.relatedPosts = sameCategory.slice(0, 3);
+        if (this.relatedPosts.length < 3) {
+          const fillers = this.allBlogPosts.filter(
+            (post) =>
+              post.id !== this.blogPost!.id &&
+              !this.relatedPosts.includes(post)
+          );
+          this.relatedPosts = [
+            ...this.relatedPosts,
+            ...fillers.slice(0, 3 - this.relatedPosts.length),
+          ];
+        }
+
+        if (this.isBrowser) {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }
+        this.cdr.markForCheck();
       }
     });
   }
 
-  private updateMetaTags() {
-    if (!this.blogPost) return;
-    
-    // Actualizar título de la página
-    if (typeof document !== 'undefined') {
-      document.title = `${this.blogPost.titulo} | Colegio Santa María Laura - Blog`;
-      
-      // Actualizar meta description
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.setAttribute('name', 'description');
-        document.head.appendChild(metaDesc);
-      }
-      metaDesc.setAttribute('content', this.blogPost.metaDescripcion || this.blogPost.excerpt);
-      
-      // Actualizar meta keywords
-      if (this.blogPost.keywords && this.blogPost.keywords.length > 0) {
-        let metaKeywords = document.querySelector('meta[name="keywords"]');
-        if (!metaKeywords) {
-          metaKeywords = document.createElement('meta');
-          metaKeywords.setAttribute('name', 'keywords');
-          document.head.appendChild(metaKeywords);
-        }
-        metaKeywords.setAttribute('content', this.blogPost.keywords.join(', '));
-      }
-      
-      // Open Graph tags para redes sociales
-      this.updateOpenGraphTags();
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) return;
+    this.revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.revealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
+    );
+    queueMicrotask(() => {
+      const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
+      nodes.forEach((el) => this.revealObserver?.observe(el));
+    });
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    if (!this.isBrowser) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      (document.documentElement.scrollHeight || 0) -
+      (document.documentElement.clientHeight || 0);
+    const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (Math.abs(progress - this.readingProgress) > 0.5) {
+      this.readingProgress = progress;
+      this.cdr.markForCheck();
     }
   }
 
-  private updateOpenGraphTags() {
-    if (!this.blogPost || typeof document === 'undefined') return;
-    
-    const ogTags = [
-      { property: 'og:title', content: this.blogPost.titulo },
-      { property: 'og:description', content: this.blogPost.metaDescripcion || this.blogPost.excerpt },
-      { property: 'og:image', content: window.location.origin + this.blogPost.imagen },
-      { property: 'og:type', content: 'article' },
-      { property: 'og:url', content: window.location.href }
-    ];
-    
-    ogTags.forEach(tag => {
-      let metaTag = document.querySelector(`meta[property="${tag.property}"]`);
-      if (!metaTag) {
-        metaTag = document.createElement('meta');
-        metaTag.setAttribute('property', tag.property);
-        document.head.appendChild(metaTag);
-      }
-      metaTag.setAttribute('content', tag.content);
-    });
+  /**
+   * Estimates reading time in minutes based on plain text length.
+   * Strips HTML tags and uses ~200 WPM as the base rate.
+   */
+  private estimateReadingTime(htmlContent: string): number {
+    if (!htmlContent) return 1;
+    const plain = htmlContent.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = plain.split(' ').filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  }
+
+  private updateMetaTags(): void {
+    if (!this.blogPost || !this.isBrowser) return;
+
+    document.title = `${this.blogPost.titulo} | Colegio Santa María Laura — Blog`;
+
+    this.setMeta('name', 'description', this.blogPost.metaDescripcion || this.blogPost.excerpt);
+    if (this.blogPost.keywords?.length) {
+      this.setMeta('name', 'keywords', this.blogPost.keywords.join(', '));
+    }
+
+    const origin = window.location.origin;
+    const href = window.location.href;
+    this.setMeta('property', 'og:title', this.blogPost.titulo);
+    this.setMeta(
+      'property',
+      'og:description',
+      this.blogPost.metaDescripcion || this.blogPost.excerpt
+    );
+    this.setMeta('property', 'og:image', origin + this.blogPost.imagen);
+    this.setMeta('property', 'og:type', 'article');
+    this.setMeta('property', 'og:url', href);
+  }
+
+  private setMeta(attr: 'name' | 'property', key: string, content: string): void {
+    let tag = document.querySelector(`meta[${attr}="${key}"]`);
+    if (!tag) {
+      tag = document.createElement('meta');
+      tag.setAttribute(attr, key);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute('content', content);
   }
 
   getWhatsAppShareUrl(): string {
-    if (!this.blogPost) return '';
+    if (!this.blogPost) return '#';
+    if (!this.isBrowser) return '#';
     const url = encodeURIComponent(window.location.href);
     const text = encodeURIComponent(`Mira esta publicación: ${this.blogPost.titulo}`);
     return `https://api.whatsapp.com/send?text=${text}%20${url}`;
   }
 
   getFacebookShareUrl(): string {
-    if (!this.blogPost) return '';
+    if (!this.blogPost) return '#';
+    if (!this.isBrowser) return '#';
     const url = encodeURIComponent(window.location.href);
     return `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+  }
+
+  getTwitterShareUrl(): string {
+    if (!this.blogPost) return '#';
+    if (!this.isBrowser) return '#';
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(this.blogPost.titulo);
+    return `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+  }
+
+  copyLink(): void {
+    if (!this.isBrowser) return;
+    const href = window.location.href;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(href).catch(() => {});
+    }
   }
 
   openLightbox(index: number): void {
     this.currentImageIndex = index;
     this.isLightboxOpen = true;
-    document.body.style.overflow = 'hidden';
-    // Agregar listener para teclado
-    document.addEventListener('keydown', this.handleKeyDown);
+    if (this.isBrowser) {
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', this.handleKeyDown);
+    }
+    this.cdr.markForCheck();
   }
 
   closeLightbox(): void {
     this.isLightboxOpen = false;
-    document.body.style.overflow = '';
-    // Remover listener de teclado
-    document.removeEventListener('keydown', this.handleKeyDown);
+    if (this.isBrowser) {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', this.handleKeyDown);
+    }
+    this.cdr.markForCheck();
   }
 
   nextImage(): void {
-    if (this.blogPost && this.blogPost.galeria && this.currentImageIndex < this.blogPost.galeria.length - 1) {
+    if (
+      this.blogPost?.galeria &&
+      this.currentImageIndex < this.blogPost.galeria.length - 1
+    ) {
       this.currentImageIndex++;
+      this.cdr.markForCheck();
     }
   }
 
   previousImage(): void {
     if (this.currentImageIndex > 0) {
       this.currentImageIndex--;
+      this.cdr.markForCheck();
     }
   }
 
   private handleKeyDown = (event: KeyboardEvent): void => {
     if (!this.isLightboxOpen) return;
-    
     switch (event.key) {
       case 'Escape':
         this.closeLightbox();
@@ -1859,11 +1951,13 @@ export class BlogSeleccionado implements OnInit, OnDestroy {
         this.nextImage();
         break;
     }
-  }
+  };
 
   ngOnDestroy(): void {
-    // Limpiar listener de teclado y restaurar overflow del body
-    document.removeEventListener('keydown', this.handleKeyDown);
-    document.body.style.overflow = '';
+    if (this.isBrowser) {
+      document.removeEventListener('keydown', this.handleKeyDown);
+      document.body.style.overflow = '';
+    }
+    this.revealObserver?.disconnect();
   }
 }
