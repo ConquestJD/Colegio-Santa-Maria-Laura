@@ -566,8 +566,20 @@
    MOBILE · Drawer + Backdrop
    ═══════════════════════════════════════════════════════════════════════ */
 .nv-backdrop {
+  /*
+   * NOTE: do NOT use `inset: 0` here. The parent `.nv` uses
+   * `backdrop-filter` when scrolled / when the menu is open, which
+   * makes it the containing block for fixed-positioned descendants.
+   * If we relied on `bottom: 0`, the backdrop would only cover the
+   * navbar height. Using explicit width/height pinned to the viewport
+   * keeps the overlay full-screen regardless of the parent.
+   */
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   background: rgba(10, 17, 38, 0.55);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -582,9 +594,18 @@
 }
 
 .nv-drawer {
+  /* See note on .nv-backdrop: the parent `.nv` becomes a containing
+     block due to backdrop-filter, so we pin via top/right + explicit
+     width/height (with dvh fallback for mobile dynamic viewport) and
+     avoid `bottom: 0`. */
   position: fixed;
-  top: 0; right: 0; bottom: 0;
+  top: 0;
+  right: 0;
   width: min(88vw, 400px);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   background: linear-gradient(180deg, #0a1126 0%, #0f172a 60%, #172554 100%);
   color: #fff;
   z-index: 999;
