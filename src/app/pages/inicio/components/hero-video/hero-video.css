@@ -170,16 +170,12 @@
 }
 
 /* ================================================================
-   RESPONSIVE — hide video on mobile (save bandwidth/battery)
+   RESPONSIVE — keep the video visible on mobile too
    ================================================================ */
 @media (max-width: 768px) {
   .hero-video {
     height: 75svh;
     min-height: 400px;
-  }
-
-  .hero-video__video {
-    display: none;
   }
 }
 
