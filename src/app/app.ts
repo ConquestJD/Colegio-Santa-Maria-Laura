@@ -1,8 +1,9 @@
 import { animate, group, query, sequence, style, transition, trigger } from '@angular/animations';
-import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
+import { SeoData, SeoService } from './shared/seo/seo.service';
 import { filter, Subscription } from 'rxjs';
 
 const ROUTE_TRANSITION_TOTAL_MS = 800;
@@ -78,11 +79,15 @@ export class App implements OnInit, OnDestroy {
   private scrollContainer?: HTMLElement;
   private routerSubscription?: Subscription;
 
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly seo = inject(SeoService);
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.bindScrollContainer();
     this.updateScrollState();
+    this.applySeo();
 
     this.routerSubscription = this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
@@ -90,7 +95,21 @@ export class App implements OnInit, OnDestroy {
         this.bindScrollContainer();
         this.scrollToTop();
         this.updateScrollState();
+        this.applySeo();
       });
+  }
+
+  /** Reads the deepest activated route's `seo` data and applies it. */
+  private applySeo(): void {
+    let route = this.activatedRoute;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    const seo = route.snapshot.data?.['seo'] as SeoData | undefined;
+    // Routes with their own dynamic SEO (e.g. blog/:id) won't define static data.
+    if (seo) {
+      this.seo.update(seo);
+    }
   }
 
   ngOnDestroy(): void {

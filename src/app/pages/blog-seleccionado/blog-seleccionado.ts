@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { SeoService } from '../../shared/seo/seo.service';
 
 interface BlogPost {
   id: string;
@@ -1754,6 +1755,8 @@ export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
     }
   ];
 
+  private seo = inject(SeoService);
+
   constructor(private route: ActivatedRoute) {}
 
   ngOnInit() {
@@ -1839,36 +1842,17 @@ export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private updateMetaTags(): void {
-    if (!this.blogPost || !this.isBrowser) return;
+    if (!this.blogPost) return;
 
-    document.title = `${this.blogPost.titulo} | Colegio Santa María Laura — Blog`;
-
-    this.setMeta('name', 'description', this.blogPost.metaDescripcion || this.blogPost.excerpt);
-    if (this.blogPost.keywords?.length) {
-      this.setMeta('name', 'keywords', this.blogPost.keywords.join(', '));
-    }
-
-    const origin = window.location.origin;
-    const href = window.location.href;
-    this.setMeta('property', 'og:title', this.blogPost.titulo);
-    this.setMeta(
-      'property',
-      'og:description',
-      this.blogPost.metaDescripcion || this.blogPost.excerpt
-    );
-    this.setMeta('property', 'og:image', origin + this.blogPost.imagen);
-    this.setMeta('property', 'og:type', 'article');
-    this.setMeta('property', 'og:url', href);
-  }
-
-  private setMeta(attr: 'name' | 'property', key: string, content: string): void {
-    let tag = document.querySelector(`meta[${attr}="${key}"]`);
-    if (!tag) {
-      tag = document.createElement('meta');
-      tag.setAttribute(attr, key);
-      document.head.appendChild(tag);
-    }
-    tag.setAttribute('content', content);
+    this.seo.update({
+      fullTitle: `${this.blogPost.titulo} | ${SeoService.BRAND}`,
+      title: this.blogPost.titulo,
+      description: this.blogPost.metaDescripcion || this.blogPost.excerpt,
+      path: `/blog/${this.blogPost.slug}`,
+      image: this.blogPost.imagen,
+      keywords: this.blogPost.keywords,
+      type: 'article',
+    });
   }
 
   getWhatsAppShareUrl(): string {
