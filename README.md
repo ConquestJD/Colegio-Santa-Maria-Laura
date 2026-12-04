@@ -1,59 +1,38 @@
-# SantaMariaLaura
+# Colegio Santa María Laura · Sitio institucional
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Sitio web del colegio **Santa María Laura** (Lima, Perú): presenta la institución, sus niveles educativos, su propuesta formativa y el proceso de admisión, y publica noticias en un blog.
 
-## Development server
+## Secciones
 
-To start a local development server, run:
+- **Inicio** con video hero, afiliaciones y accesos a cada nivel.
+- **Nuestra institución:** historia, metas, elementos institucionales e infraestructura.
+- **Niveles:** inicial, primaria y secundaria.
+- **Propuesta educativa:** educación formativa y diferenciada, formación en valores, formación de familia y departamento psicopedagógico.
+- **Servicios:** biblioteca y comedor.
+- **Admisión.**
+- **Blog** con listado y detalle por noticia (`/blog/:id`).
 
-```bash
-ng serve
-```
+## SEO
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+`SeoService` actualiza título y descripción de cada ruta, con metadatos Open Graph en `index.html` y SSR para que los buscadores lean el contenido completo.
 
-## Code scaffolding
+## Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Capa | Tecnología |
+|---|---|
+| Framework | Angular 21 + Angular SSR |
+| Estilos | CSS propio, responsive |
+| Pruebas | Vitest |
+| Despliegue | Hosting Apache (`public/.htaccess`) |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Desarrollo local
 
 ```bash
-ng build
+npm install
+npm start          # http://localhost:4200
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Desarrollado por [Juan Diego Huamán](https://www.linkedin.com/in/juandiegohuaman/) · [NeoWeb](https://neoweb.website)
