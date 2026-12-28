@@ -256,7 +256,7 @@
   height: 22px;
   padding: 0 6px;
   background: var(--bg-muted);
-  color: var(--text-muted);
+  color: var(--text-600);
   border-radius: var(--radius-full);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;

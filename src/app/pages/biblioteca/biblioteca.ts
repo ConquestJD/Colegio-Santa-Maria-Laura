@@ -75,7 +75,7 @@ export class Biblioteca implements AfterViewInit, OnDestroy {
       caption: 'Ambientes luminosos para lectura individual',
     },
     {
-      img: '/assets/nuestras-metas/nuestras-metas-3.png',
+      img: '/assets/nuestras-metas/nuestras-metas-3.webp',
       title: 'Investigación',
       caption: 'Mesas de investigación y consulta',
     },

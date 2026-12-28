@@ -70,7 +70,7 @@ export class Comedor implements AfterViewInit, OnDestroy {
 
   readonly galleries: GalleryItem[] = [
     {
-      img: '/assets/nuestras-metas/nuestras-metas-3.png',
+      img: '/assets/nuestras-metas/nuestras-metas-3.webp',
       title: 'Salón principal',
       caption: 'Un ambiente luminoso y sereno para compartir',
     },

@@ -14,7 +14,7 @@
    ================================================================ */
 .blog-toolbar {
   position: sticky;
-  top: 0;
+  top: 68px; /* debajo del menú fijo, que si no la tapa */
   z-index: 30;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(140%) blur(10px);
@@ -108,7 +108,7 @@
   padding: 0 6px;
   border-radius: var(--radius-full);
   background: var(--bg-muted);
-  color: var(--text-muted);
+  color: var(--text-600);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   transition: background 0.2s ease, color 0.2s ease;
@@ -484,7 +484,8 @@
 }
 
 @media (max-width: 720px) {
-  .blog-toolbar { padding: 0.75rem 0; }
+  /* En móvil el menú tapa el buscador a propósito: al bajar solo quedan las categorías. */
+  .blog-toolbar { top: 0; padding: 0.75rem 0; }
   .blog-chips {
     flex-wrap: nowrap;
     overflow-x: auto;

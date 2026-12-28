@@ -5,6 +5,7 @@ import {
   ElementRef,
   inject,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ADMISION } from '../../shared/site-config';
 
 /* ──────────────────────────────────────────────
@@ -31,7 +32,7 @@ interface Fact {
 
 @Component({
   selector: 'app-historia',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './historia.html',
   styleUrl: './historia.css',
 })

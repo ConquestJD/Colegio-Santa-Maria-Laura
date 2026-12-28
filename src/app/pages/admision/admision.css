@@ -449,7 +449,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin: 0 0 0.35rem;
 }
 .adm-niveles__meta dd {
@@ -770,7 +770,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin-top: 0.5rem;
 }
 .adm-beneficios__title {
@@ -874,7 +874,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #94A3B8;
+  color: var(--text-muted);
   padding: 0.4rem 0.8rem;
   background: var(--bg-subtle);
   border-radius: 999px;
@@ -909,7 +909,7 @@
 .adm-precios__period {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin-left: 0.35rem;
 }
 .adm-precios__card.is-featured .adm-precios__period { color: rgba(255, 255, 255, 0.7); }

@@ -75,20 +75,23 @@
   box-sizing: border-box;
 }
 
+/* Quien hace scroll es la ventana. No poner overflow hidden/auto también en body:
+   se convierte en un segundo contenedor de scroll, window.scrollY queda en 0 y se
+   pierden la barra de lectura y la posición al volver atrás. */
 html {
+  height: 100%;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
+body {
+  min-height: 100%;
+  overflow-x: clip;
 }
 
-/* Body-lock when mobile navbar drawer is open */
-html.is-nav-locked,
-html.is-nav-locked body {
+/* Bloqueo de scroll con el menú móvil o el visor de fotos abiertos */
+html.is-nav-locked {
   overflow: hidden;
   touch-action: none;
 }

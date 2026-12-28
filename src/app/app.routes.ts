@@ -1,29 +1,28 @@
-import { Routes } from '@angular/router';
+import { CanMatchFn, Route, Routes } from '@angular/router';
 import { ADMISION } from './shared/site-config';
-import { Inicio } from './pages/inicio/inicio';
-import { Historia } from './pages/historia/historia';
-import { NuestrasMetas } from './pages/nuestras-metas/nuestras-metas';
-import { ElementosInstitucionales } from './pages/elementos-institucionales/elementos-institucionales';
-import { Infraestructura } from './pages/infraestructura/infraestructura';
-import { Inicial } from './pages/niveles/inicial/inicial';
-import { Primaria } from './pages/niveles/primaria/primaria';
-import { Secundaria } from './pages/niveles/secundaria/secundaria';
-import { EducacionFormativa } from './pages/educacion-formativa/educacion-formativa';
-import { EducacionDiferenciada } from './pages/educacion-diferenciada/educacion-diferenciada';
-import { FormacionDeValores } from './pages/formacion-de-valores/formacion-de-valores';
-import { FormacionDeFamilia } from './pages/formacion-de-familia/formacion-de-familia';
-import { Psicopedagogica } from './pages/psicopedagogica/psicopedagogica';
-import { Biblioteca } from './pages/biblioteca/biblioteca';
-import { Comedor } from './pages/comedor/comedor';
-import { Admision } from './pages/admision/admision';
-import { Blog } from './pages/blog/blog';
-import { BlogSeleccionado } from './pages/blog-seleccionado/blog-seleccionado';
-import { NuestraInstitucion } from './pages/nuestra-institucion/nuestra-institucion';
+
+/** Las noticias que no existen siguen de largo hasta la página 404. */
+const isKnownPost: CanMatchFn = async (_route, segments) => {
+  const { findBlogPost } = await import('./pages/blog/data/blog-posts');
+  return findBlogPost(segments[1].path) !== undefined;
+};
+
+const notFound: Route = {
+  loadComponent: () => import('./pages/no-encontrada/no-encontrada').then((m) => m.NoEncontrada),
+  data: {
+    seo: {
+      title: 'Página no encontrada',
+      description: 'La página que buscas no existe o cambió de dirección.',
+      path: '/404',
+      noindex: true,
+    },
+  },
+};
 
 export const routes: Routes = [
   {
     path: '',
-    component: Inicio,
+    loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
     data: {
       seo: {
         fullTitle: 'Colegio Santa María Laura | Abancay, Apurímac',
@@ -36,7 +35,7 @@ export const routes: Routes = [
   },
   {
     path: 'historia',
-    component: Historia,
+    loadComponent: () => import('./pages/historia/historia').then((m) => m.Historia),
     data: {
       seo: {
         title: 'Historia',
@@ -48,7 +47,7 @@ export const routes: Routes = [
   },
   {
     path: 'nuestras-metas',
-    component: NuestrasMetas,
+    loadComponent: () => import('./pages/nuestras-metas/nuestras-metas').then((m) => m.NuestrasMetas),
     data: {
       seo: {
         title: 'Misión, Visión y Metas',
@@ -60,7 +59,7 @@ export const routes: Routes = [
   },
   {
     path: 'nuestra-institucion',
-    component: NuestraInstitucion,
+    loadComponent: () => import('./pages/nuestra-institucion/nuestra-institucion').then((m) => m.NuestraInstitucion),
     data: {
       seo: {
         title: 'Nuestra Institución',
@@ -72,7 +71,7 @@ export const routes: Routes = [
   },
   {
     path: 'elementos-institucionales',
-    component: ElementosInstitucionales,
+    loadComponent: () => import('./pages/elementos-institucionales/elementos-institucionales').then((m) => m.ElementosInstitucionales),
     data: {
       seo: {
         title: 'Elementos Institucionales',
@@ -84,7 +83,7 @@ export const routes: Routes = [
   },
   {
     path: 'infraestructura',
-    component: Infraestructura,
+    loadComponent: () => import('./pages/infraestructura/infraestructura').then((m) => m.Infraestructura),
     data: {
       seo: {
         title: 'Infraestructura y Campus',
@@ -96,7 +95,7 @@ export const routes: Routes = [
   },
   {
     path: 'niveles/inicial',
-    component: Inicial,
+    loadComponent: () => import('./pages/niveles/inicial/inicial').then((m) => m.Inicial),
     data: {
       seo: {
         title: 'Nivel Inicial (3 a 5 años)',
@@ -108,7 +107,7 @@ export const routes: Routes = [
   },
   {
     path: 'niveles/primaria',
-    component: Primaria,
+    loadComponent: () => import('./pages/niveles/primaria/primaria').then((m) => m.Primaria),
     data: {
       seo: {
         title: 'Nivel Primaria (6 a 11 años)',
@@ -120,7 +119,7 @@ export const routes: Routes = [
   },
   {
     path: 'niveles/secundaria',
-    component: Secundaria,
+    loadComponent: () => import('./pages/niveles/secundaria/secundaria').then((m) => m.Secundaria),
     data: {
       seo: {
         title: 'Nivel Secundaria (12 a 16 años)',
@@ -132,7 +131,7 @@ export const routes: Routes = [
   },
   {
     path: 'educacion-formativa',
-    component: EducacionFormativa,
+    loadComponent: () => import('./pages/educacion-formativa/educacion-formativa').then((m) => m.EducacionFormativa),
     data: {
       seo: {
         title: 'Educación Formativa',
@@ -144,7 +143,7 @@ export const routes: Routes = [
   },
   {
     path: 'educacion-diferenciada',
-    component: EducacionDiferenciada,
+    loadComponent: () => import('./pages/educacion-diferenciada/educacion-diferenciada').then((m) => m.EducacionDiferenciada),
     data: {
       seo: {
         title: 'Educación Diferenciada',
@@ -156,7 +155,7 @@ export const routes: Routes = [
   },
   {
     path: 'formacion-de-valores',
-    component: FormacionDeValores,
+    loadComponent: () => import('./pages/formacion-de-valores/formacion-de-valores').then((m) => m.FormacionDeValores),
     data: {
       seo: {
         title: 'Formación en Valores',
@@ -168,7 +167,7 @@ export const routes: Routes = [
   },
   {
     path: 'formacion-de-familia',
-    component: FormacionDeFamilia,
+    loadComponent: () => import('./pages/formacion-de-familia/formacion-de-familia').then((m) => m.FormacionDeFamilia),
     data: {
       seo: {
         title: 'Formación de Familia',
@@ -180,7 +179,7 @@ export const routes: Routes = [
   },
   {
     path: 'psicopedagogica',
-    component: Psicopedagogica,
+    loadComponent: () => import('./pages/psicopedagogica/psicopedagogica').then((m) => m.Psicopedagogica),
     data: {
       seo: {
         title: 'Área Psicopedagógica',
@@ -192,7 +191,7 @@ export const routes: Routes = [
   },
   {
     path: 'biblioteca',
-    component: Biblioteca,
+    loadComponent: () => import('./pages/biblioteca/biblioteca').then((m) => m.Biblioteca),
     data: {
       seo: {
         title: 'Biblioteca Escolar',
@@ -204,7 +203,7 @@ export const routes: Routes = [
   },
   {
     path: 'comedor',
-    component: Comedor,
+    loadComponent: () => import('./pages/comedor/comedor').then((m) => m.Comedor),
     data: {
       seo: {
         title: 'Comedor Escolar',
@@ -216,7 +215,7 @@ export const routes: Routes = [
   },
   {
     path: 'admision',
-    component: Admision,
+    loadComponent: () => import('./pages/admision/admision').then((m) => m.Admision),
     data: {
       seo: {
         title: `Admisión ${ADMISION.anio} · Vacantes`,
@@ -228,7 +227,7 @@ export const routes: Routes = [
   },
   {
     path: 'blog',
-    component: Blog,
+    loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
     data: {
       seo: {
         title: 'Blog y Noticias',
@@ -238,6 +237,13 @@ export const routes: Routes = [
       },
     },
   },
-  { path: 'blog/:id', component: BlogSeleccionado },
-  { path: '**', redirectTo: '' },
+  {
+    path: 'blog/:id',
+    canMatch: [isKnownPost],
+    loadComponent: () =>
+      import('./pages/blog-seleccionado/blog-seleccionado').then((m) => m.BlogSeleccionado),
+  },
+  // Se pregenera como /404/index.html, que es lo que sirve public/.htaccess con código 404.
+  { ...notFound, path: '404' },
+  { ...notFound, path: '**' },
 ];

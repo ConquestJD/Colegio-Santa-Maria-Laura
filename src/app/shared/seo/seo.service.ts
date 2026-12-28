@@ -15,8 +15,12 @@ export interface SeoData {
   image?: string;
   /** Optional keywords list. */
   keywords?: string[];
+  /** Texto alternativo de la imagen al compartir. */
+  imageAlt?: string;
   /** og:type — defaults to "website". */
   type?: string;
+  /** Pide a los buscadores que no indexen la página (p. ej. la 404). */
+  noindex?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -24,7 +28,12 @@ export class SeoService {
   /** Production origin used to build canonical / OG absolute URLs. */
   static readonly ORIGIN = 'https://www.santamarialaura.edu.pe';
   static readonly BRAND = 'Colegio Santa María Laura';
-  static readonly DEFAULT_IMAGE = '/assets/logo-sml-claro.png';
+  /** Marca corta para títulos largos: Google corta a partir de unos 60 caracteres. */
+  static readonly SHORT_BRAND = 'Santa María Laura';
+  /** 1200×630, la medida que piden WhatsApp, Facebook y X. */
+  static readonly DEFAULT_IMAGE = '/assets/compartir-sml.jpg';
+  private static readonly ROBOTS =
+    'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
@@ -49,12 +58,21 @@ export class SeoService {
     this.setProperty('og:type', type);
     this.setProperty('og:url', url);
     this.setProperty('og:image', image);
+    this.setProperty('og:image:alt', data.imageAlt ?? 'Colegio Santa María Laura, Abancay');
+    if (data.image) {
+      this.meta.removeTag('property="og:image:width"');
+      this.meta.removeTag('property="og:image:height"');
+    } else {
+      this.setProperty('og:image:width', '1200');
+      this.setProperty('og:image:height', '630');
+    }
 
     this.setName('twitter:title', fullTitle);
     this.setName('twitter:description', data.description);
     this.setName('twitter:image', image);
 
-    this.setCanonical(url);
+    this.setName('robots', data.noindex ? 'noindex, follow' : SeoService.ROBOTS);
+    this.setCanonical(data.noindex ? null : url);
   }
 
   private absoluteUrl(path?: string): string {
@@ -71,11 +89,15 @@ export class SeoService {
     this.meta.updateTag({ property, content });
   }
 
-  private setCanonical(href: string): void {
+  private setCanonical(href: string | null): void {
     // Works in both SSR (DOCUMENT) and browser.
     const head = this.doc.head;
     if (!head) return;
     let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!href) {
+      link?.remove();
+      return;
+    }
     if (!link) {
       link = this.doc.createElement('link');
       link.setAttribute('rel', 'canonical');

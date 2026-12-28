@@ -5,6 +5,7 @@ import {
   AfterViewInit,
   inject,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /* Sub-components kept / reused */
 import { HeroVideo } from './components/hero-video/hero-video';
@@ -49,7 +50,7 @@ interface InstitutionalFact {
 
 @Component({
   selector: 'app-inicio',
-  imports: [HeroVideo, AfiliacionesMarquee],
+  imports: [RouterLink, HeroVideo, AfiliacionesMarquee],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })

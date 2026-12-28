@@ -8,11 +8,6 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-interface OrgNode {
-  title: string;
-  role?: string;
-}
-
 interface Pillar {
   num: string;
   title: string;

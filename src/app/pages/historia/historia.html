@@ -16,9 +16,9 @@
   <div class="container hero__container">
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Ruta de navegación">
-      <a href="/">Inicio</a>
+      <a routerLink="/">Inicio</a>
       <span class="breadcrumb__sep" aria-hidden="true">·</span>
-      <a href="/nuestra-institucion">Nuestra Institución</a>
+      <a routerLink="/nuestra-institucion">Nuestra Institución</a>
       <span class="breadcrumb__sep" aria-hidden="true">·</span>
       <span class="breadcrumb__current" aria-current="page">Historia</span>
     </nav>
@@ -340,8 +340,8 @@
       </p>
 
       <div class="cierre__actions">
-        <a href="/admision" class="btn btn--primary">Conocer admisión {{ admisionAnio }}</a>
-        <a href="/nuestra-institucion" class="cierre__link">
+        <a routerLink="/admision" class="btn btn--primary">Conocer admisión {{ admisionAnio }}</a>
+        <a routerLink="/nuestra-institucion" class="cierre__link">
           Explorar nuestra institución
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

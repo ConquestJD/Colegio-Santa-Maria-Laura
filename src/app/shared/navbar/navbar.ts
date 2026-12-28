@@ -4,11 +4,13 @@ import {
   Component,
   ElementRef,
   HostListener,
+  Injector,
   Input,
   NgZone,
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  afterNextRender,
   inject,
   signal,
 } from '@angular/core';
@@ -60,6 +62,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   private readonly router = inject(Router);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly zone = inject(NgZone);
+  private readonly injector = inject(Injector);
   private readonly platformId = inject(PLATFORM_ID);
 
   private get isBrowser(): boolean {
@@ -114,22 +117,42 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
      Mobile drawer
      ───────────────────────────────────────────────────────────── */
   toggleMenu(): void {
-    const next = !this.isMenuOpen();
-    this.isMenuOpen.set(next);
-    if (!next) {
-      this.openDropdown.set(null);
-      this.unlockBody();
-    } else {
-      this.lockBody();
+    if (this.isMenuOpen()) {
+      this.closeMenu();
+      return;
     }
+    this.openDropdown.set(null);
+    this.isMenuOpen.set(true);
+    this.lockBody();
+    this.focusAfterRender('.nv-drawer__close');
   }
 
   closeMenu(): void {
     if (this.isMenuOpen()) {
-      this.isMenuOpen.set(false);
-      this.openDropdown.set(null);
-      this.unlockBody();
+      this.closeAll();
+      this.focusAfterRender('.nv-burger');
     }
+  }
+
+  /** Con el menú abierto, el tabulador da la vuelta dentro de él en vez de salir a la página. */
+  onDrawerTab(event: Event): void {
+    const drawer = event.currentTarget as HTMLElement;
+    const items = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button')).filter(
+      (el) => getComputedStyle(el).visibility !== 'hidden'
+    );
+    const goingBack = (event as KeyboardEvent).shiftKey;
+    const edge = goingBack ? items[0] : items[items.length - 1];
+    if (document.activeElement !== edge) return;
+    event.preventDefault();
+    (goingBack ? items[items.length - 1] : items[0]).focus();
+  }
+
+  private focusAfterRender(selector: string): void {
+    if (!this.isBrowser) return;
+    afterNextRender(
+      () => (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>(selector)?.focus(),
+      { injector: this.injector }
+    );
   }
 
   private closeAll(): void {
@@ -174,6 +197,13 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   onDropdownClick(event: Event, dd: DropdownKey): void {
     event.preventDefault();
     event.stopPropagation();
+    // Con ratón ya se abrió al pasar por encima: el clic no debe cerrarlo.
+    // detail es 0 cuando el "clic" viene del teclado, que sí alterna.
+    const isMouseClick = (event as MouseEvent).detail > 0;
+    if (isMouseClick && this.hasHover() && !this.isMobileViewport()) {
+      this.openDropdown.set(dd);
+      return;
+    }
     this.openDropdown.update((cur) => (cur === dd ? null : dd));
   }
 
@@ -182,8 +212,10 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
       clearTimeout(this.focusOutTimer);
       this.focusOutTimer = null;
     }
-    if (!this.isMobileViewport()) {
-      this.openDropdown.set(dd);
+    // Recibir el foco no abre el panel (lo hace Intro, Espacio o tocar): si lo abriera,
+    // el propio clic lo cerraría. Solo se cierra el que hubiera quedado abierto.
+    if (!this.isMobileViewport() && this.openDropdown() !== dd) {
+      this.openDropdown.set(null);
     }
   }
 
@@ -201,6 +233,24 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
      ───────────────────────────────────────────────────────────── */
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (this.isMenuOpen()) {
+      this.closeMenu();
+      return;
+    }
+    // Si el foco estaba dentro del panel, vuelve a su botón para no perderse.
+    const openPanel = (this.host.nativeElement as HTMLElement).querySelector('.nv-dd.is-open');
+    if (openPanel?.contains(document.activeElement)) {
+      openPanel.querySelector('button')?.focus();
+    }
     this.closeAll();
+  }
+
+  /** Tocar fuera cierra el panel (en tabletas no hay "ratón fuera"). */
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    if (!this.openDropdown() || this.isMenuOpen()) return;
+    if (!(this.host.nativeElement as HTMLElement).contains(event.target as Node)) {
+      this.openDropdown.set(null);
+    }
   }
 }

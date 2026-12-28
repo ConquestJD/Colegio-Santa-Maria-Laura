@@ -3,8 +3,9 @@
 
   <main class="main-content">
     <div
+      #transitionHost
       class="route-transition-host"
-      [@routeAnimations]="routeAnimationKey(outlet)"
+      [@routeAnimations]="routeAnimationKey()"
       (@routeAnimations.start)="onRouteAnimationStart()"
       (@routeAnimations.done)="onRouteAnimationDone()"
     >
@@ -12,7 +13,7 @@
         <img class="route-transition-logo__img" src="assets/only-logo.png" alt="" />
       </div>
 
-      <router-outlet #outlet="outlet"></router-outlet>
+      <router-outlet></router-outlet>
     </div>
   </main>
 

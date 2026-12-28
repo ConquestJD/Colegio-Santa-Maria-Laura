@@ -1,40 +1,44 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App, RouterTestingModule],
-    }).compileComponents();
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(routes)] });
   });
 
-  it('should create the app', () => {
+  it('oscurece el menú al bajar por la página', async () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    await fixture.whenStable();
+    expect(fixture.componentInstance.isAtTop()).toBe(true);
 
-  it('should toggle navbar background on scroll', async () => {
-    const scrollState = { scrollTop: 0 };
-    Object.defineProperty(document, 'scrollingElement', {
-      configurable: true,
-      get: () => scrollState
-    });
-
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-
-    const navbar = fixture.nativeElement.querySelector('.navbar') as HTMLElement;
-    expect(navbar).toBeTruthy();
-    expect(navbar.classList.contains('navbar-transparent')).toBeTruthy();
-    expect(navbar.classList.contains('navbar-solid')).toBeFalsy();
-
-    scrollState.scrollTop = 100;
+    vi.stubGlobal('scrollY', 100);
     window.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
+    expect(fixture.componentInstance.isAtTop()).toBe(false);
+    vi.stubGlobal('scrollY', 0);
+  });
 
-    expect(navbar.classList.contains('navbar-transparent')).toBeFalsy();
-    expect(navbar.classList.contains('navbar-solid')).toBeTruthy();
+  it('muestra la página 404 en direcciones y noticias que no existen', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+
+    for (const url of ['/no-existe', '/blog/noticia-inventada']) {
+      await router.navigateByUrl(url);
+      await fixture.whenStable();
+      expect(fixture.nativeElement.querySelector('h1').textContent).toContain('no existe');
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain('noindex');
+      expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    }
+  });
+
+  it('abre una noticia del blog con su título corto para Google', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/blog/batalla-tarapaca');
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Batalla de Tarapacá');
+    expect(document.title).toBe('Batalla de Tarapacá: 27 de noviembre | Santa María Laura');
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(/^index/);
   });
 });

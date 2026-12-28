@@ -1,15 +1,27 @@
 import { animate, group, query, sequence, style, transition, trigger } from '@angular/animations';
-import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+  Scroll,
+} from '@angular/router';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { SeoData, SeoService } from './shared/seo/seo.service';
-import { filter, Subscription } from 'rxjs';
-
-const ROUTE_TRANSITION_TOTAL_MS = 800;
-const ROUTE_TRANSITION_HALF_MS = 200;
-const ROUTE_LOGO_FADE_IN_MS = 400;
-const ROUTE_LOGO_FADE_OUT_MS = 150;
 
 @Component({
   selector: 'app-root',
@@ -73,30 +85,37 @@ const ROUTE_LOGO_FADE_OUT_MS = 150;
     ])
   ]
 })
-export class App implements OnInit, OnDestroy {
-  isAtTop = signal(true);
-  isRouteTransitioning = signal(false);
-  private scrollContainer?: HTMLElement;
-  private routerSubscription?: Subscription;
+export class App implements OnInit {
+  readonly isAtTop = signal(true);
+  readonly isRouteTransitioning = signal(false);
 
+  private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly transitionHost = viewChild.required<ElementRef<HTMLElement>>('transitionHost');
 
-  constructor(private router: Router) {}
+  /** Altura a la que hay que volver cuando termine la animación (solo con Atrás/Adelante). */
+  private pendingScrollTop: number | null = null;
+  private isHistoryNavigation = false;
 
   ngOnInit(): void {
-    this.bindScrollContainer();
-    this.updateScrollState();
     this.applySeo();
 
-    this.routerSubscription = this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.bindScrollContainer();
-        this.scrollToTop();
-        this.updateScrollState();
+    this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.onNavigationStart(event);
+      } else if (event instanceof NavigationEnd) {
         this.applySeo();
-      });
+        // En la primera carga manda el navegador: recarga (F5) o enlace con #ancla.
+        if (event.id > 1 && !this.isHistoryNavigation) this.scrollTo(0);
+      } else if (event instanceof Scroll && this.isHistoryNavigation) {
+        this.restoreScroll(event.position?.[1] ?? 0);
+      }
+    });
+
+    if (this.isBrowser) this.trackScroll();
   }
 
   /** Reads the deepest activated route's `seo` data and applies it. */
@@ -112,53 +131,9 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
-    this.unbindScrollContainer();
-  }
-
-  @HostListener('window:scroll')
-  @HostListener('document:scroll')
-  onScroll(): void {
-    this.updateScrollState();
-  }
-
-  @HostListener('window:resize')
-  onResize(): void {
-    this.bindScrollContainer();
-    this.updateScrollState();
-  }
-
-  private bindScrollContainer(): void {
-    if (typeof document === 'undefined') return;
-    const nextContainer = this.resolveScrollContainer();
-    if (nextContainer === this.scrollContainer) return;
-    this.unbindScrollContainer();
-    this.scrollContainer = nextContainer ?? undefined;
-    if (this.scrollContainer) {
-      this.scrollContainer.addEventListener('scroll', this.onContainerScroll, { passive: true });
-    }
-  }
-
-  private unbindScrollContainer(): void {
-    if (this.scrollContainer) {
-      this.scrollContainer.removeEventListener('scroll', this.onContainerScroll);
-      this.scrollContainer = undefined;
-    }
-  }
-
-  private updateScrollState(): void {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    const scrollTop = this.scrollContainer?.scrollTop ?? this.getDocumentScrollTop();
-    this.isAtTop.set(scrollTop <= 0);
-  }
-
-  routeAnimationKey(outlet: RouterOutlet): string {
+  routeAnimationKey(): string {
     // Cualquier cambio de url debe disparar animación (incluye query/fragment).
-    // Si `outlet` aún no está activado (primera carga), igual devolvemos la url actual.
-    return this.router.url ?? '';
+    return this.router.url;
   }
 
   onRouteAnimationStart(): void {
@@ -167,44 +142,44 @@ export class App implements OnInit, OnDestroy {
 
   onRouteAnimationDone(): void {
     this.isRouteTransitioning.set(false);
+    if (this.pendingScrollTop === null) return;
+    this.transitionHost().nativeElement.style.minHeight = '';
+    this.scrollTo(this.pendingScrollTop);
+    this.pendingScrollTop = null;
   }
 
-  private scrollToTop(): void {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  private onNavigationStart(event: NavigationStart): void {
+    this.isHistoryNavigation = event.navigationTrigger === 'popstate';
+    this.pendingScrollTop = null;
+    // Dentro de la web el scroll lo restauramos nosotros, porque durante la animación
+    // la página aún no tiene su altura y el navegador se quedaría corto.
+    if (this.isBrowser && event.id > 1) history.scrollRestoration = 'manual';
+  }
 
-    // Preferimos el contenedor scrollable si existe; si no, el documento/ventana.
-    const container = this.resolveScrollContainer();
-    if (container && container !== (document.scrollingElement as unknown as HTMLElement)) {
-      container.scrollTop = 0;
-      return;
+  private restoreScroll(top: number): void {
+    if (this.isRouteTransitioning()) {
+      // Las páginas están en position: absolute mientras dura la animación: se reserva
+      // altura para poder colocarse ya en su sitio y que no se vea ningún salto.
+      this.transitionHost().nativeElement.style.minHeight = `${top + window.innerHeight}px`;
+      this.pendingScrollTop = top;
     }
-
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    this.scrollTo(top);
   }
 
-  private getDocumentScrollTop(): number {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return 0;
-    return (
-      document.scrollingElement?.scrollTop ??
-      window.scrollY ??
-      document.documentElement.scrollTop ??
-      document.body.scrollTop ??
-      0
-    );
+  private scrollTo(top: number): void {
+    if (this.isBrowser) window.scrollTo({ top, behavior: 'instant' });
   }
 
-  private resolveScrollContainer(): HTMLElement | null {
-    const candidates = [
-      document.scrollingElement as HTMLElement | null,
-      document.documentElement,
-      document.body,
-      document.querySelector('main.main-content') as HTMLElement | null
-    ].filter(Boolean) as HTMLElement[];
-
-    return candidates.find((element) => element.scrollHeight > element.clientHeight) ?? null;
+  private trackScroll(): void {
+    const onScroll = () => this.isAtTop.set(window.scrollY <= 0);
+    // Al salir o recargar, que el navegador vuelva a recordar la posición.
+    const onPageHide = () => (history.scrollRestoration = 'auto');
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', onPageHide);
+    this.destroyRef.onDestroy(() => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', onPageHide);
+    });
   }
-
-  private onContainerScroll = (): void => {
-    this.updateScrollState();
-  };
 }

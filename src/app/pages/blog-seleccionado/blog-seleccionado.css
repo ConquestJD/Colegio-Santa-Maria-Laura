@@ -12,12 +12,12 @@
   top: 0; left: 0; right: 0;
   height: 3px;
   background: transparent;
-  z-index: 90;
+  z-index: 1001; /* por encima del menú fijo (1000), que la tapaba */
   pointer-events: none;
 }
 .post-progress__bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--sml-blue) 0%, var(--sml-red) 100%);
+  background: linear-gradient(90deg, var(--sml-blue-light) 0%, var(--sml-red) 100%);
   transition: width 0.1s linear;
   box-shadow: 0 0 12px rgba(30, 58, 138, 0.5);
 }
@@ -202,7 +202,7 @@
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: var(--text-muted);
   margin-bottom: 1rem;
 }
 .post-aside__list {
@@ -753,37 +753,6 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-}
-
-/* ================================================================
-   FALLBACK — Post not found
-   ================================================================ */
-.post-missing {
-  padding: 6rem 0;
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-}
-.post-missing__card {
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 3rem;
-  background: var(--bg-subtle);
-  border-radius: var(--radius-lg);
-}
-.post-missing__title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--text-900);
-  margin: 1rem 0;
-  letter-spacing: -0.01em;
-}
-.post-missing__card p {
-  color: var(--text-600);
-  margin-bottom: 2rem;
-  line-height: 1.7;
 }
 
 /* ================================================================

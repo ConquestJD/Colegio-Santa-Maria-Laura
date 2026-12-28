@@ -407,7 +407,9 @@
     id="nv-drawer"
     class="nv-drawer"
     [class.is-open]="isMenuOpen()"
-    [attr.aria-hidden]="!isMenuOpen()"
+    [attr.inert]="isMenuOpen() ? null : ''"
+    (keydown.tab)="onDrawerTab($event)"
+    (keydown.shift.tab)="onDrawerTab($event)"
   >
     <div class="nv-drawer__head">
       <div class="nv-drawer__brand">

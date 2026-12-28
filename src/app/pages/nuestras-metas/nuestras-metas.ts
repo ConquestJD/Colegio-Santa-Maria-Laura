@@ -43,31 +43,31 @@ export class NuestrasMetas implements AfterViewInit, OnDestroy {
       num: '01',
       title: 'Responsabilidad',
       text: 'Promovemos en nuestros estudiantes el cumplimiento consciente de sus deberes académicos y personales. La responsabilidad implica asumir las consecuencias de las propias acciones y actuar con constancia en la búsqueda de la excelencia.',
-      image: '/assets/nuestras-metas/Brinda_formacion_en_valores.png',
+      image: '/assets/nuestras-metas/Brinda_formacion_en_valores.webp',
     },
     {
       num: '02',
       title: 'Puntualidad e igualdad',
       text: 'Valoramos el respeto por el tiempo propio y ajeno como acto de consideración. Tratamos a todos los miembros de nuestra comunidad con equidad, reconociendo la dignidad de cada persona sin distinción.',
-      image: '/assets/nuestras-metas/Forma_para_la_vida.png',
+      image: '/assets/nuestras-metas/Forma_para_la_vida.webp',
     },
     {
       num: '03',
       title: 'Respeto',
       text: 'Fomentamos el respeto mutuo entre estudiantes, docentes y familias. Se manifiesta en la escucha atenta, el trato cordial, el cuidado de los espacios compartidos y la valoración de las ideas ajenas.',
-      image: '/assets/nuestras-metas/Promuebe_indentidad_nacional.png',
+      image: '/assets/nuestras-metas/Promuebe_indentidad_nacional.webp',
     },
     {
       num: '04',
       title: 'Liderazgo',
       text: 'Formamos jóvenes capaces de inspirar, guiar y servir con integridad. Nuestro liderazgo se basa en el ejemplo, la escucha, el trabajo en equipo y la toma de decisiones que beneficien al conjunto.',
-      image: '/assets/nuestras-metas/lideres_con_valores.png',
+      image: '/assets/nuestras-metas/lideres_con_valores.webp',
     },
     {
       num: '05',
       title: 'Honestidad',
       text: 'Cultivamos la honestidad como base de la confianza. Implica decir la verdad, actuar con transparencia, reconocer los propios errores y mantener coherencia entre lo que se piensa, se dice y se hace.',
-      image: '/assets/nuestras-metas/Familia_y_colegio.png',
+      image: '/assets/nuestras-metas/Familia_y_colegio.webp',
     },
   ];
 

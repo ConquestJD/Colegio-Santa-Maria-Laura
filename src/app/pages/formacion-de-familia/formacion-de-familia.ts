@@ -69,7 +69,7 @@ export class FormacionDeFamilia implements AfterViewInit, OnDestroy {
 
   readonly galleries = [
     { src: '/assets/nuestras-metas/nuestras-metas-2.jpg', caption: 'Formación para padres' },
-    { src: '/assets/nuestras-metas/nuestras-metas-3.png', caption: 'Eventos familiares' },
+    { src: '/assets/nuestras-metas/nuestras-metas-3.webp', caption: 'Eventos familiares' },
     { src: '/assets/nuestras-metas/nuestras-metas-1.jpg', caption: 'Espacios de diálogo' },
   ];
 
