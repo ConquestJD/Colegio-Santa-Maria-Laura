@@ -9,7 +9,9 @@ ErrorDocument 404 /404/index.html
 
   # Cada página está pregenerada en su carpeta: /historia sirve /historia/index.html
   # directamente, sin redirigir antes a /historia/.
+  # portal/ queda fuera: es otra aplicación (portal.santamarialaura.edu.pe) con su
+  # propio .htaccess, publicada dentro de esta misma carpeta. No borrarla al desplegar.
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(.+?)/?$ /$1/index.html [L]
+  RewriteRule ^(?!portal(?:/|$))(.+?)/?$ /$1/index.html [L]
 </IfModule>
