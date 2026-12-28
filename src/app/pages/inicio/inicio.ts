@@ -9,6 +9,7 @@ import {
 /* Sub-components kept / reused */
 import { HeroVideo } from './components/hero-video/hero-video';
 import { AfiliacionesMarquee } from './components/afiliaciones-marquee/afiliaciones-marquee';
+import { ADMISION } from '../../shared/site-config';
 
 /* ──────────────────────────────────────────────
    TYPES
@@ -53,8 +54,9 @@ interface InstitutionalFact {
   styleUrl: './inicio.css',
 })
 export class Inicio implements AfterViewInit, OnDestroy {
-  /* ── Admission deadline ── */
-  admissionDeadline = '15 de marzo de 2026';
+  /* ── Admission campaign ── */
+  readonly admisionAnio = ADMISION.anio;
+  readonly admissionDeadline = ADMISION.cierre;
 
   /* ──────────────────────────────────────────────
      INSTITUTIONAL FACTS (intro band)

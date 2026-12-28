@@ -34,8 +34,8 @@
       </p>
 
       <div class="infra-hero__actions">
-        <a href="#recorrido" class="btn btn--primary">Iniciar recorrido</a>
-        <a href="#seguridad" class="btn btn--outline-white">Seguridad y bienestar</a>
+        <a href="/infraestructura#recorrido" (click)="scrollToSection($event, 'recorrido')" class="btn btn--primary">Iniciar recorrido</a>
+        <a href="/infraestructura#seguridad" (click)="scrollToSection($event, 'seguridad')" class="btn btn--outline-white">Seguridad y bienestar</a>
       </div>
     </div>
 
@@ -48,7 +48,7 @@
       }
     </ul>
 
-    <a href="#intro" class="infra-hero__scroll" aria-label="Desplazar a la introducción">
+    <a href="/infraestructura#intro" (click)="scrollToSection($event, 'intro')" class="infra-hero__scroll" aria-label="Desplazar a la introducción">
       <span class="infra-hero__scroll-line" aria-hidden="true"></span>
       <span class="infra-hero__scroll-text">Descubrir</span>
     </a>
@@ -385,7 +385,7 @@
     </p>
     <div class="v-cierre__actions">
       <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/contacto" class="btn btn--outline-white">Agendar visita</a>
+      <a [href]="visitaUrl" target="_blank" rel="noopener" class="btn btn--outline-white">Agendar visita</a>
     </div>
   </div>
 </section>

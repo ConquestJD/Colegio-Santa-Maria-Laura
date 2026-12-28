@@ -983,6 +983,14 @@
   border-color: var(--sml-red);
 }
 
+.adm-precios__note {
+  margin-bottom: 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--text-600);
+}
+
 .adm-precios__includes {
   background: var(--bg-subtle);
   border-radius: 6px;

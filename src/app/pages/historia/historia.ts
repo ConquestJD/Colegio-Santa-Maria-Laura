@@ -5,6 +5,7 @@ import {
   ElementRef,
   inject,
 } from '@angular/core';
+import { ADMISION } from '../../shared/site-config';
 
 /* ──────────────────────────────────────────────
    TYPES
@@ -35,6 +36,8 @@ interface Fact {
   styleUrl: './historia.css',
 })
 export class Historia implements AfterViewInit, OnDestroy {
+  readonly admisionAnio = ADMISION.anio;
+
   /* ──────────────────────────────────────────────
      HERO STATS
      ────────────────────────────────────────────── */

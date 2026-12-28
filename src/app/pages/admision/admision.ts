@@ -10,6 +10,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { scrollToSection } from '../../shared/scroll-to-section';
+import { ADMISION, CONTACTO } from '../../shared/site-config';
 
 interface Requisito {
   texto: string;
@@ -65,17 +67,19 @@ export class Admision implements AfterViewInit, OnDestroy {
   /** Contact constants */
   readonly telefono = '+51 983 615 460';
   readonly telefonoRaw = '51983615460';
-  readonly emailInfo = 'info@santamarialaura.edu';
-  readonly emailAdmision = 'admision@santamarialaura.edu';
+  readonly emailInfo = CONTACTO.emailInfo;
+  readonly emailAdmision = CONTACTO.emailAdmision;
+  readonly admisionAnio = ADMISION.anio;
+  readonly scrollToSection = scrollToSection;
   readonly direccion = 'Av. 28 de Abril N° 126, Abancay';
   readonly direccionNota = 'A media cuadra del Coliseo Pueblo Libre';
   readonly whatsappMsg = encodeURIComponent(
-    'Hola Colegio Santa María Laura, quiero información sobre el proceso de admisión 2026.'
+    `Hola Colegio Santa María Laura, quiero información sobre el proceso de admisión ${ADMISION.anio}.`
   );
 
   /** Hero stats strip */
   readonly facts = [
-    { value: '2026', label: 'Año escolar' },
+    { value: String(ADMISION.anio), label: 'Año escolar' },
     { value: '3', label: 'Niveles educativos' },
     { value: '32', label: 'Años de trayectoria' },
     { value: '100%', label: 'Atención personalizada' },
@@ -226,9 +230,9 @@ export class Admision implements AfterViewInit, OnDestroy {
   /** FAQs */
   readonly faqs: FAQ[] = [
     {
-      pregunta: '¿Cuándo inicia el proceso de admisión 2026?',
+      pregunta: `¿Cómo inicio el proceso de admisión ${ADMISION.anio}?`,
       respuesta:
-        'El proceso de admisión para el año escolar 2026 inicia en octubre. Las vacantes son limitadas y se asignan por orden de inscripción; recomendamos contactarnos con anticipación.',
+        'Escríbenos por WhatsApp, teléfono o correo para conocer las vacantes disponibles y reservar una visita. Las vacantes son limitadas y se asignan por orden de inscripción; recomendamos contactarnos con anticipación.',
     },
     {
       pregunta: '¿Qué documentos necesito para la matrícula?',
@@ -302,7 +306,7 @@ export class Admision implements AfterViewInit, OnDestroy {
     return `tel:+${this.telefonoRaw}`;
   }
   get mailtoAdmision(): string {
-    return `mailto:${this.emailAdmision}?subject=Consulta%20de%20admisi%C3%B3n%202026`;
+    return `mailto:${this.emailAdmision}?subject=Consulta%20de%20admisi%C3%B3n%20${this.admisionAnio}`;
   }
 
   ngAfterViewInit(): void {

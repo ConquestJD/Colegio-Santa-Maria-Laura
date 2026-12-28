@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ADMISION, CONTACTO } from '../site-config';
 
 interface FooterLink {
   label: string;
@@ -23,7 +24,8 @@ export class Footer {
 
   readonly telefono = '+51 983 615 460';
   readonly telefonoRaw = '51983615460';
-  readonly email = 'info@santamarialaura.edu';
+  readonly email = CONTACTO.emailInfo;
+  readonly admisionAnio = ADMISION.anio;
   readonly direccion = 'Av. 28 de Abril N° 126, Abancay';
   readonly direccionDetalle = 'A media cuadra del Coliseo Pueblo Libre';
   readonly horario = 'Lun-Vie: 8:00-14:00 / 16:00-18:00';

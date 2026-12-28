@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ADMISION } from './shared/site-config';
 import { Inicio } from './pages/inicio/inicio';
 import { Historia } from './pages/historia/historia';
 import { NuestrasMetas } from './pages/nuestras-metas/nuestras-metas';
@@ -218,9 +219,9 @@ export const routes: Routes = [
     component: Admision,
     data: {
       seo: {
-        title: 'Admisión 2026 · Vacantes',
+        title: `Admisión ${ADMISION.anio} · Vacantes`,
         description:
-          'Admisión 2026 en el Colegio Santa María Laura de Abancay. Conoce vacantes, requisitos, pensiones, beneficios y proceso de matrícula para inicial, primaria y secundaria.',
+          `Admisión ${ADMISION.anio} en el Colegio Santa María Laura de Abancay. Conoce vacantes, requisitos, pensiones, beneficios y proceso de matrícula para inicial, primaria y secundaria.`,
         path: '/admision',
       },
     },

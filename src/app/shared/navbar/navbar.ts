@@ -21,6 +21,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { filter, fromEvent, Subscription } from 'rxjs';
 import { throttleTime } from 'rxjs/operators';
+import { ADMISION, CONTACTO } from '../site-config';
 
 type DropdownKey = 'institucion' | 'niveles' | 'servicios';
 
@@ -41,7 +42,8 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   /** Contact/brand constants reused in both desktop + mobile layouts */
   readonly telefono = '+51 983 615 460';
   readonly telefonoRaw = '51983615460';
-  readonly email = 'info@santamarialaura.edu';
+  readonly email = CONTACTO.emailInfo;
+  readonly admisionAnio = ADMISION.anio;
   readonly horario = 'Lun-Vie: 8:00 a.m. · 2:00 p.m. / 4:00 p.m. · 6:00 p.m.';
   readonly horarioMobile = 'Lun-Vie: 8:00-14:00 / 16:00-18:00';
   readonly whatsappUrl =

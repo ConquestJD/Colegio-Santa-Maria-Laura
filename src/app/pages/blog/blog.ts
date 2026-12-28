@@ -4,7 +4,9 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  Injector,
   OnDestroy,
+  afterNextRender,
   inject,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -222,6 +224,7 @@ export class Blog implements AfterViewInit, OnDestroy {
 
   private host = inject(ElementRef<HTMLElement>);
   private cdr = inject(ChangeDetectorRef);
+  private injector = inject(Injector);
   private revealObserver: IntersectionObserver | null = null;
 
   get categories(): CategoryMeta[] {
@@ -275,13 +278,29 @@ export class Blog implements AfterViewInit, OnDestroy {
 
   onSelectCategory(key: string) {
     this.selectedCategory = key;
-    this.cdr.markForCheck();
+    this.onFiltersChanged();
   }
 
   onClearFilters() {
     this.searchQuery = '';
     this.selectedCategory = 'todas';
+    this.onFiltersChanged();
+  }
+
+  private onFiltersChanged(): void {
     this.cdr.markForCheck();
+    afterNextRender(() => this.observeReveals(), { injector: this.injector });
+  }
+
+  /**
+   * Observa los .js-reveal que aún no se han mostrado. Angular recrea elementos al
+   * filtrar, y los nuevos nacen con opacity: 0: sin esto se quedan invisibles.
+   */
+  private observeReveals(): void {
+    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll(
+      '.js-reveal:not(.is-visible)'
+    );
+    nodes.forEach((el) => this.revealObserver?.observe(el));
   }
 
   ngAfterViewInit() {
@@ -297,8 +316,7 @@ export class Blog implements AfterViewInit, OnDestroy {
       },
       { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
     );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
+    this.observeReveals();
   }
 
   ngOnDestroy() {

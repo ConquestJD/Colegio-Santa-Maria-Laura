@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { scrollToSection } from '../../shared/scroll-to-section';
+import { whatsappUrl } from '../../shared/site-config';
 
 interface Zone {
   id: string;
@@ -49,6 +51,11 @@ interface SecurityPillar {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Infraestructura implements AfterViewInit, OnDestroy {
+  readonly scrollToSection = scrollToSection;
+  readonly visitaUrl = whatsappUrl(
+    'Hola Colegio Santa María Laura, quiero agendar una visita para conocer el colegio.'
+  );
+
   readonly facts = [
     { value: '12', label: 'Ambientes institucionales' },
     { value: '3', label: 'Niveles educativos' },

@@ -366,7 +366,7 @@
           routerLinkActive="is-active"
           class="nv-cta"
         >
-          <span class="nv-cta__label">Admisión 2026</span>
+          <span class="nv-cta__label">Admisión {{ admisionAnio }}</span>
           <span class="nv-cta__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14"/>
@@ -414,7 +414,7 @@
         <img src="/assets/logo-sml-claro.png" alt="" class="nv-drawer__logo" />
         <div class="nv-drawer__brand-text">
           <span class="nv-drawer__brand-name">Santa María Laura</span>
-          <span class="nv-drawer__brand-sub">Admisión 2026 abierta</span>
+          <span class="nv-drawer__brand-sub">Admisión {{ admisionAnio }} abierta</span>
         </div>
       </div>
       <button
@@ -519,7 +519,7 @@
         class="nv-drawer__cta"
         (click)="closeMenu()"
       >
-        <span>Iniciar admisión 2026</span>
+        <span>Iniciar admisión {{ admisionAnio }}</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14"/>
           <path d="m12 5 7 7-7 7"/>

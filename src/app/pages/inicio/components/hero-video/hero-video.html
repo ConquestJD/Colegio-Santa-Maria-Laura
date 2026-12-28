@@ -2,15 +2,16 @@
   <div class="hero-video__media">
 
     <!-- Video: siempre en el DOM. autoplay+muted funciona nativamente sin JS.
+         El src va en <video>: con un <source> hijo, Angular lo inserta antes de
+         asignarle la URL y el navegador da el video por vacío en la primera visita.
          CSS lo oculta en mobile / reduced-motion. -->
     <video
       #bgVideo
       class="hero-video__video"
       autoplay muted loop playsinline
       preload="auto"
-      [poster]="posterSrc">
-      <source [src]="videoSrc" type="video/mp4" />
-    </video>
+      [poster]="posterSrc"
+      [src]="videoSrc"></video>
 
     <!-- Fallback image: siempre presente debajo del video.
          En desktop se ve el poster del video y luego el video lo tapa.

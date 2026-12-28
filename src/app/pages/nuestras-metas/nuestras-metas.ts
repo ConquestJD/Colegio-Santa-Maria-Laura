@@ -7,6 +7,7 @@ import {
   inject,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ADMISION } from '../../shared/site-config';
 
 interface Valor {
   num: string;
@@ -28,6 +29,8 @@ interface Fact {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NuestrasMetas implements AfterViewInit, OnDestroy {
+  readonly admisionAnio = ADMISION.anio;
+
   readonly facts: Fact[] = [
     { value: '1993', label: 'Año de fundación' },
     { value: '30+', label: 'Años formando' },

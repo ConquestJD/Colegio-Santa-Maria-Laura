@@ -5,9 +5,11 @@ import {
   Component,
   ElementRef,
   HostListener,
+  Injector,
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  afterNextRender,
   inject,
 } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
@@ -48,6 +50,7 @@ export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
 
   private host = inject(ElementRef<HTMLElement>);
   private cdr = inject(ChangeDetectorRef);
+  private injector = inject(Injector);
   private platformId = inject(PLATFORM_ID);
   private revealObserver: IntersectionObserver | null = null;
 
@@ -1793,6 +1796,7 @@ export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         }
         this.cdr.markForCheck();
+        afterNextRender(() => this.observeReveals(), { injector: this.injector });
       }
     });
   }
@@ -1810,10 +1814,18 @@ export class BlogSeleccionado implements OnInit, OnDestroy, AfterViewInit {
       },
       { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
     );
-    queueMicrotask(() => {
-      const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-      nodes.forEach((el) => this.revealObserver?.observe(el));
-    });
+    queueMicrotask(() => this.observeReveals());
+  }
+
+  /**
+   * Observa los .js-reveal que aún no se han mostrado. Angular recrea elementos al
+   * pasar de una noticia a otra, y los nuevos nacen con opacity: 0: sin esto se quedan invisibles.
+   */
+  private observeReveals(): void {
+    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll(
+      '.js-reveal:not(.is-visible)'
+    );
+    nodes.forEach((el) => this.revealObserver?.observe(el));
   }
 
   @HostListener('window:scroll')

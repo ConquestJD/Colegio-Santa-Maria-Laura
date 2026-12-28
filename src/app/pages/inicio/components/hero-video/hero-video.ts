@@ -20,7 +20,7 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
   @ViewChild('bgVideo') videoRef!: ElementRef<HTMLVideoElement>;
 
   readonly videoSrc = 'https://res.cloudinary.com/dmagyxng3/video/upload/v1771272669/hero-video_tsqvzw.mp4';
-  readonly posterSrc = '/assets/inicio/hero/hero1.jpg';
+  readonly posterSrc = '/assets/inicio/hero/hero-lectura.jpg';
 
   private isBrowser: boolean;
   private visibilityHandler: (() => void) | null = null;

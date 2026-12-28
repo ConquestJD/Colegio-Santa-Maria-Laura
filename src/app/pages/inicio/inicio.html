@@ -45,8 +45,8 @@
       <div class="intro__media js-reveal">
         <figure class="intro__figure">
           <img
-            src="/assets/inicio/inicio-bienvenido.jpg"
-            alt="Comunidad educativa Santa María Laura"
+            src="/assets/inicio/inicio-aula-computo.jpg"
+            alt="Estudiantes de Santa María Laura en el aula de cómputo"
             loading="lazy"
             decoding="async" />
           <figcaption class="intro__caption">
@@ -203,7 +203,7 @@
 </section>
 
 <!-- ============================================================
-     5. ADMISIÓN 2026 — Editorial split with steps
+     5. ADMISIÓN — Editorial split with steps
      ============================================================ -->
 <section class="admision" aria-labelledby="admision-title">
   <div class="container">
@@ -211,22 +211,24 @@
       <div class="admision__info js-reveal">
         <span class="kicker">
           <span class="kicker__mark" aria-hidden="true"></span>
-          Admisión 2026
+          Admisión {{ admisionAnio }}
         </span>
         <h2 id="admision-title" class="admision__title">
           Inicia el camino de tu hijo(a) en una institución de
           <em>excelencia</em>.
         </h2>
         <p class="admision__desc">
-          El proceso de admisión 2026 se encuentra abierto. Conoce de cerca
+          El proceso de admisión {{ admisionAnio }} se encuentra abierto. Conoce de cerca
           nuestra propuesta educativa, visita el campus y asegura una vacante
           en los niveles Inicial, Primaria o Secundaria.
         </p>
 
-        <div class="admision__deadline">
-          <span class="admision__deadline-label">Cierre de postulaciones</span>
-          <span class="admision__deadline-date">{{ admissionDeadline }}</span>
-        </div>
+        @if (admissionDeadline) {
+          <div class="admision__deadline">
+            <span class="admision__deadline-label">Cierre de postulaciones</span>
+            <span class="admision__deadline-date">{{ admissionDeadline }}</span>
+          </div>
+        }
 
         <div class="admision__actions">
           <a href="/admision" class="btn btn--primary">Iniciar postulación</a>
@@ -279,7 +281,7 @@
 <section class="cierre" aria-labelledby="cierre-title">
   <div class="cierre__bg" aria-hidden="true">
     <img
-      src="/assets/inicio/inicio-bienvenido.jpg"
+      src="/assets/inicio/inicio-aula-computo.jpg"
       alt=""
       loading="lazy"
       decoding="async" />

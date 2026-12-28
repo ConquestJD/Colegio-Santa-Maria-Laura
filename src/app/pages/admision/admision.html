@@ -1,5 +1,5 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
-     HERO · ADMISIÓN 2026
+     HERO · ADMISIÓN
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="adm-hero" aria-labelledby="adm-hero-title">
   <div class="adm-hero__bg">
@@ -12,11 +12,11 @@
     <nav class="v-breadcrumb" aria-label="Ubicación">
       <a routerLink="/">Inicio</a>
       <span class="v-breadcrumb__sep">›</span>
-      <span class="v-breadcrumb__current">Admisión 2026</span>
+      <span class="v-breadcrumb__current">Admisión {{ admisionAnio }}</span>
     </nav>
 
     <div class="adm-hero__content">
-      <span class="v-kicker v-kicker--light">Admisión 2026 · Vacantes limitadas</span>
+      <span class="v-kicker v-kicker--light">Admisión {{ admisionAnio }} · Vacantes limitadas</span>
 
       <h1 id="adm-hero-title" class="v-hero__title adm-hero__title">
         Forma parte de una <em>comunidad educativa</em> que forma con propósito.
@@ -32,7 +32,7 @@
         <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn--primary">
           Agendar una visita
         </a>
-        <a href="#proceso" class="btn btn--outline-white">
+        <a href="/admision#proceso" (click)="scrollToSection($event, 'proceso')" class="btn btn--outline-white">
           Conocer el proceso
         </a>
       </div>
@@ -71,7 +71,7 @@
           preparado para acompañar cada etapa del desarrollo.
         </p>
         <p class="adm-intro__body">
-          El proceso de admisión 2026 está pensado para brindar claridad a las familias desde el primer
+          El proceso de admisión {{ admisionAnio }} está pensado para brindar claridad a las familias desde el primer
           contacto hasta la matrícula. Queremos que conozcan nuestros espacios, dialoguen con el equipo
           y comprendan cómo trabajamos antes de tomar la decisión.
         </p>
@@ -197,7 +197,7 @@
           <a [routerLink]="activeNivel.route" class="btn btn--primary">
             Conocer el nivel
           </a>
-          <a href="#proceso" class="btn btn--ghost">
+          <a href="/admision#proceso" (click)="scrollToSection($event, 'proceso')" class="btn btn--ghost">
             Iniciar proceso
           </a>
         </div>
@@ -412,6 +412,10 @@
       }
     </div>
 
+    <p class="adm-precios__note">
+      Montos referenciales. Confirma los vigentes para {{ admisionAnio }} con nuestro equipo de admisión.
+    </p>
+
     <aside class="adm-precios__includes">
       <div class="adm-precios__includes-head">
         <span class="v-kicker">¿Qué incluye la pensión?</span>
@@ -538,7 +542,7 @@
       <header class="adm-faq__head">
         <span class="v-kicker">Resolvemos tus dudas</span>
         <h2 id="adm-faq-title" class="adm-faq__title">
-          Preguntas frecuentes sobre <em>admisión 2026</em>.
+          Preguntas frecuentes sobre <em>admisión {{ admisionAnio }}</em>.
         </h2>
         <p class="adm-faq__lead">
           Respuestas claras a las consultas más habituales de las familias. Si no encuentras
@@ -603,7 +607,7 @@
       Da el siguiente paso con Santa María Laura.
     </h2>
     <p class="adm-cierre__text">
-      Escríbenos para iniciar el proceso de admisión 2026 o coordina una visita guiada por nuestro
+      Escríbenos para iniciar el proceso de admisión {{ admisionAnio }} o coordina una visita guiada por nuestro
       campus. Estaremos felices de recibirte.
     </p>
 
