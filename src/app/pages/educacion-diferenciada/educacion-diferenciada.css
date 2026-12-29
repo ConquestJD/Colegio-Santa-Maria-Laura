@@ -1,5 +1,11 @@
 /* ================================================================
-   EDUCACIÓN DIFERENCIADA — Page-specific styles
+   EDUCACIÓN DIFERENCIADA
+   Secciones, títulos, listas y textos comunes: styles.css (Diseño actual)
    ================================================================ */
-
-:host { display: block; background: #fff; }
+.tareas {
+  margin-top: 2rem;
+  list-style: none;
+}
+.tareas li + li { margin-top: 1.5rem; }
+.tareas .parrafo { margin-top: 0.25rem; }
+.pilares .titulo { margin-bottom: clamp(2rem, 4vw, 3.25rem); }

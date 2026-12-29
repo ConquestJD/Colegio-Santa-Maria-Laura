@@ -1,0 +1,23 @@
+<p class="fila__dato">
+  <time [attr.datetime]="noticia().fecha">{{ fechaLarga(noticia().fecha) }}</time>
+  <span>{{ noticia().categoria }}</span>
+</p>
+<div class="fila__texto">
+  <h3 class="subtitulo">
+    <a class="fila__enlace" [routerLink]="['/blog', noticia().slug]">{{ noticia().titulo }}</a>
+  </h3>
+  <p class="parrafo">{{ noticia().excerpt }}</p>
+</div>
+@if (noticia().foto; as f) {
+  <img
+    class="fila__foto"
+    [src]="f.src"
+    [attr.srcset]="f.srcset"
+    sizes="(max-width: 860px) 7.5rem, 24rem"
+    [alt]="f.alt"
+    [attr.width]="f.ancho"
+    [attr.height]="f.alto"
+    loading="lazy"
+    decoding="async"
+  />
+}

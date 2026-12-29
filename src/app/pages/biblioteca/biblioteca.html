@@ -1,166 +1,90 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero" aria-labelledby="bib-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
-    <img
-      src="/assets/nuestras-metas/nuestras-metas-1.jpg"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
-  </div>
+<app-cabecera
+  grupo="Servicios"
+  pagina="Biblioteca"
+  titulo="Un lugar para leer, investigar y pensar"
+  texto="La biblioteca acompaña a los estudiantes de Inicial, Primaria y Secundaria con libros, recursos digitales y alguien que los orienta."
+/>
 
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Servicios</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Biblioteca</span>
-    </nav>
-
-    <div class="v-hero__content js-reveal">
-      <span class="v-kicker v-kicker--light">Servicios Educativos</span>
-      <h1 id="bib-hero-title" class="v-hero__title">
-        Un espacio<br />
-        para <em>leer</em>,<br />
-        investigar y pensar.
-      </h1>
-      <p class="v-hero__subtitle">
-        Nuestra biblioteca impulsa la curiosidad intelectual y la excelencia académica a
-        través de ambientes modernos, colecciones actualizadas y acompañamiento
-        profesional.
-      </p>
-    </div>
-
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     2. APRENDER A TRAVÉS DE LA LECTURA — Split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="bib-split-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="Biblioteca escolar" loading="lazy" />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Enfoque pedagógico</span>
-        <h2 id="bib-split-title" class="v-split__title">
-          Aprender a través<br />
-          de la <em>lectura</em>.
-        </h2>
-        <p class="v-split__lead">
-          Nuestra biblioteca es un <strong>espacio moderno y acogedor</strong> que promueve
-          el hábito lector, la investigación y el aprendizaje autónomo. Cuenta con
-          colecciones físicas y digitales, recursos actualizados y ambientes que favorecen
-          el estudio individual y colaborativo.
-        </p>
-        <p class="v-split__body">
-          Ofrecemos un catálogo con literatura infantil, juvenil y académica; préstamo con
-          orientación personalizada; actividades lectoras para fortalecer la comprensión;
-          y acceso digital a recursos y bases de datos educativas.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. RECURSOS — Numbered list over dark band
-     ============================================================== -->
-<section class="v-section v-section--dark" aria-labelledby="bib-recursos-title">
-  <div class="container">
-    <header class="v-intro v-intro--light js-reveal">
-      <span class="v-kicker v-kicker--light">Recursos y experiencias</span>
-      <h2 id="bib-recursos-title" class="v-intro__title">
-        Herramientas que <em>potencian</em><br />
-        el aprendizaje.
-      </h2>
-      <p class="v-intro__sub">
-        Todo lo que nuestro estudiante necesita para aprender, investigar y descubrir
-        nuevos mundos a través de la lectura.
-      </p>
-    </header>
-
-    <ul class="v-numbered" role="list">
-      @for (r of recursos; track r.num) {
-        <li class="v-numbered__item js-reveal">
-          <span class="v-numbered__num">{{ r.num }}</span>
-          <div class="v-numbered__body">
-            <h3 class="v-numbered__title">{{ r.title }}</h3>
-            <p class="v-numbered__text">{{ r.text }}</p>
-          </div>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. AMBIENTES — Gallery
-     ============================================================== -->
-<section class="v-section" aria-labelledby="bib-gallery-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Ambientes de lectura</span>
-      <h2 id="bib-gallery-title" class="v-intro__title">
-        Espacios para <em>explorar</em>,<br />
-        estudiar y descubrir.
-      </h2>
-    </header>
-
-    <div class="v-gallery js-reveal">
-      @for (g of galleries; track g.title; let i = $index) {
-        <figure class="v-gallery__item" [class.v-gallery__item--wide]="i === 0">
-          <img [src]="g.img" [alt]="g.title" loading="lazy" />
-          <figcaption>
-            <strong>{{ g.title }}</strong>
-            <span>{{ g.caption }}</span>
-          </figcaption>
-        </figure>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="bib-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/nuestras-metas/nuestras-metas-2.jpg" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="bib-cierre-title" class="v-cierre__quote">
-      Explora nuestra <em>biblioteca</em>.
-    </h2>
-    <p class="v-cierre__text">
-      Un espacio creado para el aprendizaje, la lectura y la investigación de alto nivel.
+<!-- ============================================================
+     1. LECTURA
+     ============================================================ -->
+<section class="mitad mitad--inversa mitad--tenue" aria-labelledby="lectura-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="lectura-title" class="titulo">Leer es la base de todo lo demás</h2>
+    <p class="entradilla">
+      Quien lee con gusto entiende mejor, se expresa mejor y aprende por su cuenta. Por eso
+      cuidamos el hábito de la lectura desde los primeros años.
     </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
-    </div>
+    <p class="parrafo">
+      Aquí se puede estudiar a solas o en grupo, consultar para una tarea o elegir un libro solo
+      por placer.
+    </p>
   </div>
+  <img
+    src="/assets/biblioteca/lectura.webp"
+    alt="Tres estudiantes leen alrededor de una mesa redonda"
+    width="750"
+    height="480"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
 </section>
+
+<!-- ============================================================
+     2. COLECCIÓN
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" aria-labelledby="coleccion-title">
+  <h2 id="coleccion-title" class="titulo js-reveal">Más de 3000 títulos para todas las edades</h2>
+  <ul class="lista js-reveal" role="list">
+    @for (c of coleccion; track c.titulo) {
+      <li>
+        <h3 class="subtitulo-grande">{{ c.titulo }}</h3>
+        <p class="parrafo">{{ c.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     3. SERVICIOS
+     ============================================================ -->
+<section class="seccion columnas" aria-labelledby="servicios-title">
+  <h2 id="servicios-title" class="titulo columnas__fijo js-reveal">Qué ofrece la biblioteca</h2>
+  <ul class="pares js-reveal" role="list">
+    @for (s of servicios; track s.titulo) {
+      <li>
+        <h3 class="subtitulo">{{ s.titulo }}</h3>
+        <p class="parrafo">{{ s.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     4. ACTIVIDADES
+     ============================================================ -->
+<section class="mitad mitad--tenue" aria-labelledby="actividades-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="actividades-title" class="titulo">El gusto por leer también se aprende</h2>
+    <p class="entradilla">
+      Las actividades lectoras ayudan a comprender mejor lo que se lee, a opinar con argumentos y a
+      descubrir autores nuevos.
+    </p>
+    <a routerLink="/niveles/primaria" class="text-link">Ver cómo se trabaja la lectura en Primaria</a>
+  </div>
+  <img
+    src="/assets/biblioteca/lectura-ninas.webp"
+    alt="Una estudiante lee concentrada mientras su compañera escribe"
+    width="750"
+    height="480"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<app-cierre
+  titulo="Pregunta por la biblioteca en tu visita"
+  texto="Agenda un recorrido por el colegio y te contamos cómo la usan los estudiantes de cada nivel."
+  [foto]="fotoCierre"
+/>

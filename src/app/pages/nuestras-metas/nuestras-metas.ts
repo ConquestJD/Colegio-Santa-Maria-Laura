@@ -1,97 +1,84 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { ADMISION } from '../../shared/site-config';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto } from '../../shared/foto';
 
-interface Valor {
-  num: string;
-  title: string;
-  text: string;
-  image: string;
+interface Idea {
+  titulo: string;
+  texto: string;
 }
 
-interface Fact {
-  value: string;
-  label: string;
-}
+const FOTOS = '/assets/nuestras-metas';
 
 @Component({
   selector: 'app-nuestras-metas',
-  imports: [RouterLink],
+  imports: [Cabecera, Cierre],
   templateUrl: './nuestras-metas.html',
   styleUrl: './nuestras-metas.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NuestrasMetas implements AfterViewInit, OnDestroy {
-  readonly admisionAnio = ADMISION.anio;
+export class NuestrasMetas {
+  readonly fotoCabecera: Foto = {
+    src: `${FOTOS}/dia-del-logro.webp`,
+    srcset: `${FOTOS}/dia-del-logro-960.webp 960w, ${FOTOS}/dia-del-logro.webp 1900w`,
+    alt: 'Estudiantes presentan un herbario a sus compañeros en el Día del Logro',
+    ancho: 1900,
+    alto: 835,
+  };
 
-  readonly facts: Fact[] = [
-    { value: '1993', label: 'Año de fundación' },
-    { value: '30+', label: 'Años formando' },
-    { value: '3', label: 'Niveles educativos' },
-    { value: '100%', label: 'Educación personalizada' },
+  readonly fotoCierre: Foto = {
+    src: `${FOTOS}/sala-computo.webp`,
+    srcset: `${FOTOS}/sala-computo-960.webp 960w, ${FOTOS}/sala-computo.webp 1596w`,
+    alt: 'Sala de cómputo del colegio, amplia y con luz natural',
+    ancho: 1596,
+    alto: 790,
+  };
+
+  readonly valores: Idea[] = [
+    {
+      titulo: 'Responsabilidad',
+      texto:
+        'Cada estudiante cumple a conciencia sus deberes académicos y personales, asume las consecuencias de sus actos y busca la excelencia con constancia.',
+    },
+    {
+      titulo: 'Puntualidad e igualdad',
+      texto:
+        'Respetamos el tiempo propio y el ajeno, y tratamos a todos con equidad, reconociendo la dignidad de cada persona sin distinción.',
+    },
+    {
+      titulo: 'Respeto',
+      texto:
+        'Estudiantes, docentes y familias se escuchan con atención, se tratan con cordialidad, cuidan los espacios comunes y valoran las ideas de los demás.',
+    },
+    {
+      titulo: 'Liderazgo',
+      texto:
+        'Formamos jóvenes que inspiran, guían y sirven con integridad, a través del ejemplo, la escucha, el trabajo en equipo y las decisiones que benefician a todos.',
+    },
+    {
+      titulo: 'Honestidad',
+      texto:
+        'Es la base de la confianza: decir la verdad, actuar con transparencia, reconocer los errores y ser coherentes con lo que se piensa, se dice y se hace.',
+    },
   ];
 
-  readonly valores: Valor[] = [
+  readonly principios: Idea[] = [
     {
-      num: '01',
-      title: 'Responsabilidad',
-      text: 'Promovemos en nuestros estudiantes el cumplimiento consciente de sus deberes académicos y personales. La responsabilidad implica asumir las consecuencias de las propias acciones y actuar con constancia en la búsqueda de la excelencia.',
-      image: '/assets/nuestras-metas/Brinda_formacion_en_valores.webp',
+      titulo: 'Educación centrada en el estudiante',
+      texto: 'Respondemos a lo que necesita en cada etapa: Inicial, Primaria y Secundaria.',
     },
     {
-      num: '02',
-      title: 'Puntualidad e igualdad',
-      text: 'Valoramos el respeto por el tiempo propio y ajeno como acto de consideración. Tratamos a todos los miembros de nuestra comunidad con equidad, reconociendo la dignidad de cada persona sin distinción.',
-      image: '/assets/nuestras-metas/Forma_para_la_vida.webp',
+      titulo: 'Formación integral de calidad',
+      texto: 'Buscamos aprendizajes significativos, al día con las demandas del mundo actual.',
     },
     {
-      num: '03',
-      title: 'Respeto',
-      text: 'Fomentamos el respeto mutuo entre estudiantes, docentes y familias. Se manifiesta en la escucha atenta, el trato cordial, el cuidado de los espacios compartidos y la valoración de las ideas ajenas.',
-      image: '/assets/nuestras-metas/Promuebe_indentidad_nacional.webp',
-    },
-    {
-      num: '04',
-      title: 'Liderazgo',
-      text: 'Formamos jóvenes capaces de inspirar, guiar y servir con integridad. Nuestro liderazgo se basa en el ejemplo, la escucha, el trabajo en equipo y la toma de decisiones que beneficien al conjunto.',
-      image: '/assets/nuestras-metas/lideres_con_valores.webp',
-    },
-    {
-      num: '05',
-      title: 'Honestidad',
-      text: 'Cultivamos la honestidad como base de la confianza. Implica decir la verdad, actuar con transparencia, reconocer los propios errores y mantener coherencia entre lo que se piensa, se dice y se hace.',
-      image: '/assets/nuestras-metas/Familia_y_colegio.webp',
+      titulo: 'Educación en valores',
+      texto: 'Los valores acompañan todo lo que se aprende, fieles a nuestro estilo educativo.',
     },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

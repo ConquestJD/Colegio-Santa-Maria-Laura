@@ -1,623 +1,328 @@
-<!-- ═══════════════════════════════════════════════════════════════════════
-     HERO · ADMISIÓN
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="adm-hero" aria-labelledby="adm-hero-title">
-  <div class="adm-hero__bg">
-    <img src="/assets/nuestra-institucion/nuestra_institucion.webp" alt="Campus Santa María Laura" />
-  </div>
-  <div class="adm-hero__overlay" aria-hidden="true"></div>
-  <div class="adm-hero__grain" aria-hidden="true"></div>
-
-  <div class="container adm-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ubicación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">›</span>
-      <span class="v-breadcrumb__current">Admisión {{ admisionAnio }}</span>
-    </nav>
-
-    <div class="adm-hero__content">
-      <span class="v-kicker v-kicker--light">Admisión {{ admisionAnio }} · Vacantes limitadas</span>
-
-      <h1 id="adm-hero-title" class="v-hero__title adm-hero__title">
-        Forma parte de una <em>comunidad educativa</em> que forma con propósito.
-      </h1>
-
-      <p class="v-hero__subtitle adm-hero__subtitle">
-        En Santa María Laura acompañamos a cada estudiante con <strong>rigor académico, valores y cercanía</strong>.
-        Te invitamos a iniciar el proceso de admisión y conocer la experiencia que hemos construido
-        durante más de tres décadas de trayectoria.
-      </p>
-
-      <div class="v-hero__actions adm-hero__actions">
-        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn--primary">
-          Agendar una visita
-        </a>
-        <a href="/admision#proceso" (click)="scrollToSection($event, 'proceso')" class="btn btn--outline-white">
-          Conocer el proceso
-        </a>
-      </div>
-
-      <ul class="v-hero__stats adm-hero__stats" role="list">
-        @for (f of facts; track f.label) {
-          <li>
-            <span class="v-hero__stat-value">{{ f.value }}</span>
-            <span class="v-hero__stat-label">{{ f.label }}</span>
-          </li>
-        }
-      </ul>
-    </div>
-
-    <div class="adm-hero__scroll" aria-hidden="true">
-      <span class="adm-hero__scroll-dot"></span>
-      <span class="adm-hero__scroll-label">Desplázate para explorar</span>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     INTRO · Propuesta de valor
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="v-section v-section--subtle adm-intro js-reveal" aria-labelledby="adm-intro-title">
-  <div class="container">
-    <div class="adm-intro__grid">
-      <div class="adm-intro__text">
-        <span class="v-kicker">Bienvenida institucional</span>
-        <h2 id="adm-intro-title" class="adm-intro__title">
-          Una decisión educativa que <em>acompaña por años</em>.
-        </h2>
-        <p class="adm-intro__lead">
-          Elegir un colegio es confiar la formación de un hijo a una institución. En Santa María Laura
-          asumimos esa confianza con un modelo educativo sólido, ambientes seguros y un equipo docente
-          preparado para acompañar cada etapa del desarrollo.
-        </p>
-        <p class="adm-intro__body">
-          El proceso de admisión {{ admisionAnio }} está pensado para brindar claridad a las familias desde el primer
-          contacto hasta la matrícula. Queremos que conozcan nuestros espacios, dialoguen con el equipo
-          y comprendan cómo trabajamos antes de tomar la decisión.
-        </p>
-
-        <ul class="adm-intro__pillars" role="list">
-          <li>
-            <span class="adm-intro__pillar-mark">A</span>
-            <div>
-              <h3>Formación integral</h3>
-              <p>Rigor académico, valores y bienestar en un mismo proyecto educativo.</p>
-            </div>
-          </li>
-          <li>
-            <span class="adm-intro__pillar-mark">B</span>
-            <div>
-              <h3>Acompañamiento cercano</h3>
-              <p>Grupos reducidos, tutoría constante y comunicación permanente con las familias.</p>
-            </div>
-          </li>
-          <li>
-            <span class="adm-intro__pillar-mark">C</span>
-            <div>
-              <h3>Infraestructura pensada</h3>
-              <p>Espacios seguros, modernos y funcionales diseñados para el aprendizaje.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <aside class="adm-intro__aside">
-        <figure class="adm-intro__figure">
-          <img src="/assets/inicial/inicial-2.webp" alt="Estudiantes en clase" />
-        </figure>
-        <div class="adm-intro__card">
-          <span class="adm-intro__card-kicker">Atención personalizada</span>
-          <p class="adm-intro__card-text">
-            Nuestro equipo de admisión te guía paso a paso. Puedes comunicarte por teléfono,
-            correo o WhatsApp en horario de atención.
-          </p>
-          <a [href]="telUrl" class="adm-intro__card-link">
-            {{ telefono }}
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     NIVELES EDUCATIVOS
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="v-section adm-niveles js-reveal" id="niveles" aria-labelledby="adm-niveles-title">
-  <div class="container">
-    <header class="v-intro v-intro--left adm-niveles__head">
-      <span class="v-kicker">Niveles disponibles</span>
-      <h2 id="adm-niveles-title" class="v-intro__title">
-        Tres etapas educativas, <em>un mismo propósito formativo</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Nuestra propuesta se estructura en inicial, primaria y secundaria, con una continuidad
-        pedagógica cuidada para acompañar al estudiante durante toda su trayectoria escolar.
-      </p>
-    </header>
-
-    <div class="adm-niveles__selector" role="tablist" aria-label="Seleccionar nivel educativo">
-      @for (n of niveles; track n.id) {
-        <button
-          type="button"
-          class="adm-niveles__chip"
-          [class.is-active]="activeNivelId === n.id"
-          role="tab"
-          [attr.aria-selected]="activeNivelId === n.id"
-          (click)="selectNivel(n.id)"
-        >
-          <span class="adm-niveles__chip-num">{{ n.num }}</span>
-          <span class="adm-niveles__chip-label">{{ n.nombre }}</span>
-          <span class="adm-niveles__chip-age">{{ n.edad }}</span>
-        </button>
-      }
-    </div>
-
-    <div class="adm-niveles__stage" aria-live="polite">
-      <figure class="adm-niveles__figure">
-        @for (n of niveles; track n.id) {
-          <img
-            [src]="n.imagen"
-            [alt]="'Nivel ' + n.nombre"
-            class="adm-niveles__img"
-            [class.is-active]="activeNivelId === n.id"
-          />
-        }
-        <div class="adm-niveles__figure-overlay" aria-hidden="true"></div>
-        <figcaption class="adm-niveles__figure-caption">
-          <span class="adm-niveles__figure-num">{{ activeNivel.num }}</span>
-          <span class="adm-niveles__figure-edad">{{ activeNivel.edad }}</span>
-        </figcaption>
-      </figure>
-
-      <div class="adm-niveles__panel">
-        <span class="adm-niveles__panel-kicker">Nivel {{ activeNivel.nombre }}</span>
-        <h3 class="adm-niveles__panel-title">{{ activeNivel.titulo }}</h3>
-        <p class="adm-niveles__panel-text">{{ activeNivel.descripcion }}</p>
-
-        <dl class="adm-niveles__meta">
-          <div>
-            <dt>Grados</dt>
-            <dd>{{ activeNivel.grados }}</dd>
-          </div>
-          <div>
-            <dt>Rango de edad</dt>
-            <dd>{{ activeNivel.edad }}</dd>
-          </div>
-        </dl>
-
-        <ul class="adm-niveles__focus" role="list">
-          @for (e of activeNivel.enfoque; track e) {
-            <li>{{ e }}</li>
-          }
-        </ul>
-
-        <div class="adm-niveles__actions">
-          <a [routerLink]="activeNivel.route" class="btn btn--primary">
-            Conocer el nivel
-          </a>
-          <a href="/admision#proceso" (click)="scrollToSection($event, 'proceso')" class="btn btn--ghost">
-            Iniciar proceso
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     PROCESO DE ADMISIÓN · Timeline
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section
-  class="v-section v-section--subtle adm-proceso js-reveal"
-  id="proceso"
-  aria-labelledby="adm-proceso-title"
+<app-cabecera
+  [pagina]="'Admisión ' + admision.anio"
+  [titulo]="'Admisión ' + admision.anio"
+  texto="El proceso está abierto para Inicial, Primaria y Secundaria. Las vacantes son limitadas y se asignan por orden de inscripción."
+  [foto]="fotoCabecera"
 >
-  <div class="container">
-    <header class="v-intro adm-proceso__head">
-      <span class="v-kicker">Paso a paso</span>
-      <h2 id="adm-proceso-title" class="v-intro__title">
-        Un proceso claro, humano y <em>pensado para acompañarte</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Cinco pasos sencillos para que conozcas el colegio, confirmes la vacante y formalices la
-        matrícula de tu hijo sin contratiempos.
-      </p>
-    </header>
+  @if (admision.cierre) {
+    <p class="plazo">
+      Cierre de postulaciones: <strong>{{ admision.cierre }}</strong>
+    </p>
+  }
+  <div class="acciones">
+    <a class="boton" [href]="informesUrl" target="_blank" rel="noopener noreferrer">
+      Escribir por WhatsApp
+    </a>
+    <a class="text-link" href="/admision#pensiones" (click)="irA($event, 'pensiones')">
+      Ver pensión y matrícula
+    </a>
+  </div>
+</app-cabecera>
 
-    <ol class="adm-proceso__timeline" role="list">
-      @for (step of proceso; track step.num; let i = $index) {
-        <li
-          class="adm-proceso__step"
-          [style.--step-delay]="(i * 80) + 'ms'"
-        >
-          <div class="adm-proceso__step-head">
-            <span class="adm-proceso__step-num">{{ step.num }}</span>
-            <span class="adm-proceso__step-line" aria-hidden="true"></span>
+<!-- ============================================================
+     1. BIENVENIDA
+     ============================================================ -->
+<section class="mitad" aria-labelledby="bienvenida-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="bienvenida-title" class="titulo">Una decisión que acompaña por años</h2>
+    <p class="entradilla">
+      Elegir un colegio es confiarle la formación de un hijo. Por eso queremos que conozcas las
+      aulas, hables con el equipo y entiendas cómo trabajamos antes de decidir.
+    </p>
+    <p class="parrafo">
+      Aquí el rigor académico, los valores y el bienestar van juntos. Trabajamos con grupos
+      reducidos, tutoría constante y comunicación permanente con las familias.
+    </p>
+    <a routerLink="/nuestra-institucion" class="text-link">Conocer la institución</a>
+  </div>
+  <img
+    src="/assets/infraestructura/recepcion.webp"
+    srcset="
+      /assets/infraestructura/recepcion-960.webp   960w,
+      /assets/infraestructura/recepcion.webp      1465w
+    "
+    sizes="(max-width: 860px) 100vw, 50vw"
+    alt="Mostrador de la recepción del colegio, donde se atiende a las familias"
+    width="1465"
+    height="1140"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<!-- ============================================================
+     2. NIVEL — La familia elige la edad y ve el grado
+     ============================================================ -->
+<section class="seccion seccion--tenue nivel" id="niveles" aria-labelledby="nivel-title">
+  <div class="js-reveal">
+    <h2 id="nivel-title" class="titulo">¿A qué grado entraría tu hijo?</h2>
+
+    <fieldset class="edades">
+      <legend class="entradilla">
+        Elige los años que tendrá cumplidos el 31 de marzo de {{ admision.anio }}.
+      </legend>
+      @for (n of niveles; track n.nombre) {
+        <div class="edades__nivel">
+          <span class="edades__nombre">{{ n.nombre }}</span>
+          <div class="edades__opciones">
+            @for (g of n.grados; track g.edad) {
+              <label class="edad">
+                <input
+                  type="radio"
+                  name="edad"
+                  [value]="g.edad"
+                  [checked]="g.edad === edad()"
+                  (change)="edad.set(g.edad)"
+                />
+                <span>{{ g.edad }}<span class="sr-only"> años</span></span>
+              </label>
+            }
           </div>
-          <div class="adm-proceso__step-body">
-            <h3 class="adm-proceso__step-title">{{ step.titulo }}</h3>
-            <p class="adm-proceso__step-text">{{ step.descripcion }}</p>
-          </div>
+        </div>
+      }
+    </fieldset>
+    <p class="nota">
+      Es la fecha que toma en cuenta el Ministerio de Educación. Al inscribirte confirmamos el
+      grado contigo.
+    </p>
+  </div>
+
+  <div class="js-reveal">
+    <img
+      class="nivel__foto"
+      [src]="nivel().foto.src"
+      [attr.srcset]="nivel().foto.srcset"
+      sizes="(max-width: 860px) 100vw, 55vw"
+      [alt]="nivel().foto.alt"
+      [attr.width]="nivel().foto.ancho"
+      [attr.height]="nivel().foto.alto"
+      [style.object-position]="nivel().foto.encuadre"
+      loading="lazy"
+      decoding="async"
+    />
+    <div aria-live="polite">
+      <h3 class="subtitulo-grande">{{ grado() }}</h3>
+      <p class="parrafo">{{ nivel().texto }}</p>
+    </div>
+    <div class="acciones">
+      <a class="boton" [href]="vacanteUrl()" target="_blank" rel="noopener noreferrer">
+        Preguntar por una vacante
+      </a>
+      <a class="text-link" [routerLink]="nivel().ruta">Conocer {{ nivel().nombre }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. PROCESO
+     ============================================================ -->
+<section class="seccion columnas" id="proceso" aria-labelledby="proceso-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="proceso-title" class="titulo">Del primer mensaje a la matrícula</h2>
+    <p class="entradilla">
+      Son cinco pasos y te acompañamos en todos. También podemos invitarte a una entrevista.
+    </p>
+  </header>
+
+  <ol class="pasos" role="list">
+    @for (paso of proceso; track paso.titulo) {
+      <li class="js-reveal">
+        <h3 class="subtitulo">{{ paso.titulo }}</h3>
+        <p class="parrafo">{{ paso.texto }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- ============================================================
+     4. REQUISITOS
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" id="requisitos" aria-labelledby="requisitos-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="requisitos-title" class="titulo">Documentos que necesitas</h2>
+    <p class="entradilla">
+      Si los reúnes con tiempo, la inscripción va más rápido. Los revisamos contigo y te avisamos
+      si falta o hay que corregir alguno.
+    </p>
+  </header>
+
+  <div class="js-reveal">
+    <h3 class="subtitulo" id="generales-title">Para todos los niveles</h3>
+    <ul class="areas documentos" role="list" aria-labelledby="generales-title">
+      @for (documento of requisitosGenerales; track documento) {
+        <li>{{ documento }}</li>
+      }
+    </ul>
+
+    <h3 class="subtitulo" id="especificos-title">Según el nivel</h3>
+    <ul class="areas documentos" role="list" aria-labelledby="especificos-title">
+      @for (documento of requisitosEspecificos; track documento.nombre) {
+        <li>
+          {{ documento.nombre }}
+          @if (documento.detalle) {
+            <small>{{ documento.detalle }}</small>
+          }
         </li>
       }
-    </ol>
+    </ul>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════════════
-     REQUISITOS
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="v-section adm-requisitos js-reveal" aria-labelledby="adm-req-title">
-  <div class="container">
-    <header class="v-intro v-intro--left adm-requisitos__head">
-      <span class="v-kicker">Documentación</span>
-      <h2 id="adm-req-title" class="v-intro__title">
-        Requisitos del <em>proceso de admisión</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Reúne los siguientes documentos para agilizar la inscripción. Nuestro equipo revisa la
-        documentación y te acompaña en caso de requerir alguna subsanación.
-      </p>
-    </header>
-
-    <div class="adm-requisitos__grid">
-      <article class="adm-requisitos__block">
-        <header class="adm-requisitos__block-head">
-          <span class="adm-requisitos__block-num">01</span>
-          <div>
-            <h3 class="adm-requisitos__block-title">Requisitos generales</h3>
-            <p class="adm-requisitos__block-sub">Aplicables para todos los niveles</p>
-          </div>
-        </header>
-        <ol class="adm-requisitos__list" role="list">
-          @for (r of requisitosGenerales; track r.texto) {
-            <li>
-              <span class="adm-requisitos__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              <span>{{ r.texto }}</span>
-            </li>
-          }
-        </ol>
-      </article>
-
-      <article class="adm-requisitos__block">
-        <header class="adm-requisitos__block-head">
-          <span class="adm-requisitos__block-num">02</span>
-          <div>
-            <h3 class="adm-requisitos__block-title">Requisitos específicos</h3>
-            <p class="adm-requisitos__block-sub">Complementarios según el nivel</p>
-          </div>
-        </header>
-        <ol class="adm-requisitos__list" role="list">
-          @for (r of requisitosEspecificos; track r.texto) {
-            <li>
-              <span class="adm-requisitos__check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              <span>{{ r.texto }}</span>
-              @if (r.soloSecundaria) {
-                <span class="adm-requisitos__tag">Solo secundaria</span>
-              }
-            </li>
-          }
-        </ol>
-      </article>
-    </div>
-
-    <div class="adm-requisitos__note">
-      <p>
-        <strong>Nota:</strong> la admisión puede incluir entrevistas con padres de familia y una
-        evaluación diagnóstica al postulante. Estas instancias no son eliminatorias, sino orientativas
-        para personalizar el acompañamiento del estudiante.
+<!-- ============================================================
+     5. PENSIÓN Y MATRÍCULA — Los montos salen de site-config
+     ============================================================ -->
+<section class="seccion" id="pensiones" aria-labelledby="pensiones-title">
+  <div class="montos js-reveal">
+    <div>
+      <h2 id="pensiones-title" class="titulo">Pensión y matrícula</h2>
+      <p class="montos__pension">
+        <strong>{{ soles(admision.pension) }}</strong>
+        al mes, {{ admision.pensionesAlAnio }} veces al año
       </p>
     </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     BENEFICIOS
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section
-  class="v-section v-section--subtle adm-beneficios js-reveal"
-  aria-labelledby="adm-beneficios-title"
->
-  <div class="container">
-    <header class="v-intro adm-beneficios__head">
-      <span class="v-kicker">Beneficios</span>
-      <h2 id="adm-beneficios-title" class="v-intro__title">
-        Reconocemos a las familias que <em>confían en nosotros</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Ofrecemos facilidades pensadas para las familias con varios hijos en el colegio y para
-        quienes optan por el pago anticipado del año escolar.
-      </p>
-    </header>
-
-    <div class="adm-beneficios__grid">
-      @for (b of beneficios; track b.titulo) {
-        <article class="adm-beneficios__card">
-          <div class="adm-beneficios__value">
-            <span class="adm-beneficios__value-num">{{ b.valor }}</span>
-            <span class="adm-beneficios__value-label">descuento</span>
-          </div>
-          <div class="adm-beneficios__body">
-            <h3 class="adm-beneficios__title">{{ b.titulo }}</h3>
-            <p class="adm-beneficios__text">{{ b.descripcion }}</p>
-          </div>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     PRECIOS Y PENSIONES
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="v-section adm-precios js-reveal" aria-labelledby="adm-precios-title">
-  <div class="container">
-    <header class="v-intro adm-precios__head">
-      <span class="v-kicker">Inversión educativa</span>
-      <h2 id="adm-precios-title" class="v-intro__title">
-        Pensiones y matrícula <em>con total transparencia</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Estructura de inversión clara por nivel, sin sorpresas. Incluye todos los servicios
-        académicos regulares y el acompañamiento formativo de la institución.
-      </p>
-    </header>
-
-    <div class="adm-precios__grid">
-      @for (p of precios; track p.nivel) {
-        <article
-          class="adm-precios__card"
-          [class.is-featured]="p.destacado"
-        >
-          @if (p.destacado) {
-            <span class="adm-precios__ribbon">Más consultado</span>
-          }
-          <header class="adm-precios__card-head">
-            <h3 class="adm-precios__nivel">{{ p.nivel }}</h3>
-            <span class="adm-precios__edad">{{ p.edad }}</span>
-          </header>
-
-          <div class="adm-precios__amount">
-            <span class="adm-precios__currency">S/</span>
-            <span class="adm-precios__value">{{ p.pension }}</span>
-            <span class="adm-precios__period">/ mensual</span>
-          </div>
-
-          <dl class="adm-precios__details">
-            <div>
-              <dt>Matrícula anual</dt>
-              <dd>S/ {{ p.matricula }}</dd>
-            </div>
-            <div>
-              <dt>Pagos anuales</dt>
-              <dd>10 pensiones</dd>
-            </div>
-          </dl>
-
-          <a [href]="whatsappUrl" target="_blank" rel="noopener" class="adm-precios__cta">
-            Solicitar información
-            <span aria-hidden="true">→</span>
-          </a>
-        </article>
-      }
-    </div>
-
-    <p class="adm-precios__note">
-      Montos referenciales. Confirma los vigentes para {{ admisionAnio }} con nuestro equipo de admisión.
-    </p>
-
-    <aside class="adm-precios__includes">
-      <div class="adm-precios__includes-head">
-        <span class="v-kicker">¿Qué incluye la pensión?</span>
-        <h3 class="adm-precios__includes-title">
-          Todo lo necesario para una <em>experiencia educativa completa</em>.
-        </h3>
-      </div>
-      <ul class="adm-precios__includes-list" role="list">
-        @for (item of incluyePension; track item) {
-          <li>
-            <span class="adm-precios__includes-check" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span>{{ item }}</span>
-          </li>
-        }
-      </ul>
-    </aside>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     CONTACTO
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section
-  class="v-section v-section--dark adm-contacto js-reveal"
-  id="contacto"
-  aria-labelledby="adm-contacto-title"
->
-  <div class="adm-contacto__bg" aria-hidden="true">
-    <img src="/assets/primaria/bg-areas-de-desarrollo.webp" alt="" />
-    <div class="adm-contacto__overlay"></div>
-  </div>
-
-  <div class="container">
-    <div class="adm-contacto__grid">
-      <div class="adm-contacto__lead">
-        <span class="v-kicker v-kicker--light">Estamos para acompañarte</span>
-        <h2 id="adm-contacto-title" class="adm-contacto__title">
-          Conversemos sobre la educación de <em>tu hijo</em>.
-        </h2>
-        <p class="adm-contacto__text">
-          Nuestro equipo de admisión responde tus consultas y coordina una visita al campus
-          para que conozcas la propuesta educativa de manera presencial.
-        </p>
-
-        <div class="adm-contacto__primary">
-          <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn--primary">
-            Escribir por WhatsApp
-          </a>
-          <a [href]="telUrl" class="btn btn--outline-white">
-            Llamar ahora
-          </a>
+    <div>
+      <p class="entradilla">Es el mismo monto en Inicial, Primaria y Secundaria.</p>
+      <dl class="cuenta">
+        <div>
+          <dt>Matrícula, una vez al año</dt>
+          <dd>{{ soles(admision.matricula) }}</dd>
         </div>
-      </div>
-
-      <div class="adm-contacto__cards">
-        <a [href]="telUrl" class="adm-contacto__card">
-          <span class="adm-contacto__card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </span>
-          <div>
-            <span class="adm-contacto__card-label">Teléfono</span>
-            <span class="adm-contacto__card-value">{{ telefono }}</span>
-            <span class="adm-contacto__card-meta">Lun-Vie: 8:00-14:00 / 16:00-18:00 · Sáb: cita previa</span>
-          </div>
-        </a>
-
-        <a [href]="mailtoAdmision" class="adm-contacto__card">
-          <span class="adm-contacto__card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
-              <path d="M3 7l9 6 9-6"></path>
-            </svg>
-          </span>
-          <div>
-            <span class="adm-contacto__card-label">Correo electrónico</span>
-            <span class="adm-contacto__card-value">{{ emailAdmision }}</span>
-            <span class="adm-contacto__card-meta">Respondemos en menos de 24 horas hábiles</span>
-          </div>
-        </a>
-
-        <div class="adm-contacto__card">
-          <span class="adm-contacto__card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </span>
-          <div>
-            <span class="adm-contacto__card-label">Dirección</span>
-            <span class="adm-contacto__card-value">{{ direccion }}</span>
-            <span class="adm-contacto__card-meta">{{ direccionNota }}</span>
-          </div>
+        <div>
+          <dt>{{ admision.pensionesAlAnio }} pensiones</dt>
+          <dd>{{ soles(pensiones) }}</dd>
         </div>
-
-        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="adm-contacto__card adm-contacto__card--wa">
-          <span class="adm-contacto__card-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-            </svg>
-          </span>
-          <div>
-            <span class="adm-contacto__card-label">WhatsApp</span>
-            <span class="adm-contacto__card-value">Atención inmediata</span>
-            <span class="adm-contacto__card-meta">Escríbenos para una respuesta rápida</span>
-          </div>
-        </a>
-      </div>
+        <div class="cuenta__total">
+          <dt>Matrícula y pensiones del año</dt>
+          <dd>{{ soles(pensiones + admision.matricula) }}</dd>
+        </div>
+      </dl>
+      <p class="nota">
+        Montos referenciales por estudiante. Confirma con nosotros los vigentes para
+        {{ admision.anio }}.
+      </p>
     </div>
+  </div>
+
+  <div class="columnas incluye js-reveal">
+    <h3 class="subtitulo-grande" id="incluye-title">Qué incluye la pensión</h3>
+    <ul class="areas" role="list" aria-labelledby="incluye-title">
+      @for (item of incluyePension; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════════════
-     PREGUNTAS FRECUENTES
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="v-section v-section--subtle adm-faq js-reveal" aria-labelledby="adm-faq-title">
-  <div class="container">
-    <div class="adm-faq__grid">
-      <header class="adm-faq__head">
-        <span class="v-kicker">Resolvemos tus dudas</span>
-        <h2 id="adm-faq-title" class="adm-faq__title">
-          Preguntas frecuentes sobre <em>admisión {{ admisionAnio }}</em>.
-        </h2>
-        <p class="adm-faq__lead">
-          Respuestas claras a las consultas más habituales de las familias. Si no encuentras
-          tu duda, contáctanos y te atenderemos con gusto.
+<!-- ============================================================
+     6. DESCUENTOS
+     ============================================================ -->
+<section class="mitad mitad--tenue mitad--inversa" aria-labelledby="descuentos-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="descuentos-title" class="titulo">Descuentos para las familias</h2>
+    <ul class="lista" role="list">
+      <li>
+        <h3 class="subtitulo-grande">{{ admision.descuentoHermanos }}&nbsp;% para hermanos</h3>
+        <p class="parrafo">
+          El segundo y el tercer hijo matriculados en el mismo año escolar pagan
+          {{ soles(pensionHermano) }} al mes en lugar de {{ soles(admision.pension) }}.
         </p>
-        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn--primary adm-faq__cta">
-          Hacer una consulta
-        </a>
-      </header>
-
-      <div class="adm-faq__list" role="list">
-        @for (faq of faqs; track faq.pregunta; let i = $index) {
-          <div class="adm-faq__item" [class.is-open]="openFaq === i">
-            <button
-              type="button"
-              class="adm-faq__q"
-              [attr.aria-expanded]="openFaq === i"
-              [attr.aria-controls]="'faq-a-' + i"
-              (click)="toggleFaq(i)"
-            >
-              <span class="adm-faq__q-index">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
-              <span class="adm-faq__q-text">{{ faq.pregunta }}</span>
-              <span class="adm-faq__q-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </button>
-            <div class="adm-faq__a" [id]="'faq-a-' + i">
-              <div class="adm-faq__a-inner">
-                <p>{{ faq.respuesta }}</p>
-              </div>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
+      </li>
+      <li>
+        <h3 class="subtitulo-grande">{{ admision.descuentoContado }}&nbsp;% por pago al contado</h3>
+        <p class="parrafo">
+          Si pagas las {{ admision.pensionesAlAnio }} pensiones juntas al inicio del año, suman
+          {{ soles(pensionesContado) }} en lugar de {{ soles(pensiones) }}.
+        </p>
+      </li>
+    </ul>
   </div>
+  <img
+    src="/assets/admision/primer-dia.webp"
+    srcset="/assets/admision/primer-dia-960.webp 960w, /assets/admision/primer-dia.webp 1480w"
+    sizes="(max-width: 860px) 120vw, 85vw"
+    alt="Alumnos y una profesora con la mano en el pecho en el patio, el primer día de clases"
+    width="1480"
+    height="680"
+    loading="lazy"
+    decoding="async"
+    style="object-position: 78% 50%"
+  />
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════════════
-     CIERRE · CTA FINAL
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="adm-cierre js-reveal" aria-labelledby="adm-cierre-title">
-  <div class="adm-cierre__bg" aria-hidden="true">
-    <img src="/assets/secundaria/bg-infraestructura-alto-desempeno.webp" alt="" />
-    <div class="adm-cierre__overlay"></div>
-  </div>
-
-  <div class="container adm-cierre__container">
-    <div class="adm-cierre__monogram" aria-hidden="true">
-      <img src="/assets/only-logo.png" alt="" />
-    </div>
-
-    <p class="adm-cierre__quote">
-      <span class="adm-cierre__mark" aria-hidden="true">“</span>
-      Confiar en la educación de un hijo es <em>un acto de profunda esperanza</em>.
-      <span class="adm-cierre__mark adm-cierre__mark--end" aria-hidden="true">”</span>
+<!-- ============================================================
+     7. CONTACTO
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" id="contacto" aria-labelledby="contacto-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="contacto-title" class="titulo">Hablemos de la educación de tu hijo</h2>
+    <p class="entradilla">
+      Resolvemos tus dudas y coordinamos una visita para que conozcas el colegio en persona.
     </p>
-
-    <h2 id="adm-cierre-title" class="adm-cierre__title">
-      Da el siguiente paso con Santa María Laura.
-    </h2>
-    <p class="adm-cierre__text">
-      Escríbenos para iniciar el proceso de admisión {{ admisionAnio }} o coordina una visita guiada por nuestro
-      campus. Estaremos felices de recibirte.
-    </p>
-
-    <div class="adm-cierre__actions">
-      <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn btn--primary">
-        Iniciar proceso de admisión
-      </a>
-      <a routerLink="/infraestructura" class="btn btn--outline-white">
-        Conocer el campus
+    <div class="acciones">
+      <a class="boton" [href]="informesUrl" target="_blank" rel="noopener noreferrer">
+        Escribir por WhatsApp
       </a>
     </div>
+  </header>
+
+  <dl class="datos js-reveal">
+    <div>
+      <dt>Teléfono</dt>
+      <dd>
+        <a [href]="'tel:+' + contacto.whatsapp">{{ contacto.telefono }}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Correo</dt>
+      <dd>
+        <a [href]="correoUrl">{{ correo[0] }}<wbr />&#64;{{ correo[1] }}</a>
+        <p>Respondemos en menos de 24 horas hábiles.</p>
+      </dd>
+    </div>
+    <div>
+      <dt>Dirección</dt>
+      <dd>
+        <strong>{{ contacto.direccion }}</strong>
+        <p>
+          {{ contacto.referencia }}.
+          <a class="datos__mapa" [href]="mapaUrl" target="_blank" rel="noopener noreferrer">
+            Ver en el mapa
+          </a>
+        </p>
+      </dd>
+    </div>
+    <div>
+      <dt>Horario</dt>
+      <dd>
+        <p>{{ contacto.horarioSemana }}</p>
+        <p>{{ contacto.horarioSabado }}</p>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ============================================================
+     8. PREGUNTAS
+     ============================================================ -->
+<section class="seccion columnas" aria-labelledby="preguntas-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="preguntas-title" class="titulo">Preguntas frecuentes</h2>
+    <p class="entradilla">Si no encuentras la tuya, escríbenos y la resolvemos contigo.</p>
+  </header>
+
+  <div class="preguntas js-reveal">
+    @for (p of preguntas; track p.pregunta) {
+      <details>
+        <summary>{{ p.pregunta }}</summary>
+        <p class="parrafo">{{ p.respuesta }}</p>
+      </details>
+    }
   </div>
 </section>
+
+<app-cierre
+  titulo="Lo mejor es venir a verlo"
+  texto="Agenda una visita guiada, recorre las aulas y conversa con el equipo que acompañará a tu hijo."
+  [foto]="fotoCierre"
+  [enlace]="{ ruta: '/infraestructura', texto: 'Recorrer las instalaciones' }"
+/>

@@ -1,66 +1,104 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto } from '../../shared/foto';
 
-interface Pillar {
-  num: string;
-  title: string;
-  text: string;
+interface Pilar {
+  titulo: string;
+  texto: string;
+  foto: Foto;
 }
+
+interface Area {
+  titulo: string;
+  partes: string[];
+}
+
+const FOTOS = '/assets/nuestra-institucion';
 
 @Component({
   selector: 'app-nuestra-institucion',
-  imports: [RouterLink],
+  imports: [RouterLink, Cabecera, Cierre],
   templateUrl: './nuestra-institucion.html',
   styleUrl: './nuestra-institucion.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NuestraInstitucion implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '21 OCT', label: 'Aniversario institucional' },
-    { value: '1993', label: 'Año de fundación' },
-    { value: '3', label: 'Niveles articulados' },
-    { value: '30+', label: 'Años formando' },
+export class NuestraInstitucion {
+  readonly fotoCabecera: Foto = {
+    src: `${FOTOS}/entrada.webp`,
+    srcset: `${FOTOS}/entrada-960.webp 960w, ${FOTOS}/entrada.webp 1690w`,
+    alt: 'Vestíbulo de entrada del colegio, con plantas y la puerta principal junto a la Dirección',
+    ancho: 1690,
+    alto: 880,
+    encuadre: '50% 55%',
+  };
+
+  readonly fotoCierre: Foto = {
+    src: `${FOTOS}/aula.webp`,
+    srcset: `${FOTOS}/aula-960.webp 960w, ${FOTOS}/aula.webp 1475w`,
+    alt: 'Aula de clases con carpetas azules, proyector y pantalla',
+    ancho: 1475,
+    alto: 1040,
+  };
+
+  readonly pilares: Pilar[] = [
+    {
+      titulo: 'Educación de calidad',
+      texto:
+        'Profesores calificados y métodos actualizados que logran aprendizajes significativos en cada etapa.',
+      foto: {
+        src: `${FOTOS}/pilar-calidad.webp`,
+        alt: 'Dos estudiantes de Secundaria revisan su trabajo de Ciencia y Tecnología',
+        ancho: 640,
+        alto: 800,
+      },
+    },
+    {
+      titulo: 'Formación integral',
+      texto: 'Desarrollo humano, académico y espiritual, para formar personas responsables.',
+      foto: {
+        src: `${FOTOS}/pilar-integral.webp`,
+        alt: 'Estudiante toca el teclado en el Día de la Educación Primaria',
+        ancho: 640,
+        alto: 800,
+      },
+    },
+    {
+      titulo: 'Infraestructura moderna',
+      texto: 'Equipos, material didáctico y espacios al servicio de docentes y estudiantes.',
+      foto: {
+        src: `${FOTOS}/pilar-infraestructura.webp`,
+        alt: 'Casilleros en un pasillo del colegio, con plantas al fondo',
+        ancho: 628,
+        alto: 785,
+      },
+    },
+    {
+      titulo: 'Compromiso social',
+      texto: 'Ciudadanos libres y solidarios, que aportan al desarrollo de su comunidad y del país.',
+      foto: {
+        src: `${FOTOS}/pilar-social.webp`,
+        alt: 'Una estudiante entrega regalos en la Campaña Navideña Solidaria',
+        ancho: 640,
+        alto: 800,
+      },
+    },
   ];
 
-  readonly pillars: Pillar[] = [
-    {
-      num: '01',
-      title: 'Educación de calidad',
-      text: 'Profesores calificados y metodologías actualizadas que aseguran aprendizajes significativos en cada etapa escolar.',
-    },
-    {
-      num: '02',
-      title: 'Formación integral',
-      text: 'Desarrollo humano, académico y espiritual que forma personas responsables, con mentalidad de ganadoras.',
-    },
-    {
-      num: '03',
-      title: 'Infraestructura moderna',
-      text: 'Equipos, material didáctico y espacios de última generación al servicio del aprendizaje de docentes y estudiantes.',
-    },
-    {
-      num: '04',
-      title: 'Compromiso social',
-      text: 'Formación de ciudadanos libres y comprometidos con el desarrollo de su sociedad y de su país.',
-    },
-  ];
+  /** De mayor a menor. Del último cargo dependen todas las áreas. */
+  readonly direccion = ['Promotora LSC', 'Consejo de Dirección', 'Dirección General'];
 
-  readonly directivos = [
-    { title: 'Dirección de Orientación', children: ['Secretaría y recepción'] },
+  readonly areas: Area[] = [
+    { titulo: 'Dirección de Orientación', partes: ['Secretaría y recepción'] },
     {
-      title: 'Dirección de Estudios',
-      children: ['Coordinación Inicial', 'Coordinación Primaria', 'Coordinación Secundaria'],
+      titulo: 'Dirección de Estudios',
+      partes: ['Coordinación Inicial', 'Coordinación Primaria', 'Coordinación Secundaria'],
     },
     {
-      title: 'Administración',
-      children: [
+      titulo: 'Administración',
+      partes: [
         'Secretaría y recepción',
         'Enfermería',
         'Contabilidad',
@@ -74,27 +112,7 @@ export class NuestraInstitucion implements AfterViewInit, OnDestroy {
     },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

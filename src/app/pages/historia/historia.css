@@ -1,1448 +1,198 @@
 /* ================================================================
-   HISTORIA — Premium editorial page
-   Santa María Laura — redesigned from scratch
+   HISTORIA
+   Secciones, títulos y textos comunes: styles.css (Diseño actual)
    ================================================================ */
 
-:host {
-  display: block;
-  color: var(--text-700);
-}
-
-/* ────────────────────────────────────────────────────────────
-   SHARED EDITORIAL ELEMENTS (scoped to this view)
-   ──────────────────────────────────────────────────────────── */
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--sml-red);
-  margin-bottom: var(--space-5);
-}
-
-.kicker__mark {
-  width: 28px;
-  height: 1px;
-  background: var(--sml-red);
-  display: inline-block;
-}
-
-.kicker--center {
-  justify-content: center;
-}
-
-.kicker--light {
-  color: #fff;
-  opacity: 0.9;
-}
-
-.kicker--light .kicker__mark,
-.kicker__mark--light {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-/* Centered section intro */
-.section-intro {
-  max-width: 760px;
-  margin: 0 auto var(--space-8);
-  text-align: center;
-}
-
-.section-intro__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
-  font-weight: 600;
-  color: var(--sml-blue);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-4);
-}
-
-.section-intro__title em {
-  font-style: italic;
-  color: var(--sml-red);
-  font-weight: 500;
-}
-
-.section-intro__sub {
-  font-size: 1.0625rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* Reveal animation helper */
-.js-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.js-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ================================================================
-   1. HERO — Premium editorial hero
-   ================================================================ */
-.hero {
-  position: relative;
-  min-height: 88vh;
-  display: flex;
-  overflow: hidden;
-  isolation: isolate;
-  color: #fff;
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
-  filter: grayscale(0.08) brightness(0.68);
-  transform: scale(1.02);
-}
-
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      105deg,
-      rgba(23, 37, 84, 0.92) 0%,
-      rgba(30, 58, 138, 0.78) 42%,
-      rgba(15, 23, 42, 0.55) 85%,
-      rgba(15, 23, 42, 0.75) 100%
-    );
-}
-
-.hero__pattern {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 96px 96px;
-  mask-image: linear-gradient(115deg, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
-  -webkit-mask-image: linear-gradient(115deg, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.hero__container {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-7);
-  padding-top: calc(var(--space-9) + 40px);
-  padding-bottom: var(--space-9);
-  width: 100%;
-}
-
-/* ── Breadcrumb ── */
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.breadcrumb a {
-  color: inherit;
-  transition: color 0.25s ease;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
-}
-
-.breadcrumb a:hover {
-  color: #fff;
-  border-bottom-color: rgba(255, 255, 255, 0.4);
-}
-
-.breadcrumb__sep {
-  opacity: 0.5;
-}
-
-.breadcrumb__current {
-  color: #fff;
-  opacity: 0.92;
-}
-
-/* ── Hero content ── */
-.hero__content {
-  max-width: 880px;
-}
-
-.hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.5vw, 5.25rem);
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-6);
-}
-
-.hero__title em {
-  font-style: italic;
-  font-weight: 500;
-  color: #fff;
-  opacity: 0.88;
-  position: relative;
-}
-
-.hero__title em::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.08em;
-  height: 2px;
-  background: var(--sml-red);
-}
-
-.hero__subtitle {
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.82);
-  max-width: 60ch;
-}
-
-/* ── Hero stats ── */
-.hero__stats {
+/* ── 1. Origen ── */
+.origen {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 0;
-  list-style: none;
-  padding: var(--space-5) 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  justify-self: flex-start;
-  align-self: flex-start;
-  width: fit-content;
-  max-width: 100%;
-}
-
-.hero__stat {
-  padding: 0 clamp(1.25rem, 3vw, 2.5rem);
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.hero__stat:first-child {
-  padding-left: 0;
-}
-
-.hero__stat:last-child {
-  border-right: none;
-}
-
-.hero__stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  font-weight: 600;
-  color: #fff;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.hero__stat-label {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.72);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-/* ── Scroll hint ── */
-.hero__scroll {
-  position: absolute;
-  right: var(--space-6);
-  bottom: var(--space-6);
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: rgba(255, 255, 255, 0.6);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.hero__scroll-label {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.hero__scroll-line {
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5));
-  position: relative;
-  overflow: hidden;
-}
-
-.hero__scroll-line::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 20px;
-  background: linear-gradient(to bottom, transparent, #fff);
-  animation: scroll-hint 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes scroll-hint {
-  0% { transform: translateY(-20px); opacity: 0; }
-  25% { opacity: 1; }
-  100% { transform: translateY(60px); opacity: 0; }
-}
-
-/* ================================================================
-   2. ORÍGENES — Editorial asymmetric opening
-   ================================================================ */
-.origenes {
-  padding: var(--space-10) 0 var(--space-9);
-  background: var(--bg-primary);
-}
-
-.origenes__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(2.5rem, 7vw, 7rem);
   align-items: center;
 }
+.origen__lead { margin-block: 1.5rem 1rem; }
+.origen .text-link { margin-top: 0.75rem; }
 
-/* ── Text column ── */
-.origenes__text {
-  padding-right: var(--space-5);
-}
-
-.origenes__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 600;
-  color: var(--sml-blue);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  margin-bottom: var(--space-5);
-}
-
-.origenes__title em {
-  font-style: italic;
-  color: var(--sml-red);
-  font-weight: 500;
-}
-
-.origenes__lead {
-  font-size: 1.125rem;
-  color: var(--text-700);
-  line-height: 1.75;
-  margin-bottom: var(--space-4);
-}
-
-.origenes__lead strong {
-  color: var(--text-900);
-  font-weight: 600;
-}
-
-.origenes__body {
+figcaption {
+  margin-top: 0.75rem;
   font-size: 1rem;
-  color: var(--text-muted);
-  line-height: 1.8;
-  margin-bottom: var(--space-6);
+  line-height: 1.5;
+  color: var(--text-600);
+  text-wrap: pretty;
 }
 
-.origenes__signature {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
-}
-
-.origenes__signature-line {
-  width: 40px;
-  height: 1px;
-  background: var(--sml-blue);
-}
-
-.origenes__signature-text {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.9375rem;
-  color: var(--sml-blue);
-  letter-spacing: 0.01em;
-}
-
-/* ── Media column ── */
-.origenes__media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  max-width: 520px;
-  margin-left: auto;
-}
-
-.origenes__figure {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--bg-muted);
-  box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.3),
-              0 10px 25px -10px rgba(15, 23, 42, 0.15);
-  z-index: 2;
-}
-
-.origenes__figure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(1.02) contrast(1.02);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.origenes__media:hover .origenes__figure img {
-  transform: scale(1.03);
-}
-
-/* Floating detail card */
-.origenes__detail {
-  position: absolute;
-  right: -24px;
-  bottom: -32px;
-  background: var(--bg-primary);
-  padding: var(--space-4) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 220px;
-  border-top: 3px solid var(--sml-red);
-  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18),
-              0 4px 12px -4px rgba(15, 23, 42, 0.08);
-  z-index: 3;
-}
-
-.origenes__detail-label {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sml-red);
-  margin-bottom: var(--space-1);
-}
-
-.origenes__detail-value {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--sml-blue);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.origenes__detail-meta {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-  margin-top: var(--space-1);
-}
-
-/* Decorative frame */
-.origenes__frame {
-  position: absolute;
-  inset: -24px 24px 24px -24px;
-  border: 1px solid var(--sml-blue);
-  opacity: 0.14;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── Facts band ── */
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  list-style: none;
-  margin-top: var(--space-10);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: var(--space-6) 0;
-}
-
-.facts__item {
-  padding: 0 var(--space-5);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.facts__item:last-child {
-  border-right: none;
-}
-
-.facts__value {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--sml-blue);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.facts__label {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-/* ================================================================
-   3. FRASE — Pull-quote narrativa
-   ================================================================ */
-.frase {
-  padding: var(--space-9) 0;
-  background: var(--bg-subtle);
-  position: relative;
-}
-
-.frase__wrap {
-  max-width: 820px;
-  margin: 0 auto;
-  text-align: center;
-  position: relative;
-}
-
-.frase__mark {
-  display: inline-flex;
-  color: var(--sml-red);
-  opacity: 0.7;
-  margin-bottom: var(--space-5);
-}
-
-.frase__quote {
-  margin: 0;
-}
-
-.frase__quote p {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  font-weight: 500;
-  color: var(--sml-blue);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  font-style: italic;
-}
-
-.frase__quote em {
-  color: var(--sml-red);
-  font-style: italic;
-  font-weight: 500;
-}
-
-.frase__footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.frase__line {
-  width: 40px;
-  height: 1px;
-  background: var(--sml-red);
-}
-
-.frase__attrib {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* ================================================================
-   4. TRAYECTORIA — Editorial timeline
-   ================================================================ */
-.trayectoria {
-  padding: var(--space-10) 0;
-  background: var(--bg-primary);
-}
-
-.timeline {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.t-entry {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 180px) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  padding: var(--space-7) 0;
-  align-items: flex-start;
-  position: relative;
-}
-
-.t-entry:first-child {
-  padding-top: 0;
-}
-
-/* ── Rail (dot + connecting line) ── */
-.t-entry__rail {
-  position: relative;
-  align-self: stretch;
-  display: flex;
-  justify-content: center;
-  min-height: 100%;
-}
-
-.t-entry__dot {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--sml-red);
-  box-shadow: 0 0 0 4px var(--bg-primary), 0 0 0 5px rgba(196, 30, 58, 0.22);
-  z-index: 2;
-}
-
-.t-entry__line {
-  position: absolute;
-  top: 24px;
-  bottom: -56px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  background: linear-gradient(to bottom, var(--sml-red) 0%, var(--sml-blue) 100%);
-  opacity: 0.25;
-}
-
-.t-entry--last .t-entry__line {
-  display: none;
-}
-
-/* ── Year numeral ── */
-.t-entry__year {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 6.5vw, 6.25rem);
-  font-weight: 500;
-  color: var(--sml-blue);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  padding-top: 0;
-  position: relative;
-}
-
-.t-entry__year::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 28px;
-  height: 1px;
-  background: var(--sml-red);
-}
-
-/* ── Body ── */
-.t-entry__body {
-  padding-top: 8px;
-  max-width: 620px;
-}
-
-.t-entry__badge {
-  display: inline-block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--sml-red);
-  padding: 0.35rem 0.75rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-full);
-  margin-bottom: var(--space-4);
-}
-
-.t-entry__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 600;
-  color: var(--sml-blue);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-3);
-}
-
-.t-entry__desc {
-  font-size: 1rem;
-  color: var(--text-muted);
-  line-height: 1.75;
-  margin-bottom: var(--space-4);
-}
-
-.t-entry__resolution {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-700);
-  padding: 0.5rem 0.875rem;
-  background: var(--bg-subtle);
-  border-left: 2px solid var(--sml-blue);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.t-entry__resolution svg {
-  color: var(--sml-blue);
-  flex-shrink: 0;
-}
-
-/* ================================================================
-   5. MISIÓN — Editorial split with pillars
-   ================================================================ */
-.mision {
-  padding: var(--space-10) 0;
-  background: var(--bg-subtle);
-  position: relative;
-}
-
-.mision__grid {
+/* ── 2. Convicción: la foto nace del borde izquierdo ── */
+.conviccion {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(3rem, 7vw, 7rem);
-  align-items: flex-start;
+  align-items: center;
+  background: var(--bg-subtle);
+}
+.conviccion img {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(24rem, 40vw, 38rem);
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+.conviccion__texto {
+  padding-block: 3rem;
+  padding-left: clamp(2.5rem, 5.5vw, 5rem);
+  padding-right: max(var(--pad), calc(100% - 660px + var(--pad)));
+}
+.conviccion .entradilla {
+  max-width: 30rem;
+  margin-top: 1.5rem;
 }
 
-.mision__text {
-  position: sticky;
-  top: calc(var(--space-8) + 40px);
+/* ── 3. Trayectoria ── */
+.trayectoria__head { max-width: 46rem; }
+.trayectoria__head .entradilla {
+  max-width: 36rem;
+  margin-top: 1.25rem;
 }
 
-.mision__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3.2vw, 2.875rem);
-  font-weight: 600;
-  color: var(--sml-blue);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-5);
-}
-
-.mision__title em {
-  font-style: italic;
-  color: var(--sml-red);
-  font-weight: 500;
-}
-
-.mision__desc {
+/* A escala: 1999 y 2007 caen a 6 y 14 años de 1993, sobre los 33 que van hasta hoy */
+.hoy {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
   font-size: 1rem;
-  color: var(--text-700);
-  line-height: 1.8;
-  margin-bottom: var(--space-4);
-}
-
-.mision__desc:last-child {
-  margin-bottom: 0;
-}
-
-.mision__desc strong {
-  color: var(--sml-blue);
   font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
 }
-
-.mision__desc em {
-  font-style: italic;
-  color: var(--sml-red);
-  font-weight: 500;
-}
-
-/* ── Pillars list ── */
-.mision__pilares {
+.hitos {
+  margin-top: 0.5rem;
   list-style: none;
-  margin: 0;
-  padding: 0;
 }
-
-.m-pilar {
+.hito {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: var(--space-5);
-  padding: var(--space-6) 0;
-  border-top: 1px solid var(--border);
-  position: relative;
-  transition: padding 0.4s ease;
+  grid-template-columns: 13rem minmax(0, 30rem);
+  align-items: baseline;
+  margin-left: calc(var(--desde, 0) / 33 * 100%);
+  padding-block: 1.25rem 2.5rem;
+  border-top: 3px solid var(--sml-red);
 }
-
-.m-pilar:first-child {
-  border-top: 1px solid transparent;
-  padding-top: 0;
-}
-
-.m-pilar:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.m-pilar::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: -1px;
-  width: 0;
-  height: 1px;
-  background: var(--sml-red);
-  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.m-pilar:hover::before {
-  width: 100px;
-}
-
-.m-pilar__num {
+.hito:nth-child(2) { --desde: 6; }
+.hito:nth-child(3) { --desde: 14; padding-bottom: 0; }
+.hito__anio {
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  transition: color 0.35s ease, transform 0.35s ease;
-}
-
-.m-pilar:hover .m-pilar__num {
-  color: var(--sml-red);
-  transform: translateX(4px);
-}
-
-.m-pilar__body {
-  padding-top: 4px;
-}
-
-.m-pilar__title {
-  font-family: var(--font-display);
-  font-size: 1.4375rem;
+  font-size: 4.75rem;
   font-weight: 600;
-  color: var(--sml-blue);
-  margin-bottom: var(--space-2);
-  letter-spacing: -0.005em;
-  line-height: 1.3;
-}
-
-.m-pilar__desc {
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-  line-height: 1.75;
-}
-
-/* ================================================================
-   6. LEGADO — Dark institutional band
-   ================================================================ */
-.legado {
-  padding: var(--space-10) 0;
-  background: var(--sml-blue-dark);
-  color: #fff;
-  position: relative;
-  overflow: hidden;
-}
-
-.legado::before,
-.legado::after {
-  content: '';
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  filter: blur(130px);
-  opacity: 0.25;
-  pointer-events: none;
-}
-
-.legado::before {
-  background: var(--sml-blue-light);
-  top: -220px;
-  left: -180px;
-}
-
-.legado::after {
-  background: var(--sml-red);
-  bottom: -220px;
-  right: -180px;
-  opacity: 0.12;
-}
-
-.legado__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: flex-start;
-  position: relative;
-  z-index: 1;
-}
-
-.legado__head {
-  padding-right: var(--space-5);
-}
-
-.legado__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3.4vw, 2.875rem);
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.legado__title em {
-  font-style: italic;
-  color: #fff;
-  font-weight: 500;
-  position: relative;
-  white-space: nowrap;
-}
-
-.legado__title em::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--sml-red);
-}
-
-.legado__body p {
-  font-size: 1.0625rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.85;
-  margin-bottom: var(--space-4);
-}
-
-.legado__body p:last-child {
-  margin-bottom: 0;
-}
-
-/* ── Legado stats ── */
-.legado__stats {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  list-style: none;
-  padding: var(--space-7) 0 0;
-  margin: var(--space-8) 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.legado__stat {
-  padding: 0 var(--space-5);
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.legado__stat:first-child {
-  padding-left: 0;
-}
-
-.legado__stat:last-child {
-  border-right: none;
-}
-
-.legado__stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
-  font-weight: 600;
-  color: #fff;
+  font-variant-numeric: lining-nums;
   line-height: 1;
   letter-spacing: -0.02em;
 }
-
-.legado__stat-label {
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.68);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
+.hito .parrafo { margin-top: 0.5rem; }
+.hito__resolucion {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-/* ================================================================
-   7. CIERRE — Full-bleed institutional closing
-   ================================================================ */
-.cierre {
-  position: relative;
-  padding: clamp(5rem, 12vw, 10rem) 0;
-  overflow: hidden;
-  isolation: isolate;
+/* ── 4. Laura Montoya ── */
+.laura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem clamp(2.5rem, 7vw, 7rem);
 }
-
-.cierre__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.cierre__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(0.1) brightness(0.7);
-}
-
-.cierre__overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(135deg,
-      rgba(23, 37, 84, 0.92) 0%,
-      rgba(30, 58, 138, 0.88) 55%,
-      rgba(23, 37, 84, 0.95) 100%);
-}
-
-.cierre__content {
-  position: relative;
-  z-index: 1;
-  max-width: 780px;
-  margin: 0 auto;
-  text-align: center;
-  color: #fff;
-}
-
-.cierre__monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  margin-bottom: var(--space-6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.cierre__monogram img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
-}
-
-.cierre__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
-  font-weight: 500;
-  color: #fff;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-5);
-}
-
-.cierre__title em {
-  font-style: italic;
-  font-weight: 400;
-  color: #fff;
-  opacity: 0.92;
-}
-
-.cierre__text {
+.laura__lead { margin-top: 1.5rem; }
+.laura__fecha {
+  max-width: 27rem;
+  margin-top: 2.25rem;
   font-size: 1.0625rem;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.75;
-  margin-bottom: var(--space-7);
-  max-width: 560px;
-  margin-left: auto;
-  margin-right: auto;
+  line-height: 1.6;
+  color: var(--text-700);
+  text-wrap: pretty;
 }
-
-.cierre__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.cierre__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.875rem;
+.laura__fecha strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #fff;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  transition: border-color 0.3s ease, gap 0.3s ease;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--sml-red);
+}
+.laura__subtitle {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-900);
+}
+.principios {
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--border);
+  list-style: none;
+}
+.principios li {
+  padding-block: 1.625rem;
+  border-top: 1px solid var(--border);
+}
+.principios .parrafo { margin-top: 0.375rem; }
+
+/* ── 5. Abancay ── */
+.abancay__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem clamp(2.5rem, 5.5vw, 5rem);
+  align-items: end;
+}
+.abancay__fotos {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.75rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+.abancay__fotos img {
+  width: 100%;
+  height: clamp(18rem, 32vw, 28.5rem);
+  object-fit: cover;
+}
+.abancay__fotos a {
+  color: var(--sml-blue-dark);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
 }
 
-.cierre__link:hover {
-  border-color: #fff;
-  gap: var(--space-3);
+@media (max-width: 1100px) {
+  .hito { grid-template-columns: 11rem minmax(0, 1fr); }
+  .hito__anio { font-size: 4rem; }
+  .hito:nth-child(2) { margin-left: 8%; }
+  .hito:nth-child(3) { margin-left: 16%; }
 }
 
-.cierre__link svg {
-  transition: transform 0.3s ease;
+@media (max-width: 860px) {
+  .origen,
+  .conviccion,
+  .laura,
+  .abancay__head { grid-template-columns: minmax(0, 1fr); }
+  .origen__emblema { max-width: 30rem; }
+  .conviccion img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+  .conviccion__texto { padding: 2.5rem var(--pad) 3.5rem; }
 }
 
-.cierre__link:hover svg {
-  transform: translateX(3px);
-}
-
-/* ================================================================
-   RESPONSIVE — Tablet (≤1024px)
-   ================================================================ */
-@media (max-width: 1024px) {
-  .origenes,
-  .trayectoria,
-  .mision,
-  .legado {
-    padding: var(--space-9) 0;
+@media (max-width: 640px) {
+  .hoy { display: none; }
+  .hitos { margin-top: 2.25rem; }
+  .hito,
+  .hito:nth-child(n) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-left: 0;
   }
-
-  /* Hero */
-  .hero {
-    min-height: 78vh;
-  }
-
-  .hero__scroll {
-    display: none;
-  }
-
-  /* Origenes */
-  .origenes__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
-  }
-
-  .origenes__text {
-    padding-right: 0;
-  }
-
-  .origenes__media {
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  /* Timeline */
-  .t-entry {
-    grid-template-columns: 40px minmax(0, 140px) minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
-  /* Misión */
-  .mision__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
-  }
-
-  .mision__text {
-    position: static;
-  }
-
-  /* Legado */
-  .legado__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  .legado__head {
-    padding-right: 0;
-  }
-}
-
-/* ================================================================
-   RESPONSIVE — Mobile (≤768px)
-   ================================================================ */
-@media (max-width: 768px) {
-  .origenes,
-  .frase,
-  .trayectoria,
-  .mision,
-  .legado {
-    padding: var(--space-8) 0;
-  }
-
-  /* Hero */
-  .hero {
-    min-height: 72vh;
-  }
-
-  .hero__container {
-    padding-top: calc(var(--space-8) + 32px);
-    padding-bottom: var(--space-7);
-  }
-
-  .hero__stats {
-    grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-  }
-
-  .hero__stat {
-    padding: 0 var(--space-3);
-  }
-
-  .hero__stat:first-child {
-    padding-left: 0;
-  }
-
-  .breadcrumb {
-    font-size: 0.6875rem;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-
-  /* Origenes */
-  .origenes__detail {
-    right: 12px;
-    bottom: -20px;
-    min-width: 0;
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .origenes__detail-value {
-    font-size: 1.375rem;
-  }
-
-  .origenes__frame {
-    display: none;
-  }
-
-  /* Facts */
-  .facts {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: var(--space-8);
-    padding: var(--space-5) 0;
-  }
-
-  .facts__item {
-    padding: var(--space-3) var(--space-4);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .facts__item:nth-child(2n) {
-    border-right: none;
-  }
-
-  .facts__item:nth-last-child(-n+2) {
-    border-bottom: none;
-  }
-
-  .facts__value {
-    font-size: 1.375rem;
-  }
-
-  /* Timeline */
-  .t-entry {
-    grid-template-columns: 32px 1fr;
-    grid-template-areas:
-      'rail year'
-      'rail body';
-    gap: var(--space-4);
-    row-gap: var(--space-4);
-  }
-
-  .t-entry__rail {
-    grid-area: rail;
-  }
-
-  .t-entry__year {
-    grid-area: year;
-    font-size: 3.75rem;
-  }
-
-  .t-entry__body {
-    grid-area: body;
-    padding-top: 0;
-  }
-
-  /* Misión pillars */
-  .m-pilar {
-    grid-template-columns: 56px 1fr;
-    gap: var(--space-4);
-    padding: var(--space-5) 0;
-  }
-
-  .m-pilar__num {
-    font-size: 1.75rem;
-  }
-
-  .m-pilar__title {
-    font-size: 1.1875rem;
-  }
-
-  /* Legado */
-  .legado__stats {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-    padding-top: var(--space-5);
-  }
-
-  .legado__stat {
-    padding: var(--space-4) 0;
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .legado__stat:last-child {
-    border-bottom: none;
-  }
-
-  .legado__stat-value {
-    font-size: 2.5rem;
-  }
-
-  /* Cierre */
-  .cierre {
-    padding: var(--space-9) 0;
-  }
-
-  .cierre__actions {
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .cierre__actions .btn {
-    width: 100%;
-  }
-}
-
-/* ================================================================
-   RESPONSIVE — Small mobile (≤480px)
-   ================================================================ */
-@media (max-width: 480px) {
-  .origenes,
-  .frase,
-  .trayectoria,
-  .mision,
-  .legado {
-    padding: var(--space-7) 0;
-  }
-
-  .kicker {
-    font-size: 0.6875rem;
-    letter-spacing: 0.15em;
-  }
-
-  /* Hero */
-  .hero {
-    min-height: 640px;
-  }
-
-  .hero__title {
-    font-size: clamp(2rem, 9vw, 2.75rem);
-  }
-
-  .hero__subtitle {
-    font-size: 1rem;
-  }
-
-  .hero__stats {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .hero__stat {
-    padding: var(--space-2) 0;
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-  }
-
-  .hero__stat:last-child {
-    border-bottom: none;
-  }
-
-  /* Facts */
-  .facts {
-    grid-template-columns: 1fr;
-  }
-
-  .facts__item {
-    border-right: none !important;
-  }
-
-  .facts__item:last-child {
-    border-bottom: none;
-  }
-
-  /* Timeline */
-  .t-entry__year {
-    font-size: 3rem;
-  }
-
-  .t-entry__title {
-    font-size: 1.375rem;
-  }
-
-  /* Section titles */
-  .origenes__title,
-  .mision__title,
-  .legado__title,
-  .section-intro__title,
-  .cierre__title {
-    font-size: 1.75rem;
-  }
-
-  .frase__quote p {
-    font-size: 1.25rem;
-  }
-}
-
-/* ================================================================
-   REDUCED MOTION
-   ================================================================ */
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .origenes__figure img {
-    transition: none !important;
-  }
-
-  .hero__scroll-line::after {
-    animation: none !important;
-    opacity: 0 !important;
+  .hito__anio { font-size: 3.5rem; }
+  .abancay__fotos { grid-template-columns: minmax(0, 1fr); }
+  .abancay__fotos img {
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }

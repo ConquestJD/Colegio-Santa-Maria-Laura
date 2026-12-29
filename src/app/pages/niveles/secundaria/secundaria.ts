@@ -1,115 +1,80 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface PlanItem {
-  cat: string;
-  areas: string[];
-}
-
-interface Pillar {
-  num: string;
-  title: string;
-  text: string;
-}
+import { aparecerAlBajar } from '../../../shared/aparecer';
+import { Cabecera } from '../../../shared/cabecera/cabecera';
+import { Cierre } from '../../../shared/cierre/cierre';
+import { fotoGrande } from '../../../shared/foto';
 
 @Component({
   selector: 'app-secundaria',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre, RouterLink],
   templateUrl: './secundaria.html',
   styleUrl: './secundaria.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Secundaria implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '12–17', label: 'Años de edad' },
-    { value: '30+', label: 'Años de experiencia' },
-    { value: '100%', label: 'Preparación universitaria' },
-  ];
+export class Secundaria {
+  readonly fotoCabecera = fotoGrande(
+    '/assets/secundaria/dia-del-logro',
+    1900,
+    928,
+    'Estudiantes de Secundaria preparan su trabajo de Ciencia y Tecnología en el Día del Logro',
+    '50% 65%',
+  );
 
-  readonly pillars: Pillar[] = [
-    {
-      num: '01',
-      title: 'Formación científica y humanista',
-      text: 'Un programa que articula ciencia, letras y humanidades, consolidando una visión crítica y rigurosa del conocimiento.',
-    },
-    {
-      num: '02',
-      title: 'Enseñanza personalizada',
-      text: 'Atención a los intereses, características y necesidades de cada estudiante como eje del modelo pedagógico.',
-    },
-    {
-      num: '03',
-      title: 'Hábitos y estrategias de estudio',
-      text: 'Trabajo autónomo, técnicas de investigación y pensamiento crítico que sustentan el aprendizaje permanente.',
-    },
-    {
-      num: '04',
-      title: 'Liderazgo y ciudadanía',
-      text: 'Formación en valores, convivencia democrática y compromiso con el entorno social y cultural.',
-    },
-  ];
+  readonly fotoCierre = fotoGrande(
+    '/assets/nuestras-metas/sala-computo',
+    1596,
+    790,
+    'Sala de cómputo del colegio, amplia y con luz natural',
+  );
 
-  readonly plan: PlanItem[] = [
+  readonly ejes = [
     {
-      cat: 'Áreas curriculares',
-      areas: [
-        'Comunicación',
-        'Lenguaje',
-        'Comprensión Lingüística',
-        'Literatura',
-        'Razonamiento Verbal',
-        'Matemática: Aritmética, Álgebra, Geometría, Trigonometría, RM',
-        'Ciencias Sociales: Historia del Perú y Universal, Geografía, Economía',
-        'Desarrollo Personal y Ciudadanía',
-        'Educación Religiosa',
-        'Arte y Cultura',
-        'Educación Física',
-        'Educación para el Trabajo',
-        'Inglés',
-        'Ciencia y Tecnología: Biología, Física, Química',
-        'Tutoría y Orientación Educativa',
-      ],
+      titulo: 'Formación científica y humanista',
+      texto: 'Ciencias, letras y humanidades se estudian juntas, con una mirada crítica y rigurosa.',
     },
     {
-      cat: 'Talleres',
-      areas: ['Oratoria', 'Ajedrez', 'Etiqueta Social', 'Básquet', 'Vóley', 'Canto'],
+      titulo: 'Enseñanza personalizada',
+      texto: 'Partimos de los intereses, las características y las necesidades de cada estudiante.',
+    },
+    {
+      titulo: 'Hábitos y estrategias de estudio',
+      texto:
+        'Trabajo autónomo, técnicas de investigación y pensamiento crítico para seguir aprendiendo siempre.',
+    },
+    {
+      titulo: 'Liderazgo y ciudadanía',
+      texto: 'Valores, convivencia democrática y compromiso con su entorno social y cultural.',
     },
   ];
 
-  readonly galleries = [
-    { src: '/assets/secundaria/secundaria-1.webp', caption: 'Laboratorios y tecnología' },
-    { src: '/assets/secundaria/secundaria-2.webp', caption: 'Espacios académicos' },
+  readonly areas: { nombre: string; detalle?: string }[] = [
+    { nombre: 'Comunicación' },
+    { nombre: 'Lenguaje' },
+    { nombre: 'Comprensión Lingüística' },
+    { nombre: 'Literatura' },
+    { nombre: 'Razonamiento Verbal' },
+    { nombre: 'Inglés' },
+    {
+      nombre: 'Matemática',
+      detalle: 'Aritmética, Álgebra, Geometría, Trigonometría y Razonamiento Matemático',
+    },
+    { nombre: 'Ciencia y Tecnología', detalle: 'Biología, Física y Química' },
+    {
+      nombre: 'Ciencias Sociales',
+      detalle: 'Historia del Perú y Universal, Geografía y Economía',
+    },
+    { nombre: 'Desarrollo Personal y Ciudadanía' },
+    { nombre: 'Educación Religiosa' },
+    { nombre: 'Arte y Cultura' },
+    { nombre: 'Educación Física' },
+    { nombre: 'Educación para el Trabajo' },
+    { nombre: 'Tutoría y Orientación Educativa' },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
+  readonly talleres = ['Oratoria', 'Ajedrez', 'Etiqueta Social', 'Básquet', 'Vóley', 'Canto'];
 
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

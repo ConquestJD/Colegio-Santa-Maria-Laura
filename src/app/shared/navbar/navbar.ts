@@ -11,6 +11,7 @@ import {
   OnInit,
   PLATFORM_ID,
   afterNextRender,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -20,12 +21,18 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
+import { Location, isPlatformBrowser } from '@angular/common';
 import { filter, fromEvent, Subscription } from 'rxjs';
 import { throttleTime } from 'rxjs/operators';
-import { ADMISION, CONTACTO } from '../site-config';
+import { GrupoMenuClave, MENU } from '../navegacion';
+import { ADMISION, CONTACTO, INFORMES_URL } from '../site-config';
 
-type DropdownKey = 'institucion' | 'niveles' | 'servicios';
+/** Hasta este ancho se usa el menú del móvil. Es el mismo corte que en navbar.css. */
+const ANCHO_MOVIL = 1024;
+
+/** Milisegundos de margen: cruzar el menú con el ratón no abre paneles y un desliz no los cierra. */
+const ESPERA_ABRIR = 100;
+const ESPERA_CERRAR = 220;
 
 @Component({
   selector: 'app-navbar',
@@ -39,25 +46,31 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   @Input() isAtTop = true;
 
   readonly isMenuOpen = signal(false);
-  readonly openDropdown = signal<DropdownKey | null>(null);
+  readonly openDropdown = signal<GrupoMenuClave | null>(null);
+  /** Se pasa de un panel a otro: el cambio es directo, sin que se vea la página por detrás. */
+  readonly isSwitching = signal(false);
+  /** Las fotos de los paneles no se descargan hasta que se abre el primero. */
+  readonly showPhotos = signal(false);
 
-  /** Contact/brand constants reused in both desktop + mobile layouts */
-  readonly telefono = '+51 983 615 460';
-  readonly telefonoRaw = '51983615460';
-  readonly email = CONTACTO.emailInfo;
+  readonly menu = MENU;
+  readonly contacto = CONTACTO;
+  readonly informesUrl = INFORMES_URL;
   readonly admisionAnio = ADMISION.anio;
-  readonly horario = 'Lun-Vie: 8:00 a.m. · 2:00 p.m. / 4:00 p.m. · 6:00 p.m.';
-  readonly horarioMobile = 'Lun-Vie: 8:00-14:00 / 16:00-18:00';
-  readonly whatsappUrl =
-    'https://api.whatsapp.com/send?phone=51983615460&text=' +
-    encodeURIComponent(
-      'Hola Colegio Santa María Laura, quiero más información sobre el colegio.'
-    );
-  readonly facebookUrl = 'https://www.facebook.com/santamarialaura.edu.pe';
+
+  // La dirección se lee de Location porque al arrancar el router todavía dice '/':
+  // así el menú no aparece un instante transparente en las páginas interiores.
+  private readonly location = inject(Location);
+  private readonly pagina = signal(this.paginaActual());
+
+  /** Páginas que empiezan con un video o una foto a pantalla completa; en el resto el menú es blanco. */
+  readonly sobreFoto = computed(() => ['/', '/infraestructura'].includes(this.pagina()));
+  readonly grupoActual = computed(
+    () => MENU.find((g) => g.enlaces.some((e) => e.ruta === this.pagina()))?.clave ?? null
+  );
 
   private routerSub?: Subscription;
   private resizeSub?: Subscription;
-  private focusOutTimer: ReturnType<typeof setTimeout> | null = null;
+  private hoverTimer?: ReturnType<typeof setTimeout>;
 
   private readonly router = inject(Router);
   private readonly host = inject(ElementRef<HTMLElement>);
@@ -73,6 +86,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
     this.routerSub = this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe(() => {
+        this.pagina.set(this.paginaActual());
         this.closeAll();
       });
 
@@ -80,7 +94,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
       this.zone.runOutsideAngular(() => {
         this.resizeSub = fromEvent(window, 'resize', { passive: true })
           .pipe(throttleTime(120))
-          .subscribe(() => this.zone.run(() => this.updateNavbarHeight()));
+          .subscribe(() => this.zone.run(() => this.onResize()));
       });
     }
   }
@@ -93,8 +107,18 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   ngOnDestroy(): void {
     this.routerSub?.unsubscribe();
     this.resizeSub?.unsubscribe();
-    if (this.focusOutTimer) clearTimeout(this.focusOutTimer);
+    clearTimeout(this.hoverTimer);
     this.unlockBody();
+  }
+
+  private paginaActual(): string {
+    return '/' + this.location.path().split(/[?#]/)[0].replace(/^\/|\/$/g, '');
+  }
+
+  private onResize(): void {
+    this.updateNavbarHeight();
+    // Al girar una tableta el menú del móvil deja de existir: la página no puede quedar bloqueada.
+    if (this.isMenuOpen() && !this.isMobileViewport()) this.closeAll();
   }
 
   /* ─────────────────────────────────────────────────────────────
@@ -121,7 +145,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
       this.closeMenu();
       return;
     }
-    this.openDropdown.set(null);
+    this.showDropdown(null);
     this.isMenuOpen.set(true);
     this.lockBody();
     this.focusAfterRender('.nv-drawer__close');
@@ -156,7 +180,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private closeAll(): void {
-    this.openDropdown.set(null);
+    this.showDropdown(null);
     this.isMenuOpen.set(false);
     this.unlockBody();
   }
@@ -179,53 +203,67 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private isMobileViewport(): boolean {
-    return this.isBrowser && window.innerWidth <= 1024;
+    return this.isBrowser && window.innerWidth <= ANCHO_MOVIL;
   }
 
-  onDropdownMouseEnter(dd: DropdownKey): void {
+  onDropdownMouseEnter(dd: GrupoMenuClave): void {
     if (this.hasHover() && !this.isMobileViewport()) {
-      this.openDropdown.set(dd);
+      this.scheduleDropdown(dd, ESPERA_ABRIR);
     }
   }
 
   onDropdownMouseLeave(): void {
     if (this.hasHover() && !this.isMobileViewport()) {
-      this.openDropdown.set(null);
+      this.scheduleDropdown(null, ESPERA_CERRAR);
     }
   }
 
-  onDropdownClick(event: Event, dd: DropdownKey): void {
+  private scheduleDropdown(dd: GrupoMenuClave | null, delay: number): void {
+    clearTimeout(this.hoverTimer);
+    this.hoverTimer = setTimeout(() => this.showDropdown(dd), delay);
+  }
+
+  private showDropdown(dd: GrupoMenuClave | null): void {
+    clearTimeout(this.hoverTimer);
+    const current = this.openDropdown();
+    this.isSwitching.set(dd !== null && current !== null && current !== dd);
+    if (dd && !this.isMobileViewport()) this.showPhotos.set(true);
+    this.openDropdown.set(dd);
+  }
+
+  onDropdownClick(event: Event, dd: GrupoMenuClave): void {
     event.preventDefault();
     event.stopPropagation();
     // Con ratón ya se abrió al pasar por encima: el clic no debe cerrarlo.
     // detail es 0 cuando el "clic" viene del teclado, que sí alterna.
     const isMouseClick = (event as MouseEvent).detail > 0;
     if (isMouseClick && this.hasHover() && !this.isMobileViewport()) {
-      this.openDropdown.set(dd);
+      this.showDropdown(dd);
       return;
     }
-    this.openDropdown.update((cur) => (cur === dd ? null : dd));
+    this.showDropdown(this.openDropdown() === dd ? null : dd);
   }
 
-  onDropdownFocusIn(dd: DropdownKey): void {
-    if (this.focusOutTimer) {
-      clearTimeout(this.focusOutTimer);
-      this.focusOutTimer = null;
-    }
+  onDropdownFocusIn(dd: GrupoMenuClave): void {
     // Recibir el foco no abre el panel (lo hace Intro, Espacio o tocar): si lo abriera,
     // el propio clic lo cerraría. Solo se cierra el que hubiera quedado abierto.
     if (!this.isMobileViewport() && this.openDropdown() !== dd) {
-      this.openDropdown.set(null);
+      this.showDropdown(null);
     }
   }
 
-  onDropdownFocusOut(): void {
-    if (!this.isMobileViewport()) {
-      this.focusOutTimer = setTimeout(
-        () => this.openDropdown.set(null),
-        150
-      );
+  /** Cierra al salir con el tabulador. Un clic en una zona sin enlaces del panel no lo cierra. */
+  onDropdownFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    const dropdown = event.currentTarget as HTMLElement;
+    if (!this.isMobileViewport() && next && !dropdown.contains(next)) {
+      this.showDropdown(null);
     }
+  }
+
+  onBackdropClick(): void {
+    if (this.isMenuOpen()) this.closeMenu();
+    else this.showDropdown(null);
   }
 
   /* ─────────────────────────────────────────────────────────────
@@ -250,7 +288,7 @@ export class Navbar implements OnInit, OnDestroy, AfterViewInit {
   onDocumentClick(event: Event): void {
     if (!this.openDropdown() || this.isMenuOpen()) return;
     if (!(this.host.nativeElement as HTMLElement).contains(event.target as Node)) {
-      this.openDropdown.set(null);
+      this.showDropdown(null);
     }
   }
 }

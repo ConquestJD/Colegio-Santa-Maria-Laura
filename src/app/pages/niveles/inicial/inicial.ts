@@ -1,102 +1,100 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface PlanRow {
-  area: string;
-  t1: boolean;
-  t2: boolean;
-}
-
-interface Experiencia {
-  num: string;
-  title: string;
-  text: string;
-}
+import { aparecerAlBajar } from '../../../shared/aparecer';
+import { Cabecera } from '../../../shared/cabecera/cabecera';
+import { Cierre } from '../../../shared/cierre/cierre';
+import { Foto, fotoGrande } from '../../../shared/foto';
 
 @Component({
   selector: 'app-inicial',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre, RouterLink],
   templateUrl: './inicial.html',
   styleUrl: './inicial.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Inicial implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '3–5', label: 'Años de edad' },
-    { value: '20+', label: 'Años de experiencia' },
-    { value: '360°', label: 'Formación integral' },
-  ];
+export class Inicial {
+  readonly fotoCabecera = fotoGrande(
+    '/assets/infraestructura/inicial',
+    1428,
+    735,
+    'Una niña de Inicial juega en la cocinita del aula',
+    '50% 35%',
+  );
 
-  readonly plan: PlanRow[] = [
-    { area: 'Matemáticas', t1: false, t2: true },
-    { area: 'Comunicación', t1: false, t2: true },
-    { area: 'Personal Social', t1: false, t2: true },
-    { area: 'Ciencia y Tecnología', t1: false, t2: true },
-    { area: 'Psicomotricidad', t1: false, t2: true },
-    { area: 'Formación Religiosa', t1: false, t2: true },
-    { area: 'Arte', t1: false, t2: true },
-    { area: 'Taller de Inglés', t1: false, t2: true },
-    { area: 'TIC', t1: false, t2: true },
-  ];
+  readonly fotoCierre = fotoGrande(
+    '/assets/infraestructura/juegos',
+    1485,
+    910,
+    'Un niño de Inicial en el área de juegos del colegio',
+    '50% 25%',
+  );
 
-  readonly experiencias: Experiencia[] = [
+  readonly experiencias = [
     {
-      num: '01',
-      title: 'Lenguaje y comunicación',
-      text: 'Desarrollo del habla, escucha activa y primeros acercamientos a la lectura con enfoque lúdico y personalizado.',
+      titulo: 'Lenguaje y comunicación',
+      texto:
+        'Aprenden a hablar con soltura, a escuchar a los demás y a acercarse a la lectura a través del juego.',
     },
     {
-      num: '02',
-      title: 'Pensamiento lógico',
-      text: 'Clasificación, seriación, conteo y resolución de problemas a través de materiales concretos y manipulativos.',
+      titulo: 'Pensamiento lógico',
+      texto:
+        'Clasifican, ordenan, cuentan y resuelven pequeños problemas con materiales que pueden tocar y mover.',
     },
     {
-      num: '03',
-      title: 'Educación emocional',
-      text: 'Reconocimiento de emociones, empatía, autonomía progresiva y hábitos de convivencia en comunidad.',
+      titulo: 'Educación emocional',
+      texto:
+        'Reconocen lo que sienten, se ponen en el lugar del otro, ganan autonomía y aprenden a convivir.',
     },
     {
-      num: '04',
-      title: 'Desarrollo espiritual',
-      text: 'Formación en valores y primeros encuentros con la fe, acompañados con sensibilidad y respeto.',
+      titulo: 'Desarrollo espiritual',
+      texto: 'Se forman en valores y tienen sus primeros encuentros con la fe, con sensibilidad y respeto.',
     },
   ];
 
-  readonly galleries = [
-    { src: '/assets/inicial/inicial-1.webp', caption: 'Aulas acogedoras' },
-    { src: '/assets/inicial/inicial-2.webp', caption: 'Psicomotricidad' },
-    { src: '/assets/inicial/inicial-3.webp', caption: 'Arte y creatividad' },
+  readonly areas = [
+    'Matemáticas',
+    'Comunicación',
+    'Personal Social',
+    'Ciencia y Tecnología',
+    'Psicomotricidad',
+    'Formación Religiosa',
+    'Arte',
+    'Taller de Inglés',
+    'Tecnologías de la información (TIC)',
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
+  readonly momentos: (Foto & { pie: string })[] = [
+    {
+      src: '/assets/inicial/primavera.webp',
+      alt: 'Niños de Inicial disfrazados de animales y flores, sentados durante la fiesta de la primavera',
+      ancho: 1000,
+      alto: 625,
+      pie: 'Bienvenida a la primavera',
+    },
+    {
+      src: '/assets/inicio/nivel-inicial.webp',
+      alt: 'Una profesora y dos niños de 3 años hacen un experimento en la Feria de Ciencias',
+      ancho: 1146,
+      alto: 889,
+      pie: 'Feria de Ciencias, 3 años',
+    },
+    {
+      src: '/assets/inicial/dia-del-nino.webp',
+      alt: 'Niños corren por un campo de césped rodeado de árboles y cerros',
+      ancho: 1085,
+      alto: 820,
+      pie: 'Celebración del Día del Niño',
+    },
+    {
+      src: '/assets/inicial/mesa.webp',
+      alt: 'Un niño y una niña juegan con cuentas y bloques en una mesa redonda',
+      ancho: 750,
+      alto: 480,
+      pie: 'Juego con bloques y cuentas en el aula',
+    },
+  ];
 
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

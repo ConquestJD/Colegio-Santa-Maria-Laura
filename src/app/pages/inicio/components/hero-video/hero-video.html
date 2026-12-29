@@ -1,43 +1,79 @@
-<section class="hero-video" aria-label="Hero video Santa María Laura">
+<section class="hero-video" aria-labelledby="hero-title">
   <div class="hero-video__media">
 
     <!-- Video: siempre en el DOM. autoplay+muted funciona nativamente sin JS.
          El src va en <video>: con un <source> hijo, Angular lo inserta antes de
          asignarle la URL y el navegador da el video por vacío en la primera visita.
-         CSS lo oculta en mobile / reduced-motion. -->
+         CSS lo oculta con reduced-motion. -->
     <video
       #bgVideo
       class="hero-video__video"
       autoplay muted loop playsinline
       preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
       [poster]="posterSrc"
-      [src]="videoSrc"></video>
+      [src]="videoSrc"
+      (timeupdate)="mantenerTramo()"
+      (playing)="reproduciendo.set(true)"
+      (pause)="reproduciendo.set(false)"></video>
 
-    <!-- Fallback image: siempre presente debajo del video.
-         En desktop se ve el poster del video y luego el video lo tapa.
-         En mobile/reduced-motion el CSS oculta el video y esta imagen queda visible. -->
+    <!-- Imagen de respaldo: queda debajo del video y se ve mientras carga
+         o cuando el CSS lo oculta (reduced-motion). -->
     <img
       class="hero-video__fallback"
       [src]="posterSrc"
-      alt="Santa María Laura"
+      alt=""
       fetchpriority="high"
       loading="eager"
       decoding="async" />
 
-    <div class="hero-video__overlay" aria-hidden="true"></div>
-    <div class="hero-video__mask-top" aria-hidden="true"></div>
-    <div class="hero-video__mask-bottom" aria-hidden="true"></div>
+    <div class="hero-video__shade" aria-hidden="true"></div>
   </div>
 
   <div class="hero-video__content">
-    <span class="hero-video__kicker">Institución Educativa Privada · Abancay, Apurímac</span>
-    <h1 class="hero-video__title">
-      <span class="hero-video__title-brand">Colegio Santa María Laura</span>
-      <span class="hero-video__title-claim">Educación de <em>excelencia</em> en Abancay, Apurímac</span>
+    <h1 id="hero-title" class="hero-video__title">
+      <!-- El nombre ya se ve en el menú; aquí completa el título para buscadores y lectores -->
+      <span class="sr-only">Colegio Santa María Laura.</span>
+      Educación de excelencia en Abancay, Apurímac
     </h1>
-    <p class="hero-video__tagline">
-      Formación integral con excelencia académica y valores cristianos desde 1993.
-      Educación inicial, primaria y secundaria.
-    </p>
+
+    <div class="hero-video__aside">
+      <p class="hero-video__lead">
+        Formamos estudiantes desde 1993 con exigencia académica, valores
+        cristianos y acompañamiento cercano.
+      </p>
+      <div class="hero-video__actions">
+        <a class="hero-video__btn" [href]="visitaUrl" target="_blank" rel="noopener noreferrer">
+          Agendar una visita
+        </a>
+        <a class="hero-video__link" routerLink="/admision">Ver admisión {{ admisionAnio }}</a>
+      </div>
+    </div>
+
+    <div class="hero-video__foot">
+      <nav class="hero-video__levels" aria-label="Niveles educativos">
+        @for (nivel of niveles(); track nivel.link) {
+          <a class="hero-video__level" [routerLink]="nivel.link">
+            <span class="hero-video__level-name">{{ nivel.nombre }}</span>
+            <span class="hero-video__level-age">{{ nivel.rango }}</span>
+          </a>
+        }
+      </nav>
+
+      <button
+        type="button"
+        class="hero-video__toggle"
+        [attr.aria-label]="reproduciendo() ? 'Pausar el video de fondo' : 'Reproducir el video de fondo'"
+        (click)="alternarVideo()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          @if (reproduciendo()) {
+            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+          } @else {
+            <path d="M8 5v14l11-7z" />
+          }
+        </svg>
+      </button>
+    </div>
   </div>
 </section>

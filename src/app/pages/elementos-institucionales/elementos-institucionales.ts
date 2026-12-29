@@ -1,117 +1,94 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto } from '../../shared/foto';
 
-interface ElementoLogo {
-  num: string;
-  title: string;
-  description: string;
-  color: string;
-  colorLabel: string;
-  borderLight?: boolean;
+interface Elemento {
+  titulo: string;
+  texto: string;
+  /** Lado del escudo en el que va el texto. */
+  lado: 'izquierda' | 'derecha';
+  /** Punto del escudo que señala, en % del ancho y del alto de la imagen. */
+  x: number;
+  y: number;
 }
 
 @Component({
   selector: 'app-elementos-institucionales',
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, Cabecera, Cierre],
   templateUrl: './elementos-institucionales.html',
   styleUrl: './elementos-institucionales.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ElementosInstitucionales implements AfterViewInit, OnDestroy {
-  readonly elementos: ElementoLogo[] = [
+export class ElementosInstitucionales {
+  readonly fotoCierre: Foto = {
+    src: '/assets/inicio/cierre-patio.webp',
+    srcset: '/assets/inicio/cierre-patio-960.webp 960w, /assets/inicio/cierre-patio.webp 1646w',
+    alt: 'Patio interior del colegio, con jardín y tres pisos de aulas, iluminado de noche',
+    ancho: 1646,
+    alto: 1015,
+    encuadre: '50% 60%',
+  };
+
+  readonly elementos: Elemento[] = [
     {
-      num: '01',
-      title: 'La Estrella',
-      description:
+      titulo: 'La estrella',
+      texto:
         'Representa la renovación y el nacimiento de una propuesta educativa basada en estándares mundiales.',
-      color: 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)',
-      colorLabel: 'Blanco',
-      borderLight: true,
+      lado: 'izquierda',
+      x: 19,
+      y: 24,
     },
     {
-      num: '02',
-      title: 'La Cruz',
-      description: 'Es señal de nuestro compromiso con los valores cristianos que promovemos.',
-      color: 'linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%)',
-      colorLabel: 'Azul',
+      titulo: 'La cruz',
+      texto: 'Es señal de nuestro compromiso con los valores cristianos que promovemos.',
+      lado: 'derecha',
+      x: 50,
+      y: 12,
     },
     {
-      num: '03',
-      title: 'El Azul',
-      description: 'Representa la confianza que brindamos a nuestra comunidad educativa.',
-      color: 'linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%)',
-      colorLabel: 'Azul',
+      titulo: 'El azul',
+      texto: 'Representa la confianza que brindamos a nuestra comunidad educativa.',
+      lado: 'derecha',
+      x: 87,
+      y: 35.5,
     },
     {
-      num: '04',
-      title: 'El Gris',
-      description: 'Representa nuestra trayectoria, madurez y conocimiento del sector educativo.',
-      color: 'linear-gradient(135deg, #64748B 0%, #94A3B8 100%)',
-      colorLabel: 'Gris',
+      titulo: 'El gris',
+      texto: 'Representa nuestra trayectoria, madurez y conocimiento del sector educativo.',
+      lado: 'derecha',
+      x: 70.5,
+      y: 84,
     },
     {
-      num: '05',
-      title: 'El Rojo',
-      description:
+      titulo: 'El rojo',
+      texto:
         'Refleja el entusiasmo de nuestra propuesta educativa y la juventud y fuerza de nuestros estudiantes.',
-      color: 'linear-gradient(135deg, #C41E3A 0%, #DC2626 100%)',
-      colorLabel: 'Rojo',
+      lado: 'izquierda',
+      x: 32,
+      y: 81,
     },
     {
-      num: '06',
-      title: 'El Blanco',
-      description:
+      titulo: 'El blanco',
+      texto:
         'Representa la modernidad que buscamos forjar mediante la implementación de la tecnología.',
-      color: 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)',
-      colorLabel: 'Blanco',
-      borderLight: true,
+      lado: 'derecha',
+      x: 88,
+      y: 59,
     },
     {
-      num: '07',
-      title: 'Las Letras SML',
-      description:
-        'Inspiradas en la patrona del colegio, Santa María Laura de Jesús Montoya Gottfriedt Upegui.',
-      color: 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)',
-      colorLabel: 'Blanco',
-      borderLight: true,
+      titulo: 'Las letras SML',
+      texto:
+        'Inspiradas en la patrona del colegio, Santa María Laura de Jesús Montoya Upegui.',
+      lado: 'izquierda',
+      x: 14,
+      y: 58,
     },
   ];
 
-  readonly facts = [
-    { value: '7', label: 'Elementos simbólicos' },
-    { value: '3', label: 'Colores institucionales' },
-    { value: '1', label: 'Identidad Laureana' },
-  ];
-
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

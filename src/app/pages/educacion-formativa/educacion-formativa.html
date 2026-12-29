@@ -1,241 +1,107 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero v-hero--primaria" aria-labelledby="ef-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
-    <img
-      src="/assets/nuestras-metas/formacion_integral.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
-  </div>
+<app-cabecera
+  grupo="Servicios"
+  pagina="Educación Formativa"
+  titulo="Educación formativa"
+  texto="Unimos una base académica sólida con pensamiento crítico, valores y habilidades para convivir. Así cada estudiante llega preparado a los retos de hoy."
+  [foto]="fotoCabecera"
+/>
 
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Modelo Educativo</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Educación Formativa</span>
-    </nav>
-
-    <div class="v-hero__content js-reveal">
-      <span class="v-kicker v-kicker--light">Modelo Educativo Laureano</span>
-      <h1 id="ef-hero-title" class="v-hero__title">
-        Formación para<br />
-        la <em>excelencia</em> personal,<br />
-        académica y profesional.
-      </h1>
-      <p class="v-hero__subtitle">
-        Desarrollamos competencias académicas sólidas junto con habilidades socioemocionales,
-        pensamiento crítico y valores que preparan a nuestros estudiantes para los desafíos
-        del mundo actual.
-      </p>
-    </div>
-
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     2. PROPUESTA — Editorial split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="ef-propuesta-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Nuestra propuesta</span>
-        <h2 id="ef-propuesta-title" class="v-split__title">
-          Un <em>sistema educativo</em><br />
-          personalizado e integral.
-        </h2>
-        <p class="v-split__lead">
-          Promovemos la <strong>educación de la persona humana como tal</strong>, fundamentando
-          nuestra acción pedagógica en un ideario común y en un plan curricular integral
-          uniforme y coordinado, desarrollado en un ambiente de libertad y responsabilidad.
-        </p>
-        <p class="v-split__body">
-          A través de metodologías activas, proyectos interdisciplinarios y evaluación
-          formativa creamos un ambiente de aprendizaje que potencia el desarrollo integral
-          de cada estudiante.
-        </p>
-        <div class="v-pills">
-          <span class="v-pill">Competencias académicas</span>
-          <span class="v-pill">Habilidades socioemocionales</span>
-          <span class="v-pill">Pensamiento crítico</span>
-          <span class="v-pill">Valores fundamentales</span>
-        </div>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/nuestras-metas/nuestras-metas-2.jpg"
-            alt="Educación Formativa"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. ABP — Editorial dark band with acronym
-     ============================================================== -->
-<section class="v-section v-section--dark abp-section" aria-labelledby="ef-abp-title">
-  <div class="container">
-    <div class="abp-grid">
-      <div class="abp-grid__lead js-reveal">
-        <span class="v-kicker v-kicker--light">Aquí aplicamos la metodología</span>
-        <div class="abp-acronym" aria-hidden="true">
-          <span>A</span><span>B</span><span>P</span>
-        </div>
-        <h2 id="ef-abp-title" class="abp-full">Aprendizaje Basado en Proyectos</h2>
-        <p class="abp-desc">
-          Una metodología que hace práctico y útil el conocimiento todo el tiempo, promoviendo
-          en nuestros estudiantes el desarrollo de capacidades de alto nivel.
-        </p>
-      </div>
-
-      <ul class="abp-list js-reveal" role="list">
-        @for (b of abpBenefits; track b) {
-          <li>
-            <span class="abp-list__bullet" aria-hidden="true"></span>
-            <span>{{ b }}</span>
-          </li>
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. CARACTERÍSTICAS — Numbered editorial
-     ============================================================== -->
-<section class="v-section" aria-labelledby="ef-caract-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Características distintivas</span>
-      <h2 id="ef-caract-title" class="v-intro__title">
-        Elementos que hacen <em>única</em><br />
-        nuestra propuesta educativa.
-      </h2>
-      <p class="v-intro__sub">
-        Un sistema pedagógico coherente, construido desde la experiencia y alineado con las
-        mejores prácticas educativas.
-      </p>
-    </header>
-
-    <ul class="v-numbered" role="list">
-      @for (p of pillars; track p.num) {
-        <li class="v-numbered__item js-reveal">
-          <span class="v-numbered__number">{{ p.num }}</span>
-          <div class="v-numbered__body">
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-          </div>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. COMPETENCIAS — Attribute grid
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="ef-comp-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Competencias clave</span>
-      <h2 id="ef-comp-title" class="v-intro__title">
-        Habilidades que <em>preparan</em><br />
-        para la vida.
-      </h2>
-    </header>
-
-    <div class="v-attr-grid js-reveal">
-      @for (c of competencias; track c.title) {
-        <article class="v-attr">
-          <h3 class="v-attr__title">{{ c.title }}</h3>
-          <p class="v-attr__text">{{ c.text }}</p>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     6. CONVENIOS — Editorial split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="ef-conv-title">
-  <div class="container">
-    <div class="v-split v-split--reverse">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Convenios institucionales</span>
-        <h2 id="ef-conv-title" class="v-split__title">
-          Asesoramiento <em>pedagógico</em><br />
-          permanente.
-        </h2>
-        <p class="v-split__lead">
-          Contamos con <strong>asesoramiento pedagógico permanente</strong> de Universidades e
-          Instituciones en convenio, tanto nacionales como extranjeras, y una plana docente
-          conformada por profesores egresados de facultades de Educación y áreas de
-          especialización.
-        </p>
-        <p class="v-split__body">
-          Estos convenios nos permiten mantenernos actualizados con las mejores prácticas
-          educativas y garantizar una formación de excelencia para nuestros estudiantes.
-        </p>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/nuestras-metas/nuestras-metas-2.jpg"
-            alt="Convenios institucionales"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     7. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="ef-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/secundaria/secundaria-1.webp" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="ef-cierre-title" class="v-cierre__quote">
-      Educación que <em>forma</em><br />
-      personas, no solo estudiantes.
-    </h2>
-    <p class="v-cierre__text">
-      Conoce nuestra propuesta educativa y cómo acompañamos a cada estudiante en su camino
-      hacia la excelencia.
+<!-- ============================================================
+     1. PROPUESTA
+     ============================================================ -->
+<section class="mitad" aria-labelledby="propuesta-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="propuesta-title" class="titulo">Educamos a la persona completa</h2>
+    <p class="entradilla">
+      Nuestra labor parte de un ideario común y de un plan de estudios coordinado entre todos los
+      grados, en un ambiente de libertad y responsabilidad.
     </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/" class="btn btn--outline-white">Volver al Inicio</a>
-    </div>
+    <p class="parrafo">
+      Trabajamos con metodologías activas, proyectos que unen varias áreas y una evaluación que
+      ayuda a mejorar. El estudiante participa, pregunta y comprueba lo que aprende.
+    </p>
+  </div>
+  <img
+    src="/assets/educacion-formativa/herbario.webp"
+    alt="Dos estudiantes explican su herbario a los compañeros en el Día del Logro"
+    width="1200"
+    height="1010"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<!-- ============================================================
+     2. APRENDIZAJE BASADO EN PROYECTOS
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" aria-labelledby="abp-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="abp-title" class="titulo">Aprendizaje Basado en Proyectos</h2>
+    <p class="entradilla">
+      Con esta metodología, conocida como ABP, el conocimiento se vuelve práctico y útil. Cada
+      proyecto ayuda a desarrollar cinco capacidades.
+    </p>
+  </header>
+
+  <ul class="lista abp" role="list">
+    @for (c of capacidades; track c) {
+      <li class="subtitulo-grande js-reveal">{{ c }}</li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     3. CÓMO TRABAJAMOS
+     ============================================================ -->
+<section class="seccion trabajo" aria-labelledby="trabajo-title">
+  <h2 id="trabajo-title" class="titulo js-reveal">Cómo trabajamos en el aula</h2>
+  <ul class="filas" role="list">
+    @for (m of metodos; track m.titulo) {
+      <li class="js-reveal">
+        <h3 class="subtitulo">{{ m.titulo }}</h3>
+        <p class="parrafo">{{ m.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     4. COMPETENCIAS
+     ============================================================ -->
+<section class="seccion seccion--tenue columnas" aria-labelledby="competencias-title">
+  <h2 id="competencias-title" class="titulo columnas__fijo js-reveal">Lo que se llevan para la vida</h2>
+  <ul class="pares js-reveal" role="list">
+    @for (c of competencias; track c.titulo) {
+      <li>
+        <h3 class="subtitulo">{{ c.titulo }}</h3>
+        <p class="parrafo">{{ c.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     5. ASESORÍA
+     ============================================================ -->
+<section class="seccion columnas" aria-labelledby="asesoria-title">
+  <h2 id="asesoria-title" class="titulo js-reveal">Un equipo que también aprende</h2>
+  <div class="js-reveal">
+    <p class="idea">
+      Universidades e instituciones del Perú y del extranjero nos asesoran de manera permanente a
+      través de convenios.
+    </p>
+    <p class="parrafo">
+      Nuestros profesores egresaron de facultades de Educación y se han especializado en sus áreas.
+      Los convenios les permiten mantenerse al día y mejorar lo que hacen en clase.
+    </p>
+    <a routerLink="/educacion-diferenciada" class="text-link asesoria__enlace">
+      Ver cómo acompañamos a cada estudiante
+    </a>
   </div>
 </section>
+
+<app-cierre
+  titulo="Descubre cómo se aprende aquí"
+  texto="Agenda una visita y te mostramos los proyectos en los que trabajan nuestros estudiantes."
+  [foto]="fotoCierre"
+/>

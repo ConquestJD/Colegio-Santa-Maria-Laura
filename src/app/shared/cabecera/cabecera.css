@@ -1,0 +1,75 @@
+:host { display: block; }
+
+.cab {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  padding-top: calc(var(--menu-alto) + clamp(1.5rem, 3vw, 2.5rem));
+  background: var(--bg-primary);
+}
+
+.cab__texto {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem) clamp(2.5rem, 5.5vw, 5rem);
+  align-items: end;
+  padding-inline: max(var(--pad), calc((100% - 1320px) / 2 + var(--pad)));
+  padding-bottom: clamp(2rem, 3.5vw, 3.25rem);
+}
+
+.cab__ruta { grid-column: 1 / -1; }
+.cab__ruta ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-600);
+}
+.cab__ruta li + li::before {
+  content: '/';
+  margin-inline: 0.625rem;
+  color: var(--text-muted);
+}
+.cab__ruta [aria-current] {
+  font-weight: 600;
+  color: var(--sml-blue-dark);
+}
+.cab__ruta a {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+.cab__ruta a:hover { text-decoration-color: currentColor; }
+
+.cab__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.3rem + 4.6vw, 5.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--sml-blue-dark);
+  text-wrap: balance;
+}
+.cab__lado { padding-bottom: 0.35rem; }
+
+.cab__foto {
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 40vw, 38rem);
+  object-fit: cover;
+}
+
+.cab__pie {
+  padding: 0.75rem max(var(--pad), calc((100% - 1320px) / 2 + var(--pad))) 0;
+  font-size: 0.9375rem;
+  color: var(--text-600);
+}
+
+@media (max-width: 860px) {
+  .cab__texto { grid-template-columns: minmax(0, 1fr); }
+  .cab__lado { max-width: 40rem; }
+}
+
+/* En el móvil la ruta cabe en una línea sin el nombre del grupo, que no es un enlace */
+@media (max-width: 480px) {
+  .cab__grupo { display: none; }
+}

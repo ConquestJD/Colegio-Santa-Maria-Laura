@@ -1,0 +1,37 @@
+<section class="cab" aria-labelledby="cab-title">
+  <div class="cab__texto">
+    <nav class="cab__ruta" aria-label="Ruta de navegación">
+      <ol role="list">
+        <li><a routerLink="/">Inicio</a></li>
+        @if (grupo()) {
+          <li class="cab__grupo">{{ grupo() }}</li>
+        }
+        <li aria-current="page">{{ pagina() }}</li>
+      </ol>
+    </nav>
+    <h1 id="cab-title" class="cab__titulo">{{ titulo() }}</h1>
+    <div class="cab__lado">
+      <p class="entradilla">{{ texto() }}</p>
+      <ng-content />
+    </div>
+  </div>
+
+  @if (foto(); as f) {
+    <img
+      class="cab__foto"
+      [src]="f.src"
+      [attr.srcset]="f.srcset"
+      sizes="100vw"
+      [alt]="f.alt"
+      [attr.width]="f.ancho"
+      [attr.height]="f.alto"
+      [style.object-position]="f.encuadre"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    @if (f.pie) {
+      <p class="cab__pie">{{ f.pie }}</p>
+    }
+  }
+</section>

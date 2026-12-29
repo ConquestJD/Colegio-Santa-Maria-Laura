@@ -1,187 +1,88 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero" aria-labelledby="ff-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
-    <img
-      src="/assets/nuestras-metas/Familia_y_colegio.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
-  </div>
+<app-cabecera
+  grupo="Servicios"
+  pagina="Formación de Familia"
+  titulo="Formación de familia"
+  texto="La educación es una tarea compartida. Familia y colegio trabajamos juntos, con comunicación, compromiso y confianza."
+  [foto]="fotoCabecera"
+/>
 
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Formación</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Formación de Familia</span>
-    </nav>
-
-    <div class="v-hero__content js-reveal">
-      <span class="v-kicker v-kicker--light">Alianza Educativa</span>
-      <h1 id="ff-hero-title" class="v-hero__title">
-        Familia y colegio,<br />
-        <em>unidos</em> por una<br />
-        misma educación.
-      </h1>
-      <p class="v-hero__subtitle">
-        Fortalecemos la alianza entre familia y colegio reconociendo que la educación es una
-        responsabilidad compartida que requiere comunicación, compromiso y colaboración
-        constante.
-      </p>
-    </div>
-
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     2. ALIANZA — Editorial split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="ff-intro-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Alianza educativa</span>
-        <h2 id="ff-intro-title" class="v-split__title">
-          La familia, el <em>primer</em><br />
-          espacio de educación.
-        </h2>
-        <p class="v-split__lead">
-          Creemos firmemente que la educación es más efectiva cuando
-          <strong>familia y colegio trabajan juntos</strong>. Por ello desarrollamos programas
-          de formación para padres, espacios de diálogo y actividades que fortalecen la
-          relación familia-colegio.
-        </p>
-        <p class="v-split__body">
-          El perfil de los padres de familia del Colegio Santa María Laura refleja el
-          compromiso y la responsabilidad que asumen como primeros educadores de sus hijos,
-          trabajando en armonía con la institución para lograr una educación de excelencia.
-        </p>
-        <div class="v-split__highlight">
-          Creamos una red de apoyo sólida para el desarrollo integral de nuestros estudiantes.
-        </div>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/nuestras-metas/nuestras-metas-1.jpg"
-            alt="Formación de Familia"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. PERFIL DE PADRES — Editorial grid
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="ff-perfil-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Perfil de los padres</span>
-      <h2 id="ff-perfil-title" class="v-intro__title">
-        Familias <em>comprometidas</em><br />
-        con una educación de excelencia.
-      </h2>
-      <p class="v-intro__sub">
-        Características que definen a las familias que forman parte de nuestra comunidad
-        educativa Laureana.
-      </p>
-    </header>
-
-    <div class="perfil-grid">
-      @for (p of perfiles; track p.letter) {
-        <article class="perfil-card js-reveal">
-          <span class="perfil-card__letter">{{ p.letter }}</span>
-          <div class="perfil-card__body">
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-          </div>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. FRASE
-     ============================================================== -->
-<section class="v-section v-section--tight" aria-labelledby="ff-frase">
-  <div class="container">
-    <div class="v-frase js-reveal" id="ff-frase">
-      <span class="v-frase__mark" aria-hidden="true">“</span>
-      <p class="v-frase__quote">
-        La familia es el <em>primer ámbito</em> educativo. El colegio, su aliado más
-        cercano.
-      </p>
-      <span class="v-frase__attr">Comunidad Educativa Santa María Laura</span>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. GALERÍA
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="ff-gal-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Encuentros familiares</span>
-      <h2 id="ff-gal-title" class="v-intro__title">
-        Momentos que <em>fortalecen</em><br />
-        la alianza educativa.
-      </h2>
-    </header>
-
-    <div class="v-gallery js-reveal">
-      @for (g of galleries; track g.src) {
-        <figure class="v-gallery__item">
-          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
-          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
-        </figure>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     6. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="ff-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/nuestras-metas/nuestras-metas-1.jpg" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="ff-cierre-title" class="v-cierre__quote">
-      Juntos por la educación<br />
-      de <em>sus hijos</em>.
-    </h2>
-    <p class="v-cierre__text">
-      Conoce cómo trabajamos en alianza con las familias para formar estudiantes íntegros.
+<!-- ============================================================
+     1. ALIANZA
+     ============================================================ -->
+<section class="mitad" aria-labelledby="alianza-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="alianza-title" class="titulo">Todo empieza en casa</h2>
+    <p class="entradilla">
+      Los padres son los primeros educadores de sus hijos. Nuestra tarea es acompañarlos y trabajar
+      en la misma dirección.
     </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/formacion-de-valores" class="btn btn--outline-white">Formación de Valores</a>
-    </div>
+    <p class="parrafo">
+      Por eso ofrecemos formación para padres, espacios de diálogo y actividades que acercan a la
+      familia y al colegio. Así se crea una red de apoyo alrededor de cada estudiante.
+    </p>
   </div>
+  <img
+    src="/assets/infraestructura/proyeccion.webp"
+    alt="Familias sentadas en el patio del colegio durante una charla de bienvenida"
+    width="750"
+    height="480"
+    loading="lazy"
+    decoding="async"
+    style="object-position: 75% 50%"
+  />
 </section>
+
+<!-- ============================================================
+     2. IDEARIO
+     ============================================================ -->
+<section class="seccion seccion--azul frase" aria-label="Lo que creemos sobre la familia">
+  <p class="js-reveal">
+    La familia es el primer lugar donde se educa. El colegio es su aliado más cercano.
+  </p>
+</section>
+
+<!-- ============================================================
+     3. PERFIL DE LAS FAMILIAS
+     ============================================================ -->
+<section class="seccion perfil" aria-labelledby="perfil-title">
+  <header class="perfil__head js-reveal">
+    <h2 id="perfil-title" class="titulo">Cómo son las familias laureanas</h2>
+    <p class="entradilla">Siete rasgos que compartimos y que nos ayudan a educar mejor.</p>
+  </header>
+  <ul class="filas" role="list">
+    @for (r of rasgos; track r.titulo) {
+      <li class="js-reveal">
+        <h3 class="subtitulo">{{ r.titulo }}</h3>
+        <p class="parrafo">{{ r.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     4. ENCUENTROS
+     ============================================================ -->
+<section class="mitad mitad--inversa mitad--tenue" aria-labelledby="encuentros-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="encuentros-title" class="titulo">También nos encontramos para celebrar</h2>
+    <p class="entradilla">
+      Durante el año hay momentos para aprender, conversar y disfrutar en familia. La serenata de
+      aniversario es uno de ellos.
+    </p>
+    <a routerLink="/formacion-de-valores" class="text-link">Ver la formación de valores</a>
+  </div>
+  <img
+    src="/assets/formacion-de-familia/comparsa.webp"
+    alt="Grupo de baile con trajes típicos de colores en la serenata por el aniversario del colegio"
+    width="1700"
+    height="1050"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<app-cierre
+  titulo="Eduquemos juntos a tu hijo"
+  texto="Agenda una visita y conversemos sobre lo que tu familia espera de un colegio."
+  [foto]="fotoCierre"
+/>

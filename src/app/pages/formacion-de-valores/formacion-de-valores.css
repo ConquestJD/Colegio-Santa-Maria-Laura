@@ -1,12 +1,16 @@
 /* ================================================================
-   FORMACIÓN DE VALORES — Page-specific styles
+   FORMACIÓN DE VALORES
+   Secciones, títulos y textos comunes: styles.css (Diseño actual)
    ================================================================ */
-
-:host { display: block; background: #fff; }
-
-.valores-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: clamp(2rem, 4vw, 3rem);
+.principios {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--bg-subtle);
 }
+.principios__titulo {
+  max-width: 15em;
+  padding: clamp(4rem, 7vw, 6.5rem) max(var(--pad), calc((100% - 1320px) / 2 + var(--pad)))
+    clamp(2.25rem, 4vw, 3.5rem);
+  box-sizing: content-box;
+}
+.principios .parrafo { margin-top: 0.75rem; }
+.principios .parrafo + .subtitulo-grande { margin-top: 2.25rem; }

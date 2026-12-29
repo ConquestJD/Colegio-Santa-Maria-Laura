@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "prestart": "node scripts/comprobar-puerto.mjs",
     "start": "ng serve",
     "prebuild": "node scripts/generar-sitemap.mjs",
     "build": "ng build",

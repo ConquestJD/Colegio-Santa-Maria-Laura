@@ -1,99 +1,65 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface PerfilRow {
-  letter: string;
-  title: string;
-  text: string;
-}
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { fotoGrande } from '../../shared/foto';
 
 @Component({
   selector: 'app-formacion-de-familia',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre, RouterLink],
   templateUrl: './formacion-de-familia.html',
   styleUrl: './formacion-de-familia.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FormacionDeFamilia implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '7', label: 'Rasgos del perfil familiar' },
-    { value: '1º', label: 'Educadores del hogar' },
-    { value: '360°', label: 'Alianza educativa' },
+export class FormacionDeFamilia {
+  readonly fotoCabecera = fotoGrande(
+    '/assets/formacion-de-familia/serenata',
+    1700,
+    1050,
+    'Estudiantes bailan con trajes típicos ante las familias en la serenata de aniversario',
+    '50% 35%',
+  );
+
+  readonly fotoCierre = fotoGrande(
+    '/assets/inicio/cierre-patio',
+    1646,
+    1015,
+    'Patio interior del colegio, con jardín y pasillos en cada piso',
+  );
+
+  readonly rasgos = [
+    {
+      titulo: 'Son los primeros educadores',
+      texto: 'Asumen esa responsabilidad con coherencia y están dispuestos a seguir formándose para cumplirla.',
+    },
+    {
+      titulo: 'Viven los valores cristianos en libertad',
+      texto: 'Animan a sus hijos a vivir de acuerdo con la fe, en un ambiente de libertad y respeto.',
+    },
+    {
+      titulo: 'Educan con el ejemplo',
+      texto: 'Cuidan las buenas relaciones en casa y hacen del hogar un lugar donde también se aprende.',
+    },
+    {
+      titulo: 'Se identifican con el colegio',
+      texto: 'Conocen nuestro modelo educativo, sus principios y sus normas, y actúan en coherencia con ellos.',
+    },
+    {
+      titulo: 'Participan',
+      texto: 'Colaboran con la comunidad escolar y apoyan las iniciativas para mejorar el colegio.',
+    },
+    {
+      titulo: 'Cumplen lo acordado',
+      texto: 'Son puntuales y responsables con los compromisos que asumen con la institución.',
+    },
+    {
+      titulo: 'Son abiertos y solidarios',
+      texto: 'Tratan con respeto a las demás familias y se integran en la labor educativa del colegio.',
+    },
   ];
 
-  readonly perfiles: PerfilRow[] = [
-    {
-      letter: 'a',
-      title: 'Compromiso como primeros educadores',
-      text: 'Asumen con responsabilidad y coherencia su rol de primeros educadores, dispuestos a formarse permanentemente para ejercer esta tarea.',
-    },
-    {
-      letter: 'b',
-      title: 'Valores cristianos en libertad',
-      text: 'Cultivan los valores cristianos, incentivando en sus hijos una vida consecuente con los principios de la fe, en un ambiente de libertad y respeto.',
-    },
-    {
-      letter: 'c',
-      title: 'Promotores de valores en la familia',
-      text: 'Crean un ambiente formativo en el hogar a través de la ejemplaridad y el cultivo de buenas relaciones familiares.',
-    },
-    {
-      letter: 'd',
-      title: 'Identificación con el modelo educativo',
-      text: 'Están identificados con el modelo educativo, principios y normas del colegio, y actúan en coherencia con ellos.',
-    },
-    {
-      letter: 'e',
-      title: 'Colaboradores y participativos',
-      text: 'Son solidarios y participativos en la comunidad escolar, apoyando las iniciativas de mejora del colegio.',
-    },
-    {
-      letter: 'f',
-      title: 'Respeto a los compromisos',
-      text: 'Son respetuosos con sus compromisos institucionales, mostrándose puntuales y cumplidos con los mismos.',
-    },
-    {
-      letter: 'g',
-      title: 'Apertura y solidaridad',
-      text: 'Son abiertos, respetuosos y solidarios con las otras familias, integrándose en la acción educadora del colegio.',
-    },
-  ];
-
-  readonly galleries = [
-    { src: '/assets/nuestras-metas/nuestras-metas-2.jpg', caption: 'Formación para padres' },
-    { src: '/assets/nuestras-metas/nuestras-metas-3.webp', caption: 'Eventos familiares' },
-    { src: '/assets/nuestras-metas/nuestras-metas-1.jpg', caption: 'Espacios de diálogo' },
-  ];
-
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

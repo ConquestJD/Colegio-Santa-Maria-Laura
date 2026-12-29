@@ -1,7 +1,9 @@
+import { Foto } from '../../../shared/foto';
+
 /** Texto completo y galería de cada noticia, por slug. Solo se descarga al abrir una noticia. */
 export interface BlogContent {
   contenido: string;
-  galeria?: Array<{ src: string; alt: string }>;
+  galeria?: Foto[];
 }
 
 export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
@@ -9,20 +11,20 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>24 de enero</strong> se celebra el <strong>Día Internacional de la Educación</strong>, una fecha establecida por la Organización de las Naciones Unidas (ONU) para reconocer el papel fundamental que desempeña la educación en la construcción de sociedades más justas, pacíficas y sostenibles. En el <strong>Colegio Santa María Laura de Abancay</strong>, nos unimos a esta celebración mundial reafirmando nuestro compromiso inquebrantable con una educación de calidad, inclusiva y equitativa para todos nuestros estudiantes.</p>
 
-    <h2>El Significado del Día Internacional de la Educación</h2>
+    <h2>El significado del Día Internacional de la Educación</h2>
     <p>Este día nos recuerda que la educación es un derecho humano fundamental y un bien público que debe estar al alcance de todos, sin distinción. La educación no solo transmite conocimientos, sino que también desarrolla habilidades, valores y actitudes que permiten a las personas participar plenamente en la sociedad y contribuir al desarrollo sostenible.</p>
 
-    <h2>Nuestro Compromiso con la Educación de Calidad</h2>
+    <h2>Nuestro compromiso con la educación de calidad</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, entendemos que una educación de calidad va más allá de la transmisión de conocimientos académicos. Nuestro modelo educativo se fundamenta en:</p>
 
     <ul>
-      <li><strong>Educación Personalizada:</strong> Reconocemos que cada estudiante es único y requiere atención individualizada para desarrollar su máximo potencial.</li>
-      <li><strong>Formación Integral:</strong> Desarrollamos no solo las competencias académicas, sino también los valores, habilidades sociales y emocionales de nuestros estudiantes.</li>
-      <li><strong>Metodologías Innovadoras:</strong> Implementamos el Aprendizaje Basado en Proyectos (ABP) y otras metodologías activas que hacen del aprendizaje una experiencia significativa.</li>
-      <li><strong>Inclusión y Equidad:</strong> Trabajamos para que todos nuestros estudiantes, independientemente de sus circunstancias, tengan acceso a una educación de excelencia.</li>
+      <li><strong>Educación personalizada:</strong> Reconocemos que cada estudiante es único y requiere atención individualizada para desarrollar su máximo potencial.</li>
+      <li><strong>Formación integral:</strong> Desarrollamos no solo las competencias académicas, sino también los valores, habilidades sociales y emocionales de nuestros estudiantes.</li>
+      <li><strong>Metodologías innovadoras:</strong> Implementamos el Aprendizaje Basado en Proyectos (ABP) y otras metodologías activas que hacen del aprendizaje una experiencia significativa.</li>
+      <li><strong>Inclusión y equidad:</strong> Trabajamos para que todos nuestros estudiantes, independientemente de sus circunstancias, tengan acceso a una educación de excelencia.</li>
     </ul>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>Para conmemorar este día tan importante, realizamos diversas actividades en nuestra comunidad educativa:</p>
 
     <ul>
@@ -32,7 +34,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reconocimiento a docentes y estudiantes que destacan por su compromiso con la excelencia educativa</li>
     </ul>
 
-    <h2>El Impacto de la Educación en Nuestra Comunidad</h2>
+    <h2>El impacto de la educación en nuestra comunidad</h2>
     <p>La educación que brindamos en el <strong>Colegio Santa María Laura</strong> tiene un impacto profundo en nuestra comunidad de Abancay. Formamos estudiantes que:</p>
 
     <ul>
@@ -42,7 +44,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Contribuyen positivamente a su comunidad y al desarrollo del país</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>El <strong>Día Internacional de la Educación</strong> no es solo una fecha para celebrar, sino también una oportunidad para reflexionar sobre nuestro compromiso continuo con la excelencia educativa. En el <strong>Colegio Santa María Laura</strong>, trabajamos cada día para brindar una educación que transforme vidas y construya un futuro mejor para nuestros estudiantes y nuestra comunidad.</p>
 
     <p>Reafirmamos nuestro compromiso de seguir siendo un referente en educación de calidad en Abancay, Apurímac, formando estudiantes íntegros, competentes y comprometidos con el bien común.</p>
@@ -55,7 +57,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     <h2>¿Qué es el Día del Logro?</h2>
     <p>El <strong>Día del Logro</strong> es una estrategia pedagógica que permite evidenciar los aprendizajes alcanzados por los estudiantes durante el año escolar. Es un espacio donde los estudiantes demuestran sus competencias, habilidades y conocimientos adquiridos a través de la presentación de proyectos, exposiciones, demostraciones prácticas y actividades diversas.</p>
 
-    <h2>Proyectos y Presentaciones Destacadas</h2>
+    <h2>Proyectos y presentaciones destacadas</h2>
     <p>Durante el <strong>Segundo Día del Logro</strong>, nuestros estudiantes de todos los niveles presentaron una gran variedad de proyectos y trabajos que evidenciaron sus aprendizajes:</p>
 
     <h3>Nivel Inicial</h3>
@@ -84,7 +86,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Demostraciones de competencias en diferentes áreas del conocimiento</li>
     </ul>
 
-    <h2>Metodología Aplicada</h2>
+    <h2>Metodología aplicada</h2>
     <p>Los proyectos presentados fueron desarrollados utilizando metodologías activas, especialmente el <strong>Aprendizaje Basado en Proyectos (ABP)</strong>, que permitió a los estudiantes:</p>
 
     <ul>
@@ -95,17 +97,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Aplicar conocimientos de manera práctica y significativa</li>
     </ul>
 
-    <h2>Participación de la Comunidad</h2>
+    <h2>Participación de la comunidad</h2>
     <p>El <strong>Día del Logro</strong> contó con la participación activa de:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Protagonistas principales, presentando sus aprendizajes con orgullo y entusiasmo</li>
       <li><strong>Docentes:</strong> Guiando y acompañando a los estudiantes en sus presentaciones</li>
-      <li><strong>Padres de Familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
+      <li><strong>Padres de familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
       <li><strong>Directivos:</strong> Reconociendo el esfuerzo y dedicación de toda la comunidad educativa</li>
     </ul>
 
-    <h2>Reconocimientos y Logros</h2>
+    <h2>Reconocimientos y logros</h2>
     <p>Durante el evento, se reconocieron diversos logros de nuestros estudiantes:</p>
 
     <ul>
@@ -115,7 +117,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Premios a proyectos que demostraron impacto positivo en la comunidad</li>
     </ul>
 
-    <h2>Impacto en el Aprendizaje</h2>
+    <h2>Impacto en el aprendizaje</h2>
     <p>El <strong>Día del Logro</strong> tiene un impacto significativo en el proceso de aprendizaje de nuestros estudiantes:</p>
 
     <ul>
@@ -126,39 +128,54 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Celebra el esfuerzo y dedicación de toda la comunidad educativa</li>
     </ul>
 
-    <h2>Compromiso con la Excelencia</h2>
+    <h2>Compromiso con la excelencia</h2>
     <p>El <strong>Segundo Día del Logro</strong> refleja nuestro compromiso continuo con la excelencia educativa. En el <strong>Colegio Santa María Laura</strong>, creemos que es fundamental reconocer y celebrar los aprendizajes de nuestros estudiantes, ya que esto fortalece su motivación y les demuestra que su esfuerzo tiene valor y significado.</p>
 
     <p>Continuaremos realizando este tipo de eventos que evidencian la calidad de la educación que brindamos y el compromiso de nuestros estudiantes con su propio aprendizaje y desarrollo integral.</p>
     `,
     galeria: [
-      { src: '/assets/blog/2_dia_del_logro1.jpg', alt: '2do Día del Logro - Momentos del evento' },
-      { src: '/assets/blog/2_dia_del_logro2.jpg', alt: '2do Día del Logro - Presentaciones estudiantiles' },
-      { src: '/assets/blog/2_dia_del_logro3.jpg', alt: '2do Día del Logro - Proyectos destacados' },
-      { src: '/assets/blog/2_dia_del_logro4.jpg', alt: '2do Día del Logro - Celebración de aprendizajes' },
+      {
+        src: '/assets/secundaria/dia-del-logro.webp',
+        ancho: 1900,
+        alto: 928,
+        alt: 'Estudiantes de Secundaria preparan su mesa de Ciencia y Tecnología',
+      },
+      {
+        src: '/assets/secundaria/experimento.webp',
+        ancho: 1100,
+        alto: 1294,
+        alt: 'Una estudiante explica un experimento con dos globos',
+        encuadre: '50% 8%',
+      },
+      {
+        src: '/assets/educacion-formativa/exposicion.webp',
+        ancho: 1900,
+        alto: 937,
+        alt: 'Exposición de los trabajos de Matemática y Comunicación',
+      },
     ],
   },
   'campana-navidad-laureana-solidaria': {
     contenido: `
     <p>La <strong>Campaña Navidad Laureana Solidaria</strong> es una de las iniciativas más significativas del <strong>Colegio Santa María Laura</strong>, donde toda nuestra comunidad educativa se une para llevar alegría, esperanza y apoyo a familias necesitadas de nuestra querida ciudad de Abancay. Esta campaña refleja los valores de solidaridad, generosidad y amor al prójimo que caracterizan a nuestra institución.</p>
 
-    <h2>El Espíritu de la Campaña</h2>
+    <h2>El espíritu de la campaña</h2>
     <p>La <strong>Navidad Laureana Solidaria</strong> nace del deseo de compartir con quienes más lo necesitan, especialmente durante una época tan significativa como la Navidad. Esta iniciativa busca no solo brindar ayuda material, sino también transmitir esperanza, cariño y el mensaje de que nadie está solo en nuestra comunidad.</p>
 
-    <h2>Organización y Participación</h2>
+    <h2>Organización y participación</h2>
     <p>La campaña involucra a toda nuestra comunidad educativa:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Participan activamente en la recolección de donaciones, organización de actividades y entrega de ayuda</li>
-      <li><strong>Padres de Familia:</strong> Contribuyen con donaciones y apoyo logístico</li>
-      <li><strong>Docentes y Personal:</strong> Coordinan y organizan las actividades de la campaña</li>
+      <li><strong>Padres de familia:</strong> Contribuyen con donaciones y apoyo logístico</li>
+      <li><strong>Docentes y personal:</strong> Coordinan y organizan las actividades de la campaña</li>
       <li><strong>Dirección:</strong> Lidera y apoya la iniciativa institucional</li>
     </ul>
 
-    <h2>Actividades Realizadas</h2>
+    <h2>Actividades realizadas</h2>
     <p>Durante la <strong>Campaña Navidad Laureana Solidaria</strong>, se realizaron diversas actividades:</p>
 
-    <h3>Recolección de Donaciones</h3>
+    <h3>Recolección de donaciones</h3>
     <ul>
       <li>Alimentos no perecederos para canastas navideñas</li>
       <li>Juguetes nuevos para niños y niñas</li>
@@ -167,7 +184,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Materiales escolares para el próximo año</li>
     </ul>
 
-    <h3>Actividades de Entrega</h3>
+    <h3>Actividades de entrega</h3>
     <ul>
       <li>Visitas a familias identificadas como necesitadas</li>
       <li>Entrega de canastas navideñas con alimentos y regalos</li>
@@ -175,18 +192,18 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Momentos de compartir y compañía</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>Esta campaña fortalece valores fundamentales en nuestros estudiantes:</p>
 
     <ul>
       <li><strong>Solidaridad:</strong> Aprender a compartir con quienes más lo necesitan</li>
       <li><strong>Generosidad:</strong> Dar sin esperar nada a cambio</li>
       <li><strong>Empatía:</strong> Ponerse en el lugar del otro y comprender sus necesidades</li>
-      <li><strong>Responsabilidad Social:</strong> Reconocer nuestro deber de ayudar a nuestra comunidad</li>
+      <li><strong>Responsabilidad social:</strong> Reconocer nuestro deber de ayudar a nuestra comunidad</li>
       <li><strong>Gratitud:</strong> Valorar lo que tenemos y compartirlo con otros</li>
     </ul>
 
-    <h2>Impacto en la Comunidad</h2>
+    <h2>Impacto en la comunidad</h2>
     <p>La <strong>Campaña Navidad Laureana Solidaria</strong> tiene un impacto positivo tanto en las familias beneficiadas como en nuestra comunidad educativa:</p>
 
     <ul>
@@ -196,7 +213,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Demuestra que la educación va más allá del aula y se extiende a la comunidad</li>
     </ul>
 
-    <h2>Testimonios y Experiencias</h2>
+    <h2>Testimonios y experiencias</h2>
     <p>Los estudiantes que participaron en la campaña compartieron experiencias significativas:</p>
 
     <ul>
@@ -206,29 +223,43 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>"Esta experiencia me enseñó el verdadero significado de la Navidad"</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>La <strong>Campaña Navidad Laureana Solidaria</strong> no es una actividad aislada, sino parte de nuestro compromiso continuo con la formación en valores y la responsabilidad social. En el <strong>Colegio Santa María Laura</strong>, creemos que la educación debe formar ciudadanos comprometidos con el bien común y capaces de contribuir positivamente a su comunidad.</p>
 
     <p>Continuaremos realizando este tipo de iniciativas que fortalecen los valores de nuestros estudiantes y demuestran que la educación va más allá de las aulas, extendiéndose a la construcción de una sociedad más justa y solidaria.</p>
     `,
     galeria: [
-      { src: '/assets/blog/campana_navidad_laureana_solidaria1.jpg', alt: 'Campaña Navidad Laureana Solidaria - Momentos de la campaña' },
-      { src: '/assets/blog/campana_navidad_laureana_solidaria2.jpg', alt: 'Campaña Navidad Laureana Solidaria - Entrega de donaciones' },
-      { src: '/assets/blog/campana_navidad_laureana_solidaria3.jpg', alt: 'Campaña Navidad Laureana Solidaria - Actividades solidarias' },
-      { src: '/assets/blog/campana_navidad_laureana_solidaria4.jpg', alt: 'Campaña Navidad Laureana Solidaria - Compartiendo alegría' },
+      {
+        src: '/assets/blog/noticias/campana-tribuna.webp',
+        ancho: 1500,
+        alto: 997,
+        alt: 'Estudiantes y niños del hogar reunidos en las gradas del patio',
+      },
+      {
+        src: '/assets/formacion-de-valores/entrega.webp',
+        ancho: 1200,
+        alto: 1140,
+        alt: 'Una estudiante entrega un regalo',
+      },
+      {
+        src: '/assets/blog/noticias/campana-entrega.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Entrega de los regalos en el patio del hogar',
+      },
     ],
   },
   'conmemoracion-batalla-ayacucho': {
     contenido: `
     <p>El <strong>9 de diciembre</strong> conmemoramos uno de los acontecimientos más importantes de nuestra historia: la <strong>Batalla de Ayacucho</strong>, librada en 1824, que marcó el fin definitivo del dominio español en América del Sur y consolidó la independencia de nuestro continente. En el <strong>Colegio Santa María Laura</strong>, esta fecha nos invita a reflexionar sobre el valor, la libertad, la identidad nacional y los principios que deben guiar a los ciudadanos peruanos.</p>
 
-    <h2>El Significado Histórico de la Batalla de Ayacucho</h2>
+    <h2>El significado histórico de la Batalla de Ayacucho</h2>
     <p>La <strong>Batalla de Ayacucho</strong>, también conocida como la Batalla de la Quinua, fue el enfrentamiento decisivo de las guerras de independencia hispanoamericanas. Esta batalla, librada en las pampas de Ayacucho, selló la independencia de América del Sur y marcó el fin de casi tres siglos de dominio colonial español en nuestro continente.</p>
 
-    <h2>Actividades de Conmemoración</h2>
+    <h2>Actividades de conmemoración</h2>
     <p>Para conmemorar esta fecha tan importante, realizamos diversas actividades educativas:</p>
 
-    <h3>Reflexiones Históricas</h3>
+    <h3>Reflexiones históricas</h3>
     <ul>
       <li>Charlas sobre el contexto histórico de la batalla</li>
       <li>Análisis de las causas y consecuencias de la independencia</li>
@@ -236,7 +267,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reflexión sobre el significado de la libertad y la independencia</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Representaciones teatrales sobre la batalla</li>
       <li>Creación de murales y trabajos artísticos</li>
@@ -244,25 +275,25 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Recitales de poesía patriótica</li>
     </ul>
 
-    <h3>Proyectos de Investigación</h3>
+    <h3>Proyectos de investigación</h3>
     <ul>
       <li>Investigaciones sobre los héroes de la batalla</li>
       <li>Análisis del impacto de la independencia en el Perú</li>
       <li>Estudios sobre la construcción de la identidad nacional</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La conmemoración de la <strong>Batalla de Ayacucho</strong> nos permite reflexionar sobre valores fundamentales:</p>
 
     <ul>
-      <li><strong>Valor y Coraje:</strong> Los héroes de Ayacucho demostraron un valor extraordinario al luchar por la libertad</li>
+      <li><strong>Valor y coraje:</strong> Los héroes de Ayacucho demostraron un valor extraordinario al luchar por la libertad</li>
       <li><strong>Libertad:</strong> La independencia nos recuerda el valor de la libertad y la importancia de defenderla</li>
-      <li><strong>Identidad Nacional:</strong> La batalla es parte fundamental de nuestra identidad como nación</li>
+      <li><strong>Identidad nacional:</strong> La batalla es parte fundamental de nuestra identidad como nación</li>
       <li><strong>Unidad:</strong> La victoria fue posible gracias a la unión de diferentes pueblos y culturas</li>
       <li><strong>Patriotismo:</strong> El amor a la patria y el compromiso con el bien común</li>
     </ul>
 
-    <h2>Héroes de la Batalla</h2>
+    <h2>Héroes de la batalla</h2>
     <p>Durante las actividades, nuestros estudiantes conocieron y reflexionaron sobre los héroes de la <strong>Batalla de Ayacucho</strong>:</p>
 
     <ul>
@@ -272,7 +303,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Y todos los soldados anónimos que dieron su vida por la libertad</li>
     </ul>
 
-    <h2>Reflexión sobre la Independencia</h2>
+    <h2>Reflexión sobre la independencia</h2>
     <p>La conmemoración nos invita a reflexionar sobre el verdadero significado de la independencia:</p>
 
     <ul>
@@ -282,7 +313,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Debemos honrar la memoria de nuestros héroes siendo buenos ciudadanos</li>
     </ul>
 
-    <h2>Formación de Ciudadanos</h2>
+    <h2>Formación de ciudadanos</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, creemos que conocer nuestra historia es fundamental para formar ciudadanos responsables. La conmemoración de la <strong>Batalla de Ayacucho</strong> nos permite:</p>
 
     <ul>
@@ -292,7 +323,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Inspirar a nuestros estudiantes a ser ciudadanos comprometidos con el bien común</li>
     </ul>
 
-    <h2>Compromiso con la Historia</h2>
+    <h2>Compromiso con la historia</h2>
     <p>La conmemoración de la <strong>Batalla de Ayacucho</strong> refuerza nuestro compromiso de formar estudiantes que conozcan, valoren y honren nuestra historia. En el <strong>Colegio Santa María Laura</strong>, continuaremos promoviendo el conocimiento de nuestra historia patria como parte fundamental de la formación integral de nuestros estudiantes.</p>
     `,
   },
@@ -300,13 +331,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>8 de diciembre</strong> celebramos el <strong>Día de la Inmaculada Concepción</strong>, una de las festividades más importantes del calendario católico. En el <strong>Colegio Santa María Laura</strong>, esta fecha tiene un significado especial, ya que nos invita a reflexionar sobre los valores cristianos que fundamentan nuestro proyecto educativo y la fe que guía nuestra misión de formar estudiantes íntegros y comprometidos con el bien.</p>
 
-    <h2>El Significado de la Inmaculada Concepción</h2>
+    <h2>El significado de la Inmaculada Concepción</h2>
     <p>La <strong>Inmaculada Concepción</strong> es el dogma católico que proclama que la Virgen María fue preservada del pecado original desde el momento de su concepción. Esta celebración nos invita a reflexionar sobre la pureza, la gracia divina y el ejemplo de vida que representa la Virgen María para los cristianos.</p>
 
-    <h2>Celebración en Nuestro Colegio</h2>
+    <h2>Celebración en nuestro colegio</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, conmemoramos esta fecha con diversas actividades que fortalecen nuestra identidad católica y nuestros valores:</p>
 
-    <h3>Actividades Religiosas</h3>
+    <h3>Actividades religiosas</h3>
     <ul>
       <li>Misa especial en honor a la Inmaculada Concepción</li>
       <li>Oración comunitaria con toda la comunidad educativa</li>
@@ -314,7 +345,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades de formación religiosa para estudiantes</li>
     </ul>
 
-    <h3>Actividades Formativas</h3>
+    <h3>Actividades formativas</h3>
     <ul>
       <li>Charlas sobre los valores que representa la Virgen María</li>
       <li>Talleres sobre la importancia de la pureza y la integridad</li>
@@ -322,18 +353,18 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades que promueven el respeto y la dignidad humana</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La celebración del <strong>Día de la Inmaculada Concepción</strong> nos permite reflexionar sobre valores fundamentales:</p>
 
     <ul>
-      <li><strong>Pureza e Integridad:</strong> El ejemplo de la Virgen María nos invita a vivir con pureza de corazón e integridad</li>
+      <li><strong>Pureza e integridad:</strong> El ejemplo de la Virgen María nos invita a vivir con pureza de corazón e integridad</li>
       <li><strong>Humildad:</strong> La humildad de María es un ejemplo para todos</li>
       <li><strong>Obediencia a Dios:</strong> El "sí" de María nos enseña la importancia de seguir la voluntad divina</li>
       <li><strong>Servicio:</strong> María se puso al servicio de los demás, especialmente de su prima Isabel</li>
       <li><strong>Fe:</strong> La fe inquebrantable de María es un modelo para nuestra vida</li>
     </ul>
 
-    <h2>Formación en Valores Cristianos</h2>
+    <h2>Formación en valores cristianos</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, la formación en valores cristianos es parte fundamental de nuestro proyecto educativo. La celebración de la <strong>Inmaculada Concepción</strong> nos permite:</p>
 
     <ul>
@@ -343,10 +374,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formar estudiantes con principios sólidos y valores cristianos</li>
     </ul>
 
-    <h2>Respeto a la Libertad Religiosa</h2>
+    <h2>Respeto a la libertad religiosa</h2>
     <p>Si bien el <strong>Colegio Santa María Laura</strong> tiene una identidad católica, respetamos profundamente la libertad religiosa de todos los miembros de nuestra comunidad. Las actividades religiosas son de carácter voluntario, y quienes profesan otras creencias son tratados con el mismo respeto y consideración.</p>
 
-    <h2>Impacto en la Formación</h2>
+    <h2>Impacto en la formación</h2>
     <p>La celebración del <strong>Día de la Inmaculada Concepción</strong> tiene un impacto positivo en la formación de nuestros estudiantes:</p>
 
     <ul>
@@ -356,7 +387,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formación de una conciencia moral sólida</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>La celebración del <strong>Día de la Inmaculada Concepción</strong> refuerza nuestro compromiso de formar estudiantes con valores cristianos sólidos. En el <strong>Colegio Santa María Laura</strong>, continuaremos promoviendo la formación religiosa y espiritual como parte integral de la educación que brindamos, siempre con respeto a la libertad de conciencia y en un ambiente de tolerancia y comprensión.</p>
     `,
   },
@@ -364,13 +395,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>27 de noviembre</strong> conmemoramos la <strong>Batalla de Tarapacá</strong>, un episodio heroico de la Guerra del Pacífico donde las fuerzas peruanas, a pesar de las adversidades, demostraron un valor extraordinario. En el <strong>Colegio Santa María Laura</strong>, esta fecha nos invita a recordar el heroísmo de nuestros compatriotas y a fortalecer el amor patrio y la identidad nacional en nuestros estudiantes.</p>
 
-    <h2>El Contexto Histórico</h2>
+    <h2>El contexto histórico</h2>
     <p>La <strong>Batalla de Tarapacá</strong> tuvo lugar el 27 de noviembre de 1879, durante la Guerra del Pacífico. A pesar de las dificultades y la inferioridad numérica, las tropas peruanas, lideradas por el coronel Andrés Avelino Cáceres, lograron una victoria significativa que demostró el coraje y la determinación del ejército peruano.</p>
 
-    <h2>Actividades de Conmemoración</h2>
+    <h2>Actividades de conmemoración</h2>
     <p>Para honrar esta fecha histórica, realizamos diversas actividades educativas:</p>
 
-    <h3>Estudios Históricos</h3>
+    <h3>Estudios históricos</h3>
     <ul>
       <li>Análisis del contexto histórico de la Guerra del Pacífico</li>
       <li>Estudio de las estrategias militares utilizadas</li>
@@ -378,7 +409,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reflexión sobre las causas y consecuencias del conflicto</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Creación de murales conmemorativos</li>
       <li>Representaciones teatrales sobre la batalla</li>
@@ -395,7 +426,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Todos los soldados peruanos que lucharon con valentía y honor</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La conmemoración de la <strong>Batalla de Tarapacá</strong> nos permite reflexionar sobre valores fundamentales:</p>
 
     <ul>
@@ -406,7 +437,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Unidad:</strong> La importancia de unirse frente a los desafíos</li>
     </ul>
 
-    <h2>Reflexión sobre la Historia</h2>
+    <h2>Reflexión sobre la historia</h2>
     <p>La conmemoración nos invita a reflexionar sobre:</p>
 
     <ul>
@@ -416,7 +447,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>El deber de honrar la memoria de nuestros héroes siendo buenos ciudadanos</li>
     </ul>
 
-    <h2>Formación de Ciudadanos</h2>
+    <h2>Formación de ciudadanos</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, creemos que conocer nuestra historia es esencial para formar ciudadanos responsables. La conmemoración de la <strong>Batalla de Tarapacá</strong> nos permite:</p>
 
     <ul>
@@ -426,7 +457,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Promover valores de paz, justicia y respeto entre las naciones</li>
     </ul>
 
-    <h2>Compromiso con la Memoria Histórica</h2>
+    <h2>Compromiso con la memoria histórica</h2>
     <p>La conmemoración de la <strong>Batalla de Tarapacá</strong> refuerza nuestro compromiso de mantener viva la memoria histórica. En el <strong>Colegio Santa María Laura</strong>, continuaremos promoviendo el conocimiento de nuestra historia como parte fundamental de la formación integral de nuestros estudiantes, siempre con el objetivo de formar ciudadanos que honren el pasado y trabajen por un futuro mejor para nuestro país.</p>
     `,
   },
@@ -434,13 +465,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>20 de noviembre</strong> celebramos el <strong>Día Universal de los Derechos del Niño</strong>, una fecha establecida por las Naciones Unidas para conmemorar la aprobación de la Convención sobre los Derechos del Niño en 1989. En el <strong>Colegio Santa María Laura</strong>, esta celebración nos invita a reflexionar sobre la importancia de proteger, respetar y promover los derechos fundamentales de todos los niños y niñas.</p>
 
-    <h2>El Significado de los Derechos del Niño</h2>
+    <h2>El significado de los derechos del niño</h2>
     <p>Los derechos del niño son aquellos derechos humanos específicos que reconocen las necesidades especiales de protección y cuidado que requieren los menores de edad. Estos derechos incluyen el derecho a la vida, la educación, la salud, la protección contra el abuso y la explotación, y el derecho a participar en decisiones que les afectan.</p>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>Para conmemorar este día tan importante, realizamos diversas actividades educativas:</p>
 
-    <h3>Talleres sobre Derechos</h3>
+    <h3>Talleres sobre derechos</h3>
     <ul>
       <li>Talleres interactivos sobre los derechos fundamentales de los niños</li>
       <li>Actividades que enseñan a los estudiantes a reconocer y defender sus derechos</li>
@@ -448,7 +479,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades que promueven la igualdad y la no discriminación</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Creación de murales sobre los derechos del niño</li>
       <li>Presentaciones teatrales que representan los derechos fundamentales</li>
@@ -456,19 +487,19 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Exposiciones de trabajos estudiantiles</li>
     </ul>
 
-    <h2>Derechos Fundamentales Promovidos</h2>
+    <h2>Derechos fundamentales promovidos</h2>
     <p>Durante las actividades, enfatizamos los siguientes derechos fundamentales:</p>
 
     <ul>
-      <li><strong>Derecho a la Educación:</strong> Todos los niños tienen derecho a una educación de calidad</li>
-      <li><strong>Derecho a la Salud:</strong> Acceso a servicios de salud adecuados</li>
-      <li><strong>Derecho a la Protección:</strong> Protección contra el abuso, la violencia y la explotación</li>
-      <li><strong>Derecho a la Participación:</strong> Derecho a expresar opiniones y ser escuchados</li>
-      <li><strong>Derecho a la Igualdad:</strong> Todos los niños tienen los mismos derechos, sin discriminación</li>
-      <li><strong>Derecho a la Identidad:</strong> Derecho a un nombre, nacionalidad y familia</li>
+      <li><strong>Derecho a la educación:</strong> Todos los niños tienen derecho a una educación de calidad</li>
+      <li><strong>Derecho a la salud:</strong> Acceso a servicios de salud adecuados</li>
+      <li><strong>Derecho a la protección:</strong> Protección contra el abuso, la violencia y la explotación</li>
+      <li><strong>Derecho a la participación:</strong> Derecho a expresar opiniones y ser escuchados</li>
+      <li><strong>Derecho a la igualdad:</strong> Todos los niños tienen los mismos derechos, sin discriminación</li>
+      <li><strong>Derecho a la identidad:</strong> Derecho a un nombre, nacionalidad y familia</li>
     </ul>
 
-    <h2>Formación en Valores</h2>
+    <h2>Formación en valores</h2>
     <p>La celebración del <strong>Día de los Derechos del Niño</strong> nos permite formar en valores fundamentales:</p>
 
     <ul>
@@ -478,7 +509,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Solidaridad:</strong> Apoyar a otros niños que pueden necesitar ayuda</li>
     </ul>
 
-    <h2>Protección en Nuestro Colegio</h2>
+    <h2>Protección en nuestro colegio</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, estamos comprometidos con la protección de los derechos de todos nuestros estudiantes:</p>
 
     <ul>
@@ -489,17 +520,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Espacios de escucha y apoyo para los estudiantes</li>
     </ul>
 
-    <h2>Involucramiento de la Comunidad</h2>
+    <h2>Involucramiento de la comunidad</h2>
     <p>La celebración involucra a toda nuestra comunidad educativa:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Aprenden sobre sus derechos y cómo defenderlos</li>
       <li><strong>Docentes:</strong> Se capacitan en protección de derechos y detección de situaciones de riesgo</li>
-      <li><strong>Padres de Familia:</strong> Reciben información sobre cómo proteger los derechos de sus hijos</li>
+      <li><strong>Padres de familia:</strong> Reciben información sobre cómo proteger los derechos de sus hijos</li>
       <li><strong>Directivos:</strong> Aseguran que las políticas de protección se implementen correctamente</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>El <strong>Día de los Derechos del Niño</strong> refuerza nuestro compromiso continuo de proteger y promover los derechos de todos nuestros estudiantes. En el <strong>Colegio Santa María Laura</strong>, trabajamos cada día para crear un ambiente donde todos los niños y niñas se sientan seguros, respetados y valorados, y donde sus derechos sean una realidad, no solo una aspiración.</p>
     `,
   },
@@ -507,7 +538,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>17 de noviembre</strong> celebramos el <strong>Día de la Educación Primaria</strong>, una fecha que nos invita a reconocer la importancia fundamental de esta etapa educativa en la formación integral de nuestros estudiantes. En el <strong>Colegio Santa María Laura</strong>, la educación primaria es considerada la base sólida sobre la cual se construyen todos los aprendizajes posteriores y se desarrollan las competencias fundamentales para la vida.</p>
 
-    <h2>La Importancia de la Educación Primaria</h2>
+    <h2>La importancia de la educación primaria</h2>
     <p>La <strong>educación primaria</strong> es la etapa educativa que comprende los primeros años de escolaridad formal (de 6 a 11 años aproximadamente). Esta etapa es fundamental porque:</p>
 
     <ul>
@@ -518,10 +549,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Prepara para los desafíos académicos y personales futuros</li>
     </ul>
 
-    <h2>Nuestro Modelo de Educación Primaria</h2>
+    <h2>Nuestro modelo de educación primaria</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, nuestra propuesta de educación primaria se caracteriza por:</p>
 
-    <h3>Formación Integral</h3>
+    <h3>Formación integral</h3>
     <ul>
       <li>Desarrollo de competencias académicas sólidas</li>
       <li>Formación en valores y principios</li>
@@ -529,7 +560,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Fomento de la creatividad y el pensamiento crítico</li>
     </ul>
 
-    <h3>Metodologías Activas</h3>
+    <h3>Metodologías activas</h3>
     <ul>
       <li>Aprendizaje Basado en Proyectos (ABP)</li>
       <li>Uso de tecnología educativa</li>
@@ -537,10 +568,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades prácticas y experimentales</li>
     </ul>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>Para celebrar el <strong>Día de la Educación Primaria</strong>, realizamos diversas actividades:</p>
 
-    <h3>Presentaciones de Aprendizajes</h3>
+    <h3>Presentaciones de aprendizajes</h3>
     <ul>
       <li>Exposición de proyectos desarrollados por los estudiantes</li>
       <li>Demostraciones de competencias adquiridas</li>
@@ -548,7 +579,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Muestras de habilidades desarrolladas</li>
     </ul>
 
-    <h3>Actividades Recreativas</h3>
+    <h3>Actividades recreativas</h3>
     <ul>
       <li>Juegos educativos que refuerzan aprendizajes</li>
       <li>Actividades deportivas y de recreación</li>
@@ -556,7 +587,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Celebraciones que unen a toda la comunidad primaria</li>
     </ul>
 
-    <h2>Competencias Desarrolladas</h2>
+    <h2>Competencias desarrolladas</h2>
     <p>En nuestra educación primaria, desarrollamos competencias fundamentales:</p>
 
     <ul>
@@ -564,10 +595,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Matemáticas:</strong> Razonamiento lógico, resolución de problemas y pensamiento matemático</li>
       <li><strong>Ciencias:</strong> Observación, experimentación y pensamiento científico</li>
       <li><strong>Valores:</strong> Respeto, responsabilidad, honestidad y solidaridad</li>
-      <li><strong>Habilidades Sociales:</strong> Trabajo en equipo, comunicación y resolución de conflictos</li>
+      <li><strong>Habilidades sociales:</strong> Trabajo en equipo, comunicación y resolución de conflictos</li>
     </ul>
 
-    <h2>El Rol de los Docentes</h2>
+    <h2>El rol de los docentes</h2>
     <p>Nuestros docentes de primaria desempeñan un rol fundamental:</p>
 
     <ul>
@@ -578,7 +609,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Forman en valores y principios fundamentales</li>
     </ul>
 
-    <h2>Participación de las Familias</h2>
+    <h2>Participación de las familias</h2>
     <p>Reconocemos que la educación primaria es una tarea compartida:</p>
 
     <ul>
@@ -588,7 +619,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Ofrecemos orientación y apoyo a los padres</li>
     </ul>
 
-    <h2>Preparación para el Futuro</h2>
+    <h2>Preparación para el futuro</h2>
     <p>La educación primaria en el <strong>Colegio Santa María Laura</strong> prepara a nuestros estudiantes para:</p>
 
     <ul>
@@ -598,32 +629,47 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formar una base sólida de valores y principios</li>
     </ul>
 
-    <h2>Compromiso con la Excelencia</h2>
+    <h2>Compromiso con la excelencia</h2>
     <p>El <strong>Día de la Educación Primaria</strong> refuerza nuestro compromiso de brindar una educación primaria de excelencia. En el <strong>Colegio Santa María Laura</strong>, continuaremos trabajando para que nuestros estudiantes de primaria reciban la mejor formación posible, estableciendo bases sólidas que les permitan alcanzar su máximo potencial y convertirse en ciudadanos responsables y comprometidos con el bien común.</p>
     `,
     galeria: [
-      { src: '/assets/blog/dia_educacion_primaria1.jpg', alt: 'Día de la Educación Primaria - Actividades del evento' },
-      { src: '/assets/blog/dia_educacion_primaria2.jpg', alt: 'Día de la Educación Primaria - Presentaciones estudiantiles' },
-      { src: '/assets/blog/dia_educacion_primaria3.jpg', alt: 'Día de la Educación Primaria - Momentos especiales' },
-      { src: '/assets/blog/dia_educacion_primaria4.jpg', alt: 'Día de la Educación Primaria - Celebración educativa' },
+      {
+        src: '/assets/educacion-diferenciada/cabecera.webp',
+        ancho: 1900,
+        alto: 1048,
+        alt: 'Un niño vestido de mariachi canta junto a sus compañeros',
+      },
+      {
+        src: '/assets/formacion-de-valores/teclado.webp',
+        ancho: 1100,
+        alto: 860,
+        alt: 'Una estudiante toca el teclado',
+        encuadre: '50% 70%',
+      },
+      {
+        src: '/assets/blog/noticias/primaria-personajes.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Personajes disfrazados animan la celebración',
+      },
     ],
   },
   'dia-internacional-violencia-acoso-escolar': {
     contenido: `
     <p>El <strong>primer jueves de noviembre</strong> se conmemora el <strong>Día Internacional contra la Violencia y el Acoso Escolar</strong>, una fecha establecida por la UNESCO para sensibilizar sobre la importancia de prevenir y erradicar todas las formas de violencia y acoso en los entornos educativos. En el <strong>Colegio Santa María Laura</strong>, esta fecha nos invita a reflexionar sobre nuestro compromiso continuo de crear ambientes seguros, respetuosos e inclusivos donde todos nuestros estudiantes puedan desarrollarse plenamente.</p>
 
-    <h2>El Problema de la Violencia y el Acoso Escolar</h2>
+    <h2>El problema de la violencia y el acoso escolar</h2>
     <p>La violencia y el acoso escolar son problemas que afectan a millones de estudiantes en todo el mundo. Estas conductas pueden manifestarse de diversas formas:</p>
 
     <ul>
-      <li><strong>Acoso Físico:</strong> Agresiones físicas, golpes, empujones</li>
-      <li><strong>Acoso Verbal:</strong> Insultos, burlas, apodos ofensivos, amenazas</li>
-      <li><strong>Acoso Social:</strong> Exclusión, aislamiento, difusión de rumores</li>
+      <li><strong>Acoso físico:</strong> Agresiones físicas, golpes, empujones</li>
+      <li><strong>Acoso verbal:</strong> Insultos, burlas, apodos ofensivos, amenazas</li>
+      <li><strong>Acoso social:</strong> Exclusión, aislamiento, difusión de rumores</li>
       <li><strong>Ciberacoso:</strong> Acoso a través de redes sociales, mensajes ofensivos, difusión de contenido sin consentimiento</li>
-      <li><strong>Acoso por Discriminación:</strong> Basado en género, raza, religión, orientación sexual, discapacidad, etc.</li>
+      <li><strong>Acoso por discriminación:</strong> Basado en género, raza, religión, orientación sexual, discapacidad, etc.</li>
     </ul>
 
-    <h2>Nuestro Compromiso con la Convivencia Escolar</h2>
+    <h2>Nuestro compromiso con la convivencia escolar</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, estamos comprometidos con la creación de un ambiente escolar seguro y respetuoso. Nuestro enfoque se basa en:</p>
 
     <h3>Prevención</h3>
@@ -634,7 +680,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formación continua de docentes en detección y prevención del acoso</li>
     </ul>
 
-    <h3>Detección Temprana</h3>
+    <h3>Detección temprana</h3>
     <ul>
       <li>Protocolos claros para identificar situaciones de acoso o violencia</li>
       <li>Canales de comunicación abiertos para que estudiantes y familias reporten situaciones</li>
@@ -642,7 +688,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Espacios de confianza donde los estudiantes se sientan seguros para hablar</li>
     </ul>
 
-    <h3>Intervención Efectiva</h3>
+    <h3>Intervención efectiva</h3>
     <ul>
       <li>Protocolos de actuación inmediata ante situaciones de acoso</li>
       <li>Acompañamiento a estudiantes afectados y sus familias</li>
@@ -650,10 +696,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Seguimiento continuo para asegurar la resolución del conflicto</li>
     </ul>
 
-    <h2>Actividades de Conmemoración</h2>
+    <h2>Actividades de conmemoración</h2>
     <p>Para conmemorar este día tan importante, realizamos diversas actividades:</p>
 
-    <h3>Talleres y Charlas</h3>
+    <h3>Talleres y charlas</h3>
     <ul>
       <li>Talleres sobre reconocimiento y prevención del acoso escolar</li>
       <li>Charlas sobre el impacto de la violencia en el desarrollo de los estudiantes</li>
@@ -661,7 +707,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formación sobre el uso responsable de las redes sociales</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Creación de murales sobre convivencia escolar</li>
       <li>Presentaciones teatrales que abordan el tema del acoso</li>
@@ -669,7 +715,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades que promueven la inclusión y el respeto</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La conmemoración de este día nos permite fortalecer valores fundamentales:</p>
 
     <ul>
@@ -680,17 +726,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Solidaridad:</strong> Apoyar a quienes pueden estar siendo afectados</li>
     </ul>
 
-    <h2>El Papel de la Comunidad Educativa</h2>
+    <h2>El papel de la comunidad educativa</h2>
     <p>Todos los miembros de nuestra comunidad educativa tienen un papel importante:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Ser respetuosos, inclusivos y reportar situaciones de acoso</li>
       <li><strong>Docentes:</strong> Crear ambientes seguros, detectar situaciones y actuar oportunamente</li>
-      <li><strong>Padres de Familia:</strong> Educar en valores, estar atentos y comunicarse con el colegio</li>
+      <li><strong>Padres de familia:</strong> Educar en valores, estar atentos y comunicarse con el colegio</li>
       <li><strong>Directivos:</strong> Establecer políticas claras y asegurar su implementación</li>
     </ul>
 
-    <h2>Impacto en el Aprendizaje</h2>
+    <h2>Impacto en el aprendizaje</h2>
     <p>Un ambiente libre de violencia y acoso es fundamental para el aprendizaje:</p>
 
     <ul>
@@ -700,7 +746,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>La convivencia pacífica permite que todos los estudiantes alcancen su potencial</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>El <strong>Día Internacional contra la Violencia y el Acoso Escolar</strong> refuerza nuestro compromiso continuo de crear y mantener un ambiente escolar seguro, respetuoso e inclusivo. En el <strong>Colegio Santa María Laura</strong>, trabajamos cada día para prevenir, detectar y erradicar cualquier forma de violencia o acoso, asegurando que todos nuestros estudiantes puedan desarrollarse en un ambiente que promueva su bienestar integral y su aprendizaje.</p>
 
     <p>Continuaremos fortaleciendo nuestras políticas y prácticas de convivencia escolar, porque creemos firmemente que solo en un ambiente seguro y respetuoso nuestros estudiantes pueden alcanzar su máximo potencial y desarrollar todas sus capacidades.</p>
@@ -710,13 +756,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>3 de noviembre</strong> celebramos con gran orgullo y alegría el <strong>151 aniversario</strong> de nuestra querida ciudad de <strong>Abancay</strong>, capital de la región Apurímac. En el <strong>Colegio Santa María Laura</strong>, esta fecha tiene un significado especial, ya que nos permite honrar la historia, cultura y tradiciones de la ciudad que nos acoge y que es parte fundamental de nuestra identidad institucional.</p>
 
-    <h2>La Historia de Abancay</h2>
+    <h2>La historia de Abancay</h2>
     <p>Abancay fue fundada el <strong>3 de noviembre de 1873</strong>, durante el gobierno del presidente Manuel Pardo. La ciudad se encuentra en un valle privilegiado, rodeada de montañas y bañada por el río Pachachaca. Su nombre proviene del quechua "Abanccay", que significa "tierra de azucenas", haciendo referencia a las flores que crecían en la zona.</p>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>Para celebrar este aniversario tan importante, nuestra comunidad educativa participó en diversas actividades:</p>
 
-    <h3>Actividades Históricas y Culturales</h3>
+    <h3>Actividades históricas y culturales</h3>
     <ul>
       <li>Investigaciones sobre la historia de Abancay y su fundación</li>
       <li>Estudios sobre los personajes ilustres de nuestra ciudad</li>
@@ -724,7 +770,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reflexiones sobre la identidad cultural abanquina</li>
     </ul>
 
-    <h3>Expresiones Artísticas</h3>
+    <h3>Expresiones artísticas</h3>
     <ul>
       <li>Creación de murales que representan la historia y cultura de Abancay</li>
       <li>Presentaciones de danzas tradicionales de Apurímac</li>
@@ -732,7 +778,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Exposiciones de trabajos artísticos inspirados en Abancay</li>
     </ul>
 
-    <h3>Participación Cívica</h3>
+    <h3>Participación cívica</h3>
     <ul>
       <li>Participación en desfiles y actividades cívicas de la ciudad</li>
       <li>Presentaciones escolares en eventos municipales</li>
@@ -740,17 +786,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Proyectos de servicio a la comunidad abanquina</li>
     </ul>
 
-    <h2>La Identidad Abanquina</h2>
+    <h2>La identidad abanquina</h2>
     <p>Abancay se caracteriza por su rica identidad cultural que combina:</p>
 
     <ul>
-      <li><strong>Tradiciones Andinas:</strong> Costumbres y tradiciones que se remontan a épocas prehispánicas</li>
-      <li><strong>Herencia Colonial:</strong> Influencias de la época colonial que se reflejan en la arquitectura y cultura</li>
-      <li><strong>Diversidad Cultural:</strong> Una ciudad que acoge diversas expresiones culturales</li>
-      <li><strong>Valores Comunitarios:</strong> El sentido de comunidad y solidaridad que caracteriza a los abanquinos</li>
+      <li><strong>Tradiciones andinas:</strong> Costumbres y tradiciones que se remontan a épocas prehispánicas</li>
+      <li><strong>Herencia colonial:</strong> Influencias de la época colonial que se reflejan en la arquitectura y cultura</li>
+      <li><strong>Diversidad cultural:</strong> Una ciudad que acoge diversas expresiones culturales</li>
+      <li><strong>Valores comunitarios:</strong> El sentido de comunidad y solidaridad que caracteriza a los abanquinos</li>
     </ul>
 
-    <h2>Nuestro Vínculo con Abancay</h2>
+    <h2>Nuestro vínculo con Abancay</h2>
     <p>El <strong>Colegio Santa María Laura</strong> tiene un vínculo profundo con Abancay:</p>
 
     <ul>
@@ -760,7 +806,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Nos sentimos orgullosos de ser parte de esta ciudad y de contribuir a su crecimiento</li>
     </ul>
 
-    <h2>Personajes Ilustres de Abancay</h2>
+    <h2>Personajes ilustres de Abancay</h2>
     <p>Durante las actividades, nuestros estudiantes conocieron a algunos de los personajes ilustres de Abancay:</p>
 
     <ul>
@@ -770,7 +816,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Ciudadanos que han trabajado por el bienestar de la comunidad</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La celebración del aniversario de Abancay nos permite fortalecer valores importantes:</p>
 
     <ul>
@@ -781,7 +827,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Responsabilidad:</strong> Responsabilidad de contribuir positivamente a nuestra comunidad</li>
     </ul>
 
-    <h2>El Futuro de Abancay</h2>
+    <h2>El futuro de Abancay</h2>
     <p>Al celebrar el aniversario de Abancay, también reflexionamos sobre su futuro:</p>
 
     <ul>
@@ -791,7 +837,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>El papel de los jóvenes en la construcción del futuro de Abancay</li>
     </ul>
 
-    <h2>Compromiso con Nuestra Ciudad</h2>
+    <h2>Compromiso con nuestra ciudad</h2>
     <p>El <strong>151 aniversario de Abancay</strong> refuerza nuestro compromiso de seguir siendo una institución educativa que contribuye al desarrollo de nuestra querida ciudad. En el <strong>Colegio Santa María Laura</strong>, continuaremos formando estudiantes que se sientan orgullosos de ser abanquinos, que conozcan y valoren su historia y cultura, y que estén comprometidos con el bienestar y desarrollo de Abancay.</p>
 
     <p>¡Feliz 151 aniversario, querida ciudad de Abancay! Que sigas creciendo y prosperando, y que sigamos siendo parte de tu historia y de tu futuro.</p>
@@ -801,10 +847,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>En el <strong>Colegio Santa María Laura</strong>, reconocemos que la familia es el primer y más importante espacio educativo. Por ello, reflexionamos sobre la <strong>importancia de comer en familia</strong>, una práctica que, aunque simple, tiene un impacto profundo en el desarrollo integral de nuestros estudiantes y en el fortalecimiento de los vínculos familiares.</p>
 
-    <h2>El Valor de las Comidas Familiares</h2>
+    <h2>El valor de las comidas familiares</h2>
     <p>Compartir las comidas en familia es mucho más que simplemente alimentarse juntos. Es un momento especial que ofrece múltiples beneficios:</p>
 
-    <h3>Fortalecimiento de Vínculos Afectivos</h3>
+    <h3>Fortalecimiento de vínculos afectivos</h3>
     <ul>
       <li>Las comidas familiares crean espacios de encuentro y comunicación</li>
       <li>Permiten que los miembros de la familia se conozcan mejor</li>
@@ -812,7 +858,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Crean recuerdos positivos que perduran toda la vida</li>
     </ul>
 
-    <h3>Transmisión de Valores</h3>
+    <h3>Transmisión de valores</h3>
     <ul>
       <li>Es un momento ideal para enseñar valores como el respeto, la gratitud y la generosidad</li>
       <li>Se transmiten tradiciones familiares y culturales</li>
@@ -820,7 +866,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Se fomenta el trabajo en equipo al preparar y servir la comida</li>
     </ul>
 
-    <h3>Desarrollo de Habilidades Sociales</h3>
+    <h3>Desarrollo de habilidades sociales</h3>
     <ul>
       <li>Los niños aprenden a conversar y escuchar</li>
       <li>Desarrollan habilidades de comunicación</li>
@@ -828,17 +874,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Practican la empatía y el respeto por los demás</li>
     </ul>
 
-    <h2>Beneficios para el Desarrollo de los Niños</h2>
+    <h2>Beneficios para el desarrollo de los niños</h2>
     <p>Numerosos estudios han demostrado que las comidas familiares regulares tienen beneficios significativos para el desarrollo de los niños:</p>
 
-    <h3>Desarrollo Académico</h3>
+    <h3>Desarrollo académico</h3>
     <ul>
       <li>Los niños que comen regularmente en familia tienen mejor rendimiento académico</li>
       <li>Desarrollan mejor vocabulario y habilidades de comunicación</li>
       <li>Mejoran su capacidad de atención y concentración</li>
     </ul>
 
-    <h3>Bienestar Emocional</h3>
+    <h3>Bienestar emocional</h3>
     <ul>
       <li>Mayor autoestima y confianza</li>
       <li>Menor riesgo de depresión y ansiedad</li>
@@ -846,7 +892,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Mayor sentido de seguridad y estabilidad</li>
     </ul>
 
-    <h3>Hábitos Saludables</h3>
+    <h3>Hábitos saludables</h3>
     <ul>
       <li>Mejor alimentación y nutrición</li>
       <li>Menor riesgo de trastornos alimentarios</li>
@@ -854,24 +900,24 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Mayor conocimiento sobre nutrición</li>
     </ul>
 
-    <h3>Prevención de Conductas de Riesgo</h3>
+    <h3>Prevención de conductas de riesgo</h3>
     <ul>
       <li>Menor probabilidad de consumo de alcohol y drogas</li>
       <li>Menor riesgo de conductas delictivas</li>
       <li>Mejor toma de decisiones</li>
     </ul>
 
-    <h2>Cómo Hacer de las Comidas Familiares un Momento Especial</h2>
+    <h2>Cómo hacer de las comidas familiares un momento especial</h2>
     <p>Para aprovechar al máximo las comidas familiares, es importante:</p>
 
-    <h3>Establecer Rutinas</h3>
+    <h3>Establecer rutinas</h3>
     <ul>
       <li>Intentar comer juntos al menos una vez al día</li>
       <li>Establecer horarios regulares para las comidas</li>
       <li>Hacer de las comidas familiares una prioridad</li>
     </ul>
 
-    <h3>Crear un Ambiente Positivo</h3>
+    <h3>Crear un ambiente positivo</h3>
     <ul>
       <li>Evitar discusiones o temas conflictivos durante las comidas</li>
       <li>Mantener un ambiente relajado y agradable</li>
@@ -879,14 +925,14 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Enfocarse en la conversación y el disfrute del momento</li>
     </ul>
 
-    <h3>Involucrar a Todos</h3>
+    <h3>Involucrar a todos</h3>
     <ul>
       <li>Involucrar a los niños en la preparación de las comidas</li>
       <li>Asignar tareas apropiadas para cada edad</li>
       <li>Hacer que todos se sientan parte del proceso</li>
     </ul>
 
-    <h3>Fomentar la Comunicación</h3>
+    <h3>Fomentar la comunicación</h3>
     <ul>
       <li>Hacer preguntas abiertas que inviten a la conversación</li>
       <li>Escuchar activamente lo que cada miembro tiene que decir</li>
@@ -894,17 +940,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Celebrar logros y apoyar en dificultades</li>
     </ul>
 
-    <h2>Desafíos y Soluciones</h2>
+    <h2>Desafíos y soluciones</h2>
     <p>Reconocemos que en la vida moderna puede ser difícil encontrar tiempo para comer en familia. Algunas soluciones prácticas incluyen:</p>
 
     <ul>
       <li><strong>Planificación:</strong> Planificar las comidas con anticipación</li>
       <li><strong>Flexibilidad:</strong> Adaptar los horarios cuando sea necesario</li>
-      <li><strong>Calidad sobre Cantidad:</strong> Aunque no sea todos los días, hacer que cada comida familiar sea significativa</li>
-      <li><strong>Otras Comidas:</strong> Si la cena no es posible, intentar desayunar o almorzar juntos</li>
+      <li><strong>Calidad sobre cantidad:</strong> Aunque no sea todos los días, hacer que cada comida familiar sea significativa</li>
+      <li><strong>Otras comidas:</strong> Si la cena no es posible, intentar desayunar o almorzar juntos</li>
     </ul>
 
-    <h2>El Papel del Colegio</h2>
+    <h2>El papel del colegio</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, apoyamos a las familias en este importante aspecto:</p>
 
     <ul>
@@ -914,7 +960,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Valoramos el trabajo que las familias hacen en casa</li>
     </ul>
 
-    <h2>Compromiso con la Formación Familiar</h2>
+    <h2>Compromiso con la formación familiar</h2>
     <p>La reflexión sobre la <strong>importancia de comer en familia</strong> forma parte de nuestro compromiso de apoyar a las familias en la formación integral de sus hijos. En el <strong>Colegio Santa María Laura</strong>, creemos que la educación es una tarea compartida entre la familia y el colegio, y que momentos simples como las comidas familiares tienen un impacto profundo en el desarrollo de nuestros estudiantes.</p>
 
     <p>Invitamos a todas las familias a hacer de las comidas familiares un momento especial, un tiempo para fortalecer vínculos, transmitir valores y crear recuerdos que perdurarán toda la vida.</p>
@@ -924,13 +970,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>1 de noviembre</strong> celebramos el <strong>Día de Todos los Santos</strong>, una fecha especial en el calendario católico que nos invita a recordar y honrar a nuestros seres queridos que han partido, así como a todos los santos que han vivido una vida ejemplar. En el <strong>Colegio Santa María Laura</strong>, esta celebración nos permite reflexionar sobre la vida, la memoria, los valores que nos legaron nuestros antepasados y la importancia de mantener viva su herencia.</p>
 
-    <h2>El Significado del Día de Todos los Santos</h2>
+    <h2>El significado del Día de Todos los Santos</h2>
     <p>El <strong>Día de Todos los Santos</strong> es una celebración que tiene profundas raíces en la tradición católica. Es un día para honrar no solo a los santos canonizados, sino también a todas las personas que han vivido una vida de fe, amor y servicio, y que ahora están en la presencia de Dios.</p>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>En nuestro colegio, conmemoramos esta fecha con diversas actividades que nos permiten reflexionar y honrar la memoria:</p>
 
-    <h3>Actividades Religiosas</h3>
+    <h3>Actividades religiosas</h3>
     <ul>
       <li>Misa especial en honor a Todos los Santos</li>
       <li>Oración comunitaria por nuestros seres queridos difuntos</li>
@@ -938,7 +984,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades de formación religiosa sobre el significado de la santidad</li>
     </ul>
 
-    <h3>Actividades de Memoria</h3>
+    <h3>Actividades de memoria</h3>
     <ul>
       <li>Espacios para que los estudiantes compartan recuerdos de sus seres queridos</li>
       <li>Creación de álbumes o murales conmemorativos</li>
@@ -946,14 +992,14 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actividades que promueven la gratitud por la vida y el legado de otros</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Creación de trabajos artísticos que honran la memoria</li>
       <li>Presentaciones sobre la vida de santos y personas ejemplares</li>
       <li>Actividades que expresan la esperanza y la fe en la vida eterna</li>
     </ul>
 
-    <h2>Valores que Reflexionamos</h2>
+    <h2>Valores que reflexionamos</h2>
     <p>El <strong>Día de Todos los Santos</strong> nos invita a reflexionar sobre valores fundamentales:</p>
 
     <ul>
@@ -964,7 +1010,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Amor:</strong> El amor que trasciende la muerte y nos une con nuestros seres queridos</li>
     </ul>
 
-    <h2>El Legado de Nuestros Antepasados</h2>
+    <h2>El legado de nuestros antepasados</h2>
     <p>Esta celebración nos invita a reflexionar sobre el legado que recibimos:</p>
 
     <ul>
@@ -974,7 +1020,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li><strong>Amor:</strong> El amor incondicional que nos dieron</li>
     </ul>
 
-    <h2>Formación en Valores</h2>
+    <h2>Formación en valores</h2>
     <p>La celebración del <strong>Día de Todos los Santos</strong> nos permite formar en valores importantes:</p>
 
     <ul>
@@ -984,7 +1030,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Desarrollar el sentido de continuidad y legado</li>
     </ul>
 
-    <h2>Santos y Personas Ejemplares</h2>
+    <h2>Santos y personas ejemplares</h2>
     <p>Durante las actividades, nuestros estudiantes conocen sobre:</p>
 
     <ul>
@@ -994,7 +1040,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>La llamada universal a la santidad</li>
     </ul>
 
-    <h2>La Tradición en Nuestra Región</h2>
+    <h2>La tradición en nuestra región</h2>
     <p>En Apurímac y Abancay, el <strong>Día de Todos los Santos</strong> tiene un significado especial:</p>
 
     <ul>
@@ -1004,7 +1050,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Se mantienen vivas las tradiciones culturales</li>
     </ul>
 
-    <h2>Impacto en la Formación</h2>
+    <h2>Impacto en la formación</h2>
     <p>La celebración de esta fecha tiene un impacto positivo en la formación de nuestros estudiantes:</p>
 
     <ul>
@@ -1014,7 +1060,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Fomenta la gratitud y el reconocimiento</li>
     </ul>
 
-    <h2>Compromiso con la Tradición y la Fe</h2>
+    <h2>Compromiso con la tradición y la fe</h2>
     <p>El <strong>Día de Todos los Santos</strong> refuerza nuestro compromiso de formar estudiantes que valoren la memoria, la tradición y la fe. En el <strong>Colegio Santa María Laura</strong>, continuaremos promoviendo celebraciones que honren a nuestros seres queridos y que fortalezcan los valores que fundamentan nuestra identidad católica y nuestra cultura.</p>
 
     <p>Que esta celebración nos recuerde la importancia de vivir una vida de valores, de servicio y de amor, para que algún día también seamos recordados como personas que contribuyeron positivamente a la vida de otros.</p>
@@ -1024,13 +1070,13 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>La <strong>Serenata Laureana</strong> fue una noche extraordinaria que llenó nuestro colegio de música, arte y tradición. Este evento especial reunió a toda nuestra comunidad educativa para celebrar el talento artístico de nuestros estudiantes y disfrutar de una velada llena de emociones, creatividad y expresión cultural.</p>
 
-    <h2>El Significado de la Serenata Laureana</h2>
+    <h2>El significado de la Serenata Laureana</h2>
     <p>La <strong>Serenata Laureana</strong> es un evento cultural que forma parte de nuestras tradiciones institucionales. Es un espacio donde nuestros estudiantes tienen la oportunidad de expresar su creatividad, demostrar sus talentos artísticos y compartir con la comunidad educativa momentos de belleza, inspiración y alegría.</p>
 
-    <h2>Presentaciones Musicales</h2>
+    <h2>Presentaciones musicales</h2>
     <p>La música fue el corazón de nuestra serenata, con diversas presentaciones que deleitaron a todos los asistentes:</p>
 
-    <h3>Interpretaciones Vocales</h3>
+    <h3>Interpretaciones vocales</h3>
     <ul>
       <li>Solos y dúos de estudiantes que demostraron su talento vocal</li>
       <li>Interpretaciones de canciones tradicionales y contemporáneas</li>
@@ -1038,7 +1084,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Actuaciones que combinaron canto y expresión artística</li>
     </ul>
 
-    <h3>Interpretaciones Instrumentales</h3>
+    <h3>Interpretaciones instrumentales</h3>
     <ul>
       <li>Presentaciones de estudiantes que tocan diversos instrumentos</li>
       <li>Interpretaciones de música clásica y popular</li>
@@ -1046,10 +1092,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Momentos que mostraron la dedicación y práctica de nuestros estudiantes</li>
     </ul>
 
-    <h2>Expresiones Artísticas</h2>
+    <h2>Expresiones artísticas</h2>
     <p>Además de la música, la serenata incluyó diversas expresiones artísticas:</p>
 
-    <h3>Danzas Tradicionales</h3>
+    <h3>Danzas tradicionales</h3>
     <ul>
       <li>Presentaciones de danzas típicas de Apurímac y el Perú</li>
       <li>Interpretaciones que honraron nuestra cultura y tradiciones</li>
@@ -1057,43 +1103,43 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Momentos que mostraron el orgullo por nuestra identidad cultural</li>
     </ul>
 
-    <h3>Danzas Contemporáneas</h3>
+    <h3>Danzas contemporáneas</h3>
     <ul>
       <li>Presentaciones de danza moderna y contemporánea</li>
       <li>Coreografías creativas desarrolladas por nuestros estudiantes</li>
       <li>Expresiones artísticas que reflejaron la juventud y vitalidad</li>
     </ul>
 
-    <h3>Teatro y Declamación</h3>
+    <h3>Teatro y declamación</h3>
     <ul>
       <li>Presentaciones teatrales cortas</li>
       <li>Declamaciones de poesía</li>
       <li>Interpretaciones dramáticas que demostraron habilidades actoriales</li>
     </ul>
 
-    <h2>Participación de la Comunidad</h2>
+    <h2>Participación de la comunidad</h2>
     <p>La <strong>Serenata Laureana</strong> fue un evento que involucró a toda nuestra comunidad:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Protagonistas principales, demostrando sus talentos con entusiasmo y dedicación</li>
       <li><strong>Docentes:</strong> Guiando y apoyando a los estudiantes en sus presentaciones</li>
-      <li><strong>Padres de Familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
+      <li><strong>Padres de familia:</strong> Asistiendo y celebrando los logros de sus hijos</li>
       <li><strong>Directivos:</strong> Reconociendo el esfuerzo y talento de nuestros estudiantes</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La <strong>Serenata Laureana</strong> promueve valores importantes:</p>
 
     <ul>
       <li><strong>Creatividad:</strong> Fomenta la expresión creativa y artística</li>
       <li><strong>Dedicación:</strong> Requiere esfuerzo, práctica y compromiso</li>
       <li><strong>Confianza:</strong> Desarrolla la autoestima y confianza en uno mismo</li>
-      <li><strong>Trabajo en Equipo:</strong> Muchas presentaciones requieren colaboración</li>
+      <li><strong>Trabajo en equipo:</strong> Muchas presentaciones requieren colaboración</li>
       <li><strong>Respeto:</strong> Enseña a respetar y valorar el talento de otros</li>
-      <li><strong>Identidad Cultural:</strong> Fortalece el sentido de pertenencia y orgullo cultural</li>
+      <li><strong>Identidad cultural:</strong> Fortalece el sentido de pertenencia y orgullo cultural</li>
     </ul>
 
-    <h2>Desarrollo de Talentos</h2>
+    <h2>Desarrollo de talentos</h2>
     <p>Eventos como la <strong>Serenata Laureana</strong> son fundamentales para:</p>
 
     <ul>
@@ -1103,7 +1149,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Desarrollar habilidades de presentación y expresión pública</li>
     </ul>
 
-    <h2>Impacto en la Formación Integral</h2>
+    <h2>Impacto en la formación integral</h2>
     <p>La participación en eventos artísticos como la serenata tiene un impacto positivo en la formación integral:</p>
 
     <ul>
@@ -1114,7 +1160,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Promueve el equilibrio entre lo académico y lo artístico</li>
     </ul>
 
-    <h2>Momentos Destacados</h2>
+    <h2>Momentos destacados</h2>
     <p>La serenata estuvo llena de momentos memorables:</p>
 
     <ul>
@@ -1124,30 +1170,49 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Celebración del talento y esfuerzo de toda la comunidad</li>
     </ul>
 
-    <h2>Compromiso con las Artes</h2>
+    <h2>Compromiso con las artes</h2>
     <p>La <strong>Serenata Laureana</strong> refleja nuestro compromiso de promover las artes y la cultura como parte fundamental de la formación integral. En el <strong>Colegio Santa María Laura</strong>, creemos que la educación artística es esencial para el desarrollo completo de nuestros estudiantes, y continuaremos creando espacios como este donde puedan expresar su creatividad y desarrollar sus talentos.</p>
 
     <p>Continuaremos realizando eventos culturales que celebren el arte, la música y la tradición, porque sabemos que estos momentos no solo enriquecen la vida escolar, sino que también contribuyen a formar personas más completas, sensibles y creativas.</p>
     `,
     galeria: [
-      { src: '/assets/blog/serenata_laureana1.jpg', alt: 'Serenata Laureana - Momentos del evento' },
-      { src: '/assets/blog/serenata_laureana2.jpg', alt: 'Serenata Laureana - Presentaciones musicales' },
-      { src: '/assets/blog/serenata_laureana3.jpg', alt: 'Serenata Laureana - Expresiones artísticas' },
-      { src: '/assets/blog/serenata_laureana4.jpg', alt: 'Serenata Laureana - Danzas y tradición' },
-      { src: '/assets/blog/serenata_laureana5.jpg', alt: 'Serenata Laureana - Celebración cultural' },
+      {
+        src: '/assets/formacion-de-familia/serenata.webp',
+        ancho: 1700,
+        alto: 1050,
+        alt: 'Danza con polleras y blusas de colores ante las familias',
+      },
+      {
+        src: '/assets/blog/noticias/serenata-danza.webp',
+        ancho: 1500,
+        alto: 971,
+        alt: 'Bailarines con máscara, sombrero y banda roja',
+      },
+      {
+        src: '/assets/blog/noticias/serenata-mascaras.webp',
+        ancho: 1500,
+        alto: 991,
+        alt: 'Danzantes con máscaras y trajes brillantes',
+      },
+      {
+        src: '/assets/infraestructura/losa.webp',
+        ancho: 1660,
+        alto: 1030,
+        alt: 'El patio del colegio lleno de público durante la serenata',
+      },
     ],
   },
   'aniversario-32-colegio-21-octubre-2025': {
     contenido: `
     <p>El <strong>21 de octubre de 2025</strong> celebramos con inmensa alegría y orgullo el <strong>32 aniversario</strong> de nuestro querido <strong>Colegio Santa María Laura</strong>. Tres décadas de historia, crecimiento y compromiso con la excelencia educativa nos llenan de gratitud y nos motivan a continuar nuestro camino de formación integral de estudiantes que transforman nuestra comunidad y nuestro país.</p>
 
-    <h2>Nuestra Historia</h2>
+    <h2>Nuestra historia</h2>
     <p>El <strong>Colegio Santa María Laura</strong> fue fundado el <strong>21 de octubre de 1993</strong>, año en que Abancay cumplía 119 años de fundación. Nacimos como iniciativa de un grupo de personalidades y profesores de Abancay, bajo la promoción de la <strong>Asociación Civil Laura de Santa Catalina</strong>, con el propósito de brindar una educación de calidad fundamentada en valores cristianos y en la Pedagogía del Amor de la Madre Laura Montoya Upegui.</p>
 
-    <h2>32 Años de Crecimiento</h2>
+    <h2>32 años de crecimiento</h2>
     <p>A lo largo de estos 32 años, hemos experimentado un crecimiento constante:</p>
 
-    <h3>Crecimiento Institucional</h3>
+    <h3>Crecimiento institucional</h3>
     <ul>
       <li>De un solo nivel inicial a una institución educativa completa con Inicial, Primaria y Secundaria</li>
       <li>Expansión de nuestra infraestructura y recursos educativos</li>
@@ -1155,7 +1220,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Fortalecimiento de nuestra identidad y misión educativa</li>
     </ul>
 
-    <h3>Crecimiento en Calidad</h3>
+    <h3>Crecimiento en calidad</h3>
     <ul>
       <li>Mejora continua de nuestros procesos educativos</li>
       <li>Capacitación permanente de nuestro cuerpo docente</li>
@@ -1163,7 +1228,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Compromiso constante con la excelencia académica</li>
     </ul>
 
-    <h2>Nuestra Misión</h2>
+    <h2>Nuestra misión</h2>
     <p>A lo largo de estos 32 años, hemos mantenido firme nuestra misión de:</p>
 
     <ul>
@@ -1173,10 +1238,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Contribuir al desarrollo de nuestra comunidad y país</li>
     </ul>
 
-    <h2>Actividades de Celebración</h2>
+    <h2>Actividades de celebración</h2>
     <p>Para celebrar este aniversario tan especial, realizamos diversas actividades:</p>
 
-    <h3>Actividades Cívicas y Culturales</h3>
+    <h3>Actividades cívicas y culturales</h3>
     <ul>
       <li>Ceremonia especial de aniversario con toda la comunidad educativa</li>
       <li>Presentaciones artísticas y culturales de nuestros estudiantes</li>
@@ -1184,7 +1249,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reconocimientos a estudiantes, docentes y personal que han destacado</li>
     </ul>
 
-    <h3>Actividades de Reflexión</h3>
+    <h3>Actividades de reflexión</h3>
     <ul>
       <li>Reflexiones sobre nuestra historia y logros</li>
       <li>Proyecciones sobre nuestro futuro y visión</li>
@@ -1192,14 +1257,14 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Momentos de unión y celebración comunitaria</li>
     </ul>
 
-    <h3>Actividades de Servicio</h3>
+    <h3>Actividades de servicio</h3>
     <ul>
       <li>Proyectos de servicio a la comunidad</li>
       <li>Actividades solidarias que reflejan nuestros valores</li>
       <li>Iniciativas que demuestran nuestro compromiso social</li>
     </ul>
 
-    <h2>Logros y Reconocimientos</h2>
+    <h2>Logros y reconocimientos</h2>
     <p>A lo largo de estos 32 años, hemos alcanzado importantes logros:</p>
 
     <ul>
@@ -1210,7 +1275,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Construcción de una comunidad educativa unida y comprometida</li>
     </ul>
 
-    <h2>Nuestros Valores</h2>
+    <h2>Nuestros valores</h2>
     <p>Durante estos 32 años, hemos mantenido firmes nuestros valores fundamentales:</p>
 
     <ul>
@@ -1227,14 +1292,14 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
 
     <ul>
       <li><strong>Fundadores:</strong> Por su visión y dedicación al crear nuestra institución</li>
-      <li><strong>Ex Directivos y Personal:</strong> Por su contribución al crecimiento del colegio</li>
+      <li><strong>Exdirectivos y personal:</strong> Por su contribución al crecimiento del colegio</li>
       <li><strong>Docentes:</strong> Por su compromiso diario con la formación de nuestros estudiantes</li>
       <li><strong>Estudiantes:</strong> Por ser el corazón y la razón de ser de nuestra institución</li>
-      <li><strong>Padres de Familia:</strong> Por confiar en nosotros y ser nuestros aliados en la educación</li>
+      <li><strong>Padres de familia:</strong> Por confiar en nosotros y ser nuestros aliados en la educación</li>
       <li><strong>Comunidad de Abancay:</strong> Por acogernos y permitirnos ser parte de su desarrollo</li>
     </ul>
 
-    <h2>Nuestra Visión de Futuro</h2>
+    <h2>Nuestra visión de futuro</h2>
     <p>Mirando hacia el futuro, nos comprometemos a:</p>
 
     <ul>
@@ -1245,7 +1310,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Seguir siendo un referente de excelencia educativa en la región</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>El <strong>32 aniversario</strong> del <strong>Colegio Santa María Laura</strong> no es solo una celebración, sino también una renovación de nuestro compromiso. Reafirmamos nuestro propósito de seguir formando estudiantes íntegros, competentes y comprometidos con el bien común, estudiantes que sean agentes de cambio positivo en nuestra sociedad.</p>
 
     <p>Continuaremos trabajando con dedicación, pasión y compromiso para que los próximos años sean aún mejores, y para que el <strong>Colegio Santa María Laura</strong> siga siendo un lugar donde se forman líderes con valores, ciudadanos responsables y personas que transforman el mundo.</p>
@@ -1257,7 +1322,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     contenido: `
     <p>El <strong>10 de octubre</strong> se conmemora el <strong>Día Mundial de la Salud Mental</strong>, una fecha establecida por la Organización Mundial de la Salud (OMS) para sensibilizar sobre la importancia de la salud mental y movilizar esfuerzos en apoyo de este aspecto fundamental del bienestar humano. En el <strong>Colegio Santa María Laura</strong>, esta fecha nos invita a reflexionar sobre la importancia del bienestar emocional y psicológico de nuestros estudiantes y a reafirmar nuestro compromiso de promover espacios de apoyo, acompañamiento y cuidado integral.</p>
 
-    <h2>La Importancia de la Salud Mental</h2>
+    <h2>La importancia de la salud mental</h2>
     <p>La <strong>salud mental</strong> es un estado de bienestar en el cual una persona puede:</p>
 
     <ul>
@@ -1277,7 +1342,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Determina la capacidad de enfrentar desafíos y adversidades</li>
     </ul>
 
-    <h2>Nuestro Enfoque Integral</h2>
+    <h2>Nuestro enfoque integral</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, abordamos la salud mental desde un enfoque integral:</p>
 
     <h3>Prevención</h3>
@@ -1288,7 +1353,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formación en habilidades sociales y resolución de conflictos</li>
     </ul>
 
-    <h3>Detección Temprana</h3>
+    <h3>Detección temprana</h3>
     <ul>
       <li>Observación constante del bienestar de nuestros estudiantes</li>
       <li>Protocolos para identificar señales de alerta</li>
@@ -1296,7 +1361,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Espacios de confianza donde los estudiantes pueden expresarse</li>
     </ul>
 
-    <h3>Intervención y Apoyo</h3>
+    <h3>Intervención y apoyo</h3>
     <ul>
       <li>Acompañamiento psicopedagógico individualizado</li>
       <li>Apoyo emocional y psicológico cuando sea necesario</li>
@@ -1304,10 +1369,10 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Derivación a profesionales especializados cuando se requiera</li>
     </ul>
 
-    <h2>Actividades de Conmemoración</h2>
+    <h2>Actividades de conmemoración</h2>
     <p>Para conmemorar este día tan importante, realizamos diversas actividades:</p>
 
-    <h3>Talleres y Charlas</h3>
+    <h3>Talleres y charlas</h3>
     <ul>
       <li>Talleres sobre reconocimiento y manejo de emociones</li>
       <li>Charlas sobre la importancia de la salud mental</li>
@@ -1315,33 +1380,33 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formación sobre estrategias de autocuidado</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Expresiones artísticas que permiten procesar emociones</li>
       <li>Creación de murales sobre bienestar emocional</li>
       <li>Actividades de música y movimiento que promueven el bienestar</li>
     </ul>
 
-    <h3>Espacios de Reflexión</h3>
+    <h3>Espacios de reflexión</h3>
     <ul>
       <li>Momentos de reflexión sobre el bienestar personal</li>
       <li>Actividades que promueven la gratitud y positividad</li>
       <li>Espacios para compartir experiencias y apoyarse mutuamente</li>
     </ul>
 
-    <h2>Factores que Promovemos para la Salud Mental</h2>
+    <h2>Factores que promovemos para la salud mental</h2>
     <p>En nuestro colegio, trabajamos para promover factores protectores de la salud mental:</p>
 
     <ul>
-      <li><strong>Ambiente Seguro:</strong> Un entorno donde los estudiantes se sienten seguros y protegidos</li>
-      <li><strong>Relaciones Positivas:</strong> Fomentar relaciones saludables entre estudiantes, docentes y personal</li>
-      <li><strong>Sentido de Pertenencia:</strong> Hacer que cada estudiante se sienta parte importante de la comunidad</li>
+      <li><strong>Ambiente seguro:</strong> Un entorno donde los estudiantes se sienten seguros y protegidos</li>
+      <li><strong>Relaciones positivas:</strong> Fomentar relaciones saludables entre estudiantes, docentes y personal</li>
+      <li><strong>Sentido de pertenencia:</strong> Hacer que cada estudiante se sienta parte importante de la comunidad</li>
       <li><strong>Reconocimiento:</strong> Valorar los logros y esfuerzos de cada estudiante</li>
       <li><strong>Apoyo:</strong> Proporcionar apoyo cuando los estudiantes lo necesiten</li>
       <li><strong>Autonomía:</strong> Fomentar la independencia y capacidad de tomar decisiones</li>
     </ul>
 
-    <h2>El Papel del Área Psicopedagógica</h2>
+    <h2>El papel del Área Psicopedagógica</h2>
     <p>Nuestro <strong>Área Psicopedagógica</strong> desempeña un rol fundamental:</p>
 
     <ul>
@@ -1352,7 +1417,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Desarrollo de programas de prevención y promoción</li>
     </ul>
 
-    <h2>Señales de Alerta</h2>
+    <h2>Señales de alerta</h2>
     <p>Es importante estar atentos a señales que pueden indicar que un estudiante necesita apoyo:</p>
 
     <ul>
@@ -1363,7 +1428,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Expresiones de desesperanza o pensamientos negativos</li>
     </ul>
 
-    <h2>Estrategias de Autocuidado</h2>
+    <h2>Estrategias de autocuidado</h2>
     <p>Promovemos estrategias de autocuidado entre nuestros estudiantes:</p>
 
     <ul>
@@ -1375,49 +1440,58 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Búsqueda de ayuda cuando sea necesario</li>
     </ul>
 
-    <h2>Involucramiento de la Comunidad</h2>
+    <h2>Involucramiento de la comunidad</h2>
     <p>La promoción de la salud mental es una tarea de toda la comunidad:</p>
 
     <ul>
       <li><strong>Estudiantes:</strong> Aprenden a cuidar su bienestar emocional y a pedir ayuda</li>
       <li><strong>Docentes:</strong> Están atentos al bienestar de sus estudiantes y proporcionan apoyo</li>
-      <li><strong>Padres de Familia:</strong> Apoyan el bienestar emocional de sus hijos en casa</li>
+      <li><strong>Padres de familia:</strong> Apoyan el bienestar emocional de sus hijos en casa</li>
       <li><strong>Personal:</strong> Contribuye a crear un ambiente positivo y de apoyo</li>
     </ul>
 
-    <h2>Compromiso Continuo</h2>
+    <h2>Compromiso continuo</h2>
     <p>El <strong>Día Mundial de la Salud Mental</strong> refuerza nuestro compromiso continuo de promover el bienestar emocional y psicológico de todos nuestros estudiantes. En el <strong>Colegio Santa María Laura</strong>, reconocemos que la salud mental es tan importante como la salud física y académica, y trabajamos cada día para crear un ambiente donde nuestros estudiantes puedan desarrollarse plenamente, sentirse apoyados y alcanzar su máximo potencial.</p>
 
     <p>Continuaremos fortaleciendo nuestros programas de apoyo, promoviendo estrategias de autocuidado y asegurando que todos nuestros estudiantes tengan acceso al apoyo que necesitan para mantener y mejorar su bienestar mental.</p>
     `,
     galeria: [
-      { src: '/assets/blog/dia_mundia_salud_mental1.jpg', alt: 'Día Mundial de la Salud Mental - Actividades del evento' },
-      { src: '/assets/blog/dia_mundia_salud_mental2.jpg', alt: 'Día Mundial de la Salud Mental - Talleres y charlas' },
-      { src: '/assets/blog/dia_mundia_salud_mental4.jpg', alt: 'Día Mundial de la Salud Mental - Promoción del bienestar' },
+      {
+        src: '/assets/psicopedagogica/companeros.webp',
+        ancho: 1500,
+        alto: 1077,
+        alt: 'Dos compañeros abrazados dentro del marco con la frase Vive feliz',
+      },
+      {
+        src: '/assets/psicopedagogica/estudiante.webp',
+        ancho: 1300,
+        alto: 1090,
+        alt: 'Un estudiante sonríe dentro del marco de flores',
+      },
     ],
   },
   'conmemoracion-combate-angamos': {
     contenido: `
     <p>El <strong>8 de octubre</strong> conmemoramos el <strong>Combate de Angamos</strong>, uno de los episodios más heroicos y trágicos de la Guerra del Pacífico. Esta fecha nos invita a recordar y honrar al <strong>Almirante Miguel Grau Seminario</strong>, conocido como el "Caballero de los Mares", y a todos los héroes navales peruanos que defendieron nuestra patria con honor, valentía y sacrificio supremo. En el <strong>Colegio Santa María Laura</strong>, esta conmemoración nos permite reflexionar sobre valores como el heroísmo, el patriotismo, el honor y el sacrificio por la patria.</p>
 
-    <h2>El Contexto Histórico</h2>
+    <h2>El contexto histórico</h2>
     <p>El <strong>Combate de Angamos</strong> tuvo lugar el <strong>8 de octubre de 1879</strong>, durante la Guerra del Pacífico. En este enfrentamiento naval, el monitor peruano <strong>Huáscar</strong>, comandado por el Almirante Miguel Grau, enfrentó a una escuadra chilena muy superior en número y poder de fuego. A pesar de la desventaja, el Huáscar luchó con valentía hasta el final, demostrando el heroísmo y el honor que caracterizaron a Miguel Grau y su tripulación.</p>
 
-    <h2>El Almirante Miguel Grau</h2>
+    <h2>El almirante Miguel Grau</h2>
     <p>El <strong>Almirante Miguel Grau Seminario</strong> es considerado uno de los héroes más grandes de la historia del Perú. Nacido en Piura en 1834, Grau se destacó por:</p>
 
     <ul>
-      <li><strong>Su Heroísmo:</strong> Luchó con valentía en numerosos combates navales</li>
-      <li><strong>Su Honor:</strong> Fue conocido como el "Caballero de los Mares" por su comportamiento caballeroso incluso con el enemigo</li>
-      <li><strong>Su Liderazgo:</strong> Comandó con excelencia y ganó el respeto de sus subordinados</li>
-      <li><strong>Su Humanidad:</strong> Trató con humanidad a los prisioneros y respetó las leyes de la guerra</li>
-      <li><strong>Su Sacrificio:</strong> Dio su vida por la patria en el Combate de Angamos</li>
+      <li><strong>Su heroísmo:</strong> Luchó con valentía en numerosos combates navales</li>
+      <li><strong>Su honor:</strong> Fue conocido como el "Caballero de los Mares" por su comportamiento caballeroso incluso con el enemigo</li>
+      <li><strong>Su liderazgo:</strong> Comandó con excelencia y ganó el respeto de sus subordinados</li>
+      <li><strong>Su humanidad:</strong> Trató con humanidad a los prisioneros y respetó las leyes de la guerra</li>
+      <li><strong>Su sacrificio:</strong> Dio su vida por la patria en el Combate de Angamos</li>
     </ul>
 
-    <h2>Actividades de Conmemoración</h2>
+    <h2>Actividades de conmemoración</h2>
     <p>Para honrar esta fecha histórica, realizamos diversas actividades educativas:</p>
 
-    <h3>Estudios Históricos</h3>
+    <h3>Estudios históricos</h3>
     <ul>
       <li>Análisis del contexto histórico de la Guerra del Pacífico</li>
       <li>Estudio del Combate de Angamos y sus consecuencias</li>
@@ -1426,7 +1500,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Reflexión sobre el significado del heroísmo y el sacrificio</li>
     </ul>
 
-    <h3>Actividades Artísticas</h3>
+    <h3>Actividades artísticas</h3>
     <ul>
       <li>Creación de murales conmemorativos del combate</li>
       <li>Representaciones teatrales sobre la vida de Miguel Grau</li>
@@ -1434,14 +1508,14 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Exposiciones de trabajos artísticos inspirados en nuestros héroes navales</li>
     </ul>
 
-    <h3>Actividades Cívicas</h3>
+    <h3>Actividades cívicas</h3>
     <ul>
       <li>Ceremonias cívicas en honor a nuestros héroes navales</li>
       <li>Minuto de silencio en memoria de los caídos</li>
       <li>Presentaciones sobre la importancia de la Marina de Guerra</li>
     </ul>
 
-    <h2>Valores Promovidos</h2>
+    <h2>Valores promovidos</h2>
     <p>La conmemoración del <strong>Combate de Angamos</strong> nos permite reflexionar sobre valores fundamentales:</p>
 
     <ul>
@@ -1463,17 +1537,17 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>El papel de la Marina en la historia del Perú</li>
     </ul>
 
-    <h2>El Legado de Miguel Grau</h2>
+    <h2>El legado de Miguel Grau</h2>
     <p>El <strong>Almirante Miguel Grau</strong> nos dejó un legado invaluable:</p>
 
     <ul>
-      <li><strong>Ejemplo de Honor:</strong> Su comportamiento caballeroso es un modelo para todos</li>
-      <li><strong>Amor a la Patria:</strong> Su sacrificio demuestra el amor profundo por el Perú</li>
-      <li><strong>Liderazgo Ético:</strong> Su forma de liderar con honor y humanidad</li>
+      <li><strong>Ejemplo de honor:</strong> Su comportamiento caballeroso es un modelo para todos</li>
+      <li><strong>Amor a la patria:</strong> Su sacrificio demuestra el amor profundo por el Perú</li>
+      <li><strong>Liderazgo ético:</strong> Su forma de liderar con honor y humanidad</li>
       <li><strong>Valor:</strong> Su valentía frente a situaciones imposibles</li>
     </ul>
 
-    <h2>Reflexión sobre la Historia</h2>
+    <h2>Reflexión sobre la historia</h2>
     <p>La conmemoración nos invita a reflexionar sobre:</p>
 
     <ul>
@@ -1483,7 +1557,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>El deber de ser buenos ciudadanos como forma de honrar a nuestros héroes</li>
     </ul>
 
-    <h2>Formación de Ciudadanos</h2>
+    <h2>Formación de ciudadanos</h2>
     <p>En el <strong>Colegio Santa María Laura</strong>, creemos que conocer nuestra historia es esencial para formar ciudadanos responsables. La conmemoración del <strong>Combate de Angamos</strong> nos permite:</p>
 
     <ul>
@@ -1494,7 +1568,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>Formar estudiantes que honren el pasado trabajando por un futuro mejor</li>
     </ul>
 
-    <h2>El Huáscar y su Simbolismo</h2>
+    <h2>El Huáscar y su simbolismo</h2>
     <p>El monitor <strong>Huáscar</strong> se ha convertido en un símbolo de:</p>
 
     <ul>
@@ -1504,7 +1578,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
       <li>El sacrificio por la patria</li>
     </ul>
 
-    <h2>Compromiso con la Memoria Histórica</h2>
+    <h2>Compromiso con la memoria histórica</h2>
     <p>La conmemoración del <strong>Combate de Angamos</strong> refuerza nuestro compromiso de mantener viva la memoria histórica. En el <strong>Colegio Santa María Laura</strong>, continuaremos promoviendo el conocimiento de nuestra historia como parte fundamental de la formación integral de nuestros estudiantes, siempre con el objetivo de formar ciudadanos que honren el pasado, valoren el presente y trabajen por un futuro mejor para nuestro país.</p>
 
     <p>Que el ejemplo del <strong>Almirante Miguel Grau</strong> y de todos nuestros héroes navales inspire a nuestros estudiantes a ser ciudadanos de honor, comprometidos con el bien común y dispuestos a dar lo mejor de sí mismos por el Perú.</p>

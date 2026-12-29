@@ -1,0 +1,52 @@
+:host { display: block; }
+
+/* La foto a todo lo ancho y, sobre ella, la invitación */
+.cierre {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  --margen: max(var(--pad), calc((100% - 1320px) / 2 + var(--pad)));
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(36rem, 50vw, 47rem);
+}
+.cierre__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+/* El bloque sobresale por la izquierda para que su texto cuadre con el resto de la página */
+.cierre__box {
+  position: relative;
+  width: min(100%, 38rem);
+  margin-left: max(0px, calc(var(--margen) - 3.25rem));
+  padding: clamp(2.25rem, 3.5vw, 3.25rem);
+  padding-left: min(3.25rem, var(--margen));
+  background: var(--bg-primary);
+}
+.cierre__text {
+  max-width: 30rem;
+  margin-block: 1.25rem 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text-700);
+  text-wrap: pretty;
+}
+.cierre__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .cierre { display: block; min-height: 0; }
+  .cierre__photo {
+    position: static;
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+  .cierre__box { padding: 2.25rem var(--pad) 3rem; }
+}

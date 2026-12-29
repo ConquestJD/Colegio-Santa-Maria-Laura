@@ -9,48 +9,73 @@ import { RouterLink } from '@angular/router';
 
 /* Sub-components kept / reused */
 import { HeroVideo } from './components/hero-video/hero-video';
-import { AfiliacionesMarquee } from './components/afiliaciones-marquee/afiliaciones-marquee';
-import { ADMISION } from '../../shared/site-config';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto } from '../../shared/foto';
+import { ADMISION, whatsappUrl } from '../../shared/site-config';
 
 /* ──────────────────────────────────────────────
    TYPES
    ────────────────────────────────────────────── */
 interface Pillar {
-  index: string;
   title: string;
   description: string;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  link: string;
+  linkText: string;
 }
 
 interface Nivel {
-  numeral: string;
   nombre: string;
   rango: string;
+  grados: string[];
   descripcion: string;
-  features: string[];
   image: string;
+  alt: string;
+  width: number;
+  height: number;
   link: string;
 }
 
 interface Diferenciador {
-  icon: string;
   title: string;
   description: string;
+  link: string;
+  linkText: string;
 }
 
 interface AdmisionStep {
-  index: string;
   title: string;
   description: string;
 }
 
-interface InstitutionalFact {
-  value: string;
-  label: string;
+interface Hito {
+  anio: string;
+  texto: string;
+  resolucion: string;
+}
+
+interface Autoridad {
+  nombre: string;
+  texto: string;
+  logo: string;
+  ancho: number;
+  alto: number;
+}
+
+interface Alianza {
+  nombre: string;
+  detalle?: string;
+  logo: string;
+  ancho: number;
+  alto: number;
 }
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, HeroVideo, AfiliacionesMarquee],
+  imports: [RouterLink, HeroVideo, Cierre],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
@@ -58,15 +83,29 @@ export class Inicio implements AfterViewInit, OnDestroy {
   /* ── Admission campaign ── */
   readonly admisionAnio = ADMISION.anio;
   readonly admissionDeadline = ADMISION.cierre;
+  readonly informesUrl = whatsappUrl(
+    `Hola Colegio Santa María Laura, quiero información sobre el proceso de admisión ${ADMISION.anio}.`
+  );
 
   /* ──────────────────────────────────────────────
-     INSTITUTIONAL FACTS (intro band)
+     HITOS (mismos datos que la cronología de /historia)
      ────────────────────────────────────────────── */
-  facts: InstitutionalFact[] = [
-    { value: '1993', label: 'Año de fundación' },
-    { value: 'MINEDU', label: 'Reconocimiento oficial' },
-    { value: 'I · II · III', label: 'Niveles educativos' },
-    { value: 'Abancay', label: 'Apurímac — Perú' },
+  hitos: Hito[] = [
+    {
+      anio: '1993',
+      texto: 'Abrimos con el nivel Inicial',
+      resolucion: 'Nº 0219-1993-DREA',
+    },
+    {
+      anio: '1999',
+      texto: 'Ampliamos a Primaria',
+      resolucion: 'Nº 0685-1999-DREA',
+    },
+    {
+      anio: '2007',
+      texto: 'Completamos con Secundaria',
+      resolucion: 'Nº 0180-2007-DREA',
+    },
   ];
 
   /* ──────────────────────────────────────────────
@@ -74,28 +113,48 @@ export class Inicio implements AfterViewInit, OnDestroy {
      ────────────────────────────────────────────── */
   pilares: Pillar[] = [
     {
-      index: '01',
-      title: 'Excelencia académica',
-      description:
-        'Un programa curricular riguroso y actualizado, orientado al pensamiento crítico, la investigación y la preparación universitaria.',
-    },
-    {
-      index: '02',
-      title: 'Formación en valores',
-      description:
-        'Inspirados en el legado de la Beata Laura Montoya Upegui, cultivamos la fe, la integridad y el compromiso con la comunidad.',
-    },
-    {
-      index: '03',
       title: 'Acompañamiento personalizado',
       description:
-        'Cada estudiante es reconocido en su individualidad. Docentes, tutores y equipo psicopedagógico trabajan en conjunto.',
+        'Cada familia tiene una preceptora asignada, y un departamento psicopedagógico permanente apoya a estudiantes, padres y docentes.',
+      image: '/assets/inicio/pilar-acompanamiento.webp',
+      alt: 'Un docente señala un libro junto a un alumno que lee en su carpeta',
+      width: 1122,
+      height: 1280,
+      link: '/psicopedagogica',
+      linkText: 'Ver el área psicopedagógica',
     },
     {
-      index: '04',
+      title: 'Excelencia académica',
+      description:
+        'Un programa exigente que prepara para la universidad. En el Día del Logro, los estudiantes presentan lo que han aprendido.',
+      image: '/assets/inicio/pilar-excelencia.webp',
+      alt: 'Alumna de secundaria muestra un experimento con un matraz y un globo',
+      width: 540,
+      height: 720,
+      link: '/blog/segundo-dia-logro-colegio-santa-maria-laura',
+      linkText: 'Ver el Día del Logro',
+    },
+    {
       title: 'Innovación educativa',
       description:
-        'Metodologías activas, tecnología aplicada y un ambiente de aprendizaje que prepara para los retos del siglo XXI.',
+        'Aprendemos con proyectos que unen varias áreas y desarrollan el pensamiento crítico y el trabajo en equipo.',
+      image: '/assets/inicio/pilar-innovacion.webp',
+      alt: 'Estudiantes toman notas frente a un herbario hecho en clase',
+      width: 540,
+      height: 720,
+      link: '/educacion-formativa',
+      linkText: 'Ver cómo trabajamos',
+    },
+    {
+      title: 'Formación en valores',
+      description:
+        'Educamos en la fe, la integridad y el compromiso. En la Navidad Laureana Solidaria llevamos apoyo a familias que lo necesitan.',
+      image: '/assets/inicio/pilar-valores.webp',
+      alt: 'Estudiantes sentados en una gradería con regalos para la campaña de Navidad',
+      width: 540,
+      height: 720,
+      link: '/formacion-de-valores',
+      linkText: 'Conocer nuestros valores',
     },
   ];
 
@@ -104,48 +163,39 @@ export class Inicio implements AfterViewInit, OnDestroy {
      ────────────────────────────────────────────── */
   niveles: Nivel[] = [
     {
-      numeral: 'I',
       nombre: 'Inicial',
       rango: '3 – 5 años',
+      grados: ['3 años', '4 años', '5 años'],
       descripcion:
-        'El primer encuentro con el aprendizaje en un entorno seguro, afectivo y estimulante, diseñado para despertar la curiosidad y sentar bases firmes.',
-      features: [
-        'Ambientes pensados para la exploración guiada',
-        'Estimulación temprana especializada',
-        'Desarrollo socioemocional y lenguaje',
-        'Tránsito armónico hacia la primaria',
-      ],
-      image: '/assets/inicio/inicio-inicial.webp',
+        'Aprenden jugando, con psicomotricidad, arte y taller de inglés desde los 3 años.',
+      image: '/assets/inicio/nivel-inicial.webp',
+      alt: 'Dos niños de Inicial hacen un experimento con su profesora en la Feria de Ciencias',
+      width: 1146,
+      height: 889,
       link: '/niveles/inicial',
     },
     {
-      numeral: 'II',
       nombre: 'Primaria',
       rango: '6 – 11 años',
+      grados: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
       descripcion:
-        'Consolidamos hábitos de estudio, pensamiento lógico y valores humanos. Una etapa que construye el carácter académico y personal de nuestros estudiantes.',
-      features: [
-        'Currículo académico riguroso',
-        'Formación cristiana y ciudadana',
-        'Desarrollo de competencias comunicativas',
-        'Preparación sólida para la secundaria',
-      ],
-      image: '/assets/inicio/inicio-primaria.webp',
+        'Una base sólida en lectura y matemática, con tutoría y talleres de inglés, TIC y Makerspace para aprender haciendo.',
+      image: '/assets/inicio/nivel-primaria.webp',
+      alt: 'Un salón de Primaria con su profesora; un alumno sostiene un violín',
+      width: 1200,
+      height: 800,
       link: '/niveles/primaria',
     },
     {
-      numeral: 'III',
       nombre: 'Secundaria',
       rango: '12 – 16 años',
+      grados: ['1.º', '2.º', '3.º', '4.º', '5.º'],
       descripcion:
-        'Preparación integral para la universidad y la vida profesional, con exigencia académica, orientación vocacional y liderazgo con sentido ético.',
-      features: [
-        'Preparación universitaria avanzada',
-        'Orientación vocacional personalizada',
-        'Programas de liderazgo y proyección social',
-        'Alta tasa de ingreso universitario',
-      ],
-      image: '/assets/inicio/inicio-secundaria.webp',
+        'Ciencias y humanidades que preparan para la universidad, y talleres de oratoria, ajedrez, canto, básquet y vóley.',
+      image: '/assets/inicio/nivel-secundaria.webp',
+      alt: 'Estudiantes de Secundaria revisan sus trabajos de Ciencia y Tecnología',
+      width: 1000,
+      height: 799,
       link: '/niveles/secundaria',
     },
   ];
@@ -155,73 +205,130 @@ export class Inicio implements AfterViewInit, OnDestroy {
      ────────────────────────────────────────────── */
   diferenciadores: Diferenciador[] = [
     {
-      icon: 'M12 2a5 5 0 0 1 5 5v3h1a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h1V7a5 5 0 0 1 5-5Zm3 8V7a3 3 0 0 0-6 0v3h6Z',
-      title: 'Reconocimiento oficial',
-      description:
-        'Institución autorizada por el Ministerio de Educación del Perú, con trayectoria reconocida en la región Apurímac.',
-    },
-    {
-      icon: 'M12 3 2 8l10 5 10-5-10-5Zm0 8L2 6v6l10 5 10-5V6l-10 5Zm0 6L4 13v2a8 8 0 0 0 16 0v-2l-8 4Z',
       title: 'Docentes calificados',
       description:
-        'Un cuerpo docente formado, vocacional y en constante actualización pedagógica al servicio de cada estudiante.',
+        'Egresados de facultades de Educación, con asesoría pedagógica de universidades en convenio, del Perú y del extranjero.',
+      link: '/educacion-formativa',
+      linkText: 'Conocer los convenios',
     },
     {
-      icon: 'M3 21V9l9-6 9 6v12h-6v-7h-6v7H3Z',
       title: 'Infraestructura moderna',
       description:
-        'Aulas, laboratorios y espacios deportivos diseñados para una experiencia educativa completa, segura y actualizada.',
+        'Aulas con proyector, sala de cómputo, patios y un área de juegos para los más pequeños.',
+      link: '/infraestructura',
+      linkText: 'Recorrer las instalaciones',
     },
     {
-      icon: 'M12 2 2 7v6c0 5 4 9 10 11 6-2 10-6 10-11V7L12 2Zm-1 15-4-4 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7Z',
-      title: 'Formación integral',
+      title: 'Biblioteca escolar',
       description:
-        'Academia, arte, deporte, espiritualidad y acompañamiento emocional: una propuesta que forma personas, no solo alumnos.',
+        'Más de 3000 títulos, programas de lectura y espacios para estudiar a solas o en grupo.',
+      link: '/biblioteca',
+      linkText: 'Ver la biblioteca',
+    },
+    {
+      title: 'Comedor escolar',
+      description:
+        'Menús diarios diseñados por nutricionistas, en un ambiente cómodo y supervisado.',
+      link: '/comedor',
+      linkText: 'Ver el comedor',
     },
   ];
 
   /* ──────────────────────────────────────────────
-     ADMISIÓN — STEPS
+     ADMISIÓN (mismos pasos que la página /admision)
      ────────────────────────────────────────────── */
   admisionSteps: AdmisionStep[] = [
     {
-      index: '01',
-      title: 'Informes iniciales',
+      title: 'Solicita información',
       description:
-        'Solicita información sobre niveles, vacantes disponibles y el calendario del proceso.',
+        'Escríbenos por WhatsApp, teléfono o correo y resolvemos tus primeras dudas.',
     },
     {
-      index: '02',
-      title: 'Visita guiada',
+      title: 'Reserva una visita',
       description:
-        'Agenda una visita al campus para conocer nuestras instalaciones y propuesta educativa.',
+        'Recorre el colegio con nosotros y conoce al equipo directivo.',
     },
     {
-      index: '03',
-      title: 'Entrevista familiar',
+      title: 'Entrega de documentación',
       description:
-        'Un encuentro cercano con dirección académica para alinear expectativas y proyecto educativo.',
+        'Revisamos contigo los requisitos y te acompañamos con el expediente.',
     },
     {
-      index: '04',
-      title: 'Matrícula',
+      title: 'Evaluación diagnóstica',
       description:
-        'Formaliza el ingreso de tu hijo(a) a la comunidad educativa Santa María Laura.',
+        'Nos ayuda a conocer a tu hijo o hija. No es eliminatoria.',
+    },
+    {
+      title: 'Matrícula y bienvenida',
+      description:
+        `Con la vacante confirmada, formalizas la matrícula para el año escolar ${ADMISION.anio}.`,
     },
   ];
 
   /* ──────────────────────────────────────────────
-     AFILIACIONES
+     RESPALDO INSTITUCIONAL
+     (ancho y alto: medidas en pantalla; los archivos van al doble o más)
      ────────────────────────────────────────────── */
-  afiliaciones = [
-    { nombre: 'DREA Apurímac', logo: '/assets/inicio/afiliaciones/drea-apurimac.png' },
-    { nombre: 'Ministerio de Educación de Perú', logo: '/assets/inicio/afiliaciones/logo-minedu.png' },
-    { nombre: 'Perú Educa', logo: '/assets/inicio/afiliaciones/peruEducaca1.webp' },
-    { nombre: 'UGEL Abancay', logo: '/assets/inicio/afiliaciones/ugel.png' },
-    { nombre: 'Cienciano Filial SML', logo: '/assets/inicio/afiliaciones/cienciano-filial-sml-2023.png' },
-    { nombre: 'Languages for Future SML', logo: '/assets/inicio/afiliaciones/languages-for-future-sml-2023.png' },
-    { nombre: 'Certificación', logo: '/assets/inicio/afiliaciones/images.jpg' },
+  autoridades: Autoridad[] = [
+    {
+      nombre: 'Ministerio de Educación',
+      texto: 'Define las normas de la educación en todo el país.',
+      logo: '/assets/inicio/afiliaciones/logo-minedu.webp',
+      ancho: 264,
+      alto: 53,
+    },
+    {
+      nombre: 'DREA Apurímac',
+      texto: `La Dirección Regional de Educación reconoció Inicial en ${this.hitos[0].anio}, Primaria en ${this.hitos[1].anio} y Secundaria en ${this.hitos[2].anio}.`,
+      logo: '/assets/inicio/afiliaciones/logo-drea-apurimac.webp',
+      ancho: 142,
+      alto: 96,
+    },
+    {
+      nombre: 'UGEL Abancay',
+      texto:
+        'La Unidad de Gestión Educativa Local supervisa los colegios públicos y privados de la zona.',
+      logo: '/assets/inicio/afiliaciones/logo-ugel-abancay.webp',
+      ancho: 116,
+      alto: 116,
+    },
   ];
+
+  alianzas: Alianza[] = [
+    {
+      nombre: 'PerúEduca',
+      logo: '/assets/inicio/afiliaciones/logo-perueduca.webp',
+      ancho: 154,
+      alto: 36,
+    },
+    {
+      nombre: 'Compartir',
+      logo: '/assets/inicio/afiliaciones/logo-compartir.webp',
+      ancho: 158,
+      alto: 33,
+    },
+    {
+      nombre: 'Languages for Future',
+      logo: '/assets/inicio/afiliaciones/logo-languages-for-future.webp',
+      ancho: 78,
+      alto: 86,
+    },
+    {
+      nombre: 'Cienciano',
+      detalle: 'Filial Abancay',
+      logo: '/assets/inicio/afiliaciones/logo-cienciano.webp',
+      ancho: 54,
+      alto: 74,
+    },
+  ];
+
+  readonly fotoCierre: Foto = {
+    src: '/assets/inicio/cierre-patio.webp',
+    srcset: '/assets/inicio/cierre-patio-960.webp 960w, /assets/inicio/cierre-patio.webp 1646w',
+    alt: 'Patio interior del colegio, con jardín y tres pisos de aulas, iluminado de noche',
+    ancho: 1646,
+    alto: 1015,
+  };
 
   /* ──────────────────────────────────────────────
      REVEAL ANIMATIONS (class-based, observer driven)

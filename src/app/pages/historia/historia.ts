@@ -1,17 +1,11 @@
-import {
-  Component,
-  OnDestroy,
-  AfterViewInit,
-  ElementRef,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ADMISION } from '../../shared/site-config';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto } from '../../shared/foto';
 
-/* ──────────────────────────────────────────────
-   TYPES
-   ────────────────────────────────────────────── */
-interface TimelineEntry {
+interface Hito {
   year: string;
   title: string;
   description: string;
@@ -19,134 +13,83 @@ interface TimelineEntry {
   nivel: string;
 }
 
-interface Pilar {
-  index: string;
+interface Principio {
   title: string;
   description: string;
 }
 
-interface Fact {
-  value: string;
-  label: string;
-}
-
 @Component({
   selector: 'app-historia',
-  imports: [RouterLink],
+  imports: [RouterLink, Cabecera, Cierre],
   templateUrl: './historia.html',
   styleUrl: './historia.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Historia implements AfterViewInit, OnDestroy {
-  readonly admisionAnio = ADMISION.anio;
+export class Historia {
+  readonly fotoCabecera: Foto = {
+    src: '/assets/historia/fachada.webp',
+    srcset: '/assets/historia/fachada-960.webp 960w, /assets/historia/fachada.webp 1861w',
+    alt: 'Fachada del colegio, de cuatro pisos, con el escudo y el nombre Colegio Santa María Laura',
+    ancho: 1861,
+    alto: 985,
+    encuadre: '60% 62%',
+  };
 
-  /* ──────────────────────────────────────────────
-     HERO STATS
-     ────────────────────────────────────────────── */
-  heroStats: Fact[] = [
-    { value: '30+', label: 'Años de trayectoria' },
-    { value: 'III', label: 'Niveles educativos' },
-    { value: 'MINEDU', label: 'Reconocimiento oficial' },
-  ];
+  readonly fotoCierre: Foto = {
+    src: '/assets/historia/patio.webp',
+    srcset: '/assets/historia/patio-960.webp 960w, /assets/historia/patio.webp 1470w',
+    alt: 'Patio del colegio visto desde abajo, con los pasillos de los tres pisos iluminados',
+    ancho: 1470,
+    alto: 1130,
+  };
 
-  /* ──────────────────────────────────────────────
-     INSTITUTIONAL FACTS (bajo la sección de orígenes)
-     ────────────────────────────────────────────── */
-  institutionalFacts: Fact[] = [
-    { value: '1993', label: 'Año de fundación' },
-    { value: 'Abancay', label: 'Apurímac · Perú' },
-    { value: 'RD 0219', label: 'Reconocimiento inicial' },
-    { value: 'ACLSC', label: 'Promotora institucional' },
-  ];
-
-  /* ──────────────────────────────────────────────
-     TIMELINE — Trayectoria institucional
-     ────────────────────────────────────────────── */
-  timeline: TimelineEntry[] = [
+  /** Inicio muestra los mismos años y resoluciones (inicio.spec.ts lo comprueba). */
+  readonly timeline: Hito[] = [
     {
       year: '1993',
-      title: 'Fundación y Nivel Inicial',
+      title: 'Abrimos con el nivel Inicial',
       description:
-        'Nace la Asociación Civil Laura de Santa Catalina, promovida por un grupo de personalidades y profesores de Abancay. Ese mismo año obtiene el reconocimiento oficial del Ministerio de Educación para el Nivel Inicial.',
-      resolution: 'RD Nº 0219 – 1993 – DREA',
+        'El Ministerio de Educación lo reconoce oficialmente el mismo año de la fundación.',
+      resolution: 'Nº 0219-1993-DREA',
       nivel: 'Inicial',
     },
     {
       year: '1999',
-      title: 'Ampliación al Nivel Primaria',
+      title: 'Ampliamos a Primaria',
       description:
-        'Seis años después, la institución amplía formalmente su servicio educativo al Nivel Primaria, consolidando una propuesta académica continua desde los primeros años de escolaridad.',
-      resolution: 'RD Nº 0685 – 1999 – DREA',
+        'Seis años después, los alumnos ya pueden continuar en el colegio al terminar Inicial.',
+      resolution: 'Nº 0685-1999-DREA',
       nivel: 'Primaria',
     },
     {
       year: '2007',
-      title: 'Ampliación al Nivel Secundaria',
+      title: 'Completamos con Secundaria',
       description:
-        'Se completa la oferta educativa con el Nivel Secundaria, articulando una trayectoria integral desde Inicial hasta Secundaria y preparando a nuestros estudiantes para la vida universitaria.',
-      resolution: 'RD Nº 0180 – 2007 – DREA',
+        'La etapa escolar queda completa, con la preparación para la vida universitaria como meta.',
+      resolution: 'Nº 0180-2007-DREA',
       nivel: 'Secundaria',
     },
   ];
 
-  /* ──────────────────────────────────────────────
-     PILARES DE LA MISIÓN
-     ────────────────────────────────────────────── */
-  pilares: Pilar[] = [
+  readonly principios: Principio[] = [
     {
-      index: '01',
       title: 'Educación personalizada',
       description:
-        'Acompañamos a cada estudiante de manera individualizada, reconociendo sus necesidades, talentos y potencialidades únicas.',
+        'Acompañamos a cada estudiante según sus necesidades, sus talentos y sus posibilidades.',
     },
     {
-      index: '02',
-      title: 'Valores de Laura Montoya Upegui',
+      title: 'Valores humanos y cristianos',
       description:
-        'Formamos en virtudes humanas inspiradas en el testimonio de la Beata Laura Montoya Upegui, verdadero modelo de vida y entrega.',
+        'Educamos en las virtudes que ella vivió, como la entrega y el amor a los demás.',
     },
     {
-      index: '03',
-      title: 'Proyecto curricular propio',
+      title: 'Un proyecto curricular propio',
       description:
-        'Diseñado para responder a las exigencias del mundo moderno y a las necesidades reales de aprendizaje de nuestros estudiantes.',
+        'Responde a las exigencias del mundo moderno y a lo que nuestros estudiantes necesitan aprender.',
     },
   ];
 
-  /* ──────────────────────────────────────────────
-     LEGADO STATS
-     ────────────────────────────────────────────── */
-  legadoStats: Fact[] = [
-    { value: '3', label: 'Décadas de servicio educativo' },
-    { value: '3', label: 'Niveles formativos articulados' },
-    { value: '1', label: 'Comunidad educativa unida' },
-  ];
-
-  /* ──────────────────────────────────────────────
-     REVEAL ANIMATIONS
-     ────────────────────────────────────────────── */
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

@@ -1,179 +1,147 @@
 /* ================================================================
-   ELEMENTOS INSTITUCIONALES — Page-specific styles
+   ELEMENTOS INSTITUCIONALES
+   Secciones, títulos y textos comunes: styles.css (Diseño actual)
    ================================================================ */
 
-:host { display: block; background: #fff; }
-
-/* ── Insignia visual ── */
-.ei-insignia {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(120% 80% at 50% 40%, rgba(30, 58, 138, 0.08), transparent 60%),
-    linear-gradient(180deg, #fafaf7 0%, #f3f2ec 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.ei-insignia::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 25% 30%, rgba(196, 30, 58, 0.06) 0%, transparent 55%),
-    radial-gradient(circle at 80% 75%, rgba(30, 58, 138, 0.06) 0%, transparent 55%);
-  opacity: 0.9;
-}
-.ei-insignia img {
-  position: relative;
-  width: 56%;
-  max-width: 320px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 40px rgba(15, 23, 42, 0.15));
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.ei-insignia:hover img { transform: scale(1.04); }
-
-/* ── Editorial logo breakdown ── */
-.logo-editorial {
+/* ── 1. Escudo ── */
+.escudo {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 4.5rem);
   align-items: start;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
 }
-.logo-editorial__media {
+.escudo img {
   position: sticky;
-  top: 100px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-.logo-editorial__wrap {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(120% 100% at 50% 40%, rgba(255, 255, 255, 0.9), rgba(246, 245, 239, 0.9)),
-    linear-gradient(180deg, #f6f5ef 0%, #ebe8df 100%);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  overflow: hidden;
-}
-.logo-editorial__wrap::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: calc(var(--radius-md) - 6px);
-  pointer-events: none;
-}
-.logo-editorial__wrap img {
+  top: calc(var(--menu-alto) + 2rem);
   width: 100%;
-  max-width: 420px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 40px rgba(15, 23, 42, 0.12));
 }
-.logo-editorial__caption {
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-/* ── Editorial list ── */
-.logo-editorial__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-.logo-editorial__item {
-  position: relative;
+.escudo__lista {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem 0 1.75rem;
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s ease;
+  gap: 1.75rem;
+  list-style: none;
 }
-.logo-editorial__item:last-child { border-bottom: none; }
-.logo-editorial__item:first-child { padding-top: 0; }
+.escudo .parrafo { margin-top: 0.25rem; }
 
-.logo-editorial__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--border);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--sml-red);
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
-}
-
-.logo-editorial__body h3 {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 500;
-  color: var(--text-900);
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.01em;
-}
-.logo-editorial__body p {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  color: var(--text-600);
-  line-height: 1.65;
-  margin: 0 0 0.85rem;
-  max-width: 52ch;
-}
-
-.logo-editorial__chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-}
-.logo-editorial__chip--light {
-  color: var(--text-700);
-  border: 1px solid var(--border);
-  box-shadow: none;
-}
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .logo-editorial { grid-template-columns: 1fr; }
-  .logo-editorial__media { position: static; max-width: 520px; margin: 0 auto; }
-}
-@media (max-width: 640px) {
-  .logo-editorial__item {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+/* Con sitio a los lados, cada texto se une con una línea a la parte del escudo que explica */
+@media (min-width: 1240px) {
+  .escudo__titulo { text-align: center; }
+  .escudo {
+    --ancho: 30rem;
+    --aire: 0.875rem;
+    display: block;
+    position: relative;
+    width: var(--ancho);
+    margin-inline: auto;
   }
-  .logo-editorial__num { margin-bottom: 0.25rem; }
+  .escudo img {
+    position: static;
+    display: block;
+  }
+  .escudo__lista li {
+    --linea: calc(var(--ancho) * (100 - var(--x)) / 100 + 2.5rem);
+    position: absolute;
+    top: calc(var(--y) * 1%);
+    left: calc(var(--x) * 1%);
+    width: calc(var(--linea) + var(--aire) + 17.5rem);
+    padding-left: calc(var(--linea) + var(--aire));
+  }
+  .escudo__lista .es-izquierda {
+    --linea: calc(var(--ancho) * var(--x) / 100 + 2.5rem);
+    left: auto;
+    right: calc((100 - var(--x)) * 1%);
+    padding-left: 0;
+    padding-right: calc(var(--linea) + var(--aire));
+    text-align: right;
+  }
+  /* El nombre queda centrado en su línea */
+  .escudo__lista .subtitulo { margin-top: -0.9375rem; }
+  .escudo__lista li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--linea);
+    border-top: 1px solid #fff;
+  }
+  .escudo__lista li::after {
+    content: '';
+    position: absolute;
+    top: 0.5px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+  }
+  .escudo__lista .es-izquierda::before { left: auto; right: 0; }
+  .escudo__lista .es-izquierda::after {
+    left: auto;
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+}
+
+/* ── 2. Nombre ── */
+.nombre {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2.5rem, 7vw, 7rem);
+  align-items: end;
+}
+.nombre .entradilla {
+  max-width: 38rem;
+  margin-block: 1.5rem 0.75rem;
+}
+.nombre__metodo {
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--sml-red);
+}
+.nombre__metodo .parrafo { margin-top: 0.75rem; }
+
+/* ── 3. Orgullo: la foto sale por el borde derecho ── */
+.orgullo {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--bg-subtle);
+}
+.orgullo img {
+  order: 1;
+  width: 100%;
+  height: clamp(24rem, 40vw, 38rem);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.orgullo__texto {
+  padding-block: 3rem;
+  padding-left: max(var(--pad), calc(100% - 660px + var(--pad)));
+  padding-right: clamp(2.5rem, 5.5vw, 5rem);
+}
+.orgullo .entradilla {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .nombre,
+  .orgullo { grid-template-columns: minmax(0, 1fr); }
+  .nombre { align-items: start; }
+  .orgullo img {
+    order: 0;
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
+  .orgullo__texto { padding: 2.5rem var(--pad) 3.5rem; }
+}
+
+@media (max-width: 640px) {
+  .escudo { grid-template-columns: minmax(0, 1fr); }
+  .escudo img {
+    position: static;
+    max-width: 14rem;
+    margin-inline: auto;
+  }
 }

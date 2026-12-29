@@ -1,14 +1,29 @@
 /* ================================================================
-   SECUNDARIA — Page-specific styles
+   NIVEL SECUNDARIA
+   Secciones, títulos, listas y textos comunes: styles.css (Diseño actual)
    ================================================================ */
 
-:host { display: block; background: #fff; }
-
-.plan-wrap {
-  max-width: 900px;
-  margin: 0 auto;
-  overflow-x: auto;
-  border-radius: var(--radius-md);
-  box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.2);
+/* ── Talleres ── */
+.talleres {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem clamp(2.5rem, 5.5vw, 5rem);
+  align-items: center;
 }
-.plan-wrap .v-plan tbody td { text-align: left; border-left: none; }
+.talleres__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-block: 2rem 1.5rem;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--sml-red);
+}
+.talleres .figura img { aspect-ratio: 3 / 2; }
+
+@media (max-width: 860px) {
+  .talleres { grid-template-columns: minmax(0, 1fr); }
+}

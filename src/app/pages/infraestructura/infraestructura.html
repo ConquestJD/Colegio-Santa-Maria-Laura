@@ -1,391 +1,56 @@
-<!-- ==============================================================
-     1. HERO — Cinematic campus entry
-     ============================================================== -->
-<section class="infra-hero" aria-labelledby="infra-hero-title">
-  <div class="infra-hero__bg" aria-hidden="true">
-    <img
-      src="/assets/infraestructura/infrasetructura-campus-escolar.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <span class="infra-hero__overlay"></span>
-    <span class="infra-hero__grain"></span>
-  </div>
+<app-recorrido />
 
-  <div class="container infra-hero__container">
-    <nav class="v-breadcrumb infra-hero__crumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Infraestructura</span>
-    </nav>
-
-    <div class="infra-hero__content js-reveal">
-      <span class="v-kicker v-kicker--light">Recorrido institucional</span>
-      <h1 id="infra-hero-title" class="infra-hero__title">
-        Un campus pensado<br />
-        para <em>educar</em>,<br />
-        cuidar e <em>inspirar</em>.
-      </h1>
-      <p class="infra-hero__subtitle">
-        Doce ambientes institucionales diseñados para acompañar el aprendizaje, el juego,
-        la convivencia y la formación integral de cada estudiante de Santa María Laura.
-      </p>
-
-      <div class="infra-hero__actions">
-        <a href="/infraestructura#recorrido" (click)="scrollToSection($event, 'recorrido')" class="btn btn--primary">Iniciar recorrido</a>
-        <a href="/infraestructura#seguridad" (click)="scrollToSection($event, 'seguridad')" class="btn btn--outline-white">Seguridad y bienestar</a>
-      </div>
-    </div>
-
-    <ul class="infra-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="infra-hero__stat-value">{{ f.value }}</span>
-          <span class="infra-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-
-    <a href="/infraestructura#intro" (click)="scrollToSection($event, 'intro')" class="infra-hero__scroll" aria-label="Desplazar a la introducción">
-      <span class="infra-hero__scroll-line" aria-hidden="true"></span>
-      <span class="infra-hero__scroll-text">Descubrir</span>
-    </a>
-  </div>
-</section>
-
-<!-- ==============================================================
-     2. INTRO — Editorial split
-     ============================================================== -->
-<section id="intro" class="v-section" aria-labelledby="infra-intro-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Filosofía del espacio</span>
-        <h2 id="infra-intro-title" class="v-split__title">
-          Cada ambiente es<br />
-          una <em>intención pedagógica</em>.
-        </h2>
-        <p class="v-split__lead">
-          En Santa María Laura la infraestructura no es un telón de fondo: es parte
-          activa de la propuesta educativa.
-        </p>
-        <p class="v-split__body">
-          Cada aula, patio, laboratorio y pasillo ha sido pensado para potenciar una
-          forma específica de aprender, convivir y crecer. Iluminación natural,
-          ergonomía, tecnología educativa, amplitud, seguridad y calidez conviven en un
-          campus institucional donde las familias encuentran el entorno que sus hijos
-          merecen.
-        </p>
-        <ul class="infra-facts" role="list">
-          <li>
-            <span class="infra-facts__mark">A</span>
-            <span>Aulas modernas equipadas con tecnología interactiva</span>
-          </li>
-          <li>
-            <span class="infra-facts__mark">B</span>
-            <span>Ambientes diferenciados para cada nivel educativo</span>
-          </li>
-          <li>
-            <span class="infra-facts__mark">C</span>
-            <span>Áreas verdes, recreación y contacto con la naturaleza</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure v-split__figure--wide">
-          <img
-            src="/assets/infraestructura/infraestructura-interior-del-colegio.webp"
-            alt="Interior del Colegio Santa María Laura"
-            loading="lazy"
-          />
-        </figure>
-        <div class="v-split__frame" aria-hidden="true"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. RECORRIDO — Immersive zone navigator (stage + index)
-     ============================================================== -->
-<section
-  id="recorrido"
-  class="infra-tour"
-  aria-labelledby="infra-tour-title"
->
-  <div class="container">
-    <header class="infra-tour__intro v-intro v-intro--left js-reveal">
-      <span class="v-kicker">Explora los espacios</span>
-      <h2 id="infra-tour-title" class="v-intro__title">
-        Un recorrido por<br />
-        nuestro <em>campus</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Selecciona una categoría o navega entre los doce ambientes institucionales del
-        colegio. Cada espacio responde a una intención pedagógica precisa.
-      </p>
-    </header>
-
-    <!-- Category filter -->
-    <div class="infra-cats js-reveal" role="tablist" aria-label="Categorías de espacios">
-      @for (c of categories; track c.key) {
-        <button
-          type="button"
-          role="tab"
-          class="infra-cat"
-          [class.is-active]="selectedCategory === c.key"
-          [attr.aria-selected]="selectedCategory === c.key"
-          (click)="onSelectCategory(c.key)"
-        >
-          <span class="infra-cat__label">{{ c.label }}</span>
-          <span class="infra-cat__count">{{ c.count }}</span>
-        </button>
-      }
-    </div>
-
-    <!-- Main navigator: stage + zone index -->
-    <div class="infra-stage js-reveal" [attr.data-zone]="activeZone.id">
-      <div class="infra-stage__frame">
-        <!-- All images layered; active one fades in with ken-burns -->
-        @for (z of visibleZones; track z.id; let i = $index) {
-          <figure
-            class="infra-stage__slide"
-            [class.is-active]="i === activeZoneIndex"
-            [attr.aria-hidden]="i === activeZoneIndex ? null : 'true'"
-          >
-            <img [src]="z.image" [alt]="z.title" loading="lazy" />
-          </figure>
-        }
-        <span class="infra-stage__overlay" aria-hidden="true"></span>
-        <span class="infra-stage__grain" aria-hidden="true"></span>
-
-        <!-- Zone caption over image -->
-        <div class="infra-stage__caption" [attr.aria-live]="'polite'">
-          <span class="infra-stage__num">{{ activeZone.num }}</span>
-          <h3 class="infra-stage__title">{{ activeZone.title }}</h3>
-          <p class="infra-stage__pedagogy">{{ activeZone.pedagogia }}</p>
-        </div>
-
-        <!-- Autoplay indicator (keyed to restart the CSS animation on change) -->
-        <div class="infra-stage__progress" aria-hidden="true">
-          @for (tick of [activeZoneIndex + '-' + selectedCategory + '-' + isAutoplay]; track tick) {
-            <span
-              class="infra-stage__progress-bar"
-              [class.is-running]="isAutoplay"
-            ></span>
-          }
-        </div>
-      </div>
-
-      <!-- Controls row: counter + prev/next + autoplay toggle -->
-      <div class="infra-stage__controls">
-        <div class="infra-stage__counter" aria-live="polite">
-          <span class="infra-stage__counter-current">{{ activeZoneIndex + 1 | number:'2.0-0' }}</span>
-          <span class="infra-stage__counter-sep" aria-hidden="true">—</span>
-          <span class="infra-stage__counter-total">{{ activeTotal | number:'2.0-0' }}</span>
-        </div>
-
-        <div class="infra-stage__buttons">
-          <button
-            type="button"
-            class="infra-stage__btn"
-            (click)="onPrev()"
-            aria-label="Espacio anterior"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="infra-stage__btn infra-stage__btn--autoplay"
-            (click)="toggleAutoplay()"
-            [attr.aria-label]="isAutoplay ? 'Pausar recorrido automático' : 'Iniciar recorrido automático'"
-          >
-            @if (isAutoplay) {
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
-                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
-              </svg>
-            } @else {
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-            }
-          </button>
-          <button
-            type="button"
-            class="infra-stage__btn"
-            (click)="onNext()"
-            aria-label="Espacio siguiente"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Description panel -->
-      <div class="infra-stage__panel">
-        <p>{{ activeZone.description }}</p>
-      </div>
-    </div>
-
-    <!-- Zone index — navigable list -->
-    <ol class="infra-index js-reveal" role="list">
-      @for (z of visibleZones; track z.id; let i = $index) {
-        <li
-          class="infra-index__item"
-          [class.is-active]="i === activeZoneIndex"
-        >
-          <button
-            type="button"
-            class="infra-index__btn"
-            (click)="onSelectZone(i)"
-            [attr.aria-current]="i === activeZoneIndex ? 'true' : null"
-          >
-            <span class="infra-index__num">{{ z.num }}</span>
-            <span class="infra-index__label">{{ z.title }}</span>
-            <span class="infra-index__arrow" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </button>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. MOSAICO — Editorial bento of all spaces
-     ============================================================== -->
-<section class="v-section v-section--subtle infra-mosaic-section" aria-labelledby="infra-mosaic-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Todo el campus</span>
-      <h2 id="infra-mosaic-title" class="v-intro__title">
-        Cada espacio, una <em>mirada</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Un mosaico editorial de los doce ambientes del colegio. Haz clic en cualquier
-        espacio para abrirlo en el recorrido.
-      </p>
-    </header>
-
-    <div class="infra-mosaic js-reveal" role="list">
-      @for (z of zones; track z.id; let i = $index) {
-        <button
-          type="button"
-          class="infra-mosaic__tile"
-          [ngClass]="getMosaicClass(i)"
-          (click)="onJumpToZone(z.id)"
-          [attr.aria-label]="'Abrir ' + z.title + ' en el recorrido'"
-        >
-          <img [src]="z.image" [alt]="z.title" loading="lazy" />
-          <span class="infra-mosaic__overlay" aria-hidden="true"></span>
-          <div class="infra-mosaic__body">
-            <span class="infra-mosaic__num">{{ z.num }}</span>
-            <h3 class="infra-mosaic__title">{{ z.title }}</h3>
-            <p class="infra-mosaic__text">{{ z.pedagogia }}</p>
-            <span class="infra-mosaic__cta">
-              Ver espacio
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </span>
-          </div>
-        </button>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. SEGURIDAD Y BIENESTAR — Dark editorial band
-     ============================================================== -->
-<section id="seguridad" class="v-section v-section--dark infra-security" aria-labelledby="infra-security-title">
-  <div class="infra-security__bg" aria-hidden="true">
-    <img
-      src="/assets/infraestructura/infraestructura-entrada-principal.webp"
-      alt=""
-      loading="lazy"
-    />
-    <span class="infra-security__overlay"></span>
-  </div>
-
-  <div class="container">
-    <div class="v-split v-split--reverse">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker v-kicker--light">Seguridad y bienestar</span>
-        <h2 id="infra-security-title" class="v-split__title">
-          Un entorno donde<br />
-          los estudiantes pueden<br />
-          <em>aprender con tranquilidad</em>.
-        </h2>
-        <p class="v-split__lead">
-          La seguridad es la base de toda experiencia educativa. Por eso Santa María
-          Laura mantiene protocolos activos, infraestructura certificada y personal
-          capacitado en cada turno, día tras día.
-        </p>
-        <p class="v-split__body">
-          Nuestros ambientes son revisados y mantenidos bajo los más altos estándares
-          para que cada estudiante, desde Inicial hasta Secundaria, pueda desarrollarse
-          con plena tranquilidad.
-        </p>
-      </div>
-
-      <div class="v-split__media js-reveal infra-security__pillars">
-        <ol class="infra-pillars" role="list">
-          @for (p of pillars; track p.num) {
-            <li class="infra-pillar">
-              <span class="infra-pillar__num">{{ p.num }}</span>
-              <div class="infra-pillar__body">
-                <h3 class="infra-pillar__title">{{ p.title }}</h3>
-                <p class="infra-pillar__text">{{ p.text }}</p>
-              </div>
-            </li>
-          }
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     6. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="infra-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img
-      src="/assets/infraestructura/infraestructura-exteriores-del-colegio.webp"
-      alt=""
-      loading="lazy"
-    />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="infra-cierre-title" class="v-cierre__quote">
-      Ven a <em>conocer</em><br />
-      el colegio en persona.
-    </h2>
-    <p class="v-cierre__text">
-      Agenda una visita guiada y descubre por qué nuestras familias eligen Santa María
-      Laura para la formación integral de sus hijos.
+<!-- ============================================================
+     1. VIDA EN LOS ESPACIOS
+     ============================================================ -->
+<section class="seccion vida" aria-labelledby="vida-title">
+  <header class="vida__head js-reveal">
+    <h2 id="vida-title" class="titulo">Espacios que se usan todos los días</h2>
+    <p class="entradilla">
+      Un buen ambiente ayuda a aprender mejor. Así se ven los nuestros en un día de clases.
     </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a [href]="visitaUrl" target="_blank" rel="noopener" class="btn btn--outline-white">Agendar visita</a>
-    </div>
+  </header>
+
+  <div class="fotos">
+    @for (f of fotos; track f.src) {
+      <figure class="figura js-reveal">
+        <img
+          [src]="f.src"
+          [alt]="f.alt"
+          [attr.width]="f.ancho"
+          [attr.height]="f.alto"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{{ f.pie }}</figcaption>
+      </figure>
+    }
   </div>
 </section>
+
+<!-- ============================================================
+     2. SEGURIDAD Y CUIDADO
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" aria-labelledby="cuidado-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="cuidado-title" class="titulo">Un lugar seguro para aprender</h2>
+    <p class="entradilla">
+      Cuidamos las instalaciones y a quienes las usan, para que las familias estén tranquilas.
+    </p>
+  </header>
+
+  <ul class="lista" role="list">
+    @for (c of cuidados; track c.titulo) {
+      <li class="js-reveal">
+        <h3 class="subtitulo-grande">{{ c.titulo }}</h3>
+        <p class="parrafo">{{ c.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<app-cierre
+  titulo="Ven a conocerlo en persona"
+  texto="Agenda una visita y recorre el colegio con nosotros. Te mostramos las aulas y resolvemos tus dudas."
+  [foto]="fotoCierre"
+/>

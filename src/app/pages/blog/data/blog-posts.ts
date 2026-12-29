@@ -1,8 +1,11 @@
+import { Foto, fotoGrande } from '../../../shared/foto';
+
 /**
  * Ficha de cada noticia: única fuente para la lista, el detalle, el prerender y el sitemap.
  * El texto completo está en blog-contents.ts, con el mismo slug.
  *
- * Para añadir una noticia: ficha aquí, texto en blog-contents.ts e imagen en public/assets/blog.
+ * Para añadir una noticia: ficha aquí (la más reciente, primero), texto en blog-contents.ts y,
+ * si hay una foto real, sus cuatro archivos en public/assets/blog/noticias (ver fotoNoticia).
  */
 export interface BlogPost {
   id: string;
@@ -12,8 +15,10 @@ export interface BlogPost {
   tituloSeo: string;
   subtitulo?: string;
   categoria: string;
+  /** Fecha de publicación, en formato AAAA-MM-DD. */
   fecha: string;
-  imagen: string;
+  /** Sin foto, la noticia se muestra solo con texto. */
+  foto?: Foto;
   excerpt: string;
   autor?: string;
   metaDescripcion?: string;
@@ -21,16 +26,33 @@ export interface BlogPost {
   tags?: string[];
 }
 
+/**
+ * Foto de una noticia, en proporción 3:2. Archivos en public/assets/blog/noticias:
+ * `nombre.webp`, `nombre-960.webp`, `nombre-480.webp` y `nombre-compartir.jpg` (1200×630, la
+ * que se ve al enviar el enlace por WhatsApp o Facebook). El pie es para las que no son del día.
+ */
+function fotoNoticia(nombre: string, ancho: number, alto: number, alt: string, pie?: string): Foto {
+  const ruta = `/assets/blog/noticias/${nombre}`;
+  const foto = fotoGrande(ruta, ancho, alto, alt);
+  return { ...foto, srcset: `${ruta}-480.webp 480w, ${foto.srcset}`, pie };
+}
+
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
     id: 'dia-internacional-educacion',
     slug: 'dia-internacional-educacion-24-enero',
-    titulo: 'Día Internacional de la Educación — 24 de Enero',
+    titulo: 'Día Internacional de la Educación',
     tituloSeo: 'Día Internacional de la Educación',
     subtitulo: 'Reafirmando nuestro compromiso con una educación de calidad, inclusiva y equitativa',
     categoria: 'Efemérides',
-    fecha: '24 Enero, 2026',
-    imagen: '/assets/blog/dia_internacional_de_la_educacion.jpg',
+    fecha: '2026-01-24',
+    foto: fotoNoticia(
+      'educacion',
+      1405,
+      937,
+      'Una estudiante expone ante sus compañeros junto a los trabajos de la clase',
+      'Exposición de Secundaria en el Día del Logro.',
+    ),
     excerpt:
       'El Colegio Santa María Laura se une a la celebración mundial del Día Internacional de la Educación, reafirmando nuestro compromiso con una educación de calidad, inclusiva y equitativa.',
     autor: 'Dirección Académica',
@@ -40,32 +62,19 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ['Educación', 'Efemérides', 'Calidad Educativa'],
   },
   {
-    id: 'segundo-dia-logro',
-    slug: 'segundo-dia-logro-colegio-santa-maria-laura',
-    titulo: '2° Día del Logro: Celebrando los aprendizajes de nuestros estudiantes',
-    tituloSeo: '2° Día del Logro 2025',
-    subtitulo:
-      'Una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias',
-    categoria: 'Eventos',
-    fecha: '15 Diciembre, 2025',
-    imagen: '/assets/blog/2_dia_del_logro.jpg',
-    excerpt:
-      'El Segundo Día del Logro fue una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias desarrolladas durante el año escolar.',
-    autor: 'Dirección Académica',
-    metaDescripcion:
-      'Segundo Día del Logro en el Colegio Santa María Laura. Celebración de aprendizajes, proyectos y competencias desarrolladas por nuestros estudiantes durante el año escolar.',
-    keywords: ['día del logro', 'aprendizajes', 'proyectos estudiantiles', 'colegio Abancay'],
-    tags: ['Eventos', 'Aprendizajes', 'Proyectos'],
-  },
-  {
     id: 'campana-navidad-laureana-solidaria',
     slug: 'campana-navidad-laureana-solidaria',
     titulo: 'Campaña Navidad Laureana Solidaria: compartiendo alegría y esperanza',
     tituloSeo: 'Navidad Laureana Solidaria 2025',
     subtitulo: 'Nuestra comunidad educativa se unió para llevar alegría y apoyo a familias necesitadas',
     categoria: 'Valores',
-    fecha: '20 Diciembre, 2025',
-    imagen: '/assets/blog/campana_navidad_laureana_solidaria.jpg',
+    fecha: '2025-12-20',
+    foto: fotoNoticia(
+      'campana',
+      1500,
+      1000,
+      'Estudiantes de Secundaria en las gradas del Hogar Virgen del Rosario, con los regalos de la campaña',
+    ),
     excerpt:
       'Nuestra comunidad educativa se unió en la Campaña Navidad Laureana Solidaria, llevando alegría, esperanza y apoyo a familias necesitadas de nuestra comunidad.',
     autor: 'Área de Formación',
@@ -75,14 +84,43 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ['Valores', 'Solidaridad', 'Navidad'],
   },
   {
+    id: 'segundo-dia-logro',
+    slug: 'segundo-dia-logro-colegio-santa-maria-laura',
+    titulo: 'Segundo Día del Logro: celebrando los aprendizajes de nuestros estudiantes',
+    tituloSeo: '2° Día del Logro 2025',
+    subtitulo:
+      'Una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias',
+    categoria: 'Eventos',
+    fecha: '2025-12-15',
+    foto: fotoNoticia(
+      'logro',
+      1500,
+      1000,
+      'Estudiantes reunidos alrededor de la mesa donde se exponen los trabajos del Día del Logro',
+    ),
+    excerpt:
+      'El Segundo Día del Logro fue una jornada especial donde nuestros estudiantes demostraron sus aprendizajes, proyectos y competencias desarrolladas durante el año escolar.',
+    autor: 'Dirección Académica',
+    metaDescripcion:
+      'Segundo Día del Logro en el Colegio Santa María Laura. Celebración de aprendizajes, proyectos y competencias desarrolladas por nuestros estudiantes durante el año escolar.',
+    keywords: ['día del logro', 'aprendizajes', 'proyectos estudiantiles', 'colegio Abancay'],
+    tags: ['Eventos', 'Aprendizajes', 'Proyectos'],
+  },
+  {
     id: 'conmemoracion-batalla-ayacucho',
     slug: 'conmemoracion-batalla-ayacucho',
     titulo: 'Conmemoración de la Batalla de Ayacucho: honrando nuestra historia',
     tituloSeo: 'Batalla de Ayacucho: 9 de diciembre',
     subtitulo: 'Reflexionando sobre el valor, la libertad y la identidad nacional',
     categoria: 'Efemérides',
-    fecha: '9 Diciembre, 2025',
-    imagen: '/assets/blog/conmemoracion_batalla_ayacucho.jpg',
+    fecha: '2025-12-09',
+    foto: fotoNoticia(
+      'ayacucho',
+      1180,
+      787,
+      'Niños y una profesora con la mano en el pecho durante la formación',
+      'Formación en el patio del colegio.',
+    ),
     excerpt:
       'Conmemoramos la Batalla de Ayacucho, fecha histórica que marcó la independencia de América. Nuestros estudiantes reflexionaron sobre el valor, la libertad y la identidad nacional.',
     autor: 'Área de Ciencias Sociales',
@@ -98,8 +136,14 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Día de la Inmaculada Concepción',
     subtitulo: 'Una fecha especial que nos invita a reflexionar sobre los valores cristianos',
     categoria: 'Religioso',
-    fecha: '8 Diciembre, 2025',
-    imagen: '/assets/blog/dia_de_la_inmaculada_concepcion.jpg',
+    fecha: '2025-12-08',
+    foto: fotoNoticia(
+      'azucenas',
+      1500,
+      1000,
+      'Azucenas blancas en un jarrón junto a una ventana',
+      'Imagen referencial.',
+    ),
     excerpt:
       'Celebramos el Día de la Inmaculada Concepción, una fecha especial que nos invita a reflexionar sobre los valores cristianos y la fe que guía nuestra institución.',
     autor: 'Área de Formación Religiosa',
@@ -115,8 +159,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Batalla de Tarapacá: 27 de noviembre',
     subtitulo: 'Una oportunidad para fortalecer el amor patrio y la identidad nacional',
     categoria: 'Efemérides',
-    fecha: '27 Noviembre, 2025',
-    imagen: '/assets/blog/batalla_tarapaca.jpg',
+    fecha: '2025-11-27',
     excerpt:
       'Conmemoramos la Batalla de Tarapacá, recordando el heroísmo y valentía de nuestros héroes peruanos. Una oportunidad para fortalecer el amor patrio y la identidad nacional.',
     autor: 'Área de Ciencias Sociales',
@@ -132,8 +175,14 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Día de los Derechos del Niño',
     subtitulo: 'Promoviendo la conciencia sobre los derechos fundamentales de la infancia',
     categoria: 'Efemérides',
-    fecha: '20 Noviembre, 2025',
-    imagen: '/assets/blog/dia_de_los_derechos_del_nino.jpg',
+    fecha: '2025-11-20',
+    foto: fotoNoticia(
+      'nino',
+      1085,
+      723,
+      'Niños corren por un campo de césped en una salida del colegio',
+      'Celebración del Día del Niño.',
+    ),
     excerpt:
       'Celebramos el Día de los Derechos del Niño, promoviendo la conciencia sobre los derechos fundamentales de la infancia y la importancia de proteger y respetar a todos los niños.',
     autor: 'Área de Formación',
@@ -149,8 +198,13 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Día de la Educación Primaria',
     subtitulo: 'Celebrando la importancia fundamental de la educación primaria',
     categoria: 'Efemérides',
-    fecha: '17 Noviembre, 2025',
-    imagen: '/assets/blog/dia_educacion_primaria.jpg',
+    fecha: '2025-11-17',
+    foto: fotoNoticia(
+      'primaria',
+      1500,
+      1000,
+      'Estudiantes de Primaria con pañoletas lilas en el escenario del Día de la Educación Primaria',
+    ),
     excerpt:
       'Celebramos el Día de la Educación Primaria, reconociendo la importancia fundamental de esta etapa como base sólida para el desarrollo integral de nuestros estudiantes.',
     autor: 'Nivel Primaria',
@@ -166,8 +220,14 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Día contra el Acoso Escolar',
     subtitulo: 'Reafirmando nuestro compromiso de crear espacios educativos libres de violencia y acoso',
     categoria: 'Efemérides',
-    fecha: '5 Noviembre, 2025',
-    imagen: '/assets/blog/dia_contra_violencia_acoso_escolar.jpg',
+    fecha: '2025-11-05',
+    foto: fotoNoticia(
+      'convivencia',
+      1500,
+      1000,
+      'Dos compañeros de clase abrazados y sonrientes',
+      'Dos compañeros en el Día Mundial de la Salud Mental.',
+    ),
     excerpt:
       'Reafirmamos nuestro compromiso de crear ambientes seguros, respetuosos e inclusivos para todos nuestros estudiantes, libres de violencia y acoso escolar.',
     autor: 'Área de Convivencia Escolar',
@@ -179,12 +239,18 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     id: 'aniversario-151-abancay',
     slug: 'aniversario-151-abancay',
-    titulo: 'Feliz 151° Aniversario, querida ciudad de Abancay',
+    titulo: 'Feliz 151 aniversario, querida ciudad de Abancay',
     tituloSeo: '151° aniversario de Abancay',
     subtitulo: 'Celebrando con orgullo la historia, cultura y tradiciones de nuestra ciudad',
     categoria: 'Efemérides',
-    fecha: '3 Noviembre, 2025',
-    imagen: '/assets/blog/feliz_151_aniversario_abancay.jpg',
+    fecha: '2025-11-03',
+    foto: fotoNoticia(
+      'abancay',
+      1147,
+      765,
+      'Escolta del colegio con la bandera del Perú en una calle de Abancay',
+      'Desfile del colegio por la Plaza de Armas de Abancay.',
+    ),
     excerpt:
       'Celebramos con orgullo el 151° aniversario de nuestra querida ciudad de Abancay. Actividades que honran la historia y cultura de nuestra ciudad.',
     autor: 'Dirección',
@@ -194,31 +260,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ['Efemérides', 'Abancay', 'Cultura'],
   },
   {
-    id: 'importancia-comer-familia',
-    slug: 'importancia-comer-familia',
-    titulo: 'La importancia de comer en familia: fortaleciendo vínculos y valores',
-    tituloSeo: 'La importancia de comer en familia',
-    subtitulo: 'Reflexionando sobre el valor de compartir las comidas familiares',
-    categoria: 'Formación',
-    fecha: '28 Octubre, 2025',
-    imagen: '/assets/blog/importancia_comer_en_familia.jpg',
-    excerpt:
-      'Reflexionamos sobre la importancia de compartir las comidas en familia, un momento que fortalece vínculos afectivos, transmite valores y crea recuerdos duraderos.',
-    autor: 'Orientación Familiar',
-    metaDescripcion:
-      'La importancia de comer en familia según el Colegio Santa María Laura. Cómo las comidas familiares fortalecen vínculos, transmiten valores y crean recuerdos duraderos.',
-    keywords: ['comer en familia', 'valores familiares', 'vínculos familiares', 'formación familiar', 'colegio Abancay'],
-    tags: ['Formación', 'Familia', 'Valores'],
-  },
-  {
     id: 'dia-todos-santos',
     slug: 'dia-todos-santos',
     titulo: 'Día de Todos los Santos: recordando a nuestros seres queridos',
     tituloSeo: 'Día de Todos los Santos',
     subtitulo: 'Una fecha para honrar la memoria y reflexionar sobre los valores que nos legaron',
     categoria: 'Religioso',
-    fecha: '1 Noviembre, 2025',
-    imagen: '/assets/blog/dia_todos_los_santos.jpg',
+    fecha: '2025-11-01',
+    foto: fotoNoticia(
+      'velas',
+      1500,
+      1000,
+      'Velas encendidas junto a un ramo de crisantemos',
+      'Imagen referencial.',
+    ),
     excerpt:
       'Recordamos y honramos a nuestros seres queridos que han partido, reflexionando sobre la vida, la memoria y los valores que nos legaron.',
     autor: 'Área de Formación Religiosa',
@@ -228,14 +283,42 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ['Religioso', 'Tradición', 'Valores'],
   },
   {
+    id: 'importancia-comer-familia',
+    slug: 'importancia-comer-familia',
+    titulo: 'La importancia de comer en familia: fortaleciendo vínculos y valores',
+    tituloSeo: 'La importancia de comer en familia',
+    subtitulo: 'Reflexionando sobre el valor de compartir las comidas familiares',
+    categoria: 'Formación',
+    fecha: '2025-10-28',
+    foto: fotoNoticia(
+      'mesa-familiar',
+      1500,
+      1000,
+      'Mesa de madera servida para el almuerzo, con sopa, papas, choclo y pan',
+      'Imagen referencial.',
+    ),
+    excerpt:
+      'Reflexionamos sobre la importancia de compartir las comidas en familia, un momento que fortalece vínculos afectivos, transmite valores y crea recuerdos duraderos.',
+    autor: 'Orientación Familiar',
+    metaDescripcion:
+      'La importancia de comer en familia según el Colegio Santa María Laura. Cómo las comidas familiares fortalecen vínculos, transmiten valores y crean recuerdos duraderos.',
+    keywords: ['comer en familia', 'valores familiares', 'vínculos familiares', 'formación familiar', 'colegio Abancay'],
+    tags: ['Formación', 'Familia', 'Valores'],
+  },
+  {
     id: 'serenata-laureana',
     slug: 'serenata-laureana',
     titulo: 'Serenata Laureana: una noche de música, arte y tradición',
     tituloSeo: 'Serenata Laureana 2025',
     subtitulo: 'Celebrando el talento artístico de nuestros estudiantes en una noche especial',
     categoria: 'Eventos',
-    fecha: '25 Octubre, 2025',
-    imagen: '/assets/blog/serenata_laureana.jpg',
+    fecha: '2025-10-25',
+    foto: fotoNoticia(
+      'serenata',
+      1500,
+      1000,
+      'Grupo de baile con trajes típicos de colores en el escenario de la serenata',
+    ),
     excerpt:
       'La Serenata Laureana fue una noche llena de música, arte y tradición. Nuestros estudiantes demostraron su talento en una celebración que unió a toda la comunidad.',
     autor: 'Área de Cultura',
@@ -247,12 +330,18 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     id: 'aniversario-32-colegio',
     slug: 'aniversario-32-colegio-21-octubre-2025',
-    titulo: 'Feliz aniversario, querido colegio: 32 años — 21 de Octubre 2025',
+    titulo: 'Feliz aniversario, querido colegio: 32 años',
     tituloSeo: '32° aniversario del colegio',
     subtitulo: 'Celebrando tres décadas de excelencia educativa y formación integral',
     categoria: 'Efemérides',
-    fecha: '21 Octubre, 2025',
-    imagen: '/assets/blog/Feliz_Aniversario_querido_colegio.jpg',
+    fecha: '2025-10-21',
+    foto: fotoNoticia(
+      'aniversario',
+      1500,
+      1000,
+      'Danza típica en el patio del colegio, lleno de familias',
+      'Serenata por el 32 aniversario, en el patio del colegio.',
+    ),
     excerpt:
       'Celebramos con gran alegría el 32° aniversario de nuestro querido Colegio Santa María Laura. Tres décadas formando estudiantes íntegros, responsables y comprometidos.',
     autor: 'Dirección',
@@ -268,8 +357,13 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Día Mundial de la Salud Mental',
     subtitulo: 'Promoviendo el bienestar emocional y psicológico de nuestros estudiantes',
     categoria: 'Efemérides',
-    fecha: '10 Octubre, 2025',
-    imagen: '/assets/blog/dia_mundia_salud_mental.jpg',
+    fecha: '2025-10-10',
+    foto: fotoNoticia(
+      'salud',
+      1500,
+      1000,
+      'Cinco estudiantes sonríen dentro de un marco de flores con la frase Vive feliz',
+    ),
     excerpt:
       'Reflexionamos sobre la importancia del bienestar emocional y psicológico de nuestros estudiantes, promoviendo espacios de apoyo y acompañamiento.',
     autor: 'Área Psicopedagógica',
@@ -285,8 +379,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tituloSeo: 'Combate de Angamos: 8 de octubre',
     subtitulo: 'Recordando el heroísmo del Almirante Miguel Grau y la Marina de Guerra del Perú',
     categoria: 'Efemérides',
-    fecha: '8 Octubre, 2025',
-    imagen: '/assets/blog/conmemoracion_batalla_angamos.jpg',
+    fecha: '2025-10-08',
     excerpt:
       'Conmemoramos el Combate de Angamos, recordando el heroísmo del Almirante Miguel Grau y todos los héroes navales peruanos que defendieron nuestra patria con honor.',
     autor: 'Área de Ciencias Sociales',
@@ -296,6 +389,22 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ['Efemérides', 'Historia', 'Patria'],
   },
 ];
+
+const MESES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/** '2026-01-24' → '24 de enero de 2026' */
+export function fechaLarga(fecha: string): string {
+  const [anio, mes, dia] = fecha.split('-').map(Number);
+  return `${dia} de ${MESES[mes - 1]} de ${anio}`;
+}
+
+/** Imagen que acompaña al enlace cuando se comparte la noticia. */
+export function imagenParaCompartir(post: BlogPost): string | undefined {
+  return post.foto?.src.replace('.webp', '-compartir.jpg');
+}
 
 export function findBlogPost(slugOrId: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slugOrId || post.id === slugOrId);

@@ -1,0 +1,25 @@
+<section class="cierre" aria-labelledby="cierre-title">
+  <img
+    class="cierre__photo"
+    [src]="foto().src"
+    [attr.srcset]="foto().srcset"
+    sizes="100vw"
+    [alt]="foto().alt"
+    [attr.width]="foto().ancho"
+    [attr.height]="foto().alto"
+    [style.object-position]="foto().encuadre"
+    loading="lazy"
+    decoding="async"
+  />
+
+  <div class="cierre__box">
+    <h2 id="cierre-title" class="titulo">{{ titulo() }}</h2>
+    <p class="cierre__text">{{ texto() }}</p>
+    <div class="cierre__actions">
+      <a class="boton" [href]="visitaUrl" target="_blank" rel="noopener noreferrer">
+        Agendar una visita
+      </a>
+      <a [routerLink]="enlace().ruta" class="text-link">{{ enlace().texto }}</a>
+    </div>
+  </div>
+</section>

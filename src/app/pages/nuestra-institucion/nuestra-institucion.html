@@ -1,207 +1,104 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero" aria-labelledby="ni-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
-    <img
-      src="/assets/nuestra-institucion/nuestra_institucion.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
+<app-cabecera
+  grupo="Institución"
+  pagina="Nuestra Institución"
+  titulo="Nuestra institución"
+  texto="Una comunidad educativa profesional y cercana, comprometida con la excelencia académica y con la formación humana de cada estudiante."
+  [foto]="fotoCabecera"
+/>
+
+<!-- ============================================================
+     1. IDEARIO — La idea que reunió a los fundadores
+     ============================================================ -->
+<section class="seccion ideario" aria-labelledby="ideario-title">
+  <div class="js-reveal">
+    <h2 id="ideario-title" class="titulo">Creemos que la educación hace crecer a los pueblos</h2>
+    <p class="entradilla">
+      Con esa idea, un grupo de personas unió esfuerzos para crear el colegio. Educar es invertir
+      en el país y formar ciudadanos libres, comprometidos con su sociedad.
+    </p>
+    <p class="parrafo">
+      Ofrecemos a niños y jóvenes una enseñanza dinámica y actualizada, a cargo de profesionales
+      que se comprometen con la formación integral de cada estudiante.
+    </p>
+    <a routerLink="/historia" class="text-link">Conocer nuestra historia</a>
   </div>
 
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Institucional</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Nuestra Institución</span>
-    </nav>
+  <img
+    class="js-reveal"
+    src="/assets/nuestra-institucion/clase-computo.webp"
+    alt="Una profesora explica junto a la pantalla mientras los alumnos trabajan en sus computadoras"
+    width="814"
+    height="368"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
 
-    <div class="v-hero__content js-reveal">
-      <span class="v-hero__meta" aria-label="Aniversario">
-        Aniversario · 21 de Octubre
-      </span>
-      <span class="v-kicker v-kicker--light">Institución Educativa Privada</span>
-      <h1 id="ni-hero-title" class="v-hero__title">
-        Una <em>institución</em> al<br />
-        servicio de la <em>educación</em><br />
-        y la formación integral.
-      </h1>
-      <p class="v-hero__subtitle">
-        Santa María Laura es una comunidad educativa sólida, profesional y comprometida con
-        la excelencia académica y la formación humana de cada uno de sus estudiantes.
-      </p>
-    </div>
+<!-- ============================================================
+     2. PILARES — Cuatro compromisos, cada uno con una escena real
+     ============================================================ -->
+<section class="seccion seccion--azul" aria-labelledby="pilares-title">
+  <header class="pilares__head js-reveal">
+    <h2 id="pilares-title" class="titulo">Cuatro pilares sostienen nuestra labor</h2>
+    <p class="entradilla">
+      Desde hace más de tres décadas, estos principios se convierten en trabajo de cada día.
+    </p>
+  </header>
 
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
+  <ul class="pilares" role="list">
+    @for (pilar of pilares; track pilar.titulo) {
+      <li class="js-reveal">
+        <img
+          [src]="pilar.foto.src"
+          [alt]="pilar.foto.alt"
+          [attr.width]="pilar.foto.ancho"
+          [attr.height]="pilar.foto.alto"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3 class="subtitulo">{{ pilar.titulo }}</h3>
+        <p class="parrafo">{{ pilar.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     3. ORGANIZACIÓN — Quién dirige el colegio y qué áreas lo forman
+     ============================================================ -->
+<section class="seccion seccion--tenue" aria-labelledby="org-title">
+  <header class="org__head js-reveal">
+    <h2 id="org-title" class="titulo">Cómo nos organizamos</h2>
+    <p class="entradilla">
+      Cada área tiene una función definida, y todas trabajan para acompañar a los estudiantes y a
+      sus familias.
+    </p>
+  </header>
+
+  <div class="org js-reveal">
+    <ol class="org__direccion" role="list" aria-label="Dirección del colegio, de mayor a menor">
+      @for (cargo of direccion; track cargo) {
+        <li>{{ cargo }}</li>
+      }
+    </ol>
+
+    <ul class="org__areas" role="list" aria-label="Áreas a cargo de la Dirección General">
+      @for (area of areas; track area.titulo) {
+        <li class="area">
+          <h3 class="area__titulo">{{ area.titulo }}</h3>
+          <ul class="area__lista" role="list">
+            @for (parte of area.partes; track parte) {
+              <li>{{ parte }}</li>
+            }
+          </ul>
         </li>
       }
     </ul>
   </div>
 </section>
 
-<!-- ==============================================================
-     2. ORÍGENES — Editorial split + quote highlight
-     ============================================================== -->
-<section class="v-section" aria-labelledby="origenes-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Nuestra historia institucional</span>
-        <h2 id="origenes-title" class="v-split__title">
-          Un esfuerzo <em>mancomunado</em><br />
-          que dio origen a una institución.
-        </h2>
-        <p class="v-split__lead">
-          El colegio nace gracias al esfuerzo de un grupo de personas que se unen bajo la
-          premisa de que <strong>la educación es un factor fundamental</strong> en el desarrollo
-          de los pueblos: una inversión en el crecimiento del país y en la formación de
-          ciudadanos libres y comprometidos con su sociedad.
-        </p>
-        <p class="v-split__body">
-          Con esa ideología, ofrecemos a niños y jóvenes la oportunidad de formarse como
-          seres humanos educados, responsables y con mentalidad de ganadores. Nuestra oferta
-          educativa se caracteriza por ser dinámica y actualizada, con profesores calificados,
-          infraestructura moderna y equipamiento didáctico a la altura de los mejores colegios.
-        </p>
-        <div class="v-split__highlight">
-          La institución educativa está conformada por un grupo de profesionales de prestigio
-          comprometidos con la formación integral de cada estudiante.
-        </div>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/nuestra-institucion/nuestra_institucion.webp"
-            alt="Comunidad Santa María Laura"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. PILARES — Dark institutional band with numbered attributes
-     ============================================================== -->
-<section class="v-section v-section--dark" aria-labelledby="pilares-title">
-  <div class="container">
-    <div class="pilares-grid">
-      <header class="pilares-grid__header js-reveal">
-        <span class="v-kicker v-kicker--light">Nuestro compromiso</span>
-        <h2 id="pilares-title" class="v-intro__title v-intro__title--left">
-          Cuatro pilares que<br />
-          sostienen nuestra <em>labor</em>.
-        </h2>
-        <p class="v-intro__sub">
-          Desde hace más de tres décadas, Santa María Laura se guía por cuatro principios
-          claros que traducen su ideario en una práctica educativa cotidiana.
-        </p>
-      </header>
-
-      <ul class="v-numbered pilares-grid__list" role="list">
-        @for (p of pillars; track p.num) {
-          <li class="v-numbered__item js-reveal">
-            <span class="v-numbered__number">{{ p.num }}</span>
-            <div class="v-numbered__body">
-              <h3>{{ p.title }}</h3>
-              <p>{{ p.text }}</p>
-            </div>
-          </li>
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. ORGANIGRAMA — Editorial structure chart
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="org-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Estructura institucional</span>
-      <h2 id="org-title" class="v-intro__title">
-        Una organización <em>clara</em><br />
-        al servicio educativo.
-      </h2>
-      <p class="v-intro__sub">
-        Cada área cumple un rol específico dentro de una estructura coherente, pensada para
-        garantizar el acompañamiento integral de estudiantes y familias.
-      </p>
-    </header>
-
-    <div class="org-chart js-reveal">
-      <div class="org-chart__top">
-        <div class="org-node org-node--lead">
-          <span class="org-node__tag">Promotora</span>
-          <span class="org-node__title">Promotora LSC</span>
-        </div>
-        <div class="org-node__link" aria-hidden="true"></div>
-        <div class="org-node org-node--lead">
-          <span class="org-node__tag">Gobierno</span>
-          <span class="org-node__title">Consejo de Dirección</span>
-        </div>
-        <div class="org-node__link" aria-hidden="true"></div>
-        <div class="org-node org-node--prime">
-          <span class="org-node__tag">Dirección</span>
-          <span class="org-node__title">Dirección General</span>
-        </div>
-      </div>
-
-      <div class="org-chart__branches">
-        @for (d of directivos; track d.title) {
-          <div class="org-branch">
-            <div class="org-node org-node--branch">
-              <span class="org-node__title">{{ d.title }}</span>
-            </div>
-            <ul class="org-branch__children" role="list">
-              @for (c of d.children; track c) {
-                <li class="org-node org-node--sub">{{ c }}</li>
-              }
-            </ul>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="ni-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/secundaria/secundaria-1.webp" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="ni-cierre-title" class="v-cierre__quote">
-      Una institución <em>sólida</em>, guiada por principios<br />
-      y al servicio de la educación.
-    </h2>
-    <p class="v-cierre__text">
-      Profesionales comprometidos, infraestructura moderna y una visión educativa coherente.
-      Conozca más del trabajo de Santa María Laura.
-    </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/historia" class="btn btn--primary">Conocer Nuestra Historia</a>
-      <a routerLink="/nuestras-metas" class="btn btn--outline-white">Ver Metas y Valores</a>
-    </div>
-  </div>
-</section>
+<app-cierre
+  titulo="Conócenos en persona"
+  texto="Agenda una visita y conversa con nuestro equipo sobre la educación que buscas para tu hijo o hija."
+  [foto]="fotoCierre"
+/>

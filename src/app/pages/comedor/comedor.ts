@@ -1,112 +1,61 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface Atributo {
-  num: string;
-  title: string;
-  text: string;
-}
-
-interface GalleryItem {
-  img: string;
-  title: string;
-  caption: string;
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto, fotoGrande } from '../../shared/foto';
+import { whatsappUrl } from '../../shared/site-config';
 
 @Component({
   selector: 'app-comedor',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre],
   templateUrl: './comedor.html',
   styleUrl: './comedor.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Comedor implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '100%', label: 'Menús balanceados' },
-    { value: '6', label: 'Pilares de servicio' },
-    { value: 'HACCP', label: 'Estándares de higiene' },
-  ];
+export class Comedor {
+  readonly consultaUrl = whatsappUrl(
+    'Hola Colegio Santa María Laura, quiero información sobre el servicio de comedor.',
+  );
 
-  readonly atributos: Atributo[] = [
-    {
-      num: '01',
-      title: 'Menú balanceado',
-      text: 'Combinación adecuada de proteínas, carbohidratos, vitaminas y minerales para una nutrición completa y equilibrada.',
-    },
-    {
-      num: '02',
-      title: 'Calidad y seguridad',
-      text: 'Procesos controlados, insumos frescos y supervisión constante para garantizar alimentos seguros y de alta calidad.',
-    },
-    {
-      num: '03',
-      title: 'Ambiente saludable',
-      text: 'Espacios cómodos y supervisados que fomentan hábitos alimentarios positivos y una convivencia agradable.',
-    },
-    {
-      num: '04',
-      title: 'Educación nutricional',
-      text: 'Programas educativos para estudiantes y familias sobre hábitos alimentarios saludables y nutrición adecuada.',
-    },
-    {
-      num: '05',
-      title: 'Supervisión profesional',
-      text: 'Personal capacitado y nutricionistas que supervisan el servicio y garantizan estándares de excelencia.',
-    },
-    {
-      num: '06',
-      title: 'Bienestar integral',
-      text: 'Compromiso con el bienestar físico, cognitivo y emocional de nuestros estudiantes a través de una alimentación adecuada.',
-    },
-  ];
+  /** Imagen generada: no hay fotos del comedor. Al tener una real, cambiarla y quitar el pie. */
+  readonly fotoCabecera: Foto = {
+    ...fotoGrande(
+      '/assets/comedor/almuerzo',
+      1500,
+      1000,
+      'Almuerzo con quinua, pollo a la plancha, ensalada, palta, una mandarina y un vaso de agua',
+      '50% 62%',
+    ),
+    pie: 'Imagen referencial',
+  };
 
-  readonly galleries: GalleryItem[] = [
+  readonly fotoCierre = fotoGrande(
+    '/assets/historia/patio',
+    1470,
+    1130,
+    'Patio interior del colegio, con sus luces encendidas',
+  );
+
+  readonly cuidados = [
     {
-      img: '/assets/nuestras-metas/nuestras-metas-3.webp',
-      title: 'Salón principal',
-      caption: 'Un ambiente luminoso y sereno para compartir',
+      titulo: 'Menú balanceado',
+      texto: 'Proteínas, carbohidratos, vitaminas y minerales en la proporción adecuada para cada edad.',
     },
     {
-      img: '/assets/nuestras-metas/nuestras-metas-1.jpg',
-      title: 'Servicio de alimentos',
-      caption: 'Menús diarios bajo supervisión profesional',
+      titulo: 'Higiene y frescura',
+      texto: 'Insumos frescos y control de la preparación, para que los alimentos sean seguros.',
     },
     {
-      img: '/assets/nuestras-metas/nuestras-metas-2.jpg',
-      title: 'Nutrición escolar',
-      caption: 'Alimentación equilibrada por etapa de crecimiento',
+      titulo: 'Compañía en la mesa',
+      texto: 'Los estudiantes comen acompañados, en un ambiente que favorece los buenos hábitos y la convivencia.',
+    },
+    {
+      titulo: 'Educación nutricional',
+      texto: 'Enseñamos a comer mejor, con actividades para los estudiantes y también para sus familias.',
     },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
-
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

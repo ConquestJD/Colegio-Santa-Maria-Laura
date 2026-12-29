@@ -1,217 +1,114 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero v-hero--primaria" aria-labelledby="prim-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
+<app-cabecera
+  grupo="Niveles"
+  pagina="Primaria"
+  titulo="Nivel Primaria"
+  texto="De 6 a 11 años. Una base sólida en lectura, matemática, ciencia y valores, en la etapa en que se forman las competencias para toda la vida."
+  [foto]="fotoCabecera"
+/>
+
+<!-- ============================================================
+     1. PROPUESTA
+     ============================================================ -->
+<section class="seccion columnas" aria-labelledby="propuesta-title">
+  <h2 id="propuesta-title" class="titulo js-reveal">Formar la inteligencia y también el carácter</h2>
+  <div class="js-reveal">
+    <p class="idea">
+      Primaria continúa lo que empezó en Inicial: los dos primeros grados completan ese trabajo y
+      aprovechan la edad de oro del desarrollo infantil.
+    </p>
+    <p class="parrafo">
+      Los estudiantes desarrollan el pensamiento de manera ordenada: observan, clasifican,
+      relacionan, ordenan y comparan. Parten de lo concreto y aprenden haciendo.
+    </p>
+    <p class="parrafo">
+      Al mismo tiempo fortalecen la voluntad, cultivan los afectos y cuidan su desarrollo físico.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. COMPETENCIAS
+     ============================================================ -->
+<section class="mitad mitad--inversa mitad--tenue" aria-labelledby="competencias-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="competencias-title" class="titulo">Competencias para aprender siempre</h2>
+    <ul class="competencias" role="list">
+      @for (c of competencias; track c.titulo) {
+        <li>
+          <h3 class="subtitulo">{{ c.titulo }}</h3>
+          <p class="parrafo">{{ c.texto }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+  <img
+    src="/assets/inicio/admision-primer-dia.webp"
+    alt="Estudiantes de Primaria con la mano en el pecho durante la formación del primer día de clases"
+    width="771"
+    height="956"
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<!-- ============================================================
+     3. PLAN DE ESTUDIOS
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" aria-labelledby="plan-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="plan-title" class="titulo">Plan de estudios</h2>
+    <p class="entradilla">
+      De 1.° a 6.° grado, con tutoría para acompañar a cada estudiante en lo académico y en lo
+      personal.
+    </p>
+  </header>
+
+  <div class="js-reveal">
+    <h3 class="subtitulo plan__grupo">Áreas curriculares</h3>
+    <ul class="areas" role="list">
+      @for (area of areas; track area) {
+        <li>{{ area }}</li>
+      }
+    </ul>
+    <h3 class="subtitulo plan__grupo">Talleres</h3>
+    <ul class="areas" role="list">
+      @for (taller of talleres; track taller) {
+        <li>{{ taller }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. EN EL AULA
+     ============================================================ -->
+<section class="seccion aula" aria-labelledby="aula-title">
+  <figure class="figura js-reveal">
     <img
-      src="/assets/primaria/primaria-hero.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
+      src="/assets/primaria/computo.webp"
+      alt="Una profesora ayuda a un estudiante frente a la computadora"
+      width="750"
+      height="480"
+      loading="lazy"
       decoding="async"
     />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
-  </div>
-
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Niveles</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Primaria</span>
-    </nav>
-
-    <div class="v-hero__content js-reveal">
-      <span class="v-hero__meta">Nivel Primaria · 6 a 11 años</span>
-      <span class="v-kicker v-kicker--light">Formación académica y humana</span>
-      <h1 id="prim-hero-title" class="v-hero__title">
-        Aprendemos con <em>rigor</em>,<br />
-        curiosidad y propósito.
-      </h1>
-      <p class="v-hero__subtitle">
-        Bases sólidas en lectura, matemática, ciencia y valores. Una etapa clave donde se
-        consolidan las competencias que acompañarán al estudiante toda su vida.
-      </p>
-      <div class="v-hero__actions">
-        <a routerLink="/admision" class="btn btn--primary">Conocer Admisión</a>
-        <a routerLink="/niveles/secundaria" class="btn btn--outline-white">Proyección a Secundaria</a>
-      </div>
-    </div>
-
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     2. PROPUESTA — Editorial split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="prim-intro-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Propuesta pedagógica</span>
-        <h2 id="prim-intro-title" class="v-split__title">
-          Formación <em>intelectual</em><br />
-          y moral para toda la vida.
-        </h2>
-        <p class="v-split__lead">
-          El nivel Primaria se articula de manera coherente con el nivel Inicial. Los dos
-          primeros grados culminan el trabajo realizado en los primeros años, atendiendo la
-          edad de oro del desarrollo infantil.
-        </p>
-        <p class="v-split__body">
-          Promovemos el desarrollo sistemático del pensamiento: observación, clasificación,
-          relación, ordenamiento y comparación, así como el fortalecimiento de la voluntad, el
-          cultivo de la afectividad y el desarrollo físico-corporal.
-        </p>
-        <div class="v-pills">
-          <span class="v-pill">Pensamiento concreto</span>
-          <span class="v-pill">Aprendizaje activo</span>
-          <span class="v-pill">TIC y Makerspace</span>
-          <span class="v-pill">Competencias transversales</span>
-        </div>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/primaria/bg-areas-de-desarrollo.webp"
-            alt="Áreas de desarrollo en Primaria"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. METODOLOGÍA — Dark numbered
-     ============================================================== -->
-<section class="v-section v-section--dark" aria-labelledby="prim-met-title">
-  <div class="container">
-    <header class="v-intro v-intro--left js-reveal">
-      <span class="v-kicker v-kicker--light">Áreas de desarrollo</span>
-      <h2 id="prim-met-title" class="v-intro__title">
-        Competencias que <em>forman</em><br />
-        ciudadanos del mañana.
-      </h2>
-      <p class="v-intro__sub">
-        Un enfoque por competencias que integra conocimiento, habilidades y valores en cada
-        experiencia académica.
-      </p>
-    </header>
-
-    <ul class="v-numbered" role="list">
-      @for (a of areas; track a.num) {
-        <li class="v-numbered__item js-reveal">
-          <span class="v-numbered__number">{{ a.num }}</span>
-          <div class="v-numbered__body">
-            <h3>{{ a.title }}</h3>
-            <p>{{ a.text }}</p>
-          </div>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. PLAN DE ESTUDIOS
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="prim-plan-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Plan de Estudios</span>
-      <h2 id="prim-plan-title" class="v-intro__title">
-        Áreas, talleres y <em>tutoría</em><br />
-        para el desarrollo integral.
-      </h2>
-      <p class="v-intro__sub">
-        Un plan diseñado para el dominio académico y el acompañamiento formativo de cada
-        estudiante.
-      </p>
-    </header>
-
-    <div class="plan-wrap js-reveal">
-      <table class="v-plan">
-        <thead>
-          <tr>
-            <th scope="col" colspan="2">Plan de Estudios · Nivel Primaria</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (block of plan; track block.cat) {
-            <tr>
-              <td class="v-plan__cat" colspan="2">{{ block.cat }}</td>
-            </tr>
-            @for (a of block.areas; track a) {
-              <tr>
-                <td colspan="2">{{ a }}</td>
-              </tr>
-            }
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. GALERÍA
-     ============================================================== -->
-<section class="v-section" aria-labelledby="prim-gal-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Nuestros espacios</span>
-      <h2 id="prim-gal-title" class="v-intro__title">
-        Ambientes y <em>recursos</em><br />
-        para aprender mejor.
-      </h2>
-    </header>
-
-    <div class="v-gallery js-reveal">
-      @for (g of galleries; track g.src) {
-        <figure class="v-gallery__item v-gallery__item--wide">
-          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
-          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
-        </figure>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     6. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="prim-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/primaria/primaria-hero.webp" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="prim-cierre-title" class="v-cierre__quote">
-      Bases académicas <em>sólidas</em>,<br />
-      valores que trascienden.
-    </h2>
-    <p class="v-cierre__text">
-      Conoce nuestra propuesta y agenda una visita con el equipo de admisión.
+    <figcaption>Taller de tecnología en la sala de cómputo</figcaption>
+  </figure>
+  <div class="js-reveal">
+    <h2 id="aula-title" class="titulo">El profesor, siempre cerca</h2>
+    <p class="entradilla">
+      En esta edad se aprende con alguien al lado que explica, corrige y anima. Por eso el
+      seguimiento de cada estudiante forma parte de la clase.
     </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/niveles/inicial" class="btn btn--outline-white">Ver Inicial</a>
-    </div>
+    <ul class="aula__enlaces" role="list">
+      <li><a routerLink="/niveles/inicial" class="text-link">Antes: nivel Inicial</a></li>
+      <li><a routerLink="/niveles/secundaria" class="text-link">Después: nivel Secundaria</a></li>
+    </ul>
   </div>
 </section>
+
+<app-cierre
+  titulo="Una buena base se nota toda la vida"
+  texto="Agenda una visita y te contamos cómo se trabaja en cada grado de Primaria."
+  [foto]="fotoCierre"
+/>

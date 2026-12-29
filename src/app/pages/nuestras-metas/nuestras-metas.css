@@ -1,167 +1,99 @@
 /* ================================================================
-   NUESTRAS METAS — Page-specific styles
-   Uses the global editorial system (v-* classes in styles.css).
+   NUESTRAS METAS
+   Secciones, títulos y textos comunes: styles.css (Diseño actual)
    ================================================================ */
 
-:host {
-  display: block;
-  background: #fff;
-}
-
-.v-intro__title--left {
-  text-align: left;
-}
-
-/* ── Misión / Visión grid ── */
-.mv-grid {
+/* ── 1. Misión y visión ── */
+.proposito__fila {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.25rem clamp(2.5rem, 5.5vw, 5rem);
 }
-.mv-grid__intro {
-  grid-column: 1 / -1;
-  max-width: 760px;
-  margin-bottom: 2rem;
+.proposito__fila + .proposito__fila {
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--border);
 }
-
-.mv-card {
-  position: relative;
-  padding: clamp(2rem, 3vw, 2.75rem);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease;
-}
-.mv-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px -25px rgba(15, 23, 42, 0.25);
-  border-color: transparent;
-}
-.mv-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: clamp(2rem, 3vw, 2.75rem);
-  width: 3px;
-  height: 44px;
-  background: var(--sml-red);
-  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.mv-card:hover::before { height: 64px; }
-
-.mv-card--vision::before { background: var(--sml-blue); }
-
-.mv-card__tag {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sml-red);
-  margin-bottom: 1.25rem;
-}
-.mv-card--vision .mv-card__tag { color: var(--sml-blue); }
-
-.mv-card__title {
+.proposito__idea {
+  margin-bottom: 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
-  font-weight: 500;
-  color: var(--text-900);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.005em;
-  margin-bottom: 1.25rem;
+  color: var(--sml-red);
+  text-wrap: balance;
 }
+.proposito .parrafo { max-width: 42rem; }
 
-.mv-card__text {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--text-600);
-}
-
-/* ── Valores editorial rows ── */
-.valores-grid {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(4rem, 7vw, 6rem);
-}
-
-.valor-row {
+/* ── 2. Valores: el título acompaña a la lista mientras se lee ── */
+.valores {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2.5rem, 5.5vw, 5rem);
+  align-items: start;
 }
-.valor-row--reverse .valor-row__media { order: 2; }
-.valor-row--reverse .valor-row__text { order: 1; }
+.valores__head {
+  position: sticky;
+  top: calc(var(--menu-alto) + 2rem);
+}
+.valores__head .entradilla {
+  max-width: 28rem;
+  margin-top: 1.5rem;
+}
+.valores__lista { list-style: none; }
+.valores__lista li + li {
+  margin-top: 2.25rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+.valores__nombre {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.valores .parrafo {
+  max-width: 42rem;
+  margin-top: 0.75rem;
+}
 
-.valor-row__media {
-  position: relative;
-}
-.valor-row__figure {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  aspect-ratio: 4 / 3;
+/* ── 3. Aprendizaje: la foto sale por el borde derecho ── */
+.aprendizaje {
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--bg-subtle);
-  box-shadow: 0 30px 60px -25px rgba(15, 23, 42, 0.35);
 }
-.valor-row__figure img {
+.aprendizaje__texto {
+  align-self: center;
+  padding-block: clamp(4rem, 6vw, 5.5rem);
+  padding-left: max(var(--pad), calc(100% - 660px + var(--pad)));
+  padding-right: clamp(2.5rem, 5.5vw, 5rem);
+}
+.aprendizaje .entradilla { margin-block: 1.5rem 2rem; }
+.aprendizaje__lista { list-style: none; }
+.aprendizaje__lista li + li { margin-top: 1.5rem; }
+.aprendizaje__lista .parrafo { margin-top: 0.25rem; }
+.aprendizaje img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  padding: 2.5rem;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.valor-row__figure:hover img { transform: scale(1.04); }
-
-.valor-row__num {
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 10vw, 8rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 0.9;
-  color: var(--sml-red);
-  opacity: 0.18;
-  top: -0.3em;
-  right: -0.15em;
-  pointer-events: none;
-}
-.valor-row--reverse .valor-row__num { right: auto; left: -0.15em; }
-
-.valor-row__text {
-  max-width: 540px;
-}
-.valor-row__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 2.625rem);
-  font-weight: 500;
-  color: var(--text-900);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin: 1rem 0 1.25rem;
-}
-.valor-row__body {
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--text-600);
+  object-position: 55% 50%;
 }
 
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .mv-grid { grid-template-columns: 1fr; }
-  .mv-grid__intro { grid-column: auto; }
-  .valor-row {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+@media (max-width: 860px) {
+  .proposito__fila,
+  .valores,
+  .aprendizaje { grid-template-columns: minmax(0, 1fr); }
+  .valores__head { position: static; }
+  .aprendizaje__texto {
+    order: 1;
+    padding: 2.75rem var(--pad) 3.5rem;
   }
-  .valor-row--reverse .valor-row__media,
-  .valor-row--reverse .valor-row__text { order: initial; }
+  .aprendizaje img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
 }

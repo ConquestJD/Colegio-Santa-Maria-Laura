@@ -29,7 +29,7 @@ Sitio web del colegio **Santa María Laura** (Lima, Perú): presenta la instituc
 
 ```bash
 npm install
-npm start          # http://localhost:4200
+npm start          # http://localhost:4300 (siempre el mismo)
 npm run build
 ```
 

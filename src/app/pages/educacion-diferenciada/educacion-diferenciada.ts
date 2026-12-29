@@ -1,83 +1,63 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface Pillar {
-  num: string;
-  title: string;
-  text: string;
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { fotoGrande } from '../../shared/foto';
 
 @Component({
   selector: 'app-educacion-diferenciada',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre],
   templateUrl: './educacion-diferenciada.html',
   styleUrl: './educacion-diferenciada.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EducacionDiferenciada implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: '1:1', label: 'Preceptora por familia' },
-    { value: '100%', label: 'Atención personalizada' },
-    { value: '3', label: 'Niveles diferenciados' },
-  ];
+export class EducacionDiferenciada {
+  readonly fotoCabecera = fotoGrande(
+    '/assets/educacion-diferenciada/cabecera',
+    1900,
+    1048,
+    'Cuatro niños de Primaria en el escenario, cada uno con su propio vestuario e instrumento',
+    '50% 45%',
+  );
 
-  readonly pillars: Pillar[] = [
+  readonly fotoCierre = fotoGrande(
+    '/assets/admision/primer-dia',
+    1480,
+    680,
+    'Estudiantes de Primaria y su profesora en la formación del primer día de clases',
+  );
+
+  readonly tareas = [
     {
-      num: '01',
-      title: 'Atención personalizada',
-      text: 'Cada familia tiene asignada una preceptora que armoniza la acción educativa de todos los profesores y asesora directamente a los padres.',
+      titulo: 'Coordina a los profesores',
+      texto: 'Procura que todos trabajen en la misma dirección con cada estudiante.',
     },
     {
-      num: '02',
-      title: 'Alto nivel académico',
-      text: 'El trabajo y estudio personal del estudiante constituyen los ejes centrales del proceso de aprendizaje, fomentando exigencia y calidad.',
-    },
-    {
-      num: '03',
-      title: 'Desarrollo integral',
-      text: 'Capacidades motoras, psicomotoras, afectivas y cognitivas atendidas conforme al nivel y perfil de cada estudiante.',
-    },
-    {
-      num: '04',
-      title: 'Excelencia como estilo',
-      text: 'La excelencia en el ser y el actuar como consecuencia del desarrollo armónico de todas las dimensiones del ser humano.',
-    },
-    {
-      num: '05',
-      title: 'Aprender a aprender',
-      text: 'Desarrollo de aprendizajes metacognitivos: aprender a pensar, aprender a aprender y gestionar la propia formación.',
+      titulo: 'Asesora a los padres',
+      texto: 'Los orienta personalmente en la educación que dan en casa.',
     },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
+  readonly pilares = [
+    {
+      titulo: 'Exigencia académica',
+      texto: 'El trabajo y el estudio personal de cada estudiante son el eje de su aprendizaje.',
+    },
+    {
+      titulo: 'Desarrollo integral',
+      texto: 'Cuidamos el cuerpo, los afectos y la inteligencia según el nivel y el perfil de cada estudiante.',
+    },
+    {
+      titulo: 'Aprender a aprender',
+      texto: 'Enseñamos a pensar, a organizar el estudio y a dirigir la propia formación.',
+    },
+    {
+      titulo: 'Recursos al servicio de la familia',
+      texto: 'El colegio pone sus medios educativos a disposición de los padres, primeros educadores de sus hijos.',
+    },
+  ];
 
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

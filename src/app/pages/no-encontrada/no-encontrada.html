@@ -1,14 +1,31 @@
-<section class="nf" aria-labelledby="nf-title">
-  <div class="container nf__inner">
-    <span class="v-kicker v-kicker--light">Error 404</span>
-    <h1 id="nf-title" class="nf__title">Esta página <em>no existe</em>.</h1>
-    <p class="nf__text">
+<section class="mitad nf" aria-labelledby="nf-title">
+  <div class="mitad__texto">
+    <h1 id="nf-title" class="titulo">Esta página no existe</h1>
+    <p class="entradilla">
       Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.
     </p>
-    <div class="nf__actions">
-      <a routerLink="/" class="btn btn--primary">Ir al inicio</a>
-      <a routerLink="/admision" class="btn btn--outline-white">Admisión</a>
-      <a routerLink="/blog" class="btn btn--outline-white">Blog</a>
-    </div>
+    <a routerLink="/" class="boton">Ir al inicio</a>
+
+    <h2 id="nf-otras" class="subtitulo">Quizá buscabas</h2>
+    <ul class="nf__paginas" role="list" aria-labelledby="nf-otras">
+      @for (pagina of paginas; track pagina.ruta) {
+        <li>
+          <a [routerLink]="pagina.ruta">
+            <strong>{{ pagina.nombre }}</strong>
+            <span>{{ pagina.detalle }}</span>
+          </a>
+        </li>
+      }
+    </ul>
   </div>
+  <img
+    src="/assets/infraestructura/pasillo.webp"
+    srcset="/assets/infraestructura/pasillo-960.webp 960w, /assets/infraestructura/pasillo.webp 1639w"
+    sizes="(max-width: 860px) 100vw, 120vw"
+    alt="Pasillo del colegio, con casilleros a un lado y macetas al fondo"
+    width="1639"
+    height="779"
+    fetchpriority="high"
+    decoding="async"
+  />
 </section>

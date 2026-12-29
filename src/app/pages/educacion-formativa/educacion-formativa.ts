@@ -1,115 +1,84 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-
-interface Pillar {
-  num: string;
-  title: string;
-  text: string;
-}
-
-interface Competencia {
-  title: string;
-  text: string;
-}
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { fotoGrande } from '../../shared/foto';
 
 @Component({
   selector: 'app-educacion-formativa',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre, RouterLink],
   templateUrl: './educacion-formativa.html',
   styleUrl: './educacion-formativa.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EducacionFormativa implements AfterViewInit, OnDestroy {
-  readonly facts = [
-    { value: 'ABP', label: 'Metodología activa' },
-    { value: '360°', label: 'Formación integral' },
-    { value: 'XXI', label: 'Competencias del siglo' },
+export class EducacionFormativa {
+  readonly fotoCabecera = fotoGrande(
+    '/assets/educacion-formativa/exposicion',
+    1900,
+    937,
+    'Estudiantes de Secundaria exponen sus trabajos de Matemática y Comunicación a sus compañeros',
+    '50% 60%',
+  );
+
+  readonly fotoCierre = fotoGrande(
+    '/assets/nuestras-metas/dia-del-logro',
+    1900,
+    835,
+    'Estudiantes presentan un herbario a sus compañeros en el Día del Logro',
+  );
+
+  readonly capacidades = [
+    'Pensamiento crítico',
+    'Trabajo en equipo',
+    'Creatividad e innovación',
+    'Reflexión',
+    'Aprendizaje autónomo en casa',
   ];
 
-  readonly abpBenefits = [
-    'El pensamiento crítico',
-    'El trabajo en equipo',
-    'La creatividad y la innovación',
-    'La reflexión',
-    'El aprendizaje autónomo en casa',
-  ];
-
-  readonly pillars: Pillar[] = [
+  readonly metodos = [
     {
-      num: '01',
-      title: 'Metodologías activas',
-      text: 'Promueven el aprendizaje significativo y la participación activa de los estudiantes como protagonistas de su proceso educativo.',
+      titulo: 'Metodologías activas',
+      texto: 'El estudiante es el protagonista: participa en clase y entiende para qué le sirve lo que aprende.',
     },
     {
-      num: '02',
-      title: 'Proyectos interdisciplinarios',
-      text: 'Conectan el conocimiento con la realidad, permitiendo a los estudiantes ver la aplicación práctica de lo aprendido.',
+      titulo: 'Proyectos entre varias áreas',
+      texto: 'Un mismo proyecto reúne conocimientos de distintos cursos y los conecta con la realidad.',
     },
     {
-      num: '03',
-      title: 'Evaluación formativa',
-      text: 'Guía el proceso de aprendizaje de manera continua, permitiendo ajustes y mejoras constantes en el camino.',
+      titulo: 'Evaluación formativa',
+      texto: 'La evaluación acompaña todo el proceso y permite corregir a tiempo, sin esperar a la nota final.',
     },
     {
-      num: '04',
-      title: 'Tecnología educativa',
-      text: 'Integrada para potenciar el aprendizaje y desarrollar competencias digitales clave del siglo XXI.',
+      titulo: 'Tecnología educativa',
+      texto: 'La usamos cuando ayuda a aprender mejor y a desarrollar competencias digitales.',
     },
     {
-      num: '05',
-      title: 'Acompañamiento personalizado',
-      text: 'Reconoce las fortalezas de cada estudiante y proporciona apoyo individualizado para su desarrollo integral.',
-    },
-  ];
-
-  readonly competencias: Competencia[] = [
-    {
-      title: 'Competencias académicas',
-      text: 'Desarrollo sólido en todas las áreas del conocimiento con profundidad y rigor científico, preparando para estudios superiores.',
-    },
-    {
-      title: 'Habilidades socioemocionales',
-      text: 'Inteligencia emocional, autoconocimiento, empatía y habilidades de comunicación interpersonal.',
-    },
-    {
-      title: 'Pensamiento crítico',
-      text: 'Capacidad de analizar, evaluar y sintetizar información para tomar decisiones fundamentadas.',
-    },
-    {
-      title: 'Aprendizaje autónomo',
-      text: 'Hábitos de estudio, gestión del tiempo y capacidad para aprender de manera independiente y permanente.',
+      titulo: 'Acompañamiento personalizado',
+      texto: 'Reconocemos las fortalezas de cada estudiante y le damos el apoyo que necesita.',
     },
   ];
 
-  private host = inject(ElementRef<HTMLElement>);
-  private revealObserver: IntersectionObserver | null = null;
+  readonly competencias = [
+    {
+      titulo: 'Conocimientos sólidos',
+      texto: 'Dominio de todas las áreas, con profundidad y rigor, como base para los estudios superiores.',
+    },
+    {
+      titulo: 'Habilidades para convivir',
+      texto: 'Conocerse a sí mismo, comprender a los demás y comunicarse con respeto.',
+    },
+    {
+      titulo: 'Pensamiento crítico',
+      texto: 'Analizar y comparar la información antes de tomar una decisión.',
+    },
+    {
+      titulo: 'Autonomía',
+      texto: 'Hábitos de estudio, buen uso del tiempo y capacidad para seguir aprendiendo por cuenta propia.',
+    },
+  ];
 
-  ngAfterViewInit() {
-    if (typeof window === 'undefined') return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-    );
-    const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-    nodes.forEach((el) => this.revealObserver?.observe(el));
-  }
-
-  ngOnDestroy() {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

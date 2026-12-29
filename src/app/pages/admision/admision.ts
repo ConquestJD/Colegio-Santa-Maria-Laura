@@ -1,334 +1,214 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  OnDestroy,
-  PLATFORM_ID,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { aparecerAlBajar } from '../../shared/aparecer';
+import { Cabecera } from '../../shared/cabecera/cabecera';
+import { Cierre } from '../../shared/cierre/cierre';
+import { Foto, fotoGrande } from '../../shared/foto';
 import { scrollToSection } from '../../shared/scroll-to-section';
-import { ADMISION, CONTACTO } from '../../shared/site-config';
+import { ADMISION, CONTACTO, whatsappUrl } from '../../shared/site-config';
 
-interface Requisito {
-  texto: string;
-  soloSecundaria?: boolean;
-}
-
-interface Precio {
-  nivel: string;
-  edad: string;
-  pension: string;
-  matricula: string;
-  destacado?: boolean;
-}
-
-interface FAQ {
-  pregunta: string;
-  respuesta: string;
-}
-
-interface NivelMeta {
-  id: 'inicial' | 'primaria' | 'secundaria';
-  num: string;
+interface Nivel {
   nombre: string;
-  edad: string;
-  titulo: string;
-  descripcion: string;
-  imagen: string;
-  grados: string;
-  enfoque: string[];
-  route: string;
+  ruta: string;
+  texto: string;
+  foto: Foto;
+  /** Un grado por cada edad cumplida al 31 de marzo. */
+  grados: { edad: number; nombre: string }[];
 }
 
-interface ProcesoStep {
-  num: string;
-  titulo: string;
-  descripcion: string;
-}
-
-interface Beneficio {
-  valor: string;
-  titulo: string;
-  descripcion: string;
+/** Grados seguidos, a uno por año de edad. */
+function grados(desde: number, cuantos: number, nombre: (orden: number) => string) {
+  return Array.from({ length: cuantos }, (_, i) => ({ edad: desde + i, nombre: nombre(i + 1) }));
 }
 
 @Component({
   selector: 'app-admision',
-  imports: [RouterLink, CommonModule],
+  imports: [Cabecera, Cierre, RouterLink],
   templateUrl: './admision.html',
   styleUrl: './admision.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Admision implements AfterViewInit, OnDestroy {
-  /** Contact constants */
-  readonly telefono = '+51 983 615 460';
-  readonly telefonoRaw = '51983615460';
-  readonly emailInfo = CONTACTO.emailInfo;
-  readonly emailAdmision = CONTACTO.emailAdmision;
-  readonly admisionAnio = ADMISION.anio;
-  readonly scrollToSection = scrollToSection;
-  readonly direccion = 'Av. 28 de Abril N° 126, Abancay';
-  readonly direccionNota = 'A media cuadra del Coliseo Pueblo Libre';
-  readonly whatsappMsg = encodeURIComponent(
-    `Hola Colegio Santa María Laura, quiero información sobre el proceso de admisión ${ADMISION.anio}.`
+export class Admision {
+  readonly admision = ADMISION;
+  readonly contacto = CONTACTO;
+  readonly irA = scrollToSection;
+
+  readonly informesUrl = whatsappUrl(
+    `Hola Colegio Santa María Laura, quiero información sobre el proceso de admisión ${ADMISION.anio}.`,
+  );
+  readonly correoUrl = `mailto:${CONTACTO.emailAdmision}?subject=${encodeURIComponent(`Consulta de admisión ${ADMISION.anio}`)}`;
+  /** Partido por la arroba, que es donde puede saltar de línea en un móvil estrecho. */
+  readonly correo = CONTACTO.emailAdmision.split('@');
+  readonly mapaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Colegio Santa María Laura, ${CONTACTO.direccion}`)}`;
+
+  readonly fotoCabecera = fotoGrande(
+    '/assets/admision/estudiantes',
+    1900,
+    1113,
+    'Estudiantes y familias del colegio sentados en las gradas de una losa deportiva',
+    '50% 58%',
   );
 
-  /** Hero stats strip */
-  readonly facts = [
-    { value: String(ADMISION.anio), label: 'Año escolar' },
-    { value: '3', label: 'Niveles educativos' },
-    { value: '32', label: 'Años de trayectoria' },
-    { value: '100%', label: 'Atención personalizada' },
-  ];
+  readonly fotoCierre = fotoGrande(
+    '/assets/historia/fachada',
+    1861,
+    985,
+    'Fachada del Colegio Santa María Laura en Abancay',
+    '90% 60%',
+  );
 
-  /** Niveles disponibles */
-  readonly niveles: NivelMeta[] = [
+  /* ── Nivel según la edad ── */
+  readonly niveles: Nivel[] = [
     {
-      id: 'inicial',
-      num: '01',
       nombre: 'Inicial',
-      edad: '3 a 5 años',
-      titulo: 'Primeros pasos con afecto y propósito',
-      descripcion:
-        'Un nivel diseñado para acompañar la primera infancia con ambientes cálidos, juego estructurado y estímulos que favorecen el desarrollo cognitivo, afectivo y motor.',
-      imagen: '/assets/inicial/inicial-hero.webp',
-      grados: '3, 4 y 5 años',
-      enfoque: ['Desarrollo afectivo', 'Juego educativo', 'Estimulación temprana'],
-      route: '/niveles/inicial',
+      ruta: '/niveles/inicial',
+      texto:
+        'Juego, afecto y movimiento en aulas cálidas, para que descubra, se exprese y crezca con confianza.',
+      foto: fotoGrande(
+        '/assets/infraestructura/inicial',
+        1428,
+        735,
+        'Una niña de Inicial juega en la cocinita del aula',
+        '40% 35%',
+      ),
+      grados: grados(3, 3, (n) => `Inicial de ${n + 2} años`),
     },
     {
-      id: 'primaria',
-      num: '02',
       nombre: 'Primaria',
-      edad: '6 a 11 años',
-      titulo: 'Base académica sólida y formación integral',
-      descripcion:
-        'De primero a sexto grado: una etapa pensada para consolidar hábitos de estudio, razonamiento crítico y valores que preparan al estudiante para los desafíos de la secundaria.',
-      imagen: '/assets/primaria/primaria-hero.webp',
-      grados: '1° a 6° grado',
-      enfoque: ['Hábitos de estudio', 'Razonamiento matemático', 'Comprensión lectora'],
-      route: '/niveles/primaria',
+      ruta: '/niveles/primaria',
+      texto:
+        'Hábitos de estudio, comprensión lectora y razonamiento matemático: la base para llegar bien a Secundaria.',
+      foto: fotoGrande(
+        '/assets/primaria/dia-de-la-primaria',
+        1900,
+        1011,
+        'Estudiantes de Primaria con su profesora en el Día de la Educación Primaria',
+        '50% 30%',
+      ),
+      grados: grados(6, 6, (n) => `${n}.º de Primaria`),
     },
     {
-      id: 'secundaria',
-      num: '03',
       nombre: 'Secundaria',
-      edad: '12 a 16 años',
-      titulo: 'Preparación para la vida y la universidad',
-      descripcion:
-        'De primero a quinto año: un nivel exigente que combina rigor académico, formación en valores y acompañamiento vocacional para los retos del futuro profesional.',
-      imagen: '/assets/secundaria/secundario-hero.webp',
-      grados: '1° a 5° año',
-      enfoque: ['Preparación preuniversitaria', 'Acompañamiento vocacional', 'Formación en valores'],
-      route: '/niveles/secundaria',
+      ruta: '/niveles/secundaria',
+      texto:
+        'Un nivel exigente, con preparación para la universidad, orientación vocacional y formación en valores.',
+      foto: fotoGrande(
+        '/assets/educacion-formativa/exposicion',
+        1900,
+        937,
+        'Estudiantes de Secundaria exponen sus trabajos de Matemática y Comunicación a sus compañeros',
+        '50% 60%',
+      ),
+      grados: grados(12, 5, (n) => `${n}.º de Secundaria`),
     },
   ];
 
-  /** Proceso de admisión — 5 pasos */
-  readonly proceso: ProcesoStep[] = [
+  readonly edad = signal(6);
+  readonly nivel = computed(
+    () => this.niveles.find((n) => n.grados.some((g) => g.edad === this.edad())) ?? this.niveles[0],
+  );
+  readonly grado = computed(
+    () => this.nivel().grados.find((g) => g.edad === this.edad())?.nombre ?? this.nivel().nombre,
+  );
+  readonly vacanteUrl = computed(() =>
+    whatsappUrl(
+      `Hola Colegio Santa María Laura, quiero preguntar por una vacante en ${this.grado()} para el año escolar ${ADMISION.anio}.`,
+    ),
+  );
+
+  /* ── Proceso (los mismos pasos que resume Inicio) ── */
+  readonly proceso = [
     {
-      num: '01',
       titulo: 'Solicita información',
-      descripcion:
-        'Contáctanos por teléfono, WhatsApp o correo. Te brindaremos atención personalizada y resolveremos tus primeras dudas sobre el colegio.',
+      texto:
+        'Escríbenos por WhatsApp, teléfono o correo. Te contamos qué vacantes hay y resolvemos tus primeras dudas.',
     },
     {
-      num: '02',
       titulo: 'Reserva una visita',
-      descripcion:
-        'Agenda un recorrido guiado por nuestro campus. Conocerás las instalaciones, la propuesta educativa y al equipo directivo.',
+      texto:
+        'Recorre el colegio con nosotros, conoce la propuesta educativa y conversa con el equipo directivo.',
     },
     {
-      num: '03',
       titulo: 'Entrega de documentación',
-      descripcion:
-        'Presenta los requisitos completos de admisión. Nuestro equipo verifica la documentación y te acompaña en cada paso del expediente.',
+      texto: 'Presenta los documentos de admisión. Los verificamos y te acompañamos con el expediente.',
     },
     {
-      num: '04',
       titulo: 'Evaluación diagnóstica',
-      descripcion:
-        'Realizamos una evaluación orientativa, no eliminatoria, que nos permite conocer al estudiante y planificar su acompañamiento pedagógico.',
+      texto:
+        'Nos permite conocer a tu hijo y planificar cómo acompañarlo en clase. No es eliminatoria.',
     },
     {
-      num: '05',
       titulo: 'Matrícula y bienvenida',
-      descripcion:
-        'Confirmada la vacante, formalizas la matrícula con el pago correspondiente y das inicio a la experiencia educativa Santa María Laura.',
+      texto: `Con la vacante confirmada, pagas la matrícula y tu hijo queda inscrito para el año escolar ${ADMISION.anio}.`,
     },
   ];
 
-  /** Requisitos — separated into generales y específicos */
-  readonly requisitosGenerales: Requisito[] = [
-    { texto: 'Ficha de admisión debidamente llenada' },
-    { texto: 'Copia de DNI del alumno y de los padres o apoderados' },
-    { texto: 'Partida de nacimiento original o copia legalizada' },
-    { texto: 'Ficha única de matrícula del año anterior' },
-    { texto: 'Constancia de no adeudo de la institución de procedencia' },
-    { texto: 'Recibo de pago de derechos de admisión' },
+  /* ── Requisitos ── */
+  readonly requisitosGenerales = [
+    'Ficha de admisión llenada',
+    'Copia de DNI del alumno y de los padres o apoderados',
+    'Partida de nacimiento original o copia legalizada',
+    'Ficha única de matrícula del año anterior',
+    'Constancia de no adeudo del colegio de procedencia',
+    'Recibo de pago del derecho de admisión',
   ];
 
-  readonly requisitosEspecificos: Requisito[] = [
-    { texto: 'Certificado de conducta (para postulantes a secundaria)', soloSecundaria: true },
-    { texto: 'Libreta de notas del año en curso' },
-    { texto: 'Dos fotografías tamaño carnet a color con fondo blanco' },
+  readonly requisitosEspecificos: { nombre: string; detalle?: string }[] = [
+    { nombre: 'Libreta de notas del año en curso' },
+    { nombre: 'Dos fotos tamaño carnet, a color y con fondo blanco' },
+    { nombre: 'Certificado de conducta', detalle: 'Solo para postular a Secundaria' },
   ];
 
-  /** Beneficios redesigned */
-  readonly beneficios: Beneficio[] = [
-    {
-      valor: '10%',
-      titulo: 'Descuento por hermanos',
-      descripcion:
-        'Aplicable en la pensión mensual del segundo y tercer hijo matriculado durante el mismo año escolar.',
-    },
-    {
-      valor: '5%',
-      titulo: 'Pago al contado',
-      descripcion:
-        'Descuento sobre el total de pensiones al cancelar el año escolar completo al inicio del periodo.',
-    },
-  ];
+  /* ── Pensión y matrícula ── */
+  readonly pensiones = ADMISION.pension * ADMISION.pensionesAlAnio;
+  readonly pensionHermano = ADMISION.pension * (1 - ADMISION.descuentoHermanos / 100);
+  readonly pensionesContado = this.pensiones * (1 - ADMISION.descuentoContado / 100);
 
-  /** Precios */
-  readonly precios: Precio[] = [
-    {
-      nivel: 'Inicial',
-      edad: '3 a 5 años',
-      pension: '349',
-      matricula: '265',
-    },
-    {
-      nivel: 'Primaria',
-      edad: '6 a 11 años',
-      pension: '349',
-      matricula: '265',
-      destacado: true,
-    },
-    {
-      nivel: 'Secundaria',
-      edad: '12 a 16 años',
-      pension: '349',
-      matricula: '265',
-    },
-  ];
-
-  /** ¿Qué incluye la pensión? — Para reforzar transparencia */
   readonly incluyePension = [
-    'Clases regulares con docentes especializados',
+    'Clases con docentes especializados',
     'Materiales educativos básicos del aula',
-    'Uso de todas las instalaciones del campus',
+    'Uso de todas las instalaciones',
     'Acompañamiento psicopedagógico',
-    'Actividades formativas institucionales',
-    'Seguimiento académico personalizado',
+    'Actividades formativas del colegio',
+    'Seguimiento académico de cada estudiante',
   ];
 
-  /** FAQs */
-  readonly faqs: FAQ[] = [
+  /** Monto en soles, con céntimos solo si hacen falta. */
+  soles(monto: number): string {
+    const redondo = Math.round(monto * 100) / 100;
+    return `S/\u00A0${Number.isInteger(redondo) ? redondo : redondo.toFixed(2)}`;
+  }
+
+  /* ── Preguntas que no responde el resto de la página ── */
+  readonly preguntas = [
     {
-      pregunta: `¿Cómo inicio el proceso de admisión ${ADMISION.anio}?`,
+      pregunta: '¿Cuándo conviene postular?',
       respuesta:
-        'Escríbenos por WhatsApp, teléfono o correo para conocer las vacantes disponibles y reservar una visita. Las vacantes son limitadas y se asignan por orden de inscripción; recomendamos contactarnos con anticipación.',
-    },
-    {
-      pregunta: '¿Qué documentos necesito para la matrícula?',
-      respuesta:
-        'Necesitas la ficha de admisión, copia de DNI del alumno y padres o apoderados, partida de nacimiento, ficha de matrícula del año anterior, constancia de no adeudo, certificado de conducta (solo secundaria) y el recibo de pago.',
+        'Cuanto antes. Trabajamos con grupos reducidos, así que las vacantes son limitadas y se asignan por orden de inscripción.',
     },
     {
       pregunta: '¿Hay un examen de admisión eliminatorio?',
       respuesta:
-        'No. Realizamos una evaluación diagnóstica que nos permite conocer el nivel académico del postulante y adaptar nuestro acompañamiento pedagógico. No es una prueba eliminatoria.',
+        'No. Hacemos una evaluación diagnóstica para conocer el nivel académico de tu hijo y adaptar nuestro acompañamiento. Si hay una entrevista con los padres, tampoco es eliminatoria.',
     },
     {
-      pregunta: '¿Qué descuentos ofrecen?',
+      pregunta: '¿Podemos visitar el colegio antes de matricular?',
       respuesta:
-        'Aplicamos 10% de descuento en la pensión del segundo y tercer hijo matriculado, y 5% de descuento adicional por pago al contado de las pensiones del año.',
+        'Sí. En la visita guiada conocerás las instalaciones y la propuesta educativa, y podrás resolver tus dudas con nuestro equipo. Los sábados atendemos con cita previa.',
     },
     {
-      pregunta: '¿Cuántas vacantes hay disponibles?',
+      pregunta: '¿Hay otros costos además de la pensión y la matrícula?',
       respuesta:
-        'Mantenemos grupos reducidos para garantizar atención personalizada. Las vacantes son limitadas; te recomendamos contactarnos temprano para asegurar el cupo de tu hijo.',
+        'Está el derecho de admisión, y algunos servicios adicionales también pueden tener un costo. Pídenos el detalle cuando solicites información.',
     },
     {
-      pregunta: '¿Puedo visitar el colegio antes de matricular?',
+      pregunta: '¿Ofrecen transporte escolar?',
       respuesta:
-        'Por supuesto. Ofrecemos visitas guiadas durante las cuales conocerás nuestras instalaciones, la propuesta educativa y podrás resolver todas tus dudas con nuestro equipo.',
-    },
-    {
-      pregunta: '¿Qué incluye la pensión mensual?',
-      respuesta:
-        'La pensión incluye clases regulares, materiales educativos básicos, uso de instalaciones, actividades formativas institucionales y seguimiento psicopedagógico. Algunos servicios adicionales pueden tener costo extra.',
-    },
-    {
-      pregunta: '¿Ofrecen servicio de transporte escolar?',
-      respuesta:
-        'Contamos con un servicio de transporte escolar opcional. Nuestro equipo de admisión te puede brindar información sobre rutas disponibles y tarifas vigentes.',
+        'Sí, es un servicio opcional. Escríbenos y te informamos sobre las rutas disponibles y las tarifas vigentes.',
     },
   ];
 
-  /** State */
-  activeNivelId: NivelMeta['id'] = 'inicial';
-  openFaq: number | null = null;
-
-  private host = inject(ElementRef<HTMLElement>);
-  private cdr = inject(ChangeDetectorRef);
-  private platformId = inject(PLATFORM_ID);
-  private revealObserver: IntersectionObserver | null = null;
-
-  private get isBrowser(): boolean {
-    return isPlatformBrowser(this.platformId);
-  }
-
-  get activeNivel(): NivelMeta {
-    return this.niveles.find((n) => n.id === this.activeNivelId) ?? this.niveles[0];
-  }
-
-  selectNivel(id: NivelMeta['id']): void {
-    this.activeNivelId = id;
-    this.cdr.markForCheck();
-  }
-
-  toggleFaq(index: number): void {
-    this.openFaq = this.openFaq === index ? null : index;
-    this.cdr.markForCheck();
-  }
-
-  /** Builders for contact links */
-  get whatsappUrl(): string {
-    return `https://api.whatsapp.com/send?phone=${this.telefonoRaw}&text=${this.whatsappMsg}`;
-  }
-  get telUrl(): string {
-    return `tel:+${this.telefonoRaw}`;
-  }
-  get mailtoAdmision(): string {
-    return `mailto:${this.emailAdmision}?subject=Consulta%20de%20admisi%C3%B3n%20${this.admisionAnio}`;
-  }
-
-  ngAfterViewInit(): void {
-    if (!this.isBrowser) return;
-    this.revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            this.revealObserver?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
-    );
-    queueMicrotask(() => {
-      const nodes = (this.host.nativeElement as HTMLElement).querySelectorAll('.js-reveal');
-      nodes.forEach((el) => this.revealObserver?.observe(el));
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.revealObserver?.disconnect();
+  constructor() {
+    aparecerAlBajar();
   }
 }

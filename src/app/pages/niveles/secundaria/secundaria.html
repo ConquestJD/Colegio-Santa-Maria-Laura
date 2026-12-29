@@ -1,218 +1,112 @@
-<!-- ==============================================================
-     1. HERO
-     ============================================================== -->
-<section class="v-hero v-hero--secundaria" aria-labelledby="sec-hero-title">
-  <div class="v-hero__bg" aria-hidden="true">
+<app-cabecera
+  grupo="Niveles"
+  pagina="Secundaria"
+  titulo="Nivel Secundaria"
+  texto="De 12 a 16 años. Formamos jóvenes que piensan por sí mismos, llegan bien preparados a la universidad y tienen claro quiénes son."
+  [foto]="fotoCabecera"
+/>
+
+<!-- ============================================================
+     1. PROPUESTA
+     ============================================================ -->
+<section class="mitad" aria-labelledby="propuesta-title">
+  <div class="mitad__texto js-reveal">
+    <h2 id="propuesta-title" class="titulo">Para la vida, el trabajo y el futuro</h2>
+    <p class="entradilla">
+      Nuestra meta es clara: estudiantes preparados, íntegros y con ganas de superarse en un mundo
+      cada vez más exigente.
+    </p>
+    <p class="parrafo">
+      Secundaria forma un solo programa con Inicial y Primaria, pensado según el desarrollo físico,
+      intelectual y afectivo de cada edad.
+    </p>
+    <p class="parrafo">
+      Aquí la formación científica, humanista y técnica se hace más profunda. Afianza la identidad
+      de cada joven y lo prepara para ser un buen ciudadano y seguir estudios superiores.
+    </p>
+  </div>
+  <img
+    src="/assets/secundaria/experimento.webp"
+    alt="Una estudiante de Secundaria muestra un experimento con un globo en el Día del Logro"
+    width="1100"
+    height="1294"
+    loading="lazy"
+    decoding="async"
+    style="object-position: 40% 30%"
+  />
+</section>
+
+<!-- ============================================================
+     2. EJES
+     ============================================================ -->
+<section class="seccion seccion--azul columnas" aria-labelledby="ejes-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="ejes-title" class="titulo">Cuatro ejes de nuestra Secundaria</h2>
+    <p class="entradilla">Una propuesta exigente y humana, que no pierde de vista a la persona.</p>
+  </header>
+
+  <ul class="lista" role="list">
+    @for (eje of ejes; track eje.titulo) {
+      <li class="js-reveal">
+        <h3 class="subtitulo-grande">{{ eje.titulo }}</h3>
+        <p class="parrafo">{{ eje.texto }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     3. PLAN DE ESTUDIOS
+     ============================================================ -->
+<section class="seccion columnas" aria-labelledby="plan-title">
+  <header class="columnas__fijo js-reveal">
+    <h2 id="plan-title" class="titulo">Plan de estudios</h2>
+    <p class="entradilla">
+      De 1.° a 5.° año. Además, el colegio puede abrir talleres y clases de reforzamiento según lo
+      que necesite cada grupo.
+    </p>
+  </header>
+
+  <ul class="areas js-reveal" role="list">
+    @for (area of areas; track area.nombre) {
+      <li>
+        {{ area.nombre }}
+        @if (area.detalle) {
+          <small>{{ area.detalle }}</small>
+        }
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- ============================================================
+     4. TALLERES
+     ============================================================ -->
+<section class="seccion seccion--tenue talleres" aria-labelledby="talleres-title">
+  <div class="js-reveal">
+    <h2 id="talleres-title" class="titulo">Talleres para descubrir talentos</h2>
+    <ul class="talleres__lista" role="list">
+      @for (taller of talleres; track taller) {
+        <li>{{ taller }}</li>
+      }
+    </ul>
+    <a routerLink="/blog" class="text-link">Ver la vida escolar en el blog</a>
+  </div>
+  <figure class="figura js-reveal">
     <img
-      src="/assets/secundaria/secundario-hero.webp"
-      alt=""
-      loading="eager"
-      fetchpriority="high"
+      src="/assets/secundaria/exposicion.webp"
+      alt="Una estudiante expone en clase ante su profesor"
+      width="752"
+      height="480"
+      loading="lazy"
       decoding="async"
     />
-    <span class="v-hero__overlay"></span>
-    <span class="v-hero__pattern"></span>
-  </div>
-
-  <div class="container v-hero__container">
-    <nav class="v-breadcrumb" aria-label="Ruta de navegación">
-      <a routerLink="/">Inicio</a>
-      <span class="v-breadcrumb__sep">/</span>
-      <span>Niveles</span>
-      <span class="v-breadcrumb__sep">/</span>
-      <span class="v-breadcrumb__current">Secundaria</span>
-    </nav>
-
-    <div class="v-hero__content js-reveal">
-      <span class="v-hero__meta">Nivel Secundaria · 12 a 17 años</span>
-      <span class="v-kicker v-kicker--light">Preparación universitaria integral</span>
-      <h1 id="sec-hero-title" class="v-hero__title">
-        <em>Excelencia</em> académica,<br />
-        liderazgo con valores.
-      </h1>
-      <p class="v-hero__subtitle">
-        Formamos jóvenes con pensamiento crítico, sólida preparación universitaria y una
-        identidad clara, listos para asumir los desafíos del mundo contemporáneo.
-      </p>
-      <div class="v-hero__actions">
-        <a routerLink="/admision" class="btn btn--primary">Conocer Admisión</a>
-        <a routerLink="/blog" class="btn btn--outline-white">Vida Académica</a>
-      </div>
-    </div>
-
-    <ul class="v-hero__stats js-reveal" role="list">
-      @for (f of facts; track f.label) {
-        <li>
-          <span class="v-hero__stat-value">{{ f.value }}</span>
-          <span class="v-hero__stat-label">{{ f.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
+    <figcaption>Hablar en público se practica en clase y en el taller de Oratoria</figcaption>
+  </figure>
 </section>
 
-<!-- ==============================================================
-     2. PROPUESTA — Editorial split
-     ============================================================== -->
-<section class="v-section" aria-labelledby="sec-intro-title">
-  <div class="container">
-    <div class="v-split">
-      <div class="v-split__text js-reveal">
-        <span class="v-kicker">Propuesta educativa</span>
-        <h2 id="sec-intro-title" class="v-split__title">
-          Formamos para la <em>vida</em>,<br />
-          el trabajo y el futuro.
-        </h2>
-        <p class="v-split__lead">
-          El nivel Secundaria se enlaza con Inicial y Primaria, formando parte de un programa
-          sistematizado y articulado que considera las características físicas, intelectuales
-          y afectivas de los estudiantes.
-        </p>
-        <p class="v-split__body">
-          Profundizamos el aprendizaje con una formación científica humanista y técnica que
-          afianza la identidad personal y social, preparando para el ejercicio de la
-          ciudadanía y el acceso a niveles superiores de estudio.
-        </p>
-        <div class="v-split__highlight">
-          La meta es clara: formar estudiantes preparados, íntegros y con mentalidad ganadora
-          para un mundo cada vez más exigente.
-        </div>
-      </div>
-      <div class="v-split__media js-reveal">
-        <figure class="v-split__figure">
-          <img
-            src="/assets/secundaria/bg-infraestructura-alto-desempeno.webp"
-            alt="Infraestructura de alto desempeño"
-            loading="lazy"
-          />
-        </figure>
-        <span class="v-split__frame" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     3. ENFOQUE — Dark numbered
-     ============================================================== -->
-<section class="v-section v-section--dark" aria-labelledby="sec-met-title">
-  <div class="container">
-    <header class="v-intro v-intro--left js-reveal">
-      <span class="v-kicker v-kicker--light">Enfoque pedagógico</span>
-      <h2 id="sec-met-title" class="v-intro__title">
-        Cuatro ejes que sostienen<br />
-        nuestra <em>secundaria</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Una propuesta académica exigente, humanista y personalizada, articulada bajo
-        principios claros.
-      </p>
-    </header>
-
-    <ul class="v-numbered" role="list">
-      @for (p of pillars; track p.num) {
-        <li class="v-numbered__item js-reveal">
-          <span class="v-numbered__number">{{ p.num }}</span>
-          <div class="v-numbered__body">
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-          </div>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ==============================================================
-     4. PLAN DE ESTUDIOS
-     ============================================================== -->
-<section class="v-section v-section--subtle" aria-labelledby="sec-plan-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Plan de Estudios</span>
-      <h2 id="sec-plan-title" class="v-intro__title">
-        Áreas curriculares y <em>talleres</em><br />
-        para una formación completa.
-      </h2>
-      <p class="v-intro__sub">
-        El colegio puede implementar talleres y programas de reforzamiento complementarios
-        dentro de nuestra línea de formación integral.
-      </p>
-    </header>
-
-    <div class="plan-wrap js-reveal">
-      <table class="v-plan">
-        <thead>
-          <tr>
-            <th scope="col" colspan="2">Plan de Estudios · Nivel Secundaria</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (block of plan; track block.cat) {
-            <tr>
-              <td class="v-plan__cat" colspan="2">{{ block.cat }}</td>
-            </tr>
-            @for (a of block.areas; track a) {
-              <tr>
-                <td colspan="2">{{ a }}</td>
-              </tr>
-            }
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     5. GALERÍA
-     ============================================================== -->
-<section class="v-section" aria-labelledby="sec-gal-title">
-  <div class="container">
-    <header class="v-intro js-reveal">
-      <span class="v-kicker">Infraestructura</span>
-      <h2 id="sec-gal-title" class="v-intro__title">
-        Espacios para el <em>alto desempeño</em>.
-      </h2>
-      <p class="v-intro__sub">
-        Laboratorios, tecnología, bibliotecas y ambientes pensados para el estudio y el
-        desarrollo integral.
-      </p>
-    </header>
-
-    <div class="v-gallery js-reveal">
-      @for (g of galleries; track g.src) {
-        <figure class="v-gallery__item v-gallery__item--wide">
-          <img [src]="g.src" [alt]="g.caption" loading="lazy" />
-          <figcaption class="v-gallery__caption">{{ g.caption }}</figcaption>
-        </figure>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ==============================================================
-     6. CIERRE
-     ============================================================== -->
-<section class="v-cierre" aria-labelledby="sec-cierre-title">
-  <div class="v-cierre__bg" aria-hidden="true">
-    <img src="/assets/secundaria/secundario-hero.webp" alt="" loading="lazy" />
-    <span class="v-cierre__overlay"></span>
-  </div>
-  <div class="v-cierre__content js-reveal">
-    <div class="v-cierre__monogram">
-      <img src="/assets/only-logo.png" alt="Santa María Laura" />
-    </div>
-    <h2 id="sec-cierre-title" class="v-cierre__quote">
-      Proyección <em>universitaria</em><br />
-      con valores que trascienden.
-    </h2>
-    <p class="v-cierre__text">
-      Conoce cómo formamos líderes íntegros con excelencia académica y mentalidad global.
-    </p>
-    <div class="v-cierre__actions">
-      <a routerLink="/admision" class="btn btn--primary">Ir a Admisión</a>
-      <a routerLink="/niveles/primaria" class="btn btn--outline-white">Ver Primaria</a>
-    </div>
-  </div>
-</section>
+<app-cierre
+  titulo="Prepararse bien para lo que viene"
+  texto="Agenda una visita y conversemos sobre los planes de tu hijo y cómo podemos acompañarlo en Secundaria."
+  [foto]="fotoCierre"
+/>

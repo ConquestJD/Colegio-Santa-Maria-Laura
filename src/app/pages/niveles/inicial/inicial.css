@@ -1,13 +1,5 @@
 /* ================================================================
-   INICIAL — Page-specific styles
+   NIVEL INICIAL
+   Secciones, títulos, listas y fotos comunes: styles.css (Diseño actual)
    ================================================================ */
-
-:host { display: block; background: #fff; }
-
-.plan-wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  overflow-x: auto;
-  border-radius: var(--radius-md);
-  box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.2);
-}
+.momentos .titulo { margin-bottom: clamp(2rem, 4vw, 3.25rem); }

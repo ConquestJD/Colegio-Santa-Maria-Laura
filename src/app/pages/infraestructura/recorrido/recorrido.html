@@ -1,0 +1,61 @@
+<section #seccion class="rec" aria-labelledby="rec-title">
+  <div #pantalla class="rec__pantalla">
+    @for (e of escenas; track e.id; let i = $index) {
+      <article class="rec__escena" [id]="e.id">
+        <div class="rec__marco">
+          <img
+            [src]="e.foto.src"
+            [attr.srcset]="e.foto.srcset"
+            sizes="max(100vw, 160vh)"
+            [alt]="e.foto.alt"
+            [attr.width]="e.foto.ancho"
+            [attr.height]="e.foto.alto"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+            [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+            decoding="async"
+          />
+        </div>
+
+        <div class="rec__texto" [class.rec__texto--inicio]="i === 0">
+          @if (i === 0) {
+            <nav class="rec__ruta" aria-label="Ruta de navegación">
+              <ol role="list">
+                <li><a routerLink="/">Inicio</a></li>
+                <li aria-current="page">Infraestructura</li>
+              </ol>
+            </nav>
+            <h1 id="rec-title" class="rec__h1">{{ e.titulo }}</h1>
+          } @else {
+            <h2 class="rec__h2">{{ e.titulo }}</h2>
+          }
+          <p class="rec__p">{{ e.texto }}</p>
+          @if (i === 0) {
+            <div class="rec__acciones">
+              <a class="boton" [href]="'/infraestructura#' + escenas[1].id" (click)="ir($event, 1)">
+                Empezar el recorrido
+              </a>
+              <a class="rec__enlace" [href]="visitaUrl" target="_blank" rel="noopener noreferrer">
+                Agendar una visita
+              </a>
+            </div>
+          }
+        </div>
+      </article>
+    }
+
+    <nav #indice class="rec__indice" aria-label="Ambientes del recorrido">
+      <ul role="list">
+        @for (e of escenas; track e.id; let i = $index) {
+          <li>
+            <a
+              [href]="'/infraestructura#' + e.id"
+              [attr.aria-current]="activa() === i ? 'true' : null"
+              (click)="ir($event, i)"
+              >{{ e.nombre }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</section>

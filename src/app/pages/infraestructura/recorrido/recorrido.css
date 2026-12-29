@@ -1,0 +1,227 @@
+/* ================================================================
+   RECORRIDO — sin movimiento, las fotos van una debajo de otra; con
+   él, la pantalla queda fija y cada ambiente se abre desde el anterior
+   ================================================================ */
+:host {
+  display: block;
+  --navy: 9 18 46;
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  --lado: max(var(--pad), calc((100% - 1320px) / 2 + var(--pad)));
+}
+
+.rec {
+  background: rgb(var(--navy));
+  color: #fff;
+}
+
+/* ── Versión quieta ── */
+.rec__marco {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.rec__marco img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(16rem, 56vw, 44rem);
+  object-fit: cover;
+}
+/* El menú de esta página es transparente cuando está arriba del todo */
+.rec__escena:first-child .rec__marco::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15rem;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--navy) / 0.82) 0,
+    rgb(var(--navy) / 0.7) 6rem,
+    rgb(var(--navy) / 0.3) 10rem,
+    rgb(var(--navy) / 0) 100%
+  );
+}
+.rec__texto { padding: 2rem var(--lado) 4rem; }
+.rec__indice { display: none; }
+
+/* ── Textos ── */
+.rec__ruta ol {
+  display: flex;
+  margin-bottom: 1.25rem;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.rec__ruta li + li::before {
+  content: '/';
+  margin-inline: 0.625rem;
+  color: rgb(255 255 255 / 0.65);
+}
+.rec__ruta [aria-current] { font-weight: 600; }
+.rec__ruta a {
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+.rec__ruta a:hover { text-decoration-color: currentColor; }
+
+.rec__h1,
+.rec__h2 {
+  max-width: 15em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.1rem + 4.6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.rec__h2 { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem); }
+.rec__p {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.92);
+  text-wrap: pretty;
+}
+
+.rec__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+}
+.rec__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.2s ease;
+}
+.rec__enlace:hover { text-decoration-color: #fff; }
+.rec :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ── Versión inmersiva ── */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 30rem) {
+  .rec {
+    --inmersivo: 1;
+    --foto: 1; /* parte de la pantalla que cubre la foto */
+    /* Un paso por cada cambio de ambiente (son diez) y la pantalla fija */
+    height: calc(9 * 105svh + 100svh);
+  }
+  .rec__pantalla {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .rec__escena,
+  .rec__marco {
+    position: absolute;
+    inset: 0;
+  }
+  /* Hasta que el código mide la pantalla, solo se ve la fachada */
+  .rec__escena:not(:first-child) .rec__marco { visibility: hidden; }
+  .rec__escena:not(:first-child) .rec__texto {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rec__marco img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rec__texto {
+    position: absolute;
+    inset: auto 0 0;
+    isolation: isolate;
+    padding: 10rem var(--lado) 6.75rem;
+  }
+  .rec__texto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--navy) / 0) 0,
+      rgb(var(--navy) / 0.12) 2.5rem,
+      rgb(var(--navy) / 0.42) 5.5rem,
+      rgb(var(--navy) / 0.64) 8.5rem,
+      rgb(var(--navy) / 0.8) 65%,
+      rgb(var(--navy) / 0.92) 100%
+    );
+  }
+
+  /* Índice al pie: marca dónde se está y permite saltar */
+  .rec__indice {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: block;
+    padding: 3rem var(--lado) 0.5rem;
+    background: linear-gradient(to top, rgb(var(--navy) / 0.94) 55%, rgb(var(--navy) / 0));
+  }
+  .rec__indice ul {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    overflow-x: auto;
+    list-style: none;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+    scrollbar-width: none;
+  }
+  .rec__indice ul::-webkit-scrollbar { display: none; }
+  .rec__indice a {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: rgb(255 255 255 / 0.78);
+    border-top: 3px solid transparent;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .rec__indice a:hover { color: #fff; }
+  .rec__indice a:focus-visible { outline-offset: -4px; }
+  .rec__indice [aria-current] {
+    font-weight: 600;
+    color: #fff;
+    border-top-color: #fff;
+  }
+}
+
+@media (max-width: 640px) {
+  .rec__indice ul { gap: 1.5rem; }
+}
+
+/* En vertical, una foto a pantalla completa se ampliaría tanto que no se reconocería la sala */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 30rem) and (max-aspect-ratio: 3 / 4) {
+  .rec { --foto: 0.68; }
+  .rec__marco { background: rgb(var(--navy)); }
+  .rec__marco img { height: 68%; }
+  .rec__marco::before {
+    content: '';
+    position: absolute;
+    inset: calc(68% - 9rem) 0 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--navy) / 0) 0,
+      rgb(var(--navy) / 0.5) 4.5rem,
+      rgb(var(--navy)) 9rem
+    );
+  }
+}

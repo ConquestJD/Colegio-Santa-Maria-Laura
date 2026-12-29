@@ -1,5 +1,6 @@
 /* ================================================================
-   COMEDOR — Page-specific styles
+   COMEDOR
+   Secciones, títulos, listas y textos comunes: styles.css (Diseño actual)
    ================================================================ */
-
-:host { display: block; background: #fff; }
+.cuidados .titulo { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.consultas__boton { margin-top: 1.75rem; }

@@ -7,11 +7,30 @@ import {
   ChangeDetectionStrategy,
   PLATFORM_ID,
   inject,
+  input,
+  signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { ADMISION, VISITA_URL } from '../../../../shared/site-config';
+
+/** Nivel educativo que se enlaza al pie del hero. */
+export interface HeroNivel {
+  nombre: string;
+  rango: string;
+  link: string;
+}
+
+/**
+ * Tramo del video que se repite, en segundos. Fuera de él solo hay cartelas
+ * blancas con el logo (0–2 s y 25,7 s–final), donde el texto no se leería.
+ * Si se cambia el video, hay que ajustar estos valores.
+ */
+const TRAMO = { inicio: 2.1, fin: 25.4 } as const;
 
 @Component({
   selector: 'app-hero-video',
+  imports: [RouterLink],
   templateUrl: './hero-video.html',
   styleUrl: './hero-video.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,16 +38,26 @@ import { isPlatformBrowser } from '@angular/common';
 export class HeroVideo implements AfterViewInit, OnDestroy {
   @ViewChild('bgVideo') videoRef!: ElementRef<HTMLVideoElement>;
 
-  readonly videoSrc = 'https://res.cloudinary.com/dmagyxng3/video/upload/v1771272669/hero-video_tsqvzw.mp4';
+  readonly niveles = input<readonly HeroNivel[]>([]);
+
+  readonly videoSrc = `https://res.cloudinary.com/dmagyxng3/video/upload/v1771272669/hero-video_tsqvzw.mp4#t=${TRAMO.inicio}`;
   readonly posterSrc = '/assets/inicio/hero/hero-lectura.jpg';
+
+  readonly admisionAnio = ADMISION.anio;
+  readonly visitaUrl = VISITA_URL;
+
+  readonly reproduciendo = signal(true);
+  /** El visitante pausó el video: no se vuelve a reproducir solo. */
+  private pausadoPorUsuario = false;
 
   private isBrowser: boolean;
   private visibilityHandler: (() => void) | null = null;
-  private firstInteractionHandler: (() => void) | null = null;
+  private firstInteractionHandler: ((event: Event) => void) | null = null;
   private canPlayHandler: (() => void) | null = null;
   private playingHandler: (() => void) | null = null;
   private bootstrapTimer: ReturnType<typeof setInterval> | null = null;
   private bootstrapTimeout: ReturnType<typeof setTimeout> | null = null;
+  private reintentos: ReturnType<typeof setTimeout>[] = [];
 
   constructor() {
     this.isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -52,13 +81,13 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
     video.setAttribute('playsinline', '');
 
     const tryPlay = () => {
+      if (this.pausadoPorUsuario) return;
       video.play().catch(() => {});
     };
 
     // Primer intento inmediato + micro-reintentos (algunas veces metadata tarda).
     tryPlay();
-    setTimeout(tryPlay, 120);
-    setTimeout(tryPlay, 420);
+    this.reintentos = [setTimeout(tryPlay, 120), setTimeout(tryPlay, 420)];
 
     // Reintentar cuando el video ya tiene buffer suficiente.
     this.canPlayHandler = () => tryPlay();
@@ -66,8 +95,9 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
     video.addEventListener('canplay', this.canPlayHandler, { passive: true });
 
     // Fallback por política de autoplay: al primer gesto del usuario, reproducir.
-    this.firstInteractionHandler = () => {
-      tryPlay();
+    this.firstInteractionHandler = (event) => {
+      // El botón de pausa ya decide por su cuenta.
+      if (!(event.target as Element | null)?.closest?.('.hero-video__toggle')) tryPlay();
       this.removeFirstInteractionListeners();
     };
     window.addEventListener('pointerdown', this.firstInteractionHandler, { passive: true, capture: true });
@@ -93,7 +123,24 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
       }
     };
     document.addEventListener('visibilitychange', this.visibilityHandler);
+  }
 
+  /** Salta las cartelas con el logo del principio y del final. */
+  mantenerTramo(): void {
+    const video = this.videoRef.nativeElement;
+    if (video.currentTime < TRAMO.inicio - 0.1 || video.currentTime >= TRAMO.fin) {
+      video.currentTime = TRAMO.inicio;
+    }
+  }
+
+  alternarVideo(): void {
+    const video = this.videoRef.nativeElement;
+    this.pausadoPorUsuario = !video.paused;
+    if (this.pausadoPorUsuario) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
   }
 
   ngOnDestroy() {
@@ -107,6 +154,7 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
     }
 
     this.stopBootstrap();
+    this.reintentos.forEach(clearTimeout);
     if (this.visibilityHandler) {
       document.removeEventListener('visibilitychange', this.visibilityHandler);
     }

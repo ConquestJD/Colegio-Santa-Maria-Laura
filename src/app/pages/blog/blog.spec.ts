@@ -1,54 +1,69 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Blog } from './blog';
+import { BLOG_POSTS } from './data/blog-posts';
 
 describe('Blog', () => {
   let component: Blog;
   let fixture: ComponentFixture<Blog>;
+  let page: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Blog]
-    })
-    .compileComponents();
+      imports: [Blog],
+      providers: [provideRouter([])],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Blog);
     component = fixture.componentInstance;
+    page = fixture.nativeElement;
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  const buscar = (texto: string) => {
+    component.busqueda.set(texto);
+    return component.visibles().map((p) => p.slug);
+  };
+
+  it('enlaza todas las noticias, cada una una vez', () => {
+    const enlaces = Array.from(page.querySelectorAll('a[href^="/blog/"]')).map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(enlaces).toEqual(BLOG_POSTS.map((p) => `/blog/${p.slug}`));
   });
 
   it('busca igual con tildes, sin tildes y en mayúsculas', () => {
-    const search = (text: string) => {
-      component.searchQuery = text;
-      return component.filteredPosts.map((p) => p.slug);
-    };
-
-    expect(search('educación').length).toBeGreaterThan(0);
-    expect(search('educacion')).toEqual(search('educación'));
-    expect(search('EDUCACION')).toEqual(search('educación'));
+    expect(buscar('educación').length).toBeGreaterThan(0);
+    expect(buscar('educacion')).toEqual(buscar('educación'));
+    expect(buscar('EDUCACION')).toEqual(buscar('educación'));
   });
 
   it('encuentra varias palabras aunque no estén seguidas', () => {
-    component.searchQuery = 'batalla peruano';
-    expect(component.filteredPosts.map((p) => p.slug)).toContain('batalla-tarapaca');
+    expect(buscar('batalla peruano')).toContain('batalla-tarapaca');
   });
 
-  it('observa las tarjetas nuevas al filtrar, para que no queden invisibles', async () => {
-    const observer = (component as unknown as { revealObserver: { observe: ReturnType<typeof vi.fn> } })
-      .revealObserver;
-    component.onSelectCategory('eventos');
-    observer.observe.mockClear();
+  it('al filtrar por tema incluye también la noticia de portada', async () => {
+    const boton = Array.from(page.querySelectorAll<HTMLButtonElement>('.tema')).find(
+      (b) => b.textContent?.trim() === component.portada.categoria,
+    )!;
+    boton.click();
     await fixture.whenStable();
 
-    const cards = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('.blog-card, .blog-featured')
-    );
-    const observed = observer.observe.mock.calls.map(([el]) => el);
-    expect(cards.length).toBeGreaterThan(0);
-    expect(cards.every((card) => observed.includes(card))).toBe(true);
+    const esperadas = BLOG_POSTS.filter((p) => p.categoria === component.portada.categoria);
+    expect(boton.getAttribute('aria-pressed')).toBe('true');
+    expect(page.querySelectorAll('.noticias > li').length).toBe(esperadas.length);
+    expect(page.querySelector('.total')?.textContent).toContain(`${esperadas.length} noticias`);
+  });
+
+  it('avisa si no hay resultados y permite volver a verlas todas', async () => {
+    buscar('xyzxyz');
+    await fixture.whenStable();
+    expect(page.querySelector('.noticias')).toBeNull();
+    expect(page.querySelector('.total')?.textContent).toContain('No encontramos');
+
+    page.querySelector<HTMLButtonElement>('.todas')!.click();
+    await fixture.whenStable();
+    expect(page.querySelectorAll('.noticias > li').length).toBe(BLOG_POSTS.length - 1);
   });
 });

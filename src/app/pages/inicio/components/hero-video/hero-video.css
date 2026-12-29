@@ -1,199 +1,303 @@
 /* ================================================================
-   HERO VIDEO — Full-bleed, minimal, premium
+   HERO VIDEO — video a pantalla completa, texto al pie sobre azul marino
    ================================================================ */
 :host {
   display: block;
+  --hero-navy: 9 18 46;
 }
 
 .hero-video {
   position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* Alto del menú fijo, para que el texto nunca quede debajo */
+  padding-top: 9rem;
   overflow: hidden;
-  background: #0b1220;
+  background: rgb(var(--hero-navy));
+  color: #fff;
 }
 
 .hero-video__media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 
-/* ── Video (always in DOM, CSS hides on mobile/reduced-motion) ── */
-.hero-video__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 1;
-}
-
-/* ── Fallback image (always below video, visible when video is hidden) ── */
+/* El video y su imagen llevan el escudo incrustado arriba a la izquierda, justo
+   bajo el logo del menú. Con el 17% de ancho extra, esa franja queda fuera. */
+.hero-video__video,
 .hero-video__fallback {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  width: 117%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  z-index: 0;
+  object-position: 100% 30%;
 }
+.hero-video__video { z-index: 1; }
+.hero-video__fallback { z-index: 0; }
 
-/* ── Overlay (very subtle) ── */
-.hero-video__overlay {
+/* Degradado bajo el menú. El del texto va en .hero-video__content::before. */
+.hero-video__shade {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.10) 0%,
-    rgba(0, 0, 0, 0.06) 40%,
-    rgba(0, 0, 0, 0.12) 100%
-  );
   pointer-events: none;
-}
-
-/* ── Top mask (navbar contrast) ── */
-.hero-video__mask-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  height: min(220px, 28vh);
   background: linear-gradient(
-    180deg,
-    rgba(11, 18, 32, 0.85) 0%,
-    rgba(11, 18, 32, 0.4) 50%,
-    transparent 100%
+    to bottom,
+    rgb(var(--hero-navy) / 0.82) 0,
+    rgb(var(--hero-navy) / 0.72) 7rem,
+    rgb(var(--hero-navy) / 0.3) 11rem,
+    rgb(var(--hero-navy) / 0) 15rem
   );
-  pointer-events: none;
-}
-
-/* ── Bottom mask (headline legibility) ── */
-.hero-video__mask-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  height: min(420px, 55%);
-  background: linear-gradient(
-    0deg,
-    rgba(11, 18, 32, 0.82) 0%,
-    rgba(11, 18, 32, 0.45) 45%,
-    transparent 100%
-  );
-  pointer-events: none;
 }
 
 /* ================================================================
-   HERO CONTENT — H1 + tagline (SEO + premium)
+   CONTENIDO
    ================================================================ */
 .hero-video__content {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  right: 0;
-  bottom: clamp(2.5rem, 6vw, 5rem);
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 clamp(1.5rem, 4vw, 3rem);
-  color: #fff;
-  animation: heroContentIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes heroContentIn {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+  /* Mismos márgenes que el menú, para que el texto cuadre con el logo */
+  --pad: clamp(1.25rem, 3vw, 2.25rem);
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-inline: max(var(--pad), calc((100% - 1320px) / 2 + var(--pad)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23.5rem);
+  column-gap: 3.5rem;
+  align-items: end;
 }
 
-.hero-video__kicker {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.86);
-  padding: 0.45rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  background: rgba(255, 255, 255, 0.06);
-  margin-bottom: 1.25rem;
+/* Fondo del texto. Crece con él: empieza 9rem por encima y, desde la primera
+   línea, ya es lo bastante oscuro para leerse aunque el video esté en blanco. */
+.hero-video__content::before {
+  content: '';
+  position: absolute;
+  inset: -9rem 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--hero-navy) / 0) 0,
+    rgb(var(--hero-navy) / 0.1) 2rem,
+    rgb(var(--hero-navy) / 0.36) 4.75rem,
+    rgb(var(--hero-navy) / 0.6) 7rem,
+    rgb(var(--hero-navy) / 0.74) 9rem,
+    rgb(var(--hero-navy) / 0.9) 70%,
+    rgb(var(--hero-navy) / 0.97) 100%
+  );
 }
 
 .hero-video__title {
-  margin: 0 0 1rem;
-  font-weight: 500;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 0.6rem + 4.2vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
-.hero-video__title-brand {
-  display: block;
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
-  margin-bottom: 0.6rem;
-}
-.hero-video__title-claim {
-  display: block;
-  font-family: var(--font-display, 'Playfair Display', serif);
-  font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
-}
-.hero-video__title-claim em {
-  font-style: italic;
-  color: #FCA5A5;
-  font-weight: 500;
-}
 
-.hero-video__tagline {
+.hero-video__lead {
   margin: 0;
-  max-width: 620px;
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.92);
+  text-wrap: pretty;
+}
+
+.hero-video__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.hero-video__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--sml-blue-dark);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.hero-video__btn:hover { background: #dfe6f5; }
+
+.hero-video__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.2s ease;
+}
+.hero-video__link:hover { text-decoration-color: #fff; }
+
+/* ── Niveles y control del video ── */
+.hero-video__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1.75rem, 4.5vh, 3rem);
+  padding-block: 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.hero-video__levels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hero-video__level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.85rem;
+  padding-block: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+}
+.hero-video__level-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+.hero-video__level:hover .hero-video__level-name { text-decoration-color: currentColor; }
+.hero-video__level-age {
+  font-size: 1rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.hero-video__toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.hero-video__toggle:hover { background: rgb(255 255 255 / 0.16); }
+
+.hero-video__btn:focus-visible,
+.hero-video__link:focus-visible,
+.hero-video__level:focus-visible,
+.hero-video__toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ── Entrada ── */
+.hero-video__title,
+.hero-video__aside,
+.hero-video__foot {
+  animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-video__aside { animation-delay: 0.1s; }
+.hero-video__foot { animation-delay: 0.2s; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 /* ================================================================
-   RESPONSIVE — keep the video visible on mobile too
+   TABLETA Y MÓVIL
    ================================================================ */
-@media (max-width: 768px) {
-  .hero-video {
-    height: 75svh;
-    min-height: 400px;
+/* En vertical el recorte centrado ya deja fuera el escudo del video */
+@media (max-aspect-ratio: 5 / 4) {
+  .hero-video__video,
+  .hero-video__fallback {
+    width: 100%;
+    object-position: 50% 30%;
   }
 }
 
-@media (max-width: 480px) {
-  .hero-video {
-    height: 65svh;
-    min-height: 360px;
+/* Pantallas altas: el video ocupa la parte de arriba y se funde con el azul.
+   A pantalla completa se ampliaría tanto que solo se verían detalles sueltos. */
+@media (max-aspect-ratio: 3 / 4) {
+  .hero-video__media { bottom: 36%; }
+  .hero-video__shade {
+    background:
+      linear-gradient(
+        to bottom,
+        rgb(var(--hero-navy) / 0.72) 0,
+        rgb(var(--hero-navy) / 0.55) 4rem,
+        rgb(var(--hero-navy) / 0.2) 7rem,
+        rgb(var(--hero-navy) / 0) 10rem
+      ),
+      linear-gradient(
+        to top,
+        rgb(var(--hero-navy)) 0,
+        rgb(var(--hero-navy) / 0.6) 5rem,
+        rgb(var(--hero-navy) / 0) 11rem
+      );
   }
+}
+
+@media (max-width: 960px) {
+  .hero-video { padding-top: 7rem; }
+  .hero-video__content {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+  .hero-video__aside { max-width: 34rem; }
+  .hero-video__foot { margin-top: 0.75rem; }
+  .hero-video__level { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .hero-video__foot { gap: 0.75rem; padding-block: 0.25rem; }
+  .hero-video__level { padding-block: 0.85rem; }
+  .hero-video__level-name { font-size: 1.125rem; }
+  .hero-video__level-age { font-size: 0.875rem; }
+}
+
+@media (max-width: 360px) {
+  .hero-video__levels {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+  .hero-video__level-name { font-size: 1rem; }
+  .hero-video__level-age { font-size: 0.8125rem; }
 }
 
 /* ================================================================
-   REDUCED MOTION — hide video, show poster image
+   REDUCED MOTION — se ve la imagen fija
    ================================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .hero-video__video {
+  .hero-video__video,
+  .hero-video__toggle {
     display: none;
   }
-  .hero-video__content {
+  .hero-video__title,
+  .hero-video__aside,
+  .hero-video__foot {
     animation: none;
   }
 }
