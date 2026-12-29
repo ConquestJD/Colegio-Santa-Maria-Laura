@@ -24,11 +24,13 @@
     </header>
 
     @if (n.foto; as f) {
-      <figure class="nota__foto">
+      <figure class="nota__foto" [class.nota__foto--columna]="f.ancho <= 960">
         <img
           [src]="f.src"
           [attr.srcset]="f.srcset"
-          sizes="(max-width: 1320px) 100vw, 1250px"
+          [attr.sizes]="
+            f.ancho > 960 ? '(max-width: 1320px) 100vw, 1250px' : '(max-width: 860px) 100vw, 44rem'
+          "
           [alt]="f.alt"
           [attr.width]="f.ancho"
           [attr.height]="f.alto"

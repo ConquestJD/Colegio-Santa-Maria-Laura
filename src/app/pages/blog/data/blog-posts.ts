@@ -5,7 +5,7 @@ import { Foto, fotoGrande } from '../../../shared/foto';
  * El texto completo está en blog-contents.ts, con el mismo slug.
  *
  * Para añadir una noticia: ficha aquí (la más reciente, primero), texto en blog-contents.ts y,
- * si hay una foto real, sus cuatro archivos en public/assets/blog/noticias (ver fotoNoticia).
+ * si hay una foto real, sus archivos en public/assets/blog/noticias (ver fotoNoticia).
  */
 export interface BlogPost {
   id: string;
@@ -29,12 +29,14 @@ export interface BlogPost {
 /**
  * Foto de una noticia, en proporción 3:2. Archivos en public/assets/blog/noticias:
  * `nombre.webp`, `nombre-960.webp`, `nombre-480.webp` y `nombre-compartir.jpg` (1200×630, la
- * que se ve al enviar el enlace por WhatsApp o Facebook). El pie es para las que no son del día.
+ * que se ve al enviar el enlace por WhatsApp o Facebook). Las de hasta 960 px de ancho no llevan
+ * `-960` y, en la noticia, ocupan solo la columna del texto. El pie es para las que no son del día.
  */
 function fotoNoticia(nombre: string, ancho: number, alto: number, alt: string, pie?: string): Foto {
   const ruta = `/assets/blog/noticias/${nombre}`;
   const foto = fotoGrande(ruta, ancho, alto, alt);
-  return { ...foto, srcset: `${ruta}-480.webp 480w, ${foto.srcset}`, pie };
+  const mayores = ancho > 960 ? foto.srcset : `${ruta}.webp ${ancho}w`;
+  return { ...foto, srcset: `${ruta}-480.webp 480w, ${mayores}`, pie };
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = [
@@ -89,6 +91,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Los niños de 5 años y los de 6.° de Primaria cierran una etapa y empiezan otra',
     categoria: 'Eventos',
     fecha: '2026-12-21',
+    foto: fotoNoticia(
+      'promociones',
+      960,
+      640,
+      'Estudiantes con birrete rojo y casaca de promoción, junto a otros niños, en un patio decorado por Navidad',
+    ),
     excerpt:
       'Celebramos el cierre de ciclo de los niños de 5 años, que pasan a Primaria, y de los estudiantes de 6.°, que empiezan Secundaria.',
     metaDescripcion:
@@ -125,6 +133,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Nuestros estudiantes presentaron sus proyectos en la etapa UGEL',
     categoria: 'Logros',
     fecha: '2026-09-19',
+    foto: fotoNoticia(
+      'crea-y-emprende',
+      960,
+      640,
+      'Cuatro estudiantes con el uniforme del colegio presentan su proyecto en la feria',
+    ),
     excerpt:
       'Dulce Aura, Pulsera QR, Tela Vita y Lufara fueron los proyectos con los que participamos en la etapa UGEL de la feria.',
     metaDescripcion:
@@ -162,6 +176,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Tres estudiantes de Primaria y su asesor consiguieron el reconocimiento en música',
     categoria: 'Logros',
     fecha: '2026-08-27',
+    foto: fotoNoticia(
+      'juegos-florales',
+      960,
+      640,
+      'Tres estudiantes tocan la guitarra, el violín y el teclado en un escenario',
+    ),
     excerpt:
       'Tres estudiantes de Primaria obtuvieron el segundo lugar en la categoría de ensamble de los Juegos Florales Escolares Nacionales.',
     metaDescripcion:
@@ -178,6 +198,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       'Un estudiante de 2.° de Secundaria compite en los Juegos Escolares Deportivos y Paradeportivos',
     categoria: 'Logros',
     fecha: '2026-08-26',
+    foto: fotoNoticia(
+      'natacion',
+      960,
+      640,
+      'Estudiante con la casaca del colegio y varias medallas al cuello, junto a una piscina',
+    ),
     excerpt:
       'Un nadador de 2.° de Secundaria ganó una medalla de oro, dos de plata y una de bronce, y se clasificó para la etapa regional.',
     metaDescripcion:
@@ -193,6 +219,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Los estudiantes celebraron Fiestas Patrias con una jornada de limpieza',
     categoria: 'Valores',
     fecha: '2026-07-27',
+    foto: fotoNoticia(
+      'puente-pachachaca',
+      960,
+      640,
+      'Grupo de voluntarios con bolsas de basura llenas, delante de los cerros',
+    ),
     excerpt:
       'Por Fiestas Patrias, los estudiantes de Secundaria limpiaron el puente Pachachaca. Querer al Perú también es cuidarlo.',
     metaDescripcion:
@@ -252,6 +284,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       'Pintura, cocina, un paseo, polos locos y una gran fiesta para los niños de 2 a 5 años',
     categoria: 'Eventos',
     fecha: '2026-05-26',
+    foto: fotoNoticia(
+      'semana-inicial',
+      1290,
+      860,
+      'Niños de Inicial con polos decorados y dos adultas ante el cartel de la pasarela de polos locos',
+    ),
     excerpt:
       'Del 18 al 25 de mayo, los niños de Inicial pintaron, cocinaron, salieron de paseo y desfilaron con sus polos locos.',
     metaDescripcion:
@@ -268,6 +306,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       'Se clasificaron para la fase nacional del concurso de la Universidad Nacional de Ingeniería',
     categoria: 'Logros',
     fecha: '2026-05-16',
+    foto: fotoNoticia(
+      'concurso-uni',
+      960,
+      640,
+      'Cartel del concurso de Matemáticas de la UNI con tres estudiantes del colegio',
+    ),
     excerpt:
       'Tres de nuestros estudiantes se clasificaron para la segunda ronda, a nivel nacional, del concurso de la Universidad Nacional de Ingeniería.',
     metaDescripcion:
@@ -304,6 +348,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Danzas, comida y tradiciones por los 153 años de la región',
     categoria: 'Eventos',
     fecha: '2026-05-04',
+    foto: fotoNoticia(
+      'aniversario-apurimac',
+      960,
+      640,
+      'Niños con trajes típicos y varios adultos delante de un cartel que dice «Feliz 153 aniversario»',
+    ),
     excerpt:
       'Cada grado representó una provincia de la región con sus danzas, sus platos y sus costumbres. También hubo un concurso de reels.',
     metaDescripcion:
@@ -319,6 +369,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Los estudiantes mayores leyeron para los niños de Inicial y Primaria',
     categoria: 'Formación',
     fecha: '2026-04-24',
+    foto: fotoNoticia(
+      'dia-libro',
+      960,
+      640,
+      'Una estudiante lee en voz alta a un grupo de niños sentados en el suelo del aula',
+    ),
     excerpt:
       'Los estudiantes de Secundaria se convirtieron en cuentacuentos por un día para los niños de Inicial y Primaria.',
     metaDescripcion:
@@ -377,6 +433,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Dos estudiarán Derecho y dos, Medicina Humana',
     categoria: 'Logros',
     fecha: '2026-02-20',
+    foto: fotoNoticia(
+      'ingresantes',
+      960,
+      640,
+      'Cartel de Primera Opción 2026 con cuatro estudiantes del colegio en uniforme',
+    ),
     excerpt:
       'Cuatro estudiantes del colegio consiguieron su ingreso a la universidad en la modalidad de Primera Opción 2026.',
     metaDescripcion:
@@ -506,6 +568,13 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Una oportunidad para fortalecer el amor patrio y la identidad nacional',
     categoria: 'Efemérides',
     fecha: '2025-11-27',
+    foto: fotoNoticia(
+      'tarapaca',
+      960,
+      640,
+      'Estudiantes en formación ante el escudo y el estandarte del colegio',
+      'Juramentación de la Policía Escolar 2026, en el colegio.',
+    ),
     excerpt:
       'Conmemoramos la Batalla de Tarapacá, recordando el heroísmo y valentía de nuestros héroes peruanos. Una oportunidad para fortalecer el amor patrio y la identidad nacional.',
     autor: 'Área de Ciencias Sociales',
@@ -726,6 +795,13 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     subtitulo: 'Recordando el heroísmo del Almirante Miguel Grau y la Marina de Guerra del Perú',
     categoria: 'Efemérides',
     fecha: '2025-10-08',
+    foto: fotoNoticia(
+      'angamos',
+      714,
+      476,
+      'Estudiantes de la escolta con la bandera del Perú',
+      'Desfile del colegio por la Plaza de Armas de Abancay.',
+    ),
     excerpt:
       'Conmemoramos el Combate de Angamos, recordando el heroísmo del Almirante Miguel Grau y todos los héroes navales peruanos que defendieron nuestra patria con honor.',
     autor: 'Área de Ciencias Sociales',

@@ -72,6 +72,18 @@
   color: var(--text-600);
 }
 
+/* Las fotos pequeñas van en la columna del texto (mismas medidas que .nota__cuerpo) */
+.nota__foto--columna {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  column-gap: clamp(2.5rem, 5.5vw, 5rem);
+}
+.nota__foto--columna > * {
+  grid-column: 2;
+  max-width: 44rem;
+}
+.nota__foto--columna img { aspect-ratio: 3 / 2; }
+
 /* ── Texto, con los enlaces para compartir a la izquierda ── */
 .nota__cuerpo {
   display: grid;
@@ -201,6 +213,8 @@
   .nota__foto { margin-inline: calc(-1 * var(--pad)); }
   .nota__foto img { aspect-ratio: 3 / 2; }
   .nota__foto figcaption { padding-inline: var(--pad); }
+  .nota__foto--columna { display: block; }
+  .nota__foto--columna > * { max-width: none; }
   .nota__cuerpo { grid-template-columns: minmax(0, 1fr); }
   .compartir {
     position: static;

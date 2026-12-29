@@ -25,6 +25,7 @@ describe('BlogSeleccionado', () => {
     expect(page.querySelector('h1')?.textContent).toContain('Serenata Laureana');
     expect(page.querySelector('.nota__dato time')?.textContent).toBe('25 de octubre de 2025');
     expect(page.querySelector('.nota__foto img')?.getAttribute('src')).toContain('serenata.webp');
+    expect(page.querySelector('.nota__foto--columna')).toBeNull();
     expect(page.querySelectorAll('.prosa h2').length).toBeGreaterThan(0);
   });
 
@@ -57,12 +58,12 @@ describe('BlogSeleccionado', () => {
     expect(document.documentElement.classList).not.toContain('is-nav-locked');
   });
 
-  it('cambia de noticia sin repetirla entre las otras, y admite las que no tienen foto', async () => {
+  it('cambia de noticia sin repetirla entre las otras, y pone la foto pequeña en la columna del texto', async () => {
     params.next({ id: 'batalla-tarapaca' });
     await fixture.whenStable();
 
     expect(page.querySelector('h1')?.textContent).toContain('Tarapacá');
-    expect(page.querySelector('.nota__foto')).toBeNull();
+    expect(page.querySelector('.nota__foto--columna img')?.getAttribute('src')).toContain('tarapaca.webp');
     expect(page.querySelector('.galeria')).toBeNull();
     const otras = Array.from(page.querySelectorAll('.otras a')).map((a) => a.getAttribute('href'));
     expect(otras.length).toBe(3);
