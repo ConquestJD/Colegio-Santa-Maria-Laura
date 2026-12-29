@@ -68,4 +68,13 @@ describe('BlogSeleccionado', () => {
     expect(otras.length).toBe(3);
     expect(otras).not.toContain('/blog/batalla-tarapaca');
   });
+
+  it('avisa cuando las fotos son de otra actividad', async () => {
+    expect(page.querySelector('#fotos-title')?.textContent).toBe('Fotos de la actividad');
+    params.next({ id: 'talleres-verano-2027' });
+    await fixture.whenStable();
+
+    expect(page.querySelector('#fotos-title')?.textContent).toBe('Así cerramos los talleres de 2026');
+    expect(page.querySelector('figcaption')?.textContent).toContain('2026');
+  });
 });

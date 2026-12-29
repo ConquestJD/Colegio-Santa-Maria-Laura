@@ -69,7 +69,7 @@
        ============================================================ -->
   @if (fotos().length > 0) {
     <section class="seccion seccion--tenue" aria-labelledby="fotos-title">
-      <h2 id="fotos-title" class="titulo">Fotos de la actividad</h2>
+      <h2 id="fotos-title" class="titulo">{{ tituloFotos() }}</h2>
       <ul class="galeria" role="list">
         @for (f of fotos(); track f.src; let i = $index) {
           <li>

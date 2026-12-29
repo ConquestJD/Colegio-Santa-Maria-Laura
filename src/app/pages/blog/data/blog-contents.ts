@@ -4,9 +4,501 @@ import { Foto } from '../../../shared/foto';
 export interface BlogContent {
   contenido: string;
   galeria?: Foto[];
+  /** Título de la galería, cuando las fotos no son de la actividad que se cuenta. */
+  galeriaTitulo?: string;
 }
 
 export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
+  'talleres-verano-2027': {
+    contenido: `
+    <p>Los <strong>Talleres de Verano 2027</strong> empiezan el <strong>4 de enero</strong> y las inscripciones ya están abiertas. Cada nivel tiene sus propios talleres, y también hay deporte.</p>
+
+    <h2>Inicial</h2>
+    <ul>
+      <li>Arte y creatividad</li>
+      <li>Exploración sensorial</li>
+      <li>Cuentacuentos</li>
+      <li>Pequeños chefs</li>
+      <li>Manitos creativas</li>
+      <li>Cuerpo en movimiento</li>
+    </ul>
+
+    <h2>Primaria</h2>
+    <ul>
+      <li>Matemáticas y razonamiento matemático</li>
+      <li>Comunicación y razonamiento verbal</li>
+      <li>Aprestamiento para 1.er grado</li>
+      <li>Exploración y experimentos</li>
+      <li>Creatividad: dibujo y pintura</li>
+      <li>Minichef</li>
+      <li>Oratoria</li>
+      <li>Robótica</li>
+    </ul>
+
+    <h2>Secundaria</h2>
+    <ul>
+      <li>Álgebra, aritmética, geometría y trigonometría</li>
+      <li>Razonamiento matemático</li>
+      <li>Comunicación y razonamiento verbal</li>
+      <li>Física y química</li>
+      <li>Buffet juvenil</li>
+      <li>Robótica</li>
+    </ul>
+
+    <h2>Deportes</h2>
+    <p>Vóleibol y básquetbol.</p>
+
+    <h2>Inscripciones</h2>
+    <p>Para informes y matrículas, llama o escribe al <strong>983 615 460</strong>, o acércate al colegio, en Jr. 28 de Abril N.° 126, Abancay.</p>
+    `,
+    galeriaTitulo: 'Así cerramos los talleres de 2026',
+    galeria: [
+      {
+        src: '/assets/blog/noticias/talleres-verano-pareja.webp',
+        ancho: 1404,
+        alto: 936,
+        alt: 'Una niña con blusa blanca y falda rosada y un niño con poncho, los dos con sombrero',
+      },
+      {
+        src: '/assets/blog/noticias/talleres-verano-yunsa.webp',
+        ancho: 1489,
+        alto: 993,
+        alt: 'Una niña juega junto al árbol de la yunsa, adornado con cintas y globos',
+      },
+    ],
+  },
+  'canastas-navidad-atumpata': {
+    contenido: `
+    <p>Esta Navidad, el colegio estuvo en la comunidad de <strong>Atumpata</strong> con canastas llenas de víveres para sus adultos mayores.</p>
+
+    <h2>Una entrega hecha entre todos</h2>
+    <p>Las canastas salieron de las donaciones de los padres de familia y de toda la comunidad educativa. Nuestros estudiantes las cargaron, las llevaron hasta las casas y las entregaron en persona.</p>
+
+    <h2>Lo que queremos enseñar</h2>
+    <p>Enseñar también es formar personas solidarias. Un gesto pequeño, cuando nace del corazón, puede ser una gran alegría para quien lo recibe.</p>
+
+    <p>Gracias a cada familia que hizo posible esta visita.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/atumpata-camioneta.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Canastas envueltas para regalo en la tolva de una camioneta',
+      },
+      {
+        src: '/assets/blog/noticias/atumpata-visita.webp',
+        ancho: 1241,
+        alto: 922,
+        alt: 'Tres jóvenes con el uniforme del colegio junto a una señora mayor de Atumpata',
+        encuadre: '50% 0%',
+      },
+      {
+        src: '/assets/blog/noticias/atumpata-entrega.webp',
+        ancho: 930,
+        alto: 942,
+        alt: 'Un estudiante entrega una canasta a una señora con sombrero',
+        encuadre: '50% 0%',
+      },
+    ],
+  },
+  'promociones-inicial-primaria-2026': {
+    contenido: `
+    <p>Dos grupos de estudiantes cerraron una etapa en el colegio. Los niños de <strong>5 años</strong> se despidieron de Inicial y pasarán a 1.° de Primaria, y los de <strong>6.° de Primaria</strong> entregaron la posta para empezar 1.° de Secundaria.</p>
+
+    <h2>Medallas, abrazos y un «hasta pronto»</h2>
+    <p>Parece que fue ayer cuando los más pequeños llegaban por primera vez al aula, con mochilas casi más grandes que ellos y sin querer soltar la mano de mamá o papá. En este tiempo hicieron sus primeros amigos, aprendieron a compartir y ganaron confianza en cada paso.</p>
+
+    <h2>Gracias</h2>
+    <p>Gracias a las docentes de Inicial por su entrega y su ternura, y a cada familia por caminar junto a nosotros. A los dos grupos, mucho éxito en el nivel que empieza.</p>
+    `,
+  },
+  'aniversario-33-colegio-2026': {
+    contenido: `
+    <p>El colegio cumplió <strong>33 años</strong> y lo celebró con toda su comunidad: con un pasacalle, una misa y un concurso de danzas.</p>
+
+    <h2>Pasacalle por la ciudad</h2>
+    <p>La celebración empezó en octubre con un pasacalle nocturno por las principales calles de Abancay. Los estudiantes caminaron acompañados por sus padres y sus docentes, tras concentrarse en el parque Micaela Bastidas.</p>
+
+    <h2>Misa de aniversario</h2>
+    <p>Estudiantes, docentes y padres de familia se reunieron también en la santa misa, para dar gracias por estos 33 años de historia.</p>
+
+    <h2>Concurso de Danzas SML</h2>
+    <p>Todo el colegio salió a bailar. Participaron desde los niños de 3 años de Inicial hasta los estudiantes de Secundaria, y los docentes presentaron su propia danza. Hubo color, música y trajes de nuestras tradiciones.</p>
+
+    <p>Gracias a todos los que nos acompañan año tras año.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/danzas-inicial.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Niños de 3 años de Inicial con trajes de colores, después de su danza',
+        encuadre: '50% 100%',
+      },
+      {
+        src: '/assets/blog/noticias/danzas-secundaria.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Estudiantes de 2.° de Secundaria con trajes de rayas y sombreros con plumas',
+      },
+      {
+        src: '/assets/blog/noticias/danzas-docentes.webp',
+        ancho: 1500,
+        alto: 990,
+        alt: 'Los docentes del colegio con faldas de vuelo, trajes blancos y sombreros',
+        encuadre: '50% 100%',
+      },
+    ],
+  },
+  'feria-crea-y-emprende-ugel-2026': {
+    contenido: `
+    <p>Un grupo de estudiantes representó al colegio en la <strong>etapa UGEL</strong> de la feria <strong>Crea y Emprende</strong>.</p>
+
+    <h2>Los cuatro proyectos</h2>
+    <ul>
+      <li>Dulce Aura</li>
+      <li>Pulsera QR</li>
+      <li>Tela Vita</li>
+      <li>Lufara: jabones y esponjas naturales</li>
+    </ul>
+
+    <p>Felicitamos a los cuatro equipos por su esfuerzo y su dedicación.</p>
+    `,
+  },
+  'eureka-2026-etapa-ugel': {
+    contenido: `
+    <p>Cuatro proyectos de Primaria y Secundaria representaron al colegio en la <strong>etapa UGEL</strong> del concurso <strong>Eureka 2026</strong>, después de ganar nuestra Feria de Ciencia y Tecnología.</p>
+
+    <h2>Los proyectos clasificados</h2>
+    <ul>
+      <li><strong>1.° de Primaria:</strong> Mermeladas de frutos rojos</li>
+      <li><strong>3.° de Primaria:</strong> Gomitas de moringa</li>
+      <li><strong>6.° de Primaria:</strong> Planta de tratamiento de aguas residuales</li>
+      <li><strong>Secundaria:</strong> Yo reporto, mi Abancay responde</li>
+    </ul>
+
+    <h2>La ciencia también empieza en Inicial</h2>
+    <p>Los niños de Inicial tuvieron su propia feria. Entre risas y mezclas hicieron plastilina casera, burbujas, pinturas naturales con ingredientes de la cocina y un volcán en erupción. Estos fueron los proyectos ganadores de cada edad:</p>
+    <ul>
+      <li><strong>2 años:</strong> Burbujas que rebotan</li>
+      <li><strong>3 años:</strong> Elaboración de plastilinas caseras</li>
+      <li><strong>4 años:</strong> Gomitas de sangrecita</li>
+      <li><strong>5 años:</strong> Venta infinita</li>
+    </ul>
+
+    <p>Felicitaciones a todos los participantes. La ciencia comienza con una pregunta y puede terminar en un gran descubrimiento.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/eureka-secundaria.webp',
+        ancho: 1444,
+        alto: 952,
+        alt: 'Dos estudiantes de Secundaria junto al panel del proyecto «Yo reporto, mi Abancay responde»',
+        encuadre: '50% 40%',
+      },
+      {
+        src: '/assets/blog/noticias/eureka-inicial.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Niñas de Inicial con bata blanca vierten agua en un frasco',
+      },
+      {
+        src: '/assets/blog/noticias/eureka-burbujas.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Niños de Inicial en la mesa del proyecto «Burbujas que rebotan»',
+      },
+    ],
+  },
+  'juegos-florales-2026-segundo-lugar': {
+    contenido: `
+    <p>Tres estudiantes de <strong>Primaria</strong>, acompañados por su asesor, obtuvieron el <strong>segundo lugar</strong> en la categoría de <strong>ensamble</strong> de los Juegos Florales Escolares Nacionales.</p>
+
+    <p>Su presentación dejó en alto el nombre del colegio.</p>
+
+    <p>Muchas felicidades a nuestros músicos y a su asesor.</p>
+    `,
+  },
+  'natacion-etapa-regional-2026': {
+    contenido: `
+    <p>Uno de nuestros estudiantes de <strong>2.° de Secundaria</strong> se clasificó para la <strong>etapa regional</strong> de natación de los Juegos Escolares Deportivos y Paradeportivos (JEDPA), en la categoría B.</p>
+
+    <h2>Sus resultados</h2>
+    <ul>
+      <li>1 medalla de oro</li>
+      <li>2 medallas de plata</li>
+      <li>1 medalla de bronce</li>
+    </ul>
+
+    <h2>Un año de mucho trabajo</h2>
+    <p>En julio ya había ganado medallas en todas sus pruebas: 100 metros pecho, 100 metros libre, 400 metros libre y 50 metros espalda.</p>
+
+    <p>Lo felicitamos por su disciplina, y agradecemos el apoyo de sus entrenadores y de toda la comunidad educativa.</p>
+    `,
+  },
+  'voluntariado-puente-pachachaca': {
+    contenido: `
+    <p>Los estudiantes de <strong>Secundaria</strong> celebraron las Fiestas Patrias de una forma distinta: con un voluntariado para limpiar el <strong>puente Pachachaca</strong>.</p>
+
+    <p>El amor a la patria también se demuestra cuidando nuestros espacios naturales y trabajando en equipo. Son acciones pequeñas que hacen una gran diferencia.</p>
+
+    <p>Gracias a todos los estudiantes por su esfuerzo y su compromiso.</p>
+    `,
+  },
+  'feria-crea-y-saborea-2026': {
+    contenido: `
+    <p>El sábado <strong>18 de julio</strong>, el frente del colegio se convirtió en la feria <strong>Crea y Saborea</strong>, abierta a las familias y a toda la ciudad.</p>
+
+    <h2>Zona Crea</h2>
+    <p>Los estudiantes mostraron productos ideados y hechos por ellos, como jabones artesanales de café.</p>
+
+    <h2>Zona Saborea</h2>
+    <p>Hubo comida para todos los gustos: brochetas de fruta, crepes saludables, mermelada, gomitas nutritivas, kekes, cheesecake y coxinhas. También hubo mesas dedicadas a las regiones del Perú.</p>
+
+    <h2>Cultura peruana</h2>
+    <p>Las presentaciones culturales completaron una jornada pensada para celebrar nuestra identidad en el mes de la patria.</p>
+
+    <p>Gracias a todas las familias que nos visitaron y apoyaron a los estudiantes.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/crea-y-saborea-danza.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Niños de Inicial con trajes típicos, en fila en la calle del colegio',
+        encuadre: '50% 35%',
+      },
+      {
+        src: '/assets/blog/noticias/crea-y-saborea-costa.webp',
+        ancho: 1500,
+        alto: 1208,
+        alt: 'Estudiantes en el puesto dedicado a la región Costa',
+        encuadre: '50% 100%',
+      },
+      {
+        src: '/assets/blog/noticias/crea-y-saborea-mesa.webp',
+        ancho: 1500,
+        alto: 1110,
+        alt: 'Dos estudiantes en su mesa, con vasos de jugo y flores',
+        encuadre: '50% 30%',
+      },
+    ],
+  },
+  'dia-del-campesino-2026': {
+    contenido: `
+    <p>El <strong>24 de junio</strong> rendimos homenaje al campesino peruano, que con su trabajo diario y su sabiduría lleva los alimentos a nuestras mesas.</p>
+
+    <h2>La mesa de 4.° grado</h2>
+    <p>Los estudiantes de <strong>4.° grado</strong> compartieron una mesa andina con papas, choclo y queso, y platos tan nuestros como el cuy chactado.</p>
+
+    <h2>También en Inicial</h2>
+    <p>Los más pequeños también honraron la labor de los campesinos con platos andinos.</p>
+
+    <p>Gracias a los docentes y a los padres de familia, que hicieron posible esta actividad.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/campesino-grupo.webp',
+        ancho: 1500,
+        alto: 930,
+        alt: 'Estudiantes de 4.° grado junto a la mesa andina',
+      },
+      {
+        src: '/assets/blog/noticias/campesino-platos.webp',
+        ancho: 1004,
+        alto: 669,
+        alt: 'Choclo, queso y otros alimentos sobre una manta de colores',
+      },
+      {
+        src: '/assets/blog/noticias/campesino-aula.webp',
+        ancho: 1331,
+        alto: 860,
+        alt: 'Estudiantes sentados en círculo en su aula, uno de ellos con poncho',
+      },
+    ],
+  },
+  'semana-educacion-inicial-2026': {
+    contenido: `
+    <p>La Educación Inicial cumplió <strong>95 años</strong> y nuestros niños de 2, 3, 4 y 5 años lo celebraron con una semana entera de actividades, del 18 al 25 de mayo.</p>
+
+    <h2>Guerra de colores</h2>
+    <p>Entre dibujos y témperas, los niños llenaron el colegio de color y demostraron que la imaginación no tiene límites.</p>
+
+    <h2>Minichefs</h2>
+    <p>Los de 2 y 3 años prepararon una causa rellena. Se lavaron las manos, pelaron las papas y compartieron el plato con el personal del colegio.</p>
+
+    <h2>Paseo al mirador</h2>
+    <p>Los de 4 y 5 años viajaron en bus hasta el mirador, caminaron por el bosque de pinos y visitaron el zoológico.</p>
+
+    <h2>Pasarela de polos locos</h2>
+    <p>Cada niño desfiló con un polo diseñado en casa junto a sus padres, con las cosas que más le gustan. Presentarse delante de los demás les ayuda a ganar seguridad y autonomía.</p>
+
+    <h2>Gran fiesta</h2>
+    <p>La semana terminó en el patio, con globos, baile, sillas musicales y juegos con bloques gigantes.</p>
+
+    <p>Gracias a las maestras por su entrega y a las familias por su apoyo.</p>
+    `,
+  },
+  'concurso-matematicas-uni-2026': {
+    contenido: `
+    <p>Tres estudiantes del colegio se clasificaron para la <strong>segunda ronda, a nivel nacional</strong>, del Concurso de Matemáticas que organiza la <strong>Universidad Nacional de Ingeniería (UNI)</strong>.</p>
+
+    <p>La Dirección, los docentes y toda la comunidad educativa los felicitan por este logro, que refleja su esfuerzo y su dedicación al estudio.</p>
+
+    <p>Les deseamos el mayor de los éxitos en la siguiente fase.</p>
+    `,
+  },
+  'dia-de-la-madre-2026': {
+    contenido: `
+    <p>El colegio se vistió de gala para celebrar a las mamás en una jornada de risas, aplausos y mucha emoción.</p>
+
+    <h2>Un número de cada nivel</h2>
+    <ul>
+      <li><strong>Inicial:</strong> tiernas coreografías que se ganaron al público</li>
+      <li><strong>Primaria:</strong> mucho talento y carisma en el escenario</li>
+      <li><strong>Secundaria:</strong> puestas en escena llenas de creatividad y fuerza</li>
+    </ul>
+
+    <h2>También papás y docentes</h2>
+    <p>Los padres de familia y los docentes prepararon sus propios números para las mamás presentes.</p>
+
+    <p>Gracias a todas ellas por ser el motor de cada hogar y la inspiración de nuestros estudiantes.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/dia-madre-danza.webp',
+        ancho: 1213,
+        alto: 809,
+        alt: 'Estudiantes con chalecos morados y sombreros después de su danza',
+      },
+      {
+        src: '/assets/blog/noticias/dia-madre-violin.webp',
+        ancho: 1024,
+        alto: 1331,
+        alt: 'Un estudiante toca el violín frente a su atril',
+        encuadre: '50% 24%',
+      },
+    ],
+  },
+  'aniversario-153-apurimac': {
+    contenido: `
+    <p>Apurímac cumplió <strong>153 años</strong> y en el colegio lo celebramos con un recorrido por sus siete provincias. Los estudiantes de cada grado prepararon las danzas, los sabores y las costumbres de una de ellas.</p>
+
+    <h2>Un recorrido por la región</h2>
+    <ul>
+      <li><strong>Abancay:</strong> el carnaval abanquino y el tallarín de casa con gallina</li>
+      <li><strong>Andahuaylas:</strong> tierra de los chancas, con el Pukllay y sus papas</li>
+      <li><strong>Antabamba:</strong> la magia de las huaylías</li>
+      <li><strong>Aymaraes:</strong> la tradición del Señor de Ánimas y los baños de Pincahuacho</li>
+      <li><strong>Cotabambas:</strong> la fuerza del Yawar Fiesta y sus vestimentas</li>
+      <li><strong>Grau:</strong> la poesía y la música de Chuquibambilla</li>
+      <li><strong>Chincheros:</strong> el «Jardín de Apurímac» y sus danzas de cosecha</li>
+    </ul>
+
+    <h2>Tesoros de Apurímac</h2>
+    <p>Los estudiantes participaron también en el concurso de reels «Tesoros de Apurímac», con videos sobre la región. Hubo cinco categorías, de Inicial a Secundaria, y el público eligió a los ganadores con sus votos.</p>
+
+    <h2>Desfile cívico escolar</h2>
+    <p>Primaria participó en el desfile por el aniversario de la región y obtuvo un puesto de honor.</p>
+    `,
+  },
+  'dia-del-libro-2026': {
+    contenido: `
+    <p>Este <strong>Día del Libro</strong>, los estudiantes de <strong>Secundaria</strong> fueron los cuentacuentos, y su público, los niños de <strong>Inicial y Primaria</strong>. Con voces divertidas y mucha creatividad, compartieron con ellos cuentos y aventuras.</p>
+
+    <h2>Por qué lo hacemos</h2>
+    <ul>
+      <li>Acerca a los niños a la lectura desde pequeños</li>
+      <li>Ayuda a los mayores a desarrollar el liderazgo y la empatía</li>
+      <li>Une a estudiantes de todas las edades</li>
+    </ul>
+
+    <p>Las caras de asombro de los pequeños y el compromiso de los mayores nos recuerdan que un libro es un sueño que tienes en tus manos.</p>
+    `,
+  },
+  'juramentacion-policia-escolar-2026': {
+    contenido: `
+    <p>El miércoles <strong>1 de abril</strong> celebramos la ceremonia de juramentación de la <strong>Policía Escolar 2026</strong>.</p>
+
+    <h2>Su compromiso</h2>
+    <p>Los policías escolares y los brigadistas velarán durante el año por el orden, el compañerismo y los valores del colegio. Ser policía escolar no es solo llevar un distintivo: es ser el ejemplo que los demás querrán seguir.</p>
+
+    <p>Felicitamos a todos los que dijeron «¡Sí, juro!» y les deseamos muchos éxitos en su labor.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/policia-escolar-formacion.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'La formación completa de policías escolares en el patio techado',
+        encuadre: '50% 70%',
+      },
+      {
+        src: '/assets/blog/noticias/policia-escolar-juramento.webp',
+        ancho: 1174,
+        alto: 1151,
+        alt: 'Un estudiante y una mujer con los brazos extendidos durante la juramentación',
+        encuadre: '50% 55%',
+      },
+      {
+        src: '/assets/blog/noticias/policia-escolar-insignia.webp',
+        ancho: 1188,
+        alto: 1150,
+        alt: 'Un hombre coloca el distintivo a una estudiante',
+        encuadre: '50% 12%',
+      },
+    ],
+  },
+  'dia-mundial-del-agua-2026': {
+    contenido: `
+    <p>Por el <strong>Día Mundial del Agua</strong>, los niños de <strong>Inicial</strong> visitaron todos los salones de Primaria y Secundaria para hablar a sus compañeros del buen uso y el cuidado del agua.</p>
+
+    <h2>Lo que hacemos en el colegio</h2>
+    <ul>
+      <li>Cerramos bien los caños después de lavarnos las manos</li>
+      <li>Usamos solo el agua necesaria en nuestros proyectos</li>
+      <li>Aprendemos el ciclo del agua y por qué es importante para la vida</li>
+    </ul>
+
+    <p>Enseñemos también con el ejemplo en casa: cada gota cuenta para el futuro de nuestros niños.</p>
+    `,
+    galeria: [
+      {
+        src: '/assets/blog/noticias/dia-agua-gota.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'La gota de agua y los niños ante el mural «Feliz Día del Agua»',
+        encuadre: '50% 45%',
+      },
+      {
+        src: '/assets/blog/noticias/dia-agua-salon.webp',
+        ancho: 1475,
+        alto: 983,
+        alt: 'Los niños de Inicial presentan su mensaje en otro salón',
+      },
+      {
+        src: '/assets/blog/noticias/dia-agua-mensajes.webp',
+        ancho: 1500,
+        alto: 1000,
+        alt: 'Niños con gotas de papel en la espalda que dicen «Cuidar el agua es cuidar la vida»',
+        encuadre: '50% 80%',
+      },
+    ],
+  },
+  'ingresantes-primera-opcion-2026': {
+    contenido: `
+    <p>Cuatro estudiantes del colegio ya tienen su lugar en la universidad. Lo consiguieron en la modalidad de <strong>Primera Opción 2026</strong>, dirigida a quienes están por terminar la Secundaria.</p>
+
+    <h2>Las carreras que eligieron</h2>
+    <ul>
+      <li><strong>Derecho:</strong> dos estudiantes</li>
+      <li><strong>Medicina Humana:</strong> dos estudiantes</li>
+    </ul>
+
+    <p>Verlos empezar la carrera que soñaban es el resultado de su esfuerzo y de la exigencia académica con la que se prepararon. ¡Felicitaciones a los cuatro!</p>
+    `,
+  },
   'dia-internacional-educacion-24-enero': {
     contenido: `
     <p>El <strong>24 de enero</strong> se celebra el <strong>Día Internacional de la Educación</strong>, una fecha establecida por la Organización de las Naciones Unidas (ONU) para reconocer el papel fundamental que desempeña la educación en la construcción de sociedades más justas, pacíficas y sostenibles. En el <strong>Colegio Santa María Laura de Abancay</strong>, nos unimos a esta celebración mundial reafirmando nuestro compromiso inquebrantable con una educación de calidad, inclusiva y equitativa para todos nuestros estudiantes.</p>

@@ -39,6 +39,352 @@ function fotoNoticia(nombre: string, ancho: number, alto: number, alt: string, p
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
+    id: 'talleres-verano-2027',
+    slug: 'talleres-verano-2027',
+    titulo: 'Talleres de Verano 2027: empiezan el 4 de enero',
+    tituloSeo: 'Talleres de Verano 2027 en Abancay',
+    subtitulo: 'Arte, cocina, ciencias y deporte para Inicial, Primaria y Secundaria',
+    categoria: 'Formación',
+    fecha: '2026-12-28',
+    foto: fotoNoticia(
+      'talleres-verano',
+      1567,
+      1044,
+      'Tres niños de Inicial con trajes típicos y una joven, ante el mural de la «Mini Yunsa Infantil»',
+      'Clausura de los Talleres de Verano 2026, en Inicial.',
+    ),
+    excerpt:
+      'Las inscripciones están abiertas. Hay propuestas para los tres niveles, desde arte y cocina hasta matemáticas, robótica y deporte.',
+    metaDescripcion:
+      'Talleres de Verano 2027 del Colegio Santa María Laura de Abancay para Inicial, Primaria y Secundaria. Empiezan el 4 de enero. Inscripciones abiertas.',
+    keywords: ['talleres de verano Abancay', 'vacaciones útiles 2027', 'verano 2027', 'colegio Abancay'],
+    tags: ['Talleres de Verano', 'Inscripciones'],
+  },
+  {
+    id: 'canastas-navidad-atumpata',
+    slug: 'canastas-navidad-atumpata',
+    titulo: 'Canastas de Navidad para los adultos mayores de Atumpata',
+    tituloSeo: 'Canastas de Navidad en Atumpata',
+    subtitulo: 'Las familias del colegio donaron los víveres y nuestros estudiantes los entregaron',
+    categoria: 'Valores',
+    fecha: '2026-12-23',
+    foto: fotoNoticia(
+      'atumpata',
+      1552,
+      1034,
+      'Dos estudiantes agachados junto a una señora mayor de Atumpata, con la canasta que le entregaron',
+    ),
+    excerpt:
+      'Nuestros estudiantes visitaron la comunidad de Atumpata con canastas de víveres donadas por las familias del colegio.',
+    metaDescripcion:
+      'Estudiantes del Colegio Santa María Laura de Abancay entregaron canastas de víveres a los adultos mayores de la comunidad de Atumpata en la Navidad de 2026.',
+    keywords: ['navidad solidaria', 'Atumpata', 'solidaridad', 'colegio Abancay'],
+    tags: ['Valores', 'Solidaridad', 'Navidad'],
+  },
+  {
+    id: 'promociones-inicial-primaria-2026',
+    slug: 'promociones-inicial-primaria-2026',
+    titulo: 'De Inicial a Primaria y de Primaria a Secundaria: nuestras promociones 2026',
+    tituloSeo: 'Promociones 2026 de Inicial y Primaria',
+    subtitulo: 'Los niños de 5 años y los de 6.° de Primaria cierran una etapa y empiezan otra',
+    categoria: 'Eventos',
+    fecha: '2026-12-21',
+    excerpt:
+      'Celebramos el cierre de ciclo de los niños de 5 años, que pasan a Primaria, y de los estudiantes de 6.°, que empiezan Secundaria.',
+    metaDescripcion:
+      'Ceremonia de cierre de ciclo 2026 en el Colegio Santa María Laura de Abancay: promociones de Inicial (5 años) y de 6.° de Primaria.',
+    keywords: ['promoción 2026', 'nivel inicial', 'nivel primaria', 'colegio Abancay'],
+    tags: ['Eventos', 'Promociones', 'Fin de año'],
+  },
+  {
+    id: 'aniversario-33-colegio-2026',
+    slug: 'aniversario-33-colegio-2026',
+    titulo: '33 aniversario del colegio: pasacalle, misa y concurso de danzas',
+    tituloSeo: '33 aniversario del colegio',
+    subtitulo: 'Estudiantes, familias y docentes celebraron juntos el cumpleaños del colegio',
+    categoria: 'Eventos',
+    fecha: '2026-11-06',
+    foto: fotoNoticia(
+      'danzas',
+      1600,
+      1067,
+      'Estudiantes de 1.° de Primaria con ponchos y sombreros rojos en el concurso de danzas',
+    ),
+    excerpt:
+      'Celebramos 33 años con un pasacalle por la ciudad, una misa de acción de gracias y un concurso de danzas de Inicial a Secundaria.',
+    metaDescripcion:
+      'El Colegio Santa María Laura de Abancay celebró su 33 aniversario con un pasacalle, una misa y el Concurso de Danzas SML, de Inicial a Secundaria.',
+    keywords: ['aniversario colegio', 'concurso de danzas', 'pasacalle Abancay', 'colegio Abancay'],
+    tags: ['Eventos', 'Aniversario', 'Danzas'],
+  },
+  {
+    id: 'feria-crea-y-emprende-ugel-2026',
+    slug: 'feria-crea-y-emprende-ugel-2026',
+    titulo: 'Cuatro emprendimientos del colegio en la feria Crea y Emprende',
+    tituloSeo: 'Feria Crea y Emprende 2026',
+    subtitulo: 'Nuestros estudiantes presentaron sus proyectos en la etapa UGEL',
+    categoria: 'Logros',
+    fecha: '2026-09-19',
+    excerpt:
+      'Dulce Aura, Pulsera QR, Tela Vita y Lufara fueron los proyectos con los que participamos en la etapa UGEL de la feria.',
+    metaDescripcion:
+      'Estudiantes del Colegio Santa María Laura de Abancay presentaron cuatro emprendimientos en la etapa UGEL de la feria Crea y Emprende 2026.',
+    keywords: ['crea y emprende', 'emprendimiento escolar', 'UGEL Abancay', 'colegio Abancay'],
+    tags: ['Logros', 'Emprendimiento'],
+  },
+  {
+    id: 'eureka-2026-etapa-ugel',
+    slug: 'eureka-2026-etapa-ugel',
+    titulo: 'Eureka 2026: cuatro proyectos de ciencia llegan a la etapa UGEL',
+    tituloSeo: 'Feria de ciencias Eureka 2026',
+    subtitulo:
+      'Todos los niveles participaron en la feria del colegio, y los ganadores de Primaria y Secundaria siguieron adelante',
+    categoria: 'Logros',
+    fecha: '2026-09-16',
+    foto: fotoNoticia(
+      'eureka',
+      1444,
+      963,
+      'Dos estudiantes con bata blanca presentan su proyecto de tratamiento de aguas residuales',
+    ),
+    excerpt:
+      'Los ganadores de nuestra feria de ciencias expusieron en la etapa UGEL. En Inicial, los más pequeños hicieron plastilina, burbujas y hasta un volcán.',
+    metaDescripcion:
+      'Feria de Ciencia y Tecnología Eureka 2026 en el Colegio Santa María Laura de Abancay: proyectos ganadores y participación en la etapa UGEL.',
+    keywords: ['feria de ciencias', 'eureka 2026', 'ciencia escolar', 'colegio Abancay'],
+    tags: ['Logros', 'Ciencia', 'Eureka'],
+  },
+  {
+    id: 'juegos-florales-2026-segundo-lugar',
+    slug: 'juegos-florales-2026-segundo-lugar',
+    titulo: 'Segundo lugar en ensamble en los Juegos Florales Escolares',
+    tituloSeo: 'Juegos Florales Escolares 2026',
+    subtitulo: 'Tres estudiantes de Primaria y su asesor consiguieron el reconocimiento en música',
+    categoria: 'Logros',
+    fecha: '2026-08-27',
+    excerpt:
+      'Tres estudiantes de Primaria obtuvieron el segundo lugar en la categoría de ensamble de los Juegos Florales Escolares Nacionales.',
+    metaDescripcion:
+      'Estudiantes de Primaria del Colegio Santa María Laura de Abancay obtuvieron el segundo lugar en ensamble en los Juegos Florales Escolares Nacionales 2026.',
+    keywords: ['juegos florales escolares', 'ensamble musical', 'música escolar', 'colegio Abancay'],
+    tags: ['Logros', 'Música', 'Primaria'],
+  },
+  {
+    id: 'natacion-etapa-regional-2026',
+    slug: 'natacion-etapa-regional-2026',
+    titulo: 'Cuatro medallas en natación y pase a la etapa regional',
+    tituloSeo: 'Natación: a la etapa regional 2026',
+    subtitulo:
+      'Un estudiante de 2.° de Secundaria compite en los Juegos Escolares Deportivos y Paradeportivos',
+    categoria: 'Logros',
+    fecha: '2026-08-26',
+    excerpt:
+      'Un nadador de 2.° de Secundaria ganó una medalla de oro, dos de plata y una de bronce, y se clasificó para la etapa regional.',
+    metaDescripcion:
+      'Un estudiante del Colegio Santa María Laura de Abancay ganó cuatro medallas en natación y se clasificó para la etapa regional de los juegos escolares 2026.',
+    keywords: ['natación escolar', 'juegos escolares deportivos', 'JEDPA 2026', 'colegio Abancay'],
+    tags: ['Logros', 'Deporte', 'Natación'],
+  },
+  {
+    id: 'voluntariado-puente-pachachaca',
+    slug: 'voluntariado-puente-pachachaca',
+    titulo: 'Voluntariado de Secundaria en el puente Pachachaca',
+    tituloSeo: 'Voluntariado en el puente Pachachaca',
+    subtitulo: 'Los estudiantes celebraron Fiestas Patrias con una jornada de limpieza',
+    categoria: 'Valores',
+    fecha: '2026-07-27',
+    excerpt:
+      'Por Fiestas Patrias, los estudiantes de Secundaria limpiaron el puente Pachachaca. Querer al Perú también es cuidarlo.',
+    metaDescripcion:
+      'Estudiantes de Secundaria del Colegio Santa María Laura de Abancay limpiaron el puente Pachachaca en un voluntariado por Fiestas Patrias 2026.',
+    keywords: ['voluntariado escolar', 'puente Pachachaca', 'medio ambiente', 'colegio Abancay'],
+    tags: ['Valores', 'Medio ambiente', 'Fiestas Patrias'],
+  },
+  {
+    id: 'feria-crea-y-saborea-2026',
+    slug: 'feria-crea-y-saborea-2026',
+    titulo: 'Crea y Saborea: la feria de emprendimientos de nuestros estudiantes',
+    tituloSeo: 'Feria Crea y Saborea 2026',
+    subtitulo: 'Postres, jabones, arte y presentaciones culturales frente al colegio',
+    categoria: 'Eventos',
+    fecha: '2026-07-21',
+    foto: fotoNoticia(
+      'crea-y-saborea',
+      1567,
+      1044,
+      'Tres niños en su puesto de comida de la feria, dos de ellos disfrazados',
+    ),
+    excerpt:
+      'Los estudiantes sacaron sus emprendimientos a la calle el sábado 18 de julio, con comida, artesanía y presentaciones culturales.',
+    metaDescripcion:
+      'Feria Crea y Saborea 2026 del Colegio Santa María Laura de Abancay: emprendimientos, gastronomía y cultura de la mano de los estudiantes.',
+    keywords: ['feria escolar', 'emprendimiento escolar', 'gastronomía peruana', 'colegio Abancay'],
+    tags: ['Eventos', 'Emprendimiento', 'Fiestas Patrias'],
+  },
+  {
+    id: 'dia-del-campesino-2026',
+    slug: 'dia-del-campesino-2026',
+    titulo: 'Día del Campesino: una mesa con los frutos de nuestra tierra',
+    tituloSeo: 'Día del Campesino 2026',
+    subtitulo:
+      'Los estudiantes de 4.° grado y los niños de Inicial rindieron homenaje a quienes trabajan el campo',
+    categoria: 'Efemérides',
+    fecha: '2026-06-24',
+    foto: fotoNoticia(
+      'campesino',
+      1532,
+      1021,
+      'Estudiantes alrededor de una mesa con platos andinos, bajo el cartel «Feliz Día del Campesino»',
+    ),
+    excerpt:
+      'Papas, choclo, queso y cuy chactado: así honraron nuestros estudiantes a los campesinos del Perú el 24 de junio.',
+    metaDescripcion:
+      'Celebración del Día del Campesino 2026 en el Colegio Santa María Laura de Abancay, con platos andinos y la participación de 4.° grado e Inicial.',
+    keywords: ['día del campesino', 'gastronomía andina', 'identidad cultural', 'colegio Abancay'],
+    tags: ['Efemérides', 'Identidad', 'Gastronomía'],
+  },
+  {
+    id: 'semana-educacion-inicial-2026',
+    slug: 'semana-educacion-inicial-2026',
+    titulo: 'Una semana para celebrar los 95 años de la Educación Inicial',
+    tituloSeo: 'Semana de la Educación Inicial 2026',
+    subtitulo:
+      'Pintura, cocina, un paseo, polos locos y una gran fiesta para los niños de 2 a 5 años',
+    categoria: 'Eventos',
+    fecha: '2026-05-26',
+    excerpt:
+      'Del 18 al 25 de mayo, los niños de Inicial pintaron, cocinaron, salieron de paseo y desfilaron con sus polos locos.',
+    metaDescripcion:
+      'Semana de la Educación Inicial 2026 en el Colegio Santa María Laura de Abancay: pintura, minichef, paseo, pasarela de polos locos y fiesta.',
+    keywords: ['educación inicial', 'nivel inicial', 'polos locos', 'colegio Abancay'],
+    tags: ['Eventos', 'Inicial'],
+  },
+  {
+    id: 'concurso-matematicas-uni-2026',
+    slug: 'concurso-matematicas-uni-2026',
+    titulo: 'Tres estudiantes pasan a la segunda ronda del concurso de matemáticas de la UNI',
+    tituloSeo: 'Concurso de Matemáticas UNI 2026',
+    subtitulo:
+      'Se clasificaron para la fase nacional del concurso de la Universidad Nacional de Ingeniería',
+    categoria: 'Logros',
+    fecha: '2026-05-16',
+    excerpt:
+      'Tres de nuestros estudiantes se clasificaron para la segunda ronda, a nivel nacional, del concurso de la Universidad Nacional de Ingeniería.',
+    metaDescripcion:
+      'Tres estudiantes del Colegio Santa María Laura de Abancay se clasificaron para la segunda ronda nacional del concurso de matemáticas de la UNI 2026.',
+    keywords: ['concurso de matemáticas', 'UNI', 'olimpiada matemática', 'colegio Abancay'],
+    tags: ['Logros', 'Matemáticas'],
+  },
+  {
+    id: 'dia-de-la-madre-2026',
+    slug: 'dia-de-la-madre-2026',
+    titulo: 'Danzas, teatro y violín para celebrar a mamá',
+    tituloSeo: 'Día de la Madre 2026',
+    subtitulo: 'Estudiantes, padres y docentes prepararon un homenaje para las madres del colegio',
+    categoria: 'Eventos',
+    fecha: '2026-05-11',
+    foto: fotoNoticia(
+      'dia-madre',
+      1133,
+      755,
+      'Mamás y niños en el escenario, ellos con trajes de rayas y chullos',
+    ),
+    excerpt:
+      'Los tres niveles subieron al escenario por el Día de la Madre, y los papás y los docentes también prepararon sus números.',
+    metaDescripcion:
+      'Celebración del Día de la Madre 2026 en el Colegio Santa María Laura de Abancay, con números artísticos de Inicial, Primaria, Secundaria, padres y docentes.',
+    keywords: ['día de la madre', 'actuación escolar', 'familia', 'colegio Abancay'],
+    tags: ['Eventos', 'Familia'],
+  },
+  {
+    id: 'aniversario-153-apurimac',
+    slug: 'aniversario-153-apurimac',
+    titulo: 'Las siete provincias de Apurímac, representadas por nuestros estudiantes',
+    tituloSeo: '153 aniversario de Apurímac',
+    subtitulo: 'Danzas, comida y tradiciones por los 153 años de la región',
+    categoria: 'Eventos',
+    fecha: '2026-05-04',
+    excerpt:
+      'Cada grado representó una provincia de la región con sus danzas, sus platos y sus costumbres. También hubo un concurso de reels.',
+    metaDescripcion:
+      'El Colegio Santa María Laura de Abancay celebró los 153 años de Apurímac con danzas, platos típicos y tradiciones de sus siete provincias.',
+    keywords: ['aniversario Apurímac', 'provincias de Apurímac', 'danzas típicas', 'colegio Abancay'],
+    tags: ['Eventos', 'Apurímac', 'Identidad'],
+  },
+  {
+    id: 'dia-del-libro-2026',
+    slug: 'dia-del-libro-2026',
+    titulo: 'Día del Libro: Secundaria les cuenta cuentos a los más pequeños',
+    tituloSeo: 'Día del Libro 2026',
+    subtitulo: 'Los estudiantes mayores leyeron para los niños de Inicial y Primaria',
+    categoria: 'Formación',
+    fecha: '2026-04-24',
+    excerpt:
+      'Los estudiantes de Secundaria se convirtieron en cuentacuentos por un día para los niños de Inicial y Primaria.',
+    metaDescripcion:
+      'En el Día del Libro 2026, estudiantes de Secundaria del Colegio Santa María Laura de Abancay contaron cuentos a los niños de Inicial y Primaria.',
+    keywords: ['día del libro', 'cuentacuentos', 'fomento de la lectura', 'colegio Abancay'],
+    tags: ['Formación', 'Lectura'],
+  },
+  {
+    id: 'juramentacion-policia-escolar-2026',
+    slug: 'juramentacion-policia-escolar-2026',
+    titulo: '«¡Sí, juro!»: juramentación de la Policía Escolar 2026',
+    tituloSeo: 'Policía Escolar 2026: juramentación',
+    subtitulo: 'Un grupo de estudiantes asume el compromiso de cuidar el orden y el compañerismo',
+    categoria: 'Valores',
+    fecha: '2026-04-04',
+    foto: fotoNoticia(
+      'policia-escolar',
+      1600,
+      1067,
+      'Policías escolares formados en el patio, junto a dos oficiales de la Policía',
+    ),
+    excerpt:
+      'El miércoles 1 de abril, los nuevos policías escolares y brigadistas prometieron dar ejemplo a sus compañeros durante todo el año.',
+    metaDescripcion:
+      'Ceremonia de juramentación de la Policía Escolar 2026 del Colegio Santa María Laura de Abancay, el miércoles 1 de abril.',
+    keywords: ['policía escolar', 'juramentación', 'liderazgo estudiantil', 'colegio Abancay'],
+    tags: ['Valores', 'Liderazgo'],
+  },
+  {
+    id: 'dia-mundial-del-agua-2026',
+    slug: 'dia-mundial-del-agua-2026',
+    titulo: 'Día Mundial del Agua: los niños de Inicial enseñan a cuidarla',
+    tituloSeo: 'Día Mundial del Agua 2026',
+    subtitulo:
+      'Los más pequeños pasaron por todas las aulas de Primaria y Secundaria con su mensaje',
+    categoria: 'Valores',
+    fecha: '2026-03-23',
+    foto: fotoNoticia(
+      'dia-agua',
+      1600,
+      1067,
+      'Niños de Inicial con gotas de papel en un salón, junto a una gran gota de agua con cara',
+    ),
+    excerpt:
+      'Los niños de Inicial recorrieron las aulas del colegio para explicar a sus compañeros mayores cómo cuidar el agua.',
+    metaDescripcion:
+      'Día Mundial del Agua 2026 en el Colegio Santa María Laura de Abancay: los niños de Inicial explicaron a Primaria y Secundaria cómo cuidar el agua.',
+    keywords: ['día mundial del agua', 'cuidado del agua', 'medio ambiente', 'colegio Abancay'],
+    tags: ['Valores', 'Medio ambiente'],
+  },
+  {
+    id: 'ingresantes-primera-opcion-2026',
+    slug: 'ingresantes-primera-opcion-2026',
+    titulo: 'Cuatro estudiantes ingresan a la universidad por Primera Opción',
+    tituloSeo: 'Ingresantes por Primera Opción 2026',
+    subtitulo: 'Dos estudiarán Derecho y dos, Medicina Humana',
+    categoria: 'Logros',
+    fecha: '2026-02-20',
+    excerpt:
+      'Cuatro estudiantes del colegio consiguieron su ingreso a la universidad en la modalidad de Primera Opción 2026.',
+    metaDescripcion:
+      'Cuatro estudiantes del Colegio Santa María Laura de Abancay ingresaron a la universidad por Primera Opción 2026: dos a Derecho y dos a Medicina Humana.',
+    keywords: ['ingreso a la universidad', 'primera opción 2026', 'derecho', 'medicina humana', 'colegio Abancay'],
+    tags: ['Logros', 'Universidad', 'Secundaria'],
+  },
+  {
     id: 'dia-internacional-educacion',
     slug: 'dia-internacional-educacion-24-enero',
     titulo: 'Día Internacional de la Educación',

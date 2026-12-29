@@ -48,6 +48,7 @@ export class BlogSeleccionado {
   readonly actual = signal(0);
 
   readonly fotos = computed(() => this.noticia()?.galeria ?? []);
+  readonly tituloFotos = computed(() => this.noticia()?.galeriaTitulo ?? 'Fotos de la actividad');
   readonly fotoAmpliada = computed(() => this.fotos()[this.actual()]);
   readonly minutos = computed(() => minutosDeLectura(this.noticia()?.contenido ?? ''));
   readonly otras = computed(() => otrasNoticias(this.noticia()));
