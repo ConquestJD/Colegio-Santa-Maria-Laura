@@ -19,6 +19,20 @@ describe('App', () => {
     vi.stubGlobal('scrollY', 0);
   });
 
+  it('deja saltar al contenido con el primer enlace, sin cambiar de página', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/comedor');
+    await fixture.whenStable();
+
+    const pagina: HTMLElement = fixture.nativeElement;
+    document.body.append(pagina);
+    const enlace = pagina.querySelector<HTMLAnchorElement>('a')!;
+    expect(enlace.getAttribute('href')).toBe('/comedor#contenido');
+    enlace.click();
+    expect(document.activeElement).toBe(pagina.querySelector('main'));
+    expect(TestBed.inject(Router).url).toBe('/comedor');
+  });
+
   it('no suma su animación a la del navegador al volver deslizando', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

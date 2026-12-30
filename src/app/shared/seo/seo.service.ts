@@ -21,6 +21,8 @@ export interface SeoData {
   type?: string;
   /** Pide a los buscadores que no indexen la página (p. ej. la 404). */
   noindex?: boolean;
+  /** Datos estructurados propios de la página (schema.org). Los del colegio están en index.html. */
+  datos?: readonly object[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -73,9 +75,11 @@ export class SeoService {
 
     this.setName('robots', data.noindex ? 'noindex, follow' : SeoService.ROBOTS);
     this.setCanonical(data.noindex ? null : url);
+    this.setDatos(data.datos);
   }
 
-  private absoluteUrl(path?: string): string {
+  /** Dirección completa de una página o de un archivo de la web. */
+  absoluteUrl(path?: string): string {
     if (!path) return SeoService.ORIGIN + '/';
     if (/^https?:\/\//i.test(path)) return path;
     return SeoService.ORIGIN + (path.startsWith('/') ? path : '/' + path);
@@ -104,6 +108,22 @@ export class SeoService {
       head.appendChild(link);
     }
     link.setAttribute('href', href);
+  }
+
+  private setDatos(datos?: readonly object[]): void {
+    const id = 'datos-pagina';
+    let script = this.doc.getElementById(id) as HTMLScriptElement | null;
+    if (!datos?.length) {
+      script?.remove();
+      return;
+    }
+    if (!script) {
+      script = this.doc.createElement('script');
+      script.id = id;
+      script.type = 'application/ld+json';
+      this.doc.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(datos).replace(/</g, '\\u003c');
   }
 
   get isBrowser(): boolean {

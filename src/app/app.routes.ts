@@ -243,6 +243,18 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/blog-seleccionado/blog-seleccionado').then((m) => m.BlogSeleccionado),
   },
+  {
+    path: 'privacidad',
+    loadComponent: () => import('./pages/privacidad/privacidad').then((m) => m.Privacidad),
+    data: {
+      seo: {
+        title: 'Privacidad',
+        description:
+          'Qué datos recibe el Colegio Santa María Laura de Abancay cuando visitas su web o le escribes, para qué los usa y cómo pedir que se corrijan o se borren.',
+        path: '/privacidad',
+      },
+    },
+  },
   // Se pregenera como /404/index.html, que es lo que sirve public/.htaccess con código 404.
   { ...notFound, path: '404' },
   { ...notFound, path: '**' },

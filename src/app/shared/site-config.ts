@@ -1,7 +1,7 @@
 /**
  * Datos del colegio que se muestran en varias páginas.
  * Para una nueva campaña de admisión basta con cambiar ADMISION.
- * (El correo también aparece en los datos estructurados de src/index.html.)
+ * (El correo y el horario también están en los datos estructurados de src/index.html.)
  */
 export const CONTACTO = {
   emailInfo: 'info@santamarialaura.edu.pe',
@@ -34,6 +34,14 @@ export const ADMISION: {
   /** Descuentos sobre la pensión, en porcentaje. */
   descuentoHermanos: 10,
   descuentoContado: 5,
+};
+
+/**
+ * Estadísticas de visitas con Google Analytics. Con ga4 en null no se carga nada ni se
+ * pregunta al visitante. Para activarlas, poner aquí el ID de medición, p. ej. 'G-XXXXXXXXXX'.
+ */
+export const ESTADISTICAS: { ga4: string | null } = {
+  ga4: null,
 };
 
 export function whatsappUrl(mensaje: string): string {

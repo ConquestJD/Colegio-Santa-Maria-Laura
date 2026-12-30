@@ -122,7 +122,51 @@ export class BlogSeleccionado {
       imageAlt: post.foto?.alt,
       keywords: post.keywords,
       type: 'article',
+      datos: this.datosDe(post),
     });
+  }
+
+  /** Lo que Google necesita para tratarla como noticia: fecha, foto, tema y quién la publica. */
+  private datosDe(post: BlogPost): object[] {
+    const url = this.seo.absoluteUrl(`/blog/${post.slug}`);
+    const colegio = {
+      '@type': 'School',
+      name: SeoService.BRAND,
+      url: this.seo.absoluteUrl(),
+      logo: this.seo.absoluteUrl('/assets/icono-192.png'),
+    };
+    const ruta = [
+      { nombre: 'Inicio', url: this.seo.absoluteUrl() },
+      { nombre: 'Blog', url: this.seo.absoluteUrl('/blog') },
+      { nombre: post.titulo, url },
+    ];
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.titulo,
+        description: post.metaDescripcion || post.excerpt,
+        image: [post.foto?.src, imagenParaCompartir(post)]
+          .filter((foto) => foto !== undefined)
+          .map((foto) => this.seo.absoluteUrl(foto)),
+        datePublished: post.fecha,
+        articleSection: post.categoria,
+        inLanguage: 'es-PE',
+        mainEntityOfPage: url,
+        author: colegio,
+        publisher: colegio,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: ruta.map((paso, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: paso.nombre,
+          item: paso.url,
+        })),
+      },
+    ];
   }
 }
 

@@ -1,0 +1,115 @@
+<app-cabecera
+  pagina="Privacidad"
+  titulo="Tu privacidad"
+  texto="Qué datos nos llegan cuando visitas esta web o nos escribes, para qué los usamos y cómo pedirnos que los corrijamos o los borremos."
+/>
+
+<section class="seccion priv" aria-label="Política de privacidad">
+  <ul class="filas" role="list">
+    <li>
+      <h2 class="subtitulo">Quién es responsable</h2>
+      <div class="priv__texto">
+        <p class="parrafo">
+          El Colegio Santa María Laura, institución educativa privada promovida por la Asociación
+          Civil Laura de Santa Catalina. Estamos en {{ direccion }}.
+        </p>
+        <p class="parrafo">
+          Para cualquier asunto sobre tus datos, escribe a
+          <a [href]="correoUrl">{{ contacto.emailInfo }}</a
+          >.
+        </p>
+      </div>
+    </li>
+    <li>
+      <h2 class="subtitulo">Qué datos recibimos</h2>
+      <div class="priv__texto">
+        <p class="parrafo">
+          Esta web no tiene formularios ni cuentas de usuario: puedes verla sin decirnos quién
+          eres. Si nos llamas o nos escribes por WhatsApp o por correo, recibimos los datos que tú
+          decidas darnos, como tu nombre, tu teléfono y lo que nos cuentes de tu hijo o hija.
+        </p>
+        <p class="parrafo">
+          Como en cualquier web, el servidor registra datos técnicos de cada visita, como la
+          dirección IP y el navegador, para que funcione y para protegerla.
+        </p>
+      </div>
+    </li>
+    <li>
+      <h2 class="subtitulo">Para qué los usamos</h2>
+      <p class="parrafo priv__texto">
+        Para responder a tu consulta, coordinar una visita y, si quieres seguir adelante,
+        acompañarte en la admisión y la matrícula. Para cualquier otro uso te pediremos permiso
+        antes.
+      </p>
+    </li>
+    <li>
+      <h2 class="subtitulo">Qué empresas intervienen</h2>
+      <div class="priv__texto">
+        <p class="parrafo">
+          Hostinger aloja esta web y nuestro correo. WhatsApp, de Meta, transmite los mensajes que
+          nos envías por esa aplicación. El video de la portada se carga desde Cloudinary, que
+          recibe tu dirección IP. Estas empresas pueden guardar los datos fuera del Perú.
+        </p>
+        <p class="parrafo">
+          Los enlaces a Facebook, X y Google Maps te llevan a sus páginas, que tienen sus propias
+          normas de privacidad.
+        </p>
+      </div>
+    </li>
+    <li>
+      <h2 class="subtitulo">Estadísticas y cookies</h2>
+      <div class="priv__texto">
+        @if (estadisticas.configuradas) {
+          <p class="parrafo">
+            Con tu permiso contamos las visitas con Google Analytics, que usa cookies. Así sabemos
+            cuántas personas entran, qué páginas miran y si pulsan los enlaces para contactarnos.
+            Si no aceptas, no se carga nada de Google Analytics.
+          </p>
+          <p class="parrafo" role="status">
+            @switch (estadisticas.decision()) {
+              @case ('si') { Ahora mismo has aceptado que contemos tu visita. }
+              @case ('no') { Ahora mismo no contamos tu visita. }
+              @default { Todavía no has elegido, así que no contamos tu visita. }
+            }
+          </p>
+          <button type="button" class="text-link" (click)="estadisticas.preguntar()">
+            Cambiar mi elección
+          </button>
+        } @else {
+          <p class="parrafo">Esta web no cuenta las visitas ni usa cookies.</p>
+        }
+      </div>
+    </li>
+    <li>
+      <h2 class="subtitulo">Fotos de nuestros estudiantes</h2>
+      <p class="parrafo priv__texto">
+        Publicamos fotos de las actividades del colegio con la autorización de los padres o
+        apoderados. Si tú o tu hijo o hija aparecen en una y quieres que la quitemos, escríbenos y
+        la retiraremos.
+      </p>
+    </li>
+    <li>
+      <h2 class="subtitulo">Cuánto tiempo los guardamos</h2>
+      <p class="parrafo priv__texto">
+        El que haga falta para atenderte. Si tu hijo o hija se matricula, conservamos además los
+        datos que nos exige la normativa educativa.
+      </p>
+    </li>
+    <li>
+      <h2 class="subtitulo">Tus derechos</h2>
+      <div class="priv__texto">
+        <p class="parrafo">
+          Puedes pedirnos ver los datos que tenemos sobre ti, corregirlos, borrarlos u oponerte a
+          que los usemos, como reconoce la Ley N.° 29733, de Protección de Datos Personales. Basta
+          con un correo que diga qué necesitas. Los padres o apoderados pueden pedirlo por sus
+          hijos menores de edad.
+        </p>
+        <p class="parrafo">
+          Si no quedas conforme con la respuesta, puedes acudir a la Autoridad Nacional de
+          Protección de Datos Personales.
+        </p>
+      </div>
+    </li>
+  </ul>
+  <p class="priv__fecha">Actualizado en <time datetime="2026-12">diciembre de 2026</time>.</p>
+</section>

@@ -1,10 +1,9 @@
 <section class="hero-video" aria-labelledby="hero-title">
   <div class="hero-video__media">
 
-    <!-- Video: siempre en el DOM. autoplay+muted funciona nativamente sin JS.
-         El src va en <video>: con un <source> hijo, Angular lo inserta antes de
-         asignarle la URL y el navegador da el video por vacío en la primera visita.
-         CSS lo oculta con reduced-motion. -->
+    <!-- El video pesa casi 6 MB: su dirección se pone cuando la página ya ha cargado
+         (ver hero-video.ts). Va en <video> y no en un <source> hijo, porque Angular lo
+         insertaría antes de asignarle la URL y el navegador daría el video por vacío. -->
     <video
       #bgVideo
       class="hero-video__video"
@@ -12,14 +11,13 @@
       preload="auto"
       aria-hidden="true"
       tabindex="-1"
-      [poster]="posterSrc"
-      [src]="videoSrc"
+      [attr.src]="videoSrc()"
       (timeupdate)="mantenerTramo()"
       (playing)="reproduciendo.set(true)"
       (pause)="reproduciendo.set(false)"></video>
 
-    <!-- Imagen de respaldo: queda debajo del video y se ve mientras carga
-         o cuando el CSS lo oculta (reduced-motion). -->
+    <!-- Foto de respaldo: queda debajo del video y se ve mientras carga, o siempre
+         si el visitante prefiere menos movimiento o ahorrar datos. -->
     <img
       class="hero-video__fallback"
       [src]="posterSrc"

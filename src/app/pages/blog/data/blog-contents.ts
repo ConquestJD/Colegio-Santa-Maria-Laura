@@ -49,7 +49,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
     <p>Vóleibol y básquetbol.</p>
 
     <h2>Inscripciones</h2>
-    <p>Para informes y matrículas, llama o escribe al <strong>983 615 460</strong>, o acércate al colegio, en Jr. 28 de Abril N.° 126, Abancay.</p>
+    <p>Para informes y matrículas, llama o escribe al <strong>983 615 460</strong>, o acércate al colegio, en Av. 28 de Abril N.° 126, Abancay.</p>
     `,
     galeriaTitulo: 'Así cerramos los talleres de 2026',
     galeria: [

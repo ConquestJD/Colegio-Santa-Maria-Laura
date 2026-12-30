@@ -1,0 +1,16 @@
+/* Privacidad. Cabecera: shared/cabecera. Filas y textos: styles.css */
+.priv { padding-top: 0; }
+.priv__texto { max-width: 42rem; }
+.priv__texto .parrafo + .parrafo { margin-top: 1rem; }
+.priv__texto .parrafo a {
+  color: var(--sml-blue-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.priv__fecha {
+  margin-top: 3rem;
+  font-size: 1rem;
+  color: var(--text-600);
+}

@@ -27,6 +27,9 @@ export interface HeroNivel {
  * Si se cambia el video, hay que ajustar estos valores.
  */
 const TRAMO = { inicio: 2.1, fin: 25.4 } as const;
+const VIDEO_URL = `https://res.cloudinary.com/dmagyxng3/video/upload/v1771272669/hero-video_tsqvzw.mp4#t=${TRAMO.inicio}`;
+/** Lo que se espera al llegar desde otra página: lo que dura la animación del cambio. */
+const ESPERA_MS = 700;
 
 @Component({
   selector: 'app-hero-video',
@@ -40,17 +43,20 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
 
   readonly niveles = input<readonly HeroNivel[]>([]);
 
-  readonly videoSrc = `https://res.cloudinary.com/dmagyxng3/video/upload/v1771272669/hero-video_tsqvzw.mp4#t=${TRAMO.inicio}`;
-  readonly posterSrc = '/assets/inicio/hero/hero-lectura.jpg';
+  /** Vacío hasta que la página ha cargado, para que el video no le quite conexión a lo demás. */
+  readonly videoSrc = signal<string | null>(null);
+  readonly posterSrc = '/assets/inicio/hero/hero-lectura.webp';
 
   readonly admisionAnio = ADMISION.anio;
   readonly visitaUrl = VISITA_URL;
 
-  readonly reproduciendo = signal(true);
+  readonly reproduciendo = signal(false);
   /** El visitante pausó el video: no se vuelve a reproducir solo. */
   private pausadoPorUsuario = false;
 
   private isBrowser: boolean;
+  private inicioTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly alCargar = () => this.iniciar();
   private visibilityHandler: (() => void) | null = null;
   private firstInteractionHandler: ((event: Event) => void) | null = null;
   private canPlayHandler: (() => void) | null = null;
@@ -79,6 +85,19 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
     video.playsInline = true;
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
+
+    if (prefiereSinVideo()) return;
+    if (document.readyState === 'complete') {
+      this.inicioTimer = setTimeout(this.alCargar, ESPERA_MS);
+    } else {
+      window.addEventListener('load', this.alCargar, { once: true });
+    }
+  }
+
+  /** Empieza a descargar el video y lo reproduce en cuanto se puede. */
+  private iniciar(): void {
+    const video = this.videoRef.nativeElement;
+    this.videoSrc.set(VIDEO_URL);
 
     const tryPlay = () => {
       if (this.pausadoPorUsuario) return;
@@ -135,6 +154,11 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
 
   alternarVideo(): void {
     const video = this.videoRef.nativeElement;
+    if (!this.videoSrc()) {
+      this.cancelarInicio();
+      this.iniciar();
+      return;
+    }
     this.pausadoPorUsuario = !video.paused;
     if (this.pausadoPorUsuario) {
       video.pause();
@@ -144,6 +168,7 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.cancelarInicio();
     const video = this.videoRef?.nativeElement;
     if (video && this.playingHandler) {
       video.removeEventListener('playing', this.playingHandler);
@@ -159,6 +184,11 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
       document.removeEventListener('visibilitychange', this.visibilityHandler);
     }
     this.removeFirstInteractionListeners();
+  }
+
+  private cancelarInicio(): void {
+    if (this.inicioTimer) clearTimeout(this.inicioTimer);
+    if (this.isBrowser) window.removeEventListener('load', this.alCargar);
   }
 
   private removeFirstInteractionListeners(): void {
@@ -179,4 +209,10 @@ export class HeroVideo implements AfterViewInit, OnDestroy {
       this.bootstrapTimeout = null;
     }
   }
+}
+
+/** Con menos movimiento o ahorro de datos se queda la foto y no se descarga nada. */
+function prefiereSinVideo(): boolean {
+  const conexion = (navigator as { connection?: { saveData?: boolean } }).connection;
+  return conexion?.saveData === true || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

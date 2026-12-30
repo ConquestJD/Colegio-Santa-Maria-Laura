@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 
+import { SeoService } from '../../shared/seo/seo.service';
 import { BlogSeleccionado } from './blog-seleccionado';
 
 describe('BlogSeleccionado', () => {
@@ -37,6 +38,24 @@ describe('BlogSeleccionado', () => {
     expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
       'https://www.santamarialaura.edu.pe/assets/blog/noticias/serenata-compartir.jpg',
     );
+  });
+
+  it('describe la noticia para Google y retira esos datos al salir de ella', () => {
+    const datos = () => document.getElementById('datos-pagina');
+    const [noticia, ruta] = JSON.parse(datos()!.textContent!);
+    expect(noticia).toMatchObject({
+      '@type': 'BlogPosting',
+      datePublished: '2025-10-25',
+      mainEntityOfPage: 'https://www.santamarialaura.edu.pe/blog/serenata-laureana',
+    });
+    expect(noticia.headline).toContain('Serenata Laureana');
+    expect(noticia.image).toContain(
+      'https://www.santamarialaura.edu.pe/assets/blog/noticias/serenata.webp',
+    );
+    expect(ruta.itemListElement.map((p: { position: number }) => p.position)).toEqual([1, 2, 3]);
+
+    TestBed.inject(SeoService).update({ title: 'Otra página', description: '' });
+    expect(datos()).toBeNull();
   });
 
   it('amplía las fotos y pasa de una a otra sin salirse', async () => {

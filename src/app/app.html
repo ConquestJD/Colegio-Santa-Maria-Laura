@@ -1,7 +1,17 @@
+<a class="saltar" [href]="ruta() + '#contenido'" (click)="saltarAlContenido($event)">
+  Saltar al contenido
+</a>
+
 <app-navbar [isAtTop]="isAtTop()"></app-navbar>
 
-<main class="main-content">
+<main #contenido id="contenido" class="main-content" tabindex="-1">
   <router-outlet></router-outlet>
 </main>
 
 <app-footer></app-footer>
+
+@defer (when estadisticas.porPreguntar()) {
+  @if (estadisticas.porPreguntar()) {
+    <app-aviso-estadisticas />
+  }
+}

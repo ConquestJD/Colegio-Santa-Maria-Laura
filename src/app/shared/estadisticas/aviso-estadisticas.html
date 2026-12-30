@@ -1,0 +1,13 @@
+<section class="aviso" aria-labelledby="aviso-title">
+  <div>
+    <h2 id="aviso-title" class="aviso__titulo">¿Nos dejas contar tu visita?</h2>
+    <p>
+      Queremos saber cuántas personas entran y qué páginas miran. Lo hacemos con Google Analytics,
+      que usa cookies. <a routerLink="/privacidad">Más sobre tu privacidad</a>
+    </p>
+  </div>
+  <div class="aviso__botones">
+    <button type="button" (click)="estadisticas.decidir('no')">No, gracias</button>
+    <button type="button" (click)="estadisticas.decidir('si')">Sí, de acuerdo</button>
+  </div>
+</section>

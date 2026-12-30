@@ -1,6 +1,6 @@
 # Colegio Santa María Laura · Sitio institucional
 
-Sitio web del colegio **Santa María Laura** (Lima, Perú): presenta la institución, sus niveles educativos, su propuesta formativa y el proceso de admisión, y publica noticias en un blog.
+Sitio web del colegio **Santa María Laura** (Abancay, Perú): presenta la institución, sus niveles educativos, su propuesta formativa y el proceso de admisión, y publica noticias en un blog.
 
 ## Secciones
 
@@ -20,7 +20,7 @@ Sitio web del colegio **Santa María Laura** (Lima, Perú): presenta la instituc
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Angular 21 + Angular SSR |
+| Framework | Angular 22 + Angular SSR |
 | Estilos | CSS propio, responsive |
 | Pruebas | Vitest |
 | Despliegue | Hosting Apache (`public/.htaccess`) |

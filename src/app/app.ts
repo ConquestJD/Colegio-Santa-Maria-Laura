@@ -1,10 +1,12 @@
 import {
   Component,
   DestroyRef,
+  ElementRef,
   OnInit,
   PLATFORM_ID,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -16,18 +18,24 @@ import {
   RouterOutlet,
   Scroll,
 } from '@angular/router';
+import { AvisoEstadisticas } from './shared/estadisticas/aviso-estadisticas';
+import { Estadisticas } from './shared/estadisticas/estadisticas';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { SeoData, SeoService } from './shared/seo/seo.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Footer],
+  imports: [RouterOutlet, Navbar, Footer, AvisoEstadisticas],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App implements OnInit {
   readonly isAtTop = signal(true);
+  /** Dirección de la página sin #ancla, para el enlace que salta al contenido. */
+  readonly ruta = signal('/');
+  readonly estadisticas = inject(Estadisticas);
+  private readonly contenido = viewChild.required<ElementRef<HTMLElement>>('contenido');
 
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
@@ -44,6 +52,8 @@ export class App implements OnInit {
         this.onNavigationStart(event);
       } else if (event instanceof NavigationEnd) {
         this.applySeo();
+        this.ruta.set(event.urlAfterRedirects.split(/[?#]/)[0]);
+        this.estadisticas.pagina();
         // En la primera carga manda el navegador: recarga (F5) o enlace con #ancla.
         if (event.id > 1 && !this.isHistoryNavigation) this.scrollTo(0);
       } else if (event instanceof Scroll && this.isHistoryNavigation) {
@@ -54,6 +64,13 @@ export class App implements OnInit {
     if (!this.isBrowser) return;
     this.trackScroll();
     this.trackBackGesture();
+    this.estadisticas.iniciar();
+  }
+
+  /** Lleva el teclado al principio de la página, sin pasar por todo el menú. */
+  saltarAlContenido(event: Event): void {
+    event.preventDefault();
+    this.contenido().nativeElement.focus();
   }
 
   /** Reads the deepest activated route's `seo` data and applies it. */

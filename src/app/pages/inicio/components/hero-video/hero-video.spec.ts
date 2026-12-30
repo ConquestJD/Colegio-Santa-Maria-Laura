@@ -9,8 +9,11 @@ describe('HeroVideo', () => {
   let host: HTMLElement;
   let video: HTMLVideoElement;
   let pausado: boolean;
+  let estado: DocumentReadyState;
 
   beforeEach(async () => {
+    estado = 'interactive';
+    vi.spyOn(document, 'readyState', 'get').mockImplementation(() => estado);
     fixture = TestBed.createComponent(HeroVideo);
     fixture.componentRef.setInput('niveles', [
       { nombre: 'Inicial', rango: '3 – 5 años', link: '/niveles/inicial' },
@@ -33,7 +36,17 @@ describe('HeroVideo', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => fixture.destroy());
+  afterEach(() => {
+    fixture.destroy();
+    vi.restoreAllMocks();
+  });
+
+  /** Termina de cargar la página. */
+  const cargar = async () => {
+    window.dispatchEvent(new Event('load'));
+    await fixture.whenStable();
+  };
+  const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms));
 
   const boton = () => host.querySelector<HTMLButtonElement>('.hero-video__toggle')!;
 
@@ -53,6 +66,34 @@ describe('HeroVideo', () => {
     expect(niveles).toEqual(['/niveles/inicial', '/niveles/primaria']);
   });
 
+  it('no descarga el video hasta que la página ha cargado', async () => {
+    expect(video.hasAttribute('src')).toBe(false);
+    expect(host.querySelector('.hero-video__fallback')?.getAttribute('src')).toContain('hero-lectura');
+    await cargar();
+    expect(video.getAttribute('src')).toContain('.mp4');
+    expect(video.play).toHaveBeenCalled();
+  });
+
+  it('al llegar desde otra página espera a que termine la animación del cambio', async () => {
+    fixture.destroy();
+    estado = 'complete';
+    fixture = TestBed.createComponent(HeroVideo);
+    await fixture.whenStable();
+    const otro: HTMLVideoElement = fixture.nativeElement.querySelector('video');
+    expect(otro.hasAttribute('src')).toBe(false);
+    await esperar(750);
+    await fixture.whenStable();
+    expect(otro.hasAttribute('src')).toBe(true);
+  });
+
+  it('con menos movimiento se queda la foto y no se descarga el video', async () => {
+    fixture.destroy();
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    fixture = TestBed.createComponent(HeroVideo);
+    await cargar();
+    expect(fixture.nativeElement.querySelector('video').hasAttribute('src')).toBe(false);
+  });
+
   it('salta las cartelas con el logo del principio y del final', () => {
     video.currentTime = 0;
     video.dispatchEvent(new Event('timeupdate'));
@@ -67,7 +108,16 @@ describe('HeroVideo', () => {
     expect(video.currentTime).toBeCloseTo(2.1);
   });
 
+  it('el botón de reproducir también lo pone en marcha si aún no ha empezado', async () => {
+    expect(boton().getAttribute('aria-label')).toContain('Reproducir');
+    boton().click();
+    await fixture.whenStable();
+    expect(video.getAttribute('src')).toContain('.mp4');
+    expect(boton().getAttribute('aria-label')).toContain('Pausar');
+  });
+
   it('si el visitante pausa el video, no vuelve a reproducirse solo', async () => {
+    await cargar();
     expect(boton().getAttribute('aria-label')).toContain('Pausar');
     boton().click();
     await fixture.whenStable();
@@ -86,9 +136,16 @@ describe('HeroVideo', () => {
   });
 
   it('al salir de la página deja de intentar reproducir el video', async () => {
+    await cargar();
     fixture.destroy();
     const llamadas = vi.mocked(video.play).mock.calls.length;
-    await new Promise((listo) => setTimeout(listo, 600));
+    await esperar(600);
     expect(video.play).toHaveBeenCalledTimes(llamadas);
+  });
+
+  it('si se sale antes de que empiece, no llega a descargarse', () => {
+    fixture.destroy();
+    window.dispatchEvent(new Event('load'));
+    expect(video.play).not.toHaveBeenCalled();
   });
 });

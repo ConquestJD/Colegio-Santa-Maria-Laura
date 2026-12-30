@@ -3,6 +3,52 @@
    Global tokens, reset and shared pieces
    ================================================================ */
 
+/* Letras servidas desde la propia web, solo con los caracteres del español y de
+   los idiomas cercanos. Licencias en src/letras. */
+@font-face {
+  font-family: 'Inter';
+  src: url('./letras/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./letras/playfair-display.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Mientras llegan se usa una letra del sistema (la de Windows y Apple, o la de Android),
+   ampliada para que ocupe lo mismo y el texto no salte al cambiar. Las proporciones están
+   medidas con los textos de la web. */
+@font-face {
+  font-family: 'Inter provisional';
+  src: local('Roboto'), local('Arial');
+  font-weight: 100 900;
+  size-adjust: 106.5%;
+  ascent-override: 91.5%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair provisional';
+  src: local('Georgia');
+  font-weight: 100 900;
+  size-adjust: 103.25%;
+  ascent-override: 104.1%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair provisional Android';
+  src: local('Noto Serif'), local('NotoSerif');
+  font-weight: 100 900;
+  size-adjust: 95.5%;
+  ascent-override: 112.5%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* ── Brand Colors ── */
   --sml-blue-light: #2563EB;
@@ -28,8 +74,9 @@
   --radius-sm: 6px;
 
   /* ── Typography ── */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', 'Playfair provisional', 'Playfair provisional Android',
+    'Times New Roman', serif;
+  --font-body: 'Inter', 'Inter provisional', system-ui, sans-serif;
 
   /* ── Layout ── */
   /* Alto del menú con la página arriba del todo (navbar.css); las cabeceras empiezan debajo */

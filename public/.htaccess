@@ -15,3 +15,27 @@ ErrorDocument 404 /404/index.html
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(?!portal(?:/|$))(.+?)/?$ /$1/index.html [L]
 </IfModule>
+
+# Cabeceras de seguridad. Este archivo también se aplica a la carpeta portal/, así que
+# se excluye su dominio: esa aplicación decide las suyas.
+<IfModule mod_headers.c>
+  SetEnvIfNoCase Host ^portal\. ES_PORTAL
+
+  # Usar siempre HTTPS durante un año. Solo este dominio, sin obligar a los subdominios.
+  Header always set Strict-Transport-Security "max-age=31536000" env=!ES_PORTAL
+  # No adivinar el tipo de los archivos.
+  Header always set X-Content-Type-Options "nosniff" env=!ES_PORTAL
+  # Que otras webs no puedan mostrar esta dentro de un marco, ni cambiar su dirección base.
+  Header always set X-Frame-Options "SAMEORIGIN" env=!ES_PORTAL
+  Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" env=!ES_PORTAL
+  # A otras webs solo se les dice de qué dominio viene el visitante, no de qué página.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin" env=!ES_PORTAL
+  # La web no usa cámara, micrófono, ubicación ni pagos.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" env=!ES_PORTAL
+
+  # El código, los estilos y las letras cambian de nombre en cada versión (main-XXXXXXXX.js):
+  # quien ya los tiene no necesita volver a pedirlos.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=!ES_PORTAL
+  </FilesMatch>
+</IfModule>
