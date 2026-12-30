@@ -183,9 +183,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       'Tres estudiantes tocan la guitarra, el violín y el teclado en un escenario',
     ),
     excerpt:
-      'Tres estudiantes de Primaria obtuvieron el segundo lugar en la categoría de ensamble de los Juegos Florales Escolares Nacionales.',
+      'Tres estudiantes de Primaria obtuvieron el segundo lugar en ensamble en la etapa UGEL de los Juegos Florales Escolares Nacionales.',
     metaDescripcion:
-      'Estudiantes de Primaria del Colegio Santa María Laura de Abancay obtuvieron el segundo lugar en ensamble en los Juegos Florales Escolares Nacionales 2026.',
+      'Estudiantes de Primaria del Colegio Santa María Laura, segundo lugar en ensamble en la etapa UGEL Abancay de los Juegos Florales Escolares 2026.',
     keywords: ['juegos florales escolares', 'ensamble musical', 'música escolar', 'colegio Abancay'],
     tags: ['Logros', 'Música', 'Primaria'],
   },

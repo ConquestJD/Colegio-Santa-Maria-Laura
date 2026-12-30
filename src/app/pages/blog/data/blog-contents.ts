@@ -213,7 +213,7 @@ export const BLOG_CONTENTS: Readonly<Record<string, BlogContent>> = {
   },
   'juegos-florales-2026-segundo-lugar': {
     contenido: `
-    <p>Tres estudiantes de <strong>Primaria</strong>, acompañados por su asesor, obtuvieron el <strong>segundo lugar</strong> en la categoría de <strong>ensamble</strong> de los Juegos Florales Escolares Nacionales.</p>
+    <p>Tres estudiantes de <strong>Primaria</strong>, acompañados por su asesor, obtuvieron el <strong>segundo lugar</strong> en la categoría de <strong>ensamble</strong> de los Juegos Florales Escolares Nacionales, en la <strong>etapa UGEL Abancay</strong>.</p>
 
     <p>Su presentación dejó en alto el nombre del colegio.</p>
 
