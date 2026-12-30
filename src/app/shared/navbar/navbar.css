@@ -12,10 +12,13 @@
   inset: 0 0 auto;
   z-index: 1000;
   color: var(--sml-blue-dark);
+  /* Se queda en su sitio al cambiar de página (styles.css, «CAMBIO DE PÁGINA») */
+  view-transition-name: menu;
 }
 .nv.is-over {
   --linea: #fff;
   color: #fff;
+  view-transition-name: menu-sobre-foto;
 }
 
 .nv a { color: inherit; text-decoration: none; }

@@ -137,6 +137,60 @@ app-root {
 }
 
 /* ================================================================
+   CAMBIO DE PÁGINA (withViewTransitions, en app.config.ts)
+   La página que se va se recoge hacia arriba y deja ver el escudo
+   sobre el azul del colegio; la nueva sube y lo cubre. El menú no
+   se mueve. En los navegadores que no lo admiten, el cambio es directo.
+   ================================================================ */
+::view-transition {
+  background: var(--sml-blue-dark) url('/assets/escudo-sml.webp') no-repeat
+    50% calc(50% + var(--menu-alto) / 2) / 6.5rem auto;
+}
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: pagina-sale 340ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: pagina-entra 380ms cubic-bezier(0.5, 0, 0.1, 1) 320ms both;
+}
+/* Del menú solo se ve el nuevo, que cierra sus paneles con sus propias transiciones */
+::view-transition-group(menu),
+::view-transition-group(menu-sobre-foto),
+::view-transition-new(menu),
+::view-transition-new(menu-sobre-foto) { animation: none; }
+::view-transition-old(menu),
+::view-transition-old(menu-sobre-foto) { display: none; }
+/* Al pasar al menú de letras blancas se espera a que el azul esté detrás */
+::view-transition-old(menu):only-child {
+  display: block;
+  animation: menu-aparece 80ms linear 200ms both reverse;
+}
+::view-transition-new(menu-sobre-foto):only-child {
+  animation: menu-aparece 80ms linear 200ms both;
+}
+@keyframes menu-aparece {
+  from { opacity: 0; }
+}
+@keyframes pagina-sale {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100%); }
+}
+@keyframes pagina-entra {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+/* Sin animación: con movimiento reducido o al volver deslizando en el móvil */
+.sin-telon::view-transition-group(*),
+.sin-telon::view-transition-old(*),
+.sin-telon::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ================================================================
    APARECER AL BAJAR (shared/aparecer.ts)
    ================================================================ */
 .js-reveal {

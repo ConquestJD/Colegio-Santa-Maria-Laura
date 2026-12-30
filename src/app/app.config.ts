@@ -4,11 +4,11 @@ import {
   provideRouter,
   withInMemoryScrolling,
   withNavigationErrorHandler,
+  withViewTransitions,
 } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
 
 /**
  * Tras publicar una versión nueva, quien tenga la web abierta pide archivos que ya no
@@ -25,11 +25,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      // Activa los eventos Scroll; quien mueve la página es App, al compás de la animación.
+      // Activa los eventos Scroll; quien mueve la página es App.
       withInMemoryScrolling({ scrollPositionRestoration: 'disabled' }),
+      // La animación entre páginas está en styles.css («CAMBIO DE PÁGINA»).
+      withViewTransitions({ skipInitialTransition: true }),
       withNavigationErrorHandler(reloadOnMissingChunk)
     ),
-    provideAnimations(),
     provideClientHydration(withEventReplay())
   ]
 };

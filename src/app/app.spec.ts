@@ -19,6 +19,18 @@ describe('App', () => {
     vi.stubGlobal('scrollY', 0);
   });
 
+  it('no suma su animación a la del navegador al volver deslizando', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const volver = (hasUAVisualTransition: boolean) =>
+      window.dispatchEvent(Object.assign(new PopStateEvent('popstate'), { hasUAVisualTransition }));
+
+    volver(true);
+    expect(document.documentElement.classList).toContain('sin-telon');
+    volver(false);
+    expect(document.documentElement.classList).not.toContain('sin-telon');
+  });
+
   it('muestra la página 404 en direcciones y noticias que no existen', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
