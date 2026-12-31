@@ -41,9 +41,9 @@ export const MENU: readonly GrupoMenu[] = [
     titular: 'De los 3 a los 16 años en un mismo colegio',
     resumen: 'Los tres niveles tienen reconocimiento oficial.',
     enlaces: [
-      { texto: 'Inicial', detalle: '3 a 5 años', ruta: '/niveles/inicial', foto: 'inicial' },
-      { texto: 'Primaria', detalle: '6 a 11 años', ruta: '/niveles/primaria', foto: 'primaria' },
-      { texto: 'Secundaria', detalle: '12 a 16 años', ruta: '/niveles/secundaria', foto: 'secundaria' },
+      { texto: 'Inicial', detalle: '3 a 5 años', ruta: '/niveles/inicial', foto: 'aula-inicial' },
+      { texto: 'Primaria', detalle: '6 a 11 años', ruta: '/niveles/primaria', foto: 'aula-primaria' },
+      { texto: 'Secundaria', detalle: '12 a 16 años', ruta: '/niveles/secundaria', foto: 'aula-secundaria' },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const MENU: readonly GrupoMenu[] = [
     texto: 'Servicios',
     titular: 'Formación y apoyo para cada alumno',
     resumen: 'Programas formativos, apoyo psicopedagógico, biblioteca y comedor.',
-    foto: 'servicios',
+    foto: 'aula-servicios',
     enlaces: [
       { texto: 'Educación Formativa', detalle: 'Propuesta pedagógica integral', ruta: '/educacion-formativa' },
       { texto: 'Educación Diferenciada', detalle: 'Atención personalizada', ruta: '/educacion-diferenciada' },

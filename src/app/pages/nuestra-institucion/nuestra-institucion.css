@@ -16,7 +16,7 @@
   width: 100%;
   aspect-ratio: 13 / 9;
   object-fit: cover;
-  object-position: 0 50%;
+  object-position: 50% 50%;
 }
 
 /* ── 2. Pilares ── */
@@ -142,7 +142,7 @@
   .ideario,
   .pilares__head,
   .org__head { grid-template-columns: minmax(0, 1fr); }
-  .ideario img { aspect-ratio: 2; }
+  .ideario img { aspect-ratio: 3 / 2; }
   .org__areas {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;

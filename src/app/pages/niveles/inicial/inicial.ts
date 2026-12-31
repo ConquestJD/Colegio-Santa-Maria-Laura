@@ -14,19 +14,19 @@ import { Foto, fotoGrande } from '../../../shared/foto';
 })
 export class Inicial {
   readonly fotoCabecera = fotoGrande(
-    '/assets/infraestructura/inicial',
-    1428,
-    735,
-    'Una niña de Inicial juega en la cocinita del aula',
-    '50% 35%',
+    '/assets/fotos/inicial-bloques-abc',
+    1900,
+    1198,
+    'Tres estudiantes de Inicial saludan detrás de unos bloques de madera con letras',
+    '50% 32%',
   );
 
   readonly fotoCierre = fotoGrande(
-    '/assets/infraestructura/juegos',
-    1485,
-    910,
-    'Un niño de Inicial en el área de juegos del colegio',
-    '50% 25%',
+    '/assets/fotos/inicial-cubos',
+    1900,
+    1267,
+    'Una niña de Inicial sonríe con unos cubos de colores en las manos',
+    '50% 60%',
   );
 
   readonly experiencias = [
@@ -86,11 +86,11 @@ export class Inicial {
       pie: 'Celebración del Día del Niño',
     },
     {
-      src: '/assets/inicial/mesa.webp',
-      alt: 'Un niño y una niña juegan con cuentas y bloques en una mesa redonda',
-      ancho: 750,
-      alto: 480,
-      pie: 'Juego con bloques y cuentas en el aula',
+      src: '/assets/fotos/inicial-cuento.webp',
+      alt: 'Una educadora lee un libro grande de cuentos con una niña sentada en sus rodillas',
+      ancho: 1400,
+      alto: 952,
+      pie: 'Lectura de un cuento en el aula',
     },
   ];
 

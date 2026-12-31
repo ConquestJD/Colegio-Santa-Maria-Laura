@@ -22,6 +22,6 @@ describe('NuestrasMetas', () => {
   it('no usa las ilustraciones antiguas', () => {
     const fotos = [...host.querySelectorAll('img')].map((i) => i.getAttribute('src'));
     expect(fotos.length).toBe(3);
-    fotos.forEach((src) => expect(src).toMatch(/nuestras-metas\/(dia-del-logro|aprendizaje|sala-computo)/));
+    fotos.forEach((src) => expect(src).toMatch(/(nuestras-metas|fotos)\/(dia-del-logro|primaria-mapa|sala-computo)/));
   });
 });

@@ -21,11 +21,11 @@ export class FormacionDeValores {
   );
 
   readonly fotoCierre = fotoGrande(
-    '/assets/historia/fachada',
-    1861,
-    985,
-    'Fachada del Colegio Santa María Laura en Abancay',
-    '90% 60%',
+    '/assets/fotos/primaria-valores',
+    1900,
+    1267,
+    'Un alumno, con el pulgar en alto, delante de un mural de valores: amor, amistad, honestidad',
+    '50% 35%',
   );
 
   readonly bloques: { foto: Foto; principios: { titulo: string; texto: string }[] }[] = [
@@ -92,10 +92,10 @@ export class FormacionDeValores {
     },
     {
       foto: {
-        src: '/assets/historia/formacion.webp',
-        alt: 'Una profesora y varios niños durante la formación en el patio del colegio',
-        ancho: 1180,
-        alto: 805,
+        src: '/assets/fotos/adviento-grupo.webp',
+        alt: 'Alumnos de Primaria y su profesora alrededor de la corona de Adviento, delante de un nacimiento',
+        ancho: 1500,
+        alto: 1000,
       },
       principios: [
         {

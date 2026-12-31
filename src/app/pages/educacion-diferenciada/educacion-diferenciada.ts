@@ -21,10 +21,11 @@ export class EducacionDiferenciada {
   );
 
   readonly fotoCierre = fotoGrande(
-    '/assets/admision/primer-dia',
-    1480,
-    680,
-    'Estudiantes de Primaria y su profesora en la formación del primer día de clases',
+    '/assets/fotos/primaria-lectura',
+    1500,
+    1136,
+    'Un alumno de Primaria sonríe con un libro abierto sobre su carpeta',
+    '50% 25%',
   );
 
   readonly tareas = [

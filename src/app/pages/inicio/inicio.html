@@ -134,12 +134,12 @@
 <section class="diferencia" aria-labelledby="diferencia-title">
   <img
     class="diferencia__photo"
-    src="/assets/inicio/diferencia-aula.webp"
-    srcset="/assets/inicio/diferencia-aula-900.webp 900w, /assets/inicio/diferencia-aula.webp 1638w"
-    sizes="(max-width: 640px) 160vw, 100vw"
-    alt="Aula del colegio con carpetas azules, proyector y pantalla encendida"
-    width="1638"
-    height="809"
+    src="/assets/fotos/primaria-aula.webp"
+    srcset="/assets/fotos/primaria-aula-960.webp 960w, /assets/fotos/primaria-aula.webp 1900w"
+    sizes="(max-width: 640px) 110vw, 100vw"
+    alt="Una profesora explica junto a la pizarra en un aula de Primaria llena de color"
+    width="1900"
+    height="1267"
     loading="lazy"
     decoding="async" />
 
@@ -168,7 +168,26 @@
 </section>
 
 <!-- ============================================================
-     5. ADMISIÓN — El titular manda; debajo, los pasos y la foto
+     5. VIDEOS — El colegio contado por sus alumnos
+     ============================================================ -->
+<section class="videos" aria-labelledby="videos-title">
+  <div class="videos__texto js-reveal">
+    <h2 id="videos-title" class="videos__title">El colegio, contado por sus alumnos</h2>
+    <p class="videos__lead">
+      Ellos lo viven todos los días. En menos de un minuto te cuentan cómo aprenden, cómo los
+      tratan sus profesores y qué ambiente hay en clase.
+    </p>
+  </div>
+
+  <div class="videos__lista js-reveal">
+    @for (video of videos; track video.ruta) {
+      <app-reel [video]="video" />
+    }
+  </div>
+</section>
+
+<!-- ============================================================
+     6. ADMISIÓN — El titular manda; debajo, los pasos y la foto
      ============================================================ -->
 <section class="admision" aria-labelledby="admision-title">
   <h2 id="admision-title" class="admision__title js-reveal">Admisión {{ admisionAnio }}</h2>
@@ -193,10 +212,12 @@
 
   <div class="admision__photo">
     <img
-      src="/assets/inicio/admision-primer-dia.webp"
-      alt="Alumnos con la mano en el pecho en el patio, el primer día de clases"
-      width="771"
-      height="956"
+      src="/assets/fotos/secundaria-carpeta.webp"
+      srcset="/assets/fotos/secundaria-carpeta-960.webp 960w, /assets/fotos/secundaria-carpeta.webp 1100w"
+      sizes="(max-width: 640px) 100vw, 45vw"
+      alt="Una alumna con su mochila y una carpeta con el escudo del colegio"
+      width="1100"
+      height="1485"
       loading="lazy"
       decoding="async" />
   </div>
@@ -212,7 +233,7 @@
 </section>
 
 <!-- ============================================================
-     6. RESPALDO INSTITUCIONAL — Quién autoriza al colegio y con quién trabaja
+     7. RESPALDO INSTITUCIONAL — Quién autoriza al colegio y con quién trabaja
      ============================================================ -->
 <section class="respaldo" aria-labelledby="respaldo-title">
   <div class="respaldo__intro js-reveal">
@@ -266,7 +287,7 @@
 </section>
 
 <!-- ============================================================
-     7. CIERRE — Invitación a visitar el colegio
+     8. CIERRE — Invitación a visitar el colegio
      ============================================================ -->
 <app-cierre
   titulo="Ven a conocer el colegio"

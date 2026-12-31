@@ -23,11 +23,11 @@ export class Infraestructura {
       pie: 'Un cambio de clase en los pasillos',
     },
     {
-      src: `${FOTOS}/exposicion.webp`,
-      alt: 'Una estudiante expone ante su profesor junto a la pantalla del aula',
-      ancho: 752,
-      alto: 480,
-      pie: 'Una exposición en el aula',
+      src: '/assets/fotos/deporte-losa.webp',
+      alt: 'Cuatro estudiantes juegan con una pelota de vóley en la losa deportiva',
+      ancho: 1500,
+      alto: 1000,
+      pie: 'Educación física en la losa deportiva',
     },
     {
       src: `${FOTOS}/proyeccion.webp`,
@@ -42,6 +42,20 @@ export class Infraestructura {
       ancho: 750,
       alto: 480,
       pie: 'Clase en la sala de cómputo',
+    },
+    {
+      src: '/assets/fotos/primaria-aula-960.webp',
+      alt: 'Una profesora explica junto a la pizarra en un aula de Primaria llena de color',
+      ancho: 960,
+      alto: 640,
+      pie: 'Un aula de Primaria en plena clase',
+    },
+    {
+      src: '/assets/fotos/ciencias-microscopio-960.webp',
+      alt: 'Una alumna mira por el microscopio y un compañero la acompaña',
+      ancho: 960,
+      alto: 653,
+      pie: 'Práctica de ciencias con el microscopio',
     },
   ];
 

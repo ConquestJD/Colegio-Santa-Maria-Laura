@@ -14,11 +14,11 @@ import { fotoGrande } from '../../shared/foto';
 })
 export class EducacionFormativa {
   readonly fotoCabecera = fotoGrande(
-    '/assets/educacion-formativa/exposicion',
+    '/assets/fotos/ciencias-microscopio',
     1900,
-    937,
-    'Estudiantes de Secundaria exponen sus trabajos de Matemática y Comunicación a sus compañeros',
-    '50% 60%',
+    1293,
+    'Una alumna mira por el microscopio y un compañero la acompaña',
+    '50% 28%',
   );
 
   readonly fotoCierre = fotoGrande(

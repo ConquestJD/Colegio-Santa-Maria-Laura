@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { HeroVideo } from './components/hero-video/hero-video';
 import { Cierre } from '../../shared/cierre/cierre';
 import { Foto } from '../../shared/foto';
+import { Reel, VideoVertical } from '../../shared/reel/reel';
 import { ADMISION, whatsappUrl } from '../../shared/site-config';
 
 /* ──────────────────────────────────────────────
@@ -75,7 +76,7 @@ interface Alianza {
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, HeroVideo, Cierre],
+  imports: [RouterLink, HeroVideo, Cierre, Reel],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
@@ -116,10 +117,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       title: 'Acompañamiento personalizado',
       description:
         'Cada familia tiene una preceptora asignada, y un departamento psicopedagógico permanente apoya a estudiantes, padres y docentes.',
-      image: '/assets/inicio/pilar-acompanamiento.webp',
-      alt: 'Un docente señala un libro junto a un alumno que lee en su carpeta',
-      width: 1122,
-      height: 1280,
+      image: '/assets/fotos/primaria-pizarra-960.webp',
+      alt: 'Una profesora ayuda a una alumna de Primaria a leer una palabra en una pizarra pequeña',
+      width: 960,
+      height: 640,
       link: '/psicopedagogica',
       linkText: 'Ver el área psicopedagógica',
     },
@@ -127,10 +128,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       title: 'Excelencia académica',
       description:
         'Un programa exigente que prepara para la universidad. En el Día del Logro, los estudiantes presentan lo que han aprendido.',
-      image: '/assets/inicio/pilar-excelencia.webp',
-      alt: 'Alumna de secundaria muestra un experimento con un matraz y un globo',
-      width: 540,
-      height: 720,
+      image: '/assets/inicio/pilar-exposicion.webp',
+      alt: 'Una alumna de Secundaria expone un tema frente a la clase',
+      width: 560,
+      height: 724,
       link: '/blog/segundo-dia-logro-colegio-santa-maria-laura',
       linkText: 'Ver el Día del Logro',
     },
@@ -138,10 +139,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       title: 'Innovación educativa',
       description:
         'Aprendemos con proyectos que unen varias áreas y desarrollan el pensamiento crítico y el trabajo en equipo.',
-      image: '/assets/inicio/pilar-innovacion.webp',
-      alt: 'Estudiantes toman notas frente a un herbario hecho en clase',
-      width: 540,
-      height: 720,
+      image: '/assets/inicio/pilar-microscopio.webp',
+      alt: 'Una alumna mira por el microscopio y un compañero la acompaña',
+      width: 560,
+      height: 747,
       link: '/educacion-formativa',
       linkText: 'Ver cómo trabajamos',
     },
@@ -149,10 +150,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       title: 'Formación en valores',
       description:
         'Educamos en la fe, la integridad y el compromiso. En la Navidad Laureana Solidaria llevamos apoyo a familias que lo necesitan.',
-      image: '/assets/inicio/pilar-valores.webp',
-      alt: 'Estudiantes sentados en una gradería con regalos para la campaña de Navidad',
-      width: 540,
-      height: 720,
+      image: '/assets/inicio/pilar-vela.webp',
+      alt: 'Una profesora sonríe con la vela morada de Adviento en las manos, junto a un alumno',
+      width: 560,
+      height: 747,
       link: '/formacion-de-valores',
       linkText: 'Conocer nuestros valores',
     },
@@ -168,10 +169,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       grados: ['3 años', '4 años', '5 años'],
       descripcion:
         'Aprenden jugando, con psicomotricidad, arte y taller de inglés desde los 3 años.',
-      image: '/assets/inicio/nivel-inicial.webp',
-      alt: 'Dos niños de Inicial hacen un experimento con su profesora en la Feria de Ciencias',
-      width: 1146,
-      height: 889,
+      image: '/assets/fotos/inicial-abaco-960.webp',
+      alt: 'Una niña de Inicial cuenta con un ábaco de colores mientras su profesora la ayuda',
+      width: 960,
+      height: 653,
       link: '/niveles/inicial',
     },
     {
@@ -180,10 +181,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       grados: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
       descripcion:
         'Una base sólida en lectura y matemática, con tutoría y talleres de inglés, TIC y Makerspace para aprender haciendo.',
-      image: '/assets/inicio/nivel-primaria.webp',
-      alt: 'Un salón de Primaria con su profesora; un alumno sostiene un violín',
-      width: 1200,
-      height: 800,
+      image: '/assets/fotos/primaria-companeros-960.webp',
+      alt: 'Un alumno y una alumna de Primaria chocan las manos en su aula',
+      width: 960,
+      height: 661,
       link: '/niveles/primaria',
     },
     {
@@ -192,10 +193,10 @@ export class Inicio implements AfterViewInit, OnDestroy {
       grados: ['1.º', '2.º', '3.º', '4.º', '5.º'],
       descripcion:
         'Ciencias y humanidades que preparan para la universidad, y talleres de oratoria, ajedrez, canto, básquet y vóley.',
-      image: '/assets/inicio/nivel-secundaria.webp',
-      alt: 'Estudiantes de Secundaria revisan sus trabajos de Ciencia y Tecnología',
-      width: 1000,
-      height: 799,
+      image: '/assets/fotos/secundaria-grupo-960.webp',
+      alt: 'Cinco estudiantes de Secundaria abrazados frente a la pizarra',
+      width: 960,
+      height: 614,
       link: '/niveles/secundaria',
     },
   ];
@@ -231,6 +232,24 @@ export class Inicio implements AfterViewInit, OnDestroy {
         'Menús diarios diseñados por nutricionistas, en un ambiente cómodo y supervisado.',
       link: '/comedor',
       linkText: 'Ver el comedor',
+    },
+  ];
+
+  /* ──────────────────────────────────────────────
+     VIDEOS
+     ────────────────────────────────────────────── */
+  readonly videos: VideoVertical[] = [
+    {
+      titulo: 'Tres razones para estudiar aquí',
+      detalle: 'Las dan nuestros alumnos, en 50 segundos.',
+      ruta: '/assets/videos/tres-razones',
+      alt: 'Dos alumnos sentados en un sofá; uno de ellos cuenta con los dedos',
+    },
+    {
+      titulo: 'Admisión 2027',
+      detalle: 'La propuesta del colegio, en 42 segundos.',
+      ruta: '/assets/videos/admision-2027',
+      alt: 'Una alumna salta con los brazos abiertos en la losa del colegio',
     },
   ];
 

@@ -42,11 +42,11 @@ export class Admision {
   readonly mapaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Colegio Santa María Laura, ${CONTACTO.direccion}`)}`;
 
   readonly fotoCabecera = fotoGrande(
-    '/assets/admision/estudiantes',
+    '/assets/fotos/primaria-amigos',
     1900,
-    1113,
-    'Estudiantes y familias del colegio sentados en las gradas de una losa deportiva',
-    '50% 58%',
+    1267,
+    'Dos alumnos de Primaria con el uniforme rojo del colegio, sentados en un sofá',
+    '50% 38%',
   );
 
   readonly fotoCierre = fotoGrande(
@@ -65,11 +65,11 @@ export class Admision {
       texto:
         'Juego, afecto y movimiento en aulas cálidas, para que descubra, se exprese y crezca con confianza.',
       foto: fotoGrande(
-        '/assets/infraestructura/inicial',
-        1428,
-        735,
-        'Una niña de Inicial juega en la cocinita del aula',
-        '40% 35%',
+        '/assets/fotos/inicial-abaco',
+        1600,
+        1088,
+        'Una niña de Inicial cuenta con un ábaco de colores mientras su profesora la ayuda',
+        '50% 40%',
       ),
       grados: grados(3, 3, (n) => `Inicial de ${n + 2} años`),
     },
@@ -79,11 +79,11 @@ export class Admision {
       texto:
         'Hábitos de estudio, comprensión lectora y razonamiento matemático: la base para llegar bien a Secundaria.',
       foto: fotoGrande(
-        '/assets/primaria/dia-de-la-primaria',
-        1900,
-        1011,
-        'Estudiantes de Primaria con su profesora en el Día de la Educación Primaria',
-        '50% 30%',
+        '/assets/fotos/primaria-companeros',
+        1500,
+        1033,
+        'Un alumno y una alumna de Primaria chocan las manos en su aula',
+        '50% 25%',
       ),
       grados: grados(6, 6, (n) => `${n}.º de Primaria`),
     },
@@ -93,11 +93,11 @@ export class Admision {
       texto:
         'Un nivel exigente, con preparación para la universidad, orientación vocacional y formación en valores.',
       foto: fotoGrande(
-        '/assets/educacion-formativa/exposicion',
+        '/assets/fotos/secundaria-grupo',
         1900,
-        937,
-        'Estudiantes de Secundaria exponen sus trabajos de Matemática y Comunicación a sus compañeros',
-        '50% 60%',
+        1216,
+        'Cinco estudiantes de Secundaria abrazados frente a la pizarra',
+        '50% 45%',
       ),
       grados: grados(12, 5, (n) => `${n}.º de Secundaria`),
     },

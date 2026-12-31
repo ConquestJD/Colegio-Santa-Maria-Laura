@@ -1,0 +1,41 @@
+<figure class="reel">
+  <div class="reel__marco">
+    @if (abierto()) {
+      <video
+        #reproductor
+        [src]="video().ruta + '.mp4'"
+        [poster]="video().ruta + '.webp'"
+        [attr.aria-label]="video().titulo"
+        width="576"
+        height="1024"
+        controls
+        playsinline
+        (play)="pausarOtros()"
+      >
+        <track
+          kind="captions"
+          srclang="es"
+          label="Español"
+          [src]="video().ruta + '.vtt'"
+          default
+        />
+      </video>
+    } @else {
+      <img
+        [src]="video().ruta + '.webp'"
+        [alt]="video().alt"
+        width="576"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+      <button type="button" class="reel__boton" (click)="abierto.set(true)">
+        <span class="reel__texto">Ver el video<span class="sr-only">: {{ video().titulo }}</span></span>
+      </button>
+    }
+  </div>
+  <figcaption>
+    <strong class="reel__titulo">{{ video().titulo }}</strong>
+    {{ video().detalle }}
+  </figcaption>
+</figure>

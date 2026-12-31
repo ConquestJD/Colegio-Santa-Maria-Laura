@@ -49,30 +49,30 @@ export class NuestraInstitucion {
       texto:
         'Profesores calificados y métodos actualizados que logran aprendizajes significativos en cada etapa.',
       foto: {
-        src: `${FOTOS}/pilar-calidad.webp`,
-        alt: 'Dos estudiantes de Secundaria revisan su trabajo de Ciencia y Tecnología',
+        src: `${FOTOS}/pilar-profesora.webp`,
+        alt: 'Una profesora explica la clase delante de la pizarra',
         ancho: 640,
-        alto: 800,
+        alto: 804,
       },
     },
     {
       titulo: 'Formación integral',
       texto: 'Desarrollo humano, académico y espiritual, para formar personas responsables.',
       foto: {
-        src: `${FOTOS}/pilar-integral.webp`,
-        alt: 'Estudiante toca el teclado en el Día de la Educación Primaria',
+        src: `${FOTOS}/pilar-adviento.webp`,
+        alt: 'Una profesora y dos alumnos encienden la corona de Adviento',
         ancho: 640,
-        alto: 800,
+        alto: 802,
       },
     },
     {
       titulo: 'Infraestructura moderna',
       texto: 'Equipos, material didáctico y espacios al servicio de docentes y estudiantes.',
       foto: {
-        src: `${FOTOS}/pilar-infraestructura.webp`,
-        alt: 'Casilleros en un pasillo del colegio, con plantas al fondo',
-        ancho: 628,
-        alto: 785,
+        src: `${FOTOS}/pilar-microscopio.webp`,
+        alt: 'Un estudiante observa una muestra por el microscopio',
+        ancho: 640,
+        alto: 803,
       },
     },
     {

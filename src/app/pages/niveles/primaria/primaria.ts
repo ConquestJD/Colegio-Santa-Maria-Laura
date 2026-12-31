@@ -14,18 +14,19 @@ import { fotoGrande } from '../../../shared/foto';
 })
 export class Primaria {
   readonly fotoCabecera = fotoGrande(
-    '/assets/primaria/dia-de-la-primaria',
+    '/assets/fotos/primaria-cubo',
     1900,
-    1011,
-    'Estudiantes de Primaria con su profesora en el Día de la Educación Primaria',
-    '50% 30%',
+    1267,
+    'Una profesora muestra un cubo con dibujos y una alumna de Primaria lo señala',
+    '50% 18%',
   );
 
   readonly fotoCierre = fotoGrande(
-    '/assets/nuestra-institucion/aula',
-    1475,
-    1040,
-    'Aula del colegio con carpetas azules y proyector',
+    '/assets/fotos/primaria-dado',
+    1900,
+    1267,
+    'Un alumno le pasa a su compañera un dado gigante en una actividad de Primaria',
+    '50% 20%',
   );
 
   readonly competencias = [

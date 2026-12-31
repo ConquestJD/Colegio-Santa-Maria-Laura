@@ -3,6 +3,9 @@
 # Lo que no existe responde con código 404 y la página "no existe", no con la portada.
 ErrorDocument 404 /404/index.html
 
+# Subtítulos de los videos
+AddType text/vtt .vtt
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

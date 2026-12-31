@@ -14,18 +14,19 @@ import { fotoGrande } from '../../../shared/foto';
 })
 export class Secundaria {
   readonly fotoCabecera = fotoGrande(
-    '/assets/secundaria/dia-del-logro',
+    '/assets/fotos/secundaria-aula',
     1900,
-    928,
-    'Estudiantes de Secundaria preparan su trabajo de Ciencia y Tecnología en el Día del Logro',
-    '50% 65%',
+    1203,
+    'Una alumna de Secundaria escribe en su cuaderno mientras el profesor revisa el trabajo de otro estudiante',
+    '50% 30%',
   );
 
   readonly fotoCierre = fotoGrande(
-    '/assets/nuestras-metas/sala-computo',
-    1596,
-    790,
-    'Sala de cómputo del colegio, amplia y con luz natural',
+    '/assets/fotos/secundaria-libros',
+    1900,
+    1216,
+    'Una alumna y un alumno de Secundaria con los cuadernos del colegio en las manos',
+    '50% 35%',
   );
 
   readonly ejes = [
